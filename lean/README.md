@@ -1,7 +1,8 @@
 # Rudin's conjecture on squares in arithmetic progressions, conditional on abc
 
-Lean 4 formalization of Alexey Kravatskiy's [preprint proof at 8dc8f1d](https://github.com/alexlegeartis/RudinConjecture/blob/8dc8f1d21c697c9f304612843091fa36e269439a/preprint/rudin-abc.tex), following its Gaussian factorization, Plücker, weighted-cut and CRT argument at ε = 1/4. Classical abc is a hypothesis. The stronger 24n+1 maximizer conjecture is not part of this formalization.
+Lean 4 formalization of Alexey Kravatskiy's [preprint proof at 8dc8f1d](https://github.com/alexlegeartis/RudinConjecture/blob/8dc8f1d21c697c9f304612843091fa36e269439a/preprint/rudin-abc.tex), following its Gaussian factorization, Plücker, weighted-cut and CRT argument for any one fixed real exponent 0 < ε < 1/3. The corresponding abc bound is an explicit hypothesis. The stronger 24n+1 maximizer conjecture is not part of this formalization.
 
+- [Full fixed-exponent verification](FIXED_EXPONENT.md): the three endpoints state the uniform bound and the exact pinned `Qmax` formulation under the abc bound at any one fixed `0 < ε < 1/3`.
 - `RudinABC.uniformIntegerRudin_of_classicalABC`: one bound `C * sqrt N` for the squares in every length-N progression with signed integer starting term and nonzero signed integer difference.
 - `RudinABC.formalConjectures_abc_implies_rudin`: the exact ordinary `RudinsConjecture.Qmax` Big-O type from [Google DeepMind Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8), with the precise classical abc finite-exceptions statement as an explicit hypothesis.
 - [English ↔ Lean crosswalk](CROSSWALK.md): declaration-by-declaration correspondence and technical representations.

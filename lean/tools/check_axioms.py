@@ -11,6 +11,9 @@ required = {
     "RudinABC.rudin_of_classicalABC",
     "RudinABC.formalConjectures_abc_implies_rudin",
     "RudinABC.abcAtQuarter_iff_realQuarter",
+    "RudinABC.uniformIntegerRudin_of_abcAtReal",
+    "RudinABC.rudin_of_abcAtReal",
+    "RudinABC.formalConjectures_fixed_exponent_abc_implies_rudin",
 }
 content = Path(sys.argv[1]).read_text()
 found = set()

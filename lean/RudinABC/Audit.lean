@@ -31,3 +31,6 @@ import RudinABC
 #print axioms RudinABC.abcAtQuarter_iff_realQuarter
 #print axioms RudinABC.pinned_qmax_defeq
 #print axioms RudinABC.formalConjectures_abc_implies_rudin
+#print axioms RudinABC.uniformIntegerRudin_of_abcAtReal
+#print axioms RudinABC.rudin_of_abcAtReal
+#print axioms RudinABC.formalConjectures_fixed_exponent_abc_implies_rudin

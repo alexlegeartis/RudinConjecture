@@ -24,3 +24,9 @@ Additional kernel replay: `lake env leanchecker RudinABC -v` exited 0,
 replaying all 24 project modules in their import environments. This is an
 additional invocation of the Lean kernel, not an independent implementation
 or a replay of all imported Mathlib declarations.
+
+Fixed-exponent extension (8 December 2026): the pinned module stack at
+3fd777450db94362b38a173a2b0652daca43a6e7 and FixedExponent.lean were compiled
+independently with the same Lean and Mathlib pins. All three fixed-exponent
+endpoint audits list exactly propext, Classical.choice, and Quot.sound.
+The abc hypothesis is for an arbitrary single 0 < eps < 1/3, not all exponents.
