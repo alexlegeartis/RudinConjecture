@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={A binary congruence for square terms and strong Rudin through length 1002}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Congruences at two}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\bench}{Q_{24}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad COMPUTER-ASSISTED RESULT}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries A binary congruence for square terms\\[2pt]
+and strong Rudin through length 1002\par}
+\vspace{9pt}
+\noindent
+Write $Q(N;q,a)$ for the number of squares, including zero, among
+$a+qn$ for $0\le n<N$, and put $\bench(N)=Q(N;24,1)$. A hit is an
+index of a square. We prove a finite range of the strong conjecture
+of Gonz\'alez-Jim\'enez and Xarles~\cite{GJX}.
+
+\begin{theorem}[Computer-assisted]\label{main}
+For every $6\le N\le1002$,
+\[
+              \max_{a,q\in\ZZ,\ q\ne0}Q(N;q,a)=\bench(N).
+\]
+There is no bound on the step or the initial term.
+\end{theorem}
+
+The proof uses the published bound through length $52$. The main idea
+is to compare quartets of hits inside \emph{one} progression. Each tested
+quartet gives a rank-one elliptic curve. The progression determines
+an odd multiple of a known point on the curve. A calculation with
+division polynomials eliminates the multiplier and constrains
+$(1-a)/q$ at $2$. All quartets have to give consistent constraints.
+There is no upper bound for the multiplier in this argument.
+The result is separate from the step bound in~\cite{Step}. The method
+does not yet prove the conjecture for all lengths.
+
+\section{Minimality}
+The positive roots of the squares $1+24n$ are exactly the positive
+integers coprime to six. The zero-based position of the $k$th hit is
+\begin{equation}\label{T}
+ t_k=\begin{cases}(3k^2-2k)/8&k\ \text{even},\\
+                   (3k^2-4k+1)/8&k\ \text{odd}.\end{cases}
+\end{equation}
+Suppose a counterexample of least length $N$ exists. By~\cite[Theorem 1(S)]{GJX}
+we have $N\ge53$. Deleting either endpoint gives a shorter progression.
+Consequently both endpoints are hits and the number of hits is
+$K=\bench(N)+1\ge13$. Write the indices as
+$0=n_0<n_1<\cdots<n_{K-1}=M=N-1$. Deleting one endpoint leaves $K-1$
+hits, so
+\begin{equation}\label{bounds}
+                   t_{K-1}+1\le M<t_K .
+\end{equation}
+
+Reverse the progression if necessary so that $q>0$.
+Divide out the largest square factor of $\gcd(a,q)$. If a squarefree
+common factor $v>1$ remains, every hit must lie in one index class
+modulo $v$, since the terms divided by $v$ vanish modulo $v$ at the hits
+and the divided progression is primitive. Taking that class shortens the
+progression, impossible by minimality since $\bench$ is nondecreasing
+and we retain at least $13$ hits. Thus we may assume $\gcd(a,q)=1$.
+
+We have $24\mid q$. For $d=3,4,8,9$ each index class modulo $d$ contains
+at most $\bench(\lceil N/d\rceil)$ hits, by padding to that length, which
+lies between $6$ and $N-1$. This bound is less than $K/\sqrt d+3/4$
+by~\eqref{T}, using $t_i>3(i-3/4)^2/8$ for $i\ge2$ and $N\le t_K$.
+If $q$ is odd, odd squares lie in one class modulo eight and even squares
+in one class modulo four. This gives
+$K<K(1/\sqrt8+1/2)+3/2$, impossible for $K\ge13$. With $q$ even the
+roots are odd, so $8\nmid q$ would put all hits in one parity class.
+If $3\nmid q$, unit squares modulo three lie in one class modulo three
+and the remaining squares in one class modulo nine. This gives
+$K<K(1/\sqrt3+1/3)+3/2$, impossible for $K\ge17$. For $K=13,14,15,16$
+the sums of the two bounds evaluated at $N=t_K$ are $11,13,13,14$.
+
+One more consequence will be used. If $l$ hits lie in a proper
+arithmetic subprogression of index step $s$ then their span is at least
+$sT(l)$, where
+\[
+             T(l)=\begin{cases}l-1&l<5,\\t_l&l\ge5.\end{cases}
+\]
+Indeed, take the subprogression from the first to the last of these hits.
+A length below six can be padded to six, with at most $\bench(6)=4$ hits.
+
+\section{The curve and the odd multiple}
+Consider a quartet of hits, and divide its index differences by their
+gcd $h$. We allow $h$ only when $p^2\nmid h$ for every $p\ge5$ prime.
+If $j$ is any of the four original indices, the progression on the
+normalized quartet has constant $a'=a+jq$ and step $q'=hq$.
+It is primitive. A common prime would have to divide $h$ and all
+four roots, hence its square would divide all original differences.
+The primes two and three are excluded by $24\mid q$.
+
+First use normalized positions $0<b<c<d$ together with zero, in either
+orientation. The elliptic-curve tests are precisely those in
+\cite[Section 3, rank-one tests]{Step}, up to and including saturation.
+We recall the argument to specify what is certified. Put $u=b(d-c)$,
+$v=c(d-b)$, and
+\[
+   \mathcal E:\ Y^2=X(X+u)(X+v),\qquad T_0=(bc,bcd).
+\]
+The three factors at the abscissa $bc+bcd\,t$, with $t$ the signed step
+divided by the initial term, are $bc(1+dt),bd(1+ct),cd(1+bt)$.
+Their squareclasses equal those at $T_0$, so the point $P$ exists and
+$P-T_0\in2\mathcal E(\QQ)$ by full $2$-descent.
+
+The verifier uses the Kummer map $(X,X+u)$ in squareclasses, with a
+zero factor replaced by the product of the other two. The possible
+global classes are supported at the sign and the primes of $2uv(v-u)$.
+At every other prime the valuations of the three factors are even,
+by considering $X$ integral and nonintegral separately. We require
+the images of $\mathcal E[2]$ and $T_0$ to span dimension three.
+The signs must agree over the reals. At each listed finite prime
+we impose membership in the local image if we can exhibit generators
+of the full local dimension, two for odd primes and three at two.
+Indeed $\mathcal E(\QQ_p)$ has an open subgroup isomorphic to $\ZZ_p$,
+of finite index, and its rational $2$-torsion has order four.
+The local samples need only have nonzero square product in $\QQ_p$.
+We require the remaining global dimension to be three. This proves
+rank one, odd free coefficient of $T_0$ and absence of $4$-torsion.
+Odd torsion is excluded by a gcd of good reduction orders at odd primes.
+Here the kernel of reduction has no torsion by the formal group.
+For these standard facts see~\cite[Chapters IV, VII, VIII and X]{Silverman}.
+
+To test odd saturation, use the quartic $Y^2=\prod_i(z+s_i)$ with
+$\{s_i\}=\{0,b,c,d\}$. With a branch point as origin its cubic coordinates
+are
+\begin{equation}\label{pivot}
+ x=\frac{\Delta_i}{z+s_i},\quad y=\frac{\Delta_iY}{(z+s_i)^2},
+ \qquad \Delta_i=\prod_{k\ne i}(s_k-s_i).
+\end{equation}
+These give $\mathcal E$ for $s_i=0$ after $X=x+bc$.
+Changing the origin translates by a point of order two, so all odd
+multiplication maps agree. The two points at infinity are $\pm T_0$.
+If $T_0=[l]R$ for an odd prime $l$, then $R$ is neither a branch point
+nor a point above infinity, and all four $x(R)$ are integral. A
+nonintegral abscissa would put $R$ and $[l]R$ in the kernel of reduction
+on that model. Write $z(R)=A/Q$ in lowest terms with $A>0$.
+The Kummer classes give $1+s_iQ/A$ rational squares. The four integers
+$A+s_i Q$ thus have a common squarefree part, equal to one since
+$\gcd(b,c,d)=1$. By integrality each is a positive square dividing
+$|\Delta_i|$. The verifier rules this out by square divisors at the
+endpoints, or by finding two positions whose largest available squares
+are at most their distance. Thus $T_0$ generates the free quotient.
+Since $P-T_0$ is a double, $P=[m]T_0$ for an odd integer $m$.
+Reflection of a quartet preserves this conclusion by reversing the
+progression. Any failed test leaves the quartet unrestricted.
+
+\section{A congruence independent of the multiplier}
+Take the pivot $j$ in the preceding section. Use it as origin for the
+indices and write the other normalized positions as $b,c,d$, now
+possibly negative. In the following local argument put
+\[
+  t=q'/a',\quad S=b+c+d,\quad A=bc+bd+cd,\quad
+  \Delta=bcd,\quad B=S\Delta,\quad C=\Delta^2 .
+\]
+In~\eqref{pivot} the cubic and the two points have the form
+\begin{equation}\label{cubic}
+ y^2=x^3+Ax^2+Bx+C,\quad T_0=(0,\Delta),\quad
+ x([m]T_0)=\Delta t .
+\end{equation}
+Set
+\[
+ U=4A-S^2,\quad V=SU-8\Delta,\quad G=-U^3+32\Delta V,\quad
+ \gamma=v_2(U),\quad E=3+v_2(V)-2\gamma .
+\]
+Require $UV\ne0$, $E\ge3$ and $\gamma\le 2+v_2(\Delta)$.
+At an odd prime where no index is alone in its residue class, the
+normalized quartet consists of two pairs. Require both within-pair gaps
+to have the same valuation $\alpha_p$. Put $D=\prod p^{\alpha_p}$ over
+these primes only. Define
+\begin{equation}\label{kf}
+ k=\frac{(U/(2^\gamma D))^2-1}{8},\qquad
+ f=\frac{(UG/(2^{4\gamma}D^4))^2-1}{16}.
+\end{equation}
+Both are $2$-adically integral. Indeed $G/2^{3\gamma}\equiv
+-(U/2^\gamma)^3\bmod 8$, since $5+v_2(\Delta)+v_2(V)-3\gamma\ge3$,
+and an odd eighth power is one modulo sixteen.
+
+\begin{proposition}\label{digit}
+Write $R'=(1-a')/q'$ and $z'=q'/8$.
+If $E=3$, then $R'$ is a $2$-adic integer and, with
+$\rho=-V/2^{2\gamma}$,
+\begin{equation}\label{r}
+ R'\equiv -(k-f)(\rho+2S)+\big(2S(k-f)-f\big)z'\pmod4.
+\end{equation}
+If $E>3$, $k$ is odd and $f$ is even, then $v_2(R')=3-E<0$.
+\end{proposition}
+
+\subsection{The abscissa}
+Use the usual signed division polynomials and write $W_i=\psi_i(T_0)$,
+$\Phi_i=\phi_i(T_0)$. We use their multiplication, composition and
+addition identities~\cite[Exercise III.3.7]{Silverman}. Direct substitution
+gives
+\[
+ W_3=\Delta^2U,\qquad W_4=4\Delta^4V,\qquad W_5=\Delta^6G,\qquad
+ x([2]T_0)=-U/4,\qquad x([3]T_0)=\Delta t_* .
+\]
+Here $t_*=-8V/U^2$, so $v_2(t_*)=E$.
+At $[3]T_0$ the quotient $y/\Delta$ is an odd unit. Exactly one
+of the lines to $\pm T_0$ has slope of valuation $1-E$, using the
+choice with $v_2(y/\Delta\pm1)=1$. Its sum point has abscissa
+of valuation $2-2E$, so cannot be $[2]T_0$. Thus $[4]T_0$ is in
+the formal group with parameter $w=-x/y$ of valuation $E-1$.
+
+Change the sign of $m$ if necessary and write $m=1+4u$.
+For any nonzero integer $u$ write $w_u=w([4u]T_0)$ and
+$\theta_u=1/x([4u]T_0)$. The formal inverse is $w\mapsto-w$.
+Thus integer multiplication has integral odd power series with linear
+coefficient the multiplier. As $v_2(w_1)\ge2$, multiplication by an odd
+integer preserves the valuation, and doubling adds one. In either
+case the value divided by the linear term is one modulo four. Hence
+\[
+ v_2(w_u)=E-1+v_2(u),\qquad w_u/(u w_1)\equiv1\bmod4,\qquad
+ \theta_u/w_u^2=1+A\theta_u+B\theta_u^2+C\theta_u^3\equiv1\bmod16 .
+\]
+By addition to $T_0$ we have
+\[
+ t(u)=x([1+4u]T_0)/\Delta
+     =S\theta_u+2\Delta\theta_u^2+2\theta_u/w_u .
+\]
+In particular $v_2(t(u))=E+v_2(u)$ and
+$t(u)/(2uw_1)\equiv1+Su w_1/2\bmod4$.
+For $E=3$ substitute $u=-1$, using $t(-1)=t_*$,
+$t_*/8\equiv\rho\bmod4$ and $(w_1/4)^2\equiv1\bmod4$.
+This gives $w_1/4\equiv-\rho+2S\bmod4$ and
+\begin{equation}\label{t}
+                 t(u)/(8u)\equiv-\rho+2S(1+u)\pmod4 .
+\end{equation}
+
+\subsection{One homogeneous coordinate}
+Put $J=m^2-1$ for $m=1+4u$ and define
+\[
+     A_u=\frac{W_m^2}{\Delta^{J/2} (2^\gamma D)^{J/4}} .
+\]
+We have $A_0=1$, $A_{-1}=1+8k$ and $A_{-1}A_1=1+16f$.
+We claim that for any nonzero integer $u$,
+\begin{equation}\label{ward}
+ A_u\equiv1+8u\big(-k+(u+1)f\big)\pmod{2^{5+v_2(u)}} .
+\end{equation}
+Indeed, let $l=2^i$, $i\ge0$. The addition identity
+$W_{m+4l}W_{m-4l}=W_m^2(\Phi_{4l}-x([m]T_0)W_{4l}^2)$
+gives
+\begin{equation}\label{second}
+ \frac{A_{u+l}A_{u-l}}{A_u^2}=C_l(1-\Delta t(u)\theta_l)^2,
+ \qquad C_l=\frac{\Phi_{4l}^2}{\Delta^{(4l)^2}(2^\gamma D)^{(4l)^2/2}} .
+\end{equation}
+Here $t(0)=0$, so $C_1=1+16f$.
+The square in~\eqref{second} is one modulo $2^{8+2i}$.
+Taking $l=1$ also gives by induction that every $A_u$ is an odd unit.
+The homogeneous duplication numerator gives
+\[
+ C_{2l}=C_l^4
+ \left(1-2B\theta_l^2-8C\theta_l^3+(B^2-4AC)\theta_l^4\right)^2 .
+\]
+The square is one modulo $2^{10+4i}$, hence
+$C_l\equiv C_1^{l^2}\bmod 2^{8+2i}$ by induction. Divide $A_u$ by
+$A_{-1}^{-u}C_1^{u(u+1)/2}$ and call the quotient $Z_u$.
+Then $Z_0=Z_1=1$ and
+$Z_{u+l}Z_{u-l}\equiv Z_u^2\bmod2^{8+2i}$. Taking $u=l$ proves
+$Z_{2^i}\equiv1\bmod2^{7+i}$ by induction. The same second difference
+on multiples of $2^i$ proves $Z_u\equiv1\bmod2^{7+v_2(u)}$.
+Expanding the two powers to first order yields~\eqref{ward}.
+Indeed for $r\ge2$ the error terms of $(1+2^j s)^n$ have valuation
+at least $jr+v_2(n)-v_2(r)$ by the binomial identity, also for
+negative $n$.
+
+\subsection{The common factors at finite primes}
+We prove $a'=A_u$ for the actual multiplier, where $t=t(u)\ne0$.
+This step matters because a projective ratio alone does not determine
+$R'$. Let $D_{r,i}$ be the homogeneous division pair
+$(\phi_r,\psi_r^2)$ of degree $r^2$ on the cubic with pivot $s_i$
+in~\eqref{pivot}, now with positions $\{0,b,c,d\}$ relative to $j$.
+The pair is normalized to take $(1,0)$ to $(1,0)$. For odd $r=|m|$ put
+\[
+ L_i(X,Z)=(\Delta_i Z,X+s_i Z),\qquad
+ F_r=\Delta_i^{-J/2} L_i^{-1}\circ D_{r,i}\circ L_i .
+\]
+This homogeneous pair is independent of the pivot, including its
+scalar. Projectively it is odd multiplication on the quotient of the
+quartic by its hyperelliptic involution, and the branch-point origins
+differ by $2$-torsion. Thus the pairs are proportional, as they have no
+common zero. At $B_l=(-s_l,1)$ the pivot $l$ gives
+$\Delta_l^{J/2}B_l$. For another pivot $i$, the argument of $D_{r,i}$
+is $(s_i-s_l)(x_0,1)$ for a root $x_0$ of its monic cubic $f_i$.
+There $\psi_r(x_0)^2=f_i'(x_0)^{J/2}$ by the odd division recurrence,
+starting with $\psi_1=1$, $\psi_3(x_0)=-f_i'(x_0)^2$ and all even
+terms zero. Substituting
+$(s_i-s_l)^2f_i'(x_0)=-\Delta_i\Delta_l$ gives the same scalar since
+$J/2$ is even.
+
+Using the pivot zero, $F_r(1,0)$ is proportional to $(a',q')$, with
+first coordinate $W_m^2/\Delta^{J/2}$. The further division by
+$(2^\gamma D)^{J/4}$ gives a pair primitive at two by~\eqref{ward} and
+$v_2(t(u))\ge3$. We check the odd primes.
+
+For an odd prime $p$, let $c_r(R)$ denote the minimum valuation of
+the outputs of a homogeneous division pair at a locally primitive
+input for $x(R)$. It is bounded for fixed $r$ by compactness, since
+there are no common zeros. Composition is exact by the normalization
+at infinity. Thus
+\[
+ \xi(R)=\lim_{i\to\infty}4^{-i}c_{2^i}(R)
+       =\sum_{i\ge0}4^{-i-1}c_2([2^i]R),\qquad
+ c_r(R)=r^2\xi(R)-\xi([r]R).
+\]
+The last formula follows by commuting $[r]$ with $[2^i]$, then dividing
+by $4^i$. At a pivot alone modulo $p$, $\Delta_i$ is a unit and
+$T_0=(0,\Delta_i)$ has smooth reduction. All its multiples have smooth
+reduction, including the identity. The duplication pair has no
+cancellation there, by monicity at infinity and, at a root of the
+cubic, by its nonzero derivative. Hence $c_r(T_0)=0$ and $F_r(1,0)$
+is primitive at $p$.
+
+It remains to consider $p\mid D$. Relabel so $p\mid b,d-c$.
+Write $\alpha=\alpha_p$. Translate the abscissa to $X=x+bc$ and put
+$u_0=b(d-c)$, $v_0=c(d-b)$. Here $v_p(u_0)=2\alpha$, $v_p(v_0)=0$.
+This integral translation preserves $c_r$ by conjugation and monicity.
+At $X(T_0)=bc$ of valuation $\alpha$, duplication has numerator
+$(X^2-u_0v_0)^2$ of valuation at least $4\alpha$ and denominator
+$4X(X+u_0)(X+v_0)$ of valuation $2\alpha$. At valuation at least
+$2\alpha$ the numerator has valuation $4\alpha$ and the denominator
+has valuation at least $4\alpha$. At nonpositive valuation the
+homogeneous numerator is a unit, and the valuation stays nonpositive.
+In particular $\xi(T_0)=2\alpha/4+4\alpha/16=3\alpha/4$.
+
+We verify that $X([m]T_0)$ also has valuation $\alpha$.
+The point $[4]T_0$ has smooth reduction, since the singularity is
+at $X=0$, so $R=[4u]T_0$ has $v_p(X(R))\le0$.
+With $X_1=X(T_0),X_2=X(R)$, the product formula for addition is
+\[
+ X(T_0+R)X(T_0-R)=\frac{(X_1X_2-u_0v_0)^2}{(X_1-X_2)^2}.
+\]
+It has valuation $2\alpha$. Both abscissae have valuation at least
+$\alpha$, using their numerators over $(X_1-X_2)^2$,
+\[
+ (X_1+X_2)(X_1X_2+u_0v_0)+2(u_0+v_0)X_1X_2\mp2Y(T_0)Y(R).
+\]
+Indeed $v_p(Y(T_0))=\alpha$ and $v_p(Y(R))\ge 3v_p(X_2)/2$.
+Thus both valuations are exactly $\alpha$.
+Since $X([m]T_0)=bc(1+dq'/a')$ and $p\nmid d$, we have $p\nmid a'$.
+As the abscissa is integral at $p$, we obtain
+$v_p(W_m^2)=c_r(T_0)=3\alpha J/4$. The power of $\Delta$ removes
+$\alpha J/2$ and the power of $D$ removes the rest.
+This proves primitivity everywhere. The first coordinates are positive,
+so $a'=A_u$.
+
+\subsection{Proof of Proposition~\ref{digit}}
+If $E>3$, $k$ odd and $f$ even, then~\eqref{ward} gives
+$v_2(1-a')=3+v_2(u)$ and $v_2(q')=E+v_2(u)$, as required.
+For $E=3$, $R'$ is integral and $z'/u\equiv t(u)/(8u)\bmod4$ is odd.
+This residue equals its inverse. Therefore $u\equiv z'\bmod2$,
+$u^2/z'\equiv z'\bmod4$ and, by~\eqref{ward} and~\eqref{t},
+\[
+ R'\equiv(k-f)\frac{u}{z'}-f\frac{u^2}{z'}
+     \equiv(k-f)(-\rho+2S(1+z'))-fz'\pmod4 .
+\]
+This is~\eqref{r}.\hfill$\square$
+
+\section{Exhaustion of the possible positions}
+Fix the global parameters $z=q/8$ and $R=(1-a)/q$.
+There are seventeen cases, the sixteen pairs $(z,R)$ modulo four
+when $R\in\ZZ_2$, and one case when $R\notin\ZZ_2$.
+The relations
+\[
+                         z'=hz,\qquad R=j+hR'
+\]
+translate Proposition~\ref{digit} to these cases.
+If $E=3$, this gives a linear congruence requiring $R\in\ZZ_2$.
+If the second conclusion applies and $h$ is odd, it forces the
+nonintegral case. Otherwise we impose no constraint.
+
+The program \texttt{verification/profile\_window.cpp} performs
+the following finite calculation, using \texttt{quartet.hpp} for rank
+and saturation.
+\begin{enumerate}
+\item Generate all primitive shapes $0<b<c<d\le1001$ with $b+c\le d$.
+For each certified shape use both orientations and all dilations
+$h$ with $hd\le1001$. Choose as pivot the singleton parity among the
+four normalized positions if there is one, otherwise the first index.
+Test the conditions of Proposition~\ref{digit}. To compute $k,f$
+modulo four, evaluate $(U/2^\gamma)^2$ and
+$(UG/2^{4\gamma})^2$ modulo $64$ in~\eqref{kf} with $D$ initially
+set to one. Then subtract $\delta,2\delta$ respectively, where
+$\delta=\sum_{p\mid D}\alpha_p(p^2-1)/8$. This follows by binomial
+expansion of $D^{-2}$ and $D^{-8}$. Record the resulting condition at
+every triple of actual offsets $0<i<j<l\le1001$.
+\item With each case fixed, store the allowed $l$ for fixed $i,j$, and
+the allowed $j$ for fixed $i,l$, as bit sets. Translating the quartet
+to start at $w$ changes the local parameter from $R$ to $R-w$, without
+changing the nonintegral case.
+\item For $13\le K\le52$, take each $M$ in~\eqref{bounds} and each
+$1\le n_1\le M-T(K-1)$, fixing the three hits $0,n_1,M$.
+Initialize the candidate set to the indices $n_1<y<M$ allowed by
+the quartet $0,n_1,y,M$. Append a candidate $x$ to the left prefix.
+For future candidates $y>x$ impose the newly completed tests
+$u,x,y,M$ and $u,v,x,y$ for all $u$ and $u<v$ in the old prefix.
+All other tests involving $y$ and three selected positions were already
+imposed. Induction therefore keeps every possible completion.
+\item Reject if too few candidates remain. On the prefix and on the
+suffix starting at the new $x$, apply the proper-span bound $T$ of
+Section 1. In the prefix also use $sT(l)$ for positions in one
+class modulo $s=2,3$. Each parity holds at most
+$P=\max\{l:2T(l)\le M\}$ hits, so each must still be able to
+reach $K-P$ using the candidates and selected positions.
+\end{enumerate}
+No complete tuple survives. The computation counts $69\,502\,690$
+primitive shapes up to reflection, with $18\,351\,863$ rank and
+saturation certificates. Among $166\,666\,500$ actual offset triples,
+$28\,102\,790$ impose a linear congruence and $2\,837\,976$ require
+the nonintegral case. The $235\,110$ initial choices of $K,M,n_1$
+and case give $3\,939\,967\,471$ recursive calls, of which
+$1\,017\,916\,041$ occur for $K=52$. As controls, the program
+tests the exact benchmark spans $M=t_K$ and known quartets from
+small progressions.
+
+This excludes $K\le52$ in a least counterexample.
+As $t_{52}=1001$, inequality~\eqref{bounds} now gives $M\ge1002$
+and $N\ge1003$. The reference progression attains the claimed
+maximum. This proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Reproduction.}
+From the repository root run \texttt{make -C strong check-length THREADS=8}
+with GNU C++17, OpenMP, GMP and Python 3.10 or later. Allow about
+$3$ GB of available RAM. Assertions must be enabled. Two runs, with
+GCC and with Clang including the undefined behavior sanitizer,
+gave identical counts for each $K$. This is a research draft developed
+with AI assistance. The code checks the stated finite search. It does
+not formally verify the mathematical argument.
+
+\begin{thebibliography}{9}\small
+\bibitem{GJX} E. Gonz\'alez-Jim\'enez and X. Xarles,
+\href{https://doi.org/10.1112/S1461157013000259}{On a conjecture of Rudin
+on squares in arithmetic progressions},
+\emph{LMS J. Comput. Math.} \textbf{17} (2014), 58--76.
+\bibitem{Step} \href{strong-reductions.pdf}{Strong Rudin, a lower bound
+for the step and two explicit height reductions}, companion note.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Graduate Texts in Mathematics 106, Springer, 2009.
+\end{thebibliography}
+\end{document}

@@ -39,7 +39,10 @@ constexpr bool large_window = true;
 #else
 constexpr bool large_window = false;
 #endif
-#ifdef WIDE_WINDOW
+#ifdef FACTOR_WINDOW
+static_assert(large_window);
+constexpr int stride = 195;
+#elif defined(WIDE_WINDOW)
 static_assert(large_window);
 constexpr int stride = 169;
 #else
@@ -47,7 +50,14 @@ constexpr int stride = large_window ? 144 : 90;
 #endif
 constexpr int W = early_window ? 156 : stride * (K - 1);
 constexpr int L = large_window ? 6000 : W;
+#if defined(FACTOR_WINDOW) || defined(EARLY_FACTOR)
+#ifdef EARLY_FACTOR
+static_assert(early_window);
+#endif
+constexpr int HEIGHT_BITS = 16000;
+#else
 constexpr int HEIGHT_BITS = large_window || early_window ? 7500 : 3200;
+#endif
 static const mpz_class low(early_window ? "2" : "400000000000000000000000");
 constexpr int MAXT = 32, MWPRIMES = early_window ? 48 : (large_window ? 40 : 32),
               TORSIONP = large_window ? 110 : 36, MAXM = 255;

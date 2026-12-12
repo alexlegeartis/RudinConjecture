@@ -101,9 +101,25 @@ struct Search {
   int s[21], target = K;
   i64 nodes = 0;
   int depth = 0;
+#ifdef FACTOR_WINDOW
+  i64 dilated = 0;
+  // The factor-count argument first divides out the common divisor of
+  // the offsets. Its input step interval allows for this rescaling.
+  bool primitive() const {
+    int g = 0;
+    for (int i = 1; i < target; i++) g = gcd(g, s[i]);
+    return g == 1;
+  }
+#endif
   bool rec(Row V, int h) {
     nodes++;
     depth = max(depth, h);
+#ifdef FACTOR_WINDOW
+    if (h == target && !primitive()) {
+      dilated++;
+      return false;
+    }
+#endif
     if (h == target) return true;
     int vn = V.count(), need = target - h;
     if (vn < need) return false;
@@ -153,6 +169,9 @@ bool exclude() {
     for (int c = b + 1; c <= 2 * stride; c++) pairs.emplace_back(b, c);
   atomic<bool> ok(true);
   i64 n = 0;
+#ifdef FACTOR_WINDOW
+  i64 dilated = 0;
+#endif
   int depth = 0;
 #pragma omp parallel
   {
@@ -171,8 +190,14 @@ bool exclude() {
     {
       n += S.nodes;
       depth = max(depth, S.depth);
+#ifdef FACTOR_WINDOW
+      dilated += S.dilated;
+#endif
     }
   }
+#ifdef FACTOR_WINDOW
+  cout << "Complete packets with a common divisor: " << dilated << endl;
+#endif
   cout << "k=" << K << " span=" << W << " stride=" << stride
        << " excluded=" << ok << " nodes=" << n << " depth=" << depth << endl;
   return ok;
@@ -181,6 +206,9 @@ bool exclude() {
 int main() {
   precompute();
   if (!exclude()) return EXIT_FAILURE;
+#ifdef FACTOR_WINDOW
+  cout << "Primitive packets only. ";
+#endif
   cout << "Verified step range from " << low << " to 2^" << HEIGHT_BITS << endl;
   return EXIT_SUCCESS;
 }

@@ -1,5 +1,6 @@
-// Small checks on the finite-step verifier. Build twice, with -DEARLY_WINDOW
-// for the full small table and -DLARGE_WINDOW for selected rank-two witnesses.
+// Small checks on the finite-step verifier. Use -DEARLY_WINDOW for the full
+// small table, -DLARGE_WINDOW for selected rank-two witnesses, and add
+// -DFACTOR_WINDOW for the larger height cutoff and the primitive list test.
 #define main verifier_entry
 #include "../verification/rank_window.cpp"
 #undef main
@@ -79,6 +80,44 @@ static void local_checks() {
     }
   }
 }
+
+#ifdef FACTOR_WINDOW
+static void check_primitive() {
+  // One of the three complete lists. It is also realized by 25+12n.
+  constexpr int found[] = {0,    8,    42,   50,   100,  182,  198,
+                           442,  600,  1178, 1428, 1608, 1848, 2212,
+                           2322, 2492, 2668, 3102, 3232, 3298, 3500};
+  static_assert(K == 21 && sizeof(found) == K * sizeof(int));
+  Search s;
+  for (int i = 0; i < K; ++i) {
+    assert(found[i] <= i * stride);
+    int a = 25 + 12 * found[i], x = 1;
+    while (x * x < a) ++x;
+    assert(a == x * x);
+    s.s[i] = found[i];
+  }
+  assert(!s.rec(Row{}, K) && s.dilated == 1);
+  for (int &a : s.s) a /= 2;
+  assert(s.rec(Row{}, K) && s.dilated == 1);
+  // Test the final comparison against trial divisibility, including cases
+  // where the gcd only drops to one at the last position.
+  std::mt19937 gen(105);
+  for (int t = 0; t < 1000; ++t) {
+    int scale = 1 + gen() % stride;
+    for (int i = 1; i < K; ++i)
+      s.s[i] = s.s[i - 1] + scale * (1 + gen() % (stride / scale));
+    if (t % 2 && s.s[K - 1] < W) ++s.s[K - 1];
+    bool primitive = true;
+    for (int d = 2; d <= s.s[1]; ++d) {
+      bool common = true;
+      for (int i = 1; i < K; ++i) common &= s.s[i] % d == 0;
+      if (common) primitive = false;
+    }
+    assert(s.rec(Row{}, K) == primitive);
+  }
+  cout << "Compared the final gcd filter with trial division." << endl;
+}
+#endif
 
 #ifdef EARLY_WINDOW
 static bool retained(int a, int b, int c, int d) {
@@ -224,6 +263,9 @@ static void two_tests() {
 
 int main() {
   check_multiplier_bound();
+#ifdef FACTOR_WINDOW
+  check_primitive();
+#endif
 #ifdef EARLY_WINDOW
   precompute();
   known_progressions();
