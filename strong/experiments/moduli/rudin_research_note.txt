@@ -1,0 +1,291 @@
+RUDIN'S CONJECTURE: VERIFIED PARTIAL RESULTS AND EXACT SEARCHES
+20 November 2026
+
+STATUS
+
+This package does not prove or disprove Rudin's conjecture. It records an
+elementary partial theorem, its precise limitation, and completed finite
+computer searches. No novelty is claimed for the elementary deductions.
+The searches are reproducible integer computations, not formally verified
+proofs. The original source programs and their completed output logs are
+included unchanged.
+
+1. THE STATEMENTS
+
+For positive integers N, q, a, let
+
+  Q(N;q,a) = #{0 <= n < N : a + q*n is an integer square},
+  Q(N) = max_{q,a >= 1} Q(N;q,a).
+
+Rudin's main conjecture asserts the existence of an absolute constant C
+such that Q(N) <= C*sqrt(N) for all N. The constant cannot depend on q or a.
+The strong form predicts Q(N)=Q(N;24,1) for N>=6 (the linked Wikipedia
+formulation uses N>6). A single finite progression beating 24*n+1 would
+disprove the strong form, but disproving the main form requires a family
+for which Q(N;q,a)/sqrt(N) is unbounded.
+
+The exact baseline is, with m=floor(sqrt(24*N-23)),
+
+  Q(N;24,1) = floor((m+1)/6) + floor((m+5)/6).
+
+Indeed, an integer x has x^2 congruent to 1 modulo 24 exactly when it is
+coprime to 6. Thus the positive roots are the integers congruent to 1 or
+5 modulo 6. In particular Q(N;24,1)=sqrt(8*N/3)+O(1).
+
+The literature checked describes the general conjecture as open, including
+the October 2026 version of Bremner--Elsholtz--Ulas, reference [4] below.
+The known unconditional upper estimate verified in the sources is
+Q(N)=O(N^(3/5+o(1))) (Bombieri--Zannier). Gonzalez-Jimenez--Xarles prove
+the strong form for 6<=N<=52 without any bound on q or a [1].
+
+2. AN EXACT REDUCTION TO COPRIME PARAMETERS
+
+Let s^2 be the largest square divisor of gcd(a,q). Write
+
+  a1=a/s^2, q1=q/s^2, d=gcd(a1,q1).
+
+Then d is squarefree. Dividing all progression terms by s^2 preserves
+squarehood.
+
+If a prime p divides d and p^2 divides q1, then v_p(a1)=1, and every
+a1+q1*n has p-adic valuation 1. There are no square terms in this case.
+
+Otherwise write a1=d*b and q1=d*r. Then gcd(b,r)=gcd(d,r)=1. Any square
+a1+q1*n must have its square root divisible by d, so b+r*n=0 modulo d.
+Let t be the unique solution in 0<=t<d, and put n=t+d*j. Then
+
+  a1+q1*(t+d*j) = d^2*(A+r*j),  A=(b+r*t)/d.
+
+Here A>=1 and gcd(A,r)=1. The allowed j are 0,...,M-1, where
+
+  M=max(0, 1+floor((N-1-t)/d)) <= N.
+
+Consequently Q(N;q,a)=Q(M;r,A), and r=q/(s^2*d)<=q. We call r the
+effective common difference. Its prime divisors are among those of q.
+If M=0, the count is zero and the upper bounds below hold trivially.
+
+3. ROOT COUNTING AND A SHARP PARTIAL BOUND
+
+First assume gcd(a,q)=1. Let rho_q(a) be the number of solutions of
+x^2=a modulo q. All positive roots counted by the progression lie in an
+interval of length
+
+  L=sqrt(a+q*(N-1))-sqrt(a) <= sqrt(q*(N-1)).
+
+Each allowable residue class modulo q contributes at most L/q+1 integers.
+Thus
+
+  Q(N;q,a) <= (rho_q(a)/sqrt(q))*sqrt(N-1) + rho_q(a).       (1)
+
+Two elementary CRT bounds are
+
+  rho_q(a)/sqrt(q) <= sqrt(8/3),
+  rho_q(a) <= 2^(omega(q)+1),
+
+where omega(q) is the number of distinct prime divisors of q, with
+omega(1)=0. The first coefficient is known in the literature; see [2],
+Lemma 3.1. Here is a direct square-case calculation.
+
+At an odd prime power p^e, a coprime solvable square congruence has two
+roots. The normalized factor is 2/p^(e/2). It exceeds 1 only for p^e=3,
+when it is 2/sqrt(3). At 2^e the maximal number of coprime roots is 1 for
+e=1, 2 for e=2, and 4 for e>=3. The largest normalized factor is sqrt(2),
+at e=3. The Chinese remainder theorem multiplies these factors, giving
+sqrt(2)*2/sqrt(3)=sqrt(8/3). With no prime factor present use factor 1.
+The same root counts give the second displayed bound.
+
+Combining (1) with the exact reduction in section 2 proves, for all
+positive a,q,N,
+
+  Q(N;q,a) <= sqrt(8*(N-1)/3) + 2^(omega(r)+1),             (2)
+
+with the effective difference r<=q defined above. In particular:
+
+  * If omega(r)<=K, the additive error is at most 2^(K+1), independently
+    of the sizes and exponents of all the primes and independently of a.
+
+  * For every epsilon>0, 2^omega(r)<=C_epsilon*r^epsilon.
+    To see this, separate primes p<=2^(1/epsilon), of which there are
+    finitely many. For each larger prime, 2<=p^epsilon. Multiplication
+    proves the assertion with a constant depending only on epsilon.
+
+  * Therefore, for every fixed B>0 and delta>0, uniformly for all a>=1
+    and 1<=q<=N^B,
+
+      Q(N;q,a) <= sqrt(8*(N-1)/3) + O_{B,delta}(N^delta).   (3)
+
+    Apply the previous estimate with epsilon=delta/B. Taking delta<1/2
+    gives the predicted sharp leading upper coefficient throughout every
+    fixed polynomial range of common differences. This is NOT the full
+    conjecture, since q is unbounded in its statement.
+
+For a fixed coprime progression the limiting coefficient is
+rho_q(a)/sqrt(q). Its maximum sqrt(8/3) occurs at q=24, a=1 modulo 24.
+The leading coefficient alone does not distinguish a=1 from its shifts
+a=1+24*t. Exact finite-length maximality is a stronger issue.
+
+4. NECESSARY PARAMETERS FOR A MAIN-CONJECTURE COUNTEREXAMPLE
+
+Suppose a sequence satisfies R=Q(N;q,a)/sqrt(N) -> infinity. Then N must
+tend to infinity, since Q<=N. Put c=sqrt(8/3) and k=omega(r). From (2),
+
+  2^(k+1) >= (R-c)*sqrt(N)
+
+eventually, so
+
+  k >= log(N)/(2*log(2)) + log(R-c)/log(2) - 1.
+
+An integer with k distinct prime factors has radical at least (k+1)!,
+since the j-th distinct prime is at least j+1. Stirling's formula yields
+
+  liminf log(rad(r))/(log(N)*log(log(N))) >= 1/(2*log(2)).
+
+In particular, even rad(r), and hence r, must eventually exceed N^B for
+EVERY fixed B. This explains why fixed finite searches cannot settle the
+main conjecture. It is a necessary condition, not a construction.
+
+5. COMPLETED FINITE SEARCHES
+
+The program search.cpp, run as
+
+  g++ -O3 -std=c++17 search.cpp -o search
+  ./search 20000 24495 10000 > search_complete.log 2> progress_complete.log
+
+found no violation of Q(N;q,a)<=Q(N;24,1) for
+
+  1<=q<=20,000, 7<=N<=10,000, ALL a>=1.
+
+It checked 1,152,062,829 same-residue root intervals. The root cutoff is
+24,495. The completed output log is included unchanged.
+
+The independent implementation smooth.cpp, run as
+
+  g++ -O3 -std=c++17 smooth.cpp -o smooth
+  ./smooth > smooth.log
+
+checked all a>=1 and 7<=N<=10,000 at these additional selected moduli:
+
+  q           root cutoff       root-pair intervals
+  24                   491                   24,916
+  120                1,102                   44,967
+  840                3,018                   87,783
+  9,240             13,333                  223,865
+  120,120          125,020                  703,949
+  2,042,040      2,047,034                1,949,811
+  38,798,760    38,803,760                4,659,253
+
+No violations occurred. The last scan uses several hundred MB of RAM.
+No precise benchmark timing was recorded. This does not cover every q
+between 20,000 and 38,798,760, only the listed additional moduli.
+
+The smooth checker also flags equalities at baseline jump lengths with
+squarefree gcd(a,q) other than the canonical pair (24,1). No such flags
+occurred. The principal claim of this package is the strong inequality
+in the explicit finite parameter ranges above.
+
+6. WHY THE SEARCH COVERS UNBOUNDED STARTING VALUES
+
+Suppose x1^2<...<xm^2 are squares in an N-term progression of difference
+q. Their squares have a common residue modulo q, and
+
+  xm^2-x1^2 <= q*(N-1).
+
+Set t=floor((x1-1)/q), and yi=xi-t*q. Then 1<=y1<=q, the yi are positive
+and distinct, and all yi^2 have the same residue modulo q. Moreover,
+
+  ym^2-y1^2 = xm^2-x1^2 - 2*t*q*(xm-x1) <= q*(N-1).
+
+Thus every violation yields a violation whose roots are all at most
+sqrt(q^2+q*(N-1)). For q<=20,000 and N<=10,000 a safe common integer
+cutoff is ceil(sqrt(20,000^2+20,000*9,999))=24,495.
+
+Both programs group positive roots by their square residues modulo q.
+For a contiguous interval xi,...,xj in one such root list, its shortest
+containing progression has length
+
+  N_min=(xj^2-xi^2)/q+1.
+
+It suffices to compare the root count to Q(max(7,N_min);24,1), since
+that baseline is nondecreasing with N. Any violating progression would
+therefore cause a flag. Singleton intervals cannot violate the baseline
+for N>=7 and are safely omitted. Square roots used to evaluate the
+baseline are corrected by exact integer comparisons.
+
+For the jump-length uniqueness flags, translation with t>0 strictly
+reduces the span when m>=2. At a baseline jump N>=8, this would produce
+the same m squares in at most N-1 terms and violate the already checked
+strong inequality. Thus these flags also cannot miss large first roots
+at the checked moduli.
+
+7. ANOTHER ATTEMPT AND THE PRECISE REMAINING GAP
+
+For m distinct integer roots xi of x^2=a modulo q, a Vandermonde argument
+gives
+
+  q^E divides product_{i<j}(xj-xi),
+  E=sum_{j=0}^{m-1} floor(j/2)=floor((m-1)^2/4).
+
+Replace the monomial rows of the Vandermonde matrix by
+1,x,x^2-a,x*(x^2-a),(x^2-a)^2,... . This triangular monic change preserves
+the determinant, and q^floor(j/2) factors from row j. If H=xm-x1 and
+D=m*(m-1)/2, then H>=q^(E/D). For m>=2 this exponent is
+1/2-1/(2*ell), with ell the largest odd integer <=m.
+
+This reproduces a known argument in [3], Theorem 10. It does not give an
+absolute root-count bound at interval length sqrt(q); its exponent loss
+cannot be discarded while m is itself the unknown cluster size. No
+improvement was established in this attempt.
+
+A sufficient assertion is an absolute constant K such that EVERY
+interval of length sqrt(q) contains at most K integers x satisfying
+x^2=a modulo q, uniformly in a,q and the interval location. Partitioning
+the square-root interval, whose length is at most sqrt(q*(N-1)), would
+give Q(N;q,a)<=K*(sqrt(N-1)+1), up to harmless endpoint rounding.
+
+That assertion is explicitly conjectural in [3], Conjecture 9 and
+Theorem 11. It has not been proved here. Substituting it as an assumed
+lemma would not resolve Rudin's conjecture.
+
+8. AN EXACT ALTERNATIVE FORMULATION
+
+Given positive distinct integers x1<...<xm, m>=2, set
+
+  g=gcd(x2^2-x1^2,...,xm^2-x1^2), Delta=xm^2-x1^2.
+
+The shortest integer progression containing their squares has length
+1+Delta/g. Thus the main conjecture is equivalent to the existence of
+an absolute C such that
+
+  m^2 <= C*(1+Delta/g)
+
+for every such tuple. One direction uses the progression of difference
+g starting at x1^2. In the other direction, any containing progression
+of difference q has q dividing g and Delta<=q*(N-1), so 1+Delta/g<=N.
+This is a reformulation, not an additional proved upper bound.
+
+REFERENCES
+
+[1] E. Gonzalez-Jimenez and X. Xarles, On a conjecture of Rudin on squares
+in arithmetic progressions, LMS J. Comput. Math. 17 (2014), 58-76.
+https://mat.uab.cat/~xarles/rudin.pdf
+https://doi.org/10.1112/S1461157013000259
+
+[2] L. Hajdu and A. Papp, Uniform bounds for the number of powers in
+arithmetic progressions, RACSAM 116 (2022), article 169.
+https://real.mtak.hu/149855/1/paper_revised.pdf
+https://doi.org/10.1007/s13398-022-01313-6
+
+[3] J. Cilleruelo and A. Granville, Lattice points on circles, squares in
+arithmetic progressions and sumsets of squares (2007; 2006 preprint).
+https://arxiv.org/abs/math/0608109
+
+[4] A. Bremner, C. Elsholtz and M. Ulas, There are infinitely many Hilbert
+cubes of dimension 3 in the set of squares, arXiv:2604.05459v2,
+10 October 2026. Introduction still describes the Rudin problem as open.
+https://arxiv.org/html/2604.05459v2
+
+[5] E. Bombieri and U. Zannier, A note on squares in arithmetic
+progressions. II, Rend. Lincei Mat. Appl. 13 (2002), 69-75.
+https://www.bdim.eu/item?id=RLIN_2002_9_13_2_69_0
+
+VERDICT: no proof or disproof of the unrestricted conjecture is claimed.

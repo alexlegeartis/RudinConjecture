@@ -1,0 +1,7 @@
+q=24 maxroot=491 pairs=24916 ties=319 bestmargin=0 no_counterexamples
+q=120 maxroot=1102 pairs=44967 ties=10 bestmargin=0 no_counterexamples
+q=840 maxroot=3018 pairs=87783 ties=2 bestmargin=0 no_counterexamples
+q=9240 maxroot=13333 pairs=223865 ties=1 bestmargin=0 no_counterexamples
+q=120120 maxroot=125020 pairs=703949 ties=1 bestmargin=0 no_counterexamples
+q=2042040 maxroot=2047034 pairs=1949811 ties=0 bestmargin=-1 no_counterexamples
+q=38798760 maxroot=38803760 pairs=4659253 ties=0 bestmargin=-1 no_counterexamples

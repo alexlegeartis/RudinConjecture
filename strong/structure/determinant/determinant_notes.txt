@@ -1,0 +1,241 @@
+GLOBAL RUDIN ATTACK: MIXED PARITY DETERMINANTS AND THE ROOT CENTER
+Date: 2026-11-20. Status: rigorous intermediate lemmas; no proof or disproof of
+the global conjecture. Novelty has not been established.
+
+Notation
+--------
+Let 0<u=x_1<...<x_m be integers with x_i^2=u^2+q n_i, where q>=1 and
+0=n_1<...<n_m=L are integers. One can take q=gcd_i(x_i^2-u^2), but all lemmas
+below hold for every common divisor q. Put
+ V_x=product_{i<j}(x_j-x_i), V_n=product_{i<j}(n_j-n_i), D=m(m-1)/2,
+ F_k=product_{j=0}^{k-1}j! (F_0=1).
+The exact shortest progression containing the squares has length L+1 when q
+is the maximal common divisor. The target is m^2 <= C(L+1).
+
+1. A family which retains differences AND sums
+--------------------------------------------
+Choose e,o>=0 with e+o=m. Make the integer evaluation matrix whose rows are
+ binom(n_i,j),       j=0,...,e-1,
+ x_i binom(n_i,j),   j=0,...,o-1.
+Each row is a polynomial in x_i with leading coefficient 1/(q^j j!).
+Triangular row operations consequently give the EXACT identity
+
+ det[x_i^d]_{d in {0,2,...,2e-2, 1,3,...,2o-1}}
+   = q^{binom(e,2)+binom(o,2)} F_e F_o det(M_{e,o}).                 (1)
+
+The degree ordering on the left is even degrees first, odd degrees second;
+reordering only changes the sign. Since the x_i are distinct positive numbers,
+this generalized Vandermonde is nonzero. For example, a nonzero linear
+combination of m monomials with strictly increasing exponents has at most m-1
+positive roots (Descartes' rule of signs). Thus det(M_{e,o}) is a NONZERO integer.
+
+After sorting the degrees, the alternant is V_x times a staircase Schur
+polynomial S_{e,o}(x). Formula (1) therefore gives a family of exact divisibilities,
+not merely lower bounds. For even m=2r, set e=r+k,o=r-k. Its q exponent is
+r(r-1)+k^2, and its Schur factor has degree k(2k-1).
+
+Important endpoints:
+ k=0: ordinary V_x, with the factorial refinement of the familiar determinant.
+ k=1: S_{e,o}(x)=sum_i x_i, so
+
+   q^{r(r-1)+1} F_{r+1}F_{r-1} divides (sum_i x_i) V_x.             (2)
+
+ Since F_{r+1}F_{r-1}=r F_r^2, (2) has one more q factor than the balanced
+ matrix and an additional factor r.
+ k=r: all rows are even and S_{m,0}=product_{i<j}(x_i+x_j). Consequently
+
+   V_x product_{i<j}(x_i+x_j)=q^D V_n,
+   q^D F_m divides that product.
+
+This last statement is exactly the usual integer-index divisibility F_m|V_n.
+Thus simply including all sum factors does not produce the desired extra
+quadratic growth: at the endpoint it reduces to a fact true for arbitrary
+distinct integer indices.
+
+Prime-sign interpretation of (2): for odd q with gcd(u,q)=1, a maximal prime
+power p^a||q places roots in two sign classes. If their sizes are s and 2r-s,
+the p-adic exponent in V_x is at least a[r(r-1)+(s-r)^2]. If s=r, p^a divides
+sum_i x_i. This proves the q-power part of (2) directly. The determinant proof
+also supplies the factorial and, importantly, requires NO coprimality or parity
+assumption on q.
+
+2. An exact center-sensitive inequality
+--------------------------------------
+Use e=m-1,o=1, i.e. the rows binom(n,j), j=0,...,m-2, and x. Let
+
+ c_m=|binom(1/2,m-1)|=(2m-5)!!/[2^{m-1}(m-1)!].
+
+Then
+
+   u^{2m-3} F_{m-1} <= c_m q^{m-1} V_n.                           (3)
+
+Proof: put f(t)=sqrt(u^2+qt). The determinant with polynomial rows
+1,n,...,n^{m-2} and final row f(n) equals, up to sign, V_n times the divided
+difference f[n_1,...,n_m]. Replacing powers by binomial polynomials divides it
+by F_{m-1}. The divided-difference mean-value theorem gives
+ f[n_1,...,n_m]=f^{(m-1)}(xi)/(m-1)!
+for some xi in (0,L). This derivative has a fixed nonzero sign, and its absolute
+value is at most c_m q^{m-1}/u^{2m-3}. The evaluation determinant is a nonzero
+integer, so its absolute value is at least 1. This proves (3).
+
+This argument uses both the integer lattice in (n,x) and the location u of the
+root interval; it is not just the previous width-only root-congruence bound.
+
+For any m points in an interval of length L, monic Chebyshev polynomials and
+Hadamard's inequality give
+
+   V_n <= C_m L^D, C_m=m^{m/2}/2^{(m-1)^2}.                       (4)
+
+To verify (4), replace the monomial rows of the Vandermonde by monic Chebyshev
+polynomials on [0,L]. Row j has sup norm L^j/2^{2j-1} for j>=1, and row0 has
+sup norm1. Multiplying their Euclidean-norm bounds gives precisely (4).
+
+Combining (3),(4) yields a computable forbidden-index-diameter threshold:
+
+   L >= T_m(u,q)
+   := [u^{2m-3} F_{m-1}/(c_m C_m q^{m-1})]^{1/D}.                (5)
+
+For a progression of total index diameter N-1, partitioning into half-open
+intervals of width T_k proves, for every k>=2,
+
+   Q(N;q,a) <= (k-1)[1+(N-1)/T_k(sqrt(a),q)],                    (6)
+
+when a>0; the same bound can use the first actual square root if the initial
+terms are nonsquares. Integer rounding can only improve this upper bound.
+In big-O notation for fixed k>=3,
+
+   Q <= O_k(1+N q^{2/k}/u^{(4k-6)/(k(k-1))}).                    (7)
+
+Examples:
+ k=3 gives a Jarnik-type curvature bound O(1+N q^{2/3}/u).
+ k=4 gives the explicit threshold
+   T_4=2^{5/3} u^{5/6}/sqrt(q),
+ and hence
+   Q <= 3 + [3/2^{5/3}](N-1)sqrt(q)/u^{5/6}.                    (8)
+
+Thus, for example, a sufficiently large center u >= const*(Nq)^{3/5}
+puts (8) at the square-root scale. These are meaningful center-sensitive partial
+regimes. They do not control the difficult range of superpolynomial q with
+moderate a/q.
+
+3. Why the mixed determinants still have a coefficient barrier
+---------------------------------------------------------------
+Write x_i=sqrt(q) z_i and u^2=q A formally, so n_i=z_i^2-A. In M_{e,o}, every
+odd row contains one factor sqrt(q), whereas every even row has none. Therefore
+
+   det(M_{e,o})=q^{o/2} det(normalized matrix depending on A,n_i).
+
+The remaining power q^{o/2} is exact. In this calculation, switching to all-even
+rows is the only way to remove it completely, and that switch removes the
+square-root condition and leaves V_n/F_m. This is not a theorem ruling out all
+determinant methods: relations between different determinants, extra gcds, or
+additional arithmetic might still help. It identifies the precise factor not
+removed by the present family and its elementary real-variable bounds.
+
+In terms of A=u^2/q, (3) reads
+
+   A^{m-3/2} <= sqrt(q) c_m V_n/F_{m-1}.                         (9)
+
+Formula (9) can improve the center restriction when log q is extremely large
+compared with m^2 log N; it does not eliminate q uniformly. The balanced
+Vandermonde can be better in other ranges, so neither estimate subsumes the other.
+
+4. A proposed 'second factorial' is exactly Rudin in disguise
+--------------------------------------------------------------
+Consider the apparently natural strengthening
+
+ V_n >= c^D [product_{j=1}^{m-1}j!]^2                            (10)
+
+for an absolute c>0, uniformly for every set of roots and maximal square-
+difference gcd q. Estimate (10) is EQUIVALENT, up to absolute constants, to
+Rudin's conjecture.
+
+(10) implies Rudin: V_n<=L^D, and the D-th root of the squared factorial product
+is bounded below by an absolute constant times m^2 (Stirling, with small m
+absorbed into the constant). Hence L >= c' m^2.
+
+Rudin implies (10): every interval of index length n_j-n_i+1 contains at least
+j-i+1 squares. Rudin therefore gives n_j-n_i+1 >= c_0(j-i+1)^2. By shrinking
+the constant and using the integer bound n_j-n_i>=j-i for small separations,
+one obtains n_j-n_i >= c_1(j-i)^2 for all i<j. Multiplying yields (10), because
+product_{i<j}(j-i)=product_{j=1}^{m-1}j!.
+
+Thus a claim that the desired result follows from an 'obvious extra factorial'
+would simply conceal the entire conjecture. Integrality provides one factorial;
+the conjectural second factorial is the global square-root density statement.
+
+5. Checks and relation to primary literature
+--------------------------------------------
+check_identities.py uses exact Fraction arithmetic and checked all choices of
+e,o on280 root sets, including singular congruences and multiple centers. It
+also checked (2) and (3) exactly. All checks passed. The proofs above, not the
+experiments, are the justification.
+
+The underlying balanced monomial determinant appears in Cilleruelo--Granville,
+'Lattice points on circles, squares in arithmetic progressions and sumsets of
+squares', arXiv:math/0608109v1, Theorem10 second proof, pp7--8. They explicitly
+identify improved lower bounds for the resulting integer determinant as a
+possible improvement. Their Conjecture9 is the stronger uniform critical-root-
+interval statement; Theorem11 explains its implication for Rudin. Nothing here
+proves that conjecture or establishes novelty of the mixed-parity variants.
+Primary source:
+https://discovery.ucl.ac.uk/id/eprint/1474432/1/0608109v1.pdf
+
+Current conclusion: exact additional identities and useful center-dependent
+bounds, but no coefficient-independent bound and no counterexample. The next
+step would have to supply arithmetic information beyond the separate integrality
+of these evaluation determinants, or a genuinely stronger lower bound for the
+normalized index-gap product.
+
+6. A feasible relaxation: pairwise averaged sign repulsion is insufficient
+------------------------------------------------------------------------
+There is a precise reason not to expect a conclusion from just the weighted
+sign-code pair inequalities, even after retaining both difference and sum
+factors. The following is an ABSTRACT REAL-LOGWEIGHT construction, not integer
+roots or a counterexample to Rudin.
+
+Take ANY distinct nonnegative integer indices n_1<...<n_m, including an
+arithmetically forbidden pattern, and choose A>0. Put z_i=sqrt(A+n_i) and
+
+ gamma_ij=2 log(z_j-z_i), i<j.
+
+Choose a real L >= 2 sum_{i<j}|gamma_ij|. For sign vectors sigma in {+1,-1}^m
+define
+
+ mu(sigma)=2^{-m}[1+sum_{i<j}(gamma_ij/L)sigma_i sigma_j].
+
+This is a nonnegative probability distribution. Orthogonality of distinct
+Walsh monomials gives E_mu(sigma_i sigma_j)=gamma_ij/L. Set w_sigma=L mu(sigma),
+Q=exp(L), and introduce formal positive generators P_sigma=exp(w_sigma), whose
+product is Q. For each pair set
+
+ D_ij=product_{sigma_i=sigma_j}P_sigma.
+
+Then, exactly,
+
+ D_ij=exp((L+gamma_ij)/2)=sqrt(Q)(z_j-z_i).
+
+With X_i=sqrt(Q)z_i, this gives
+
+ X_j-X_i=D_ij,
+ X_j+X_i=(Q/D_ij)(n_j-n_i),
+ X_j^2-X_i^2=Q(n_j-n_i).
+
+Thus this real-generator model simultaneously has:
+ * the same two-sign cut structure at every generator;
+ * both pair factor size inequalities;
+ * positive semidefinite sign Gram matrices;
+ * consistent additive differences of the real roots;
+ * integer formal pair quotients 1 and n_j-n_i.
+
+It works for arbitrary index sets once L is sufficiently large. In particular,
+positivity/Gram rank and these pairwise averaged inequalities cannot distinguish
+the genuine square configurations from arbitrary real square roots of a linear
+sequence. What it deliberately DOES NOT have is actual integer prime-power
+generators and actual integer X_i. The exact arithmetic of those generators and
+the simultaneous CRT lifts must be used by any successful argument.
+
+This construction is not a theorem that all sign-code or sieve methods fail;
+higher arithmetic conditions can reject it. It only demonstrates the weakness
+of the explicitly listed relaxation, including a natural attempt to keep both
+factors rather than discarding the sum factors.

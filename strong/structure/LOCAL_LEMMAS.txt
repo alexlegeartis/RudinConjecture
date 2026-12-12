@@ -1,0 +1,180 @@
+LOCAL LEMMAS FOR SQUARES IN ARITHMETIC PROGRESSIONS
+20 November 2026
+
+These proofs are independent of the finite-computation data. No claim
+of novelty is made.
+
+THEOREM A. Let q>1 be an integer and a any integer. Any real interval
+of length at most sqrt(q) contains at most omega(q)+1 integer solutions
+of x^2 = a (mod q), where omega counts distinct prime factors.
+
+Proof, first for odd q and gcd(a,q)=1.
+
+Write q=P1*...*Pk as the product of its maximal prime-power factors.
+If there are roots, choose one root b. Modulo each odd Pi, every root
+is either b or -b: Pi divides (x-b)(x+b), and its underlying prime
+cannot divide both factors, since it does not divide 2b.
+
+Encode a root x by a vector in R^k:
+
+    v(x)_j = epsilon_j(x)*sqrt(log(Pj)),
+
+where epsilon is +1 or -1 according to its local root class.
+
+For distinct roots x,y, let D(x,y) be the product of those Pj on which
+their signs agree. Then D divides x-y, and
+
+    v(x).v(y) = 2*log(D)-log(q).
+
+Since D <= |x-y| <= sqrt(q), the inner product is nonpositive.
+In fact it is negative. Equality would require D=sqrt(q). But D is
+a unitary divisor of q: gcd(D,q/D)=1. If D=sqrt(q), that gcd equals
+sqrt(q), impossible for q>1.
+
+Now a family of vectors with pairwise strictly negative inner products
+has at most k+1 members in R^k. For if there were more, there would be
+a nonzero affine dependence sum c_i v_i=0, sum c_i=0. Separate the
+positive and negative coefficients:
+
+    w = sum_{c_i>0} c_i v_i = sum_{c_j<0} (-c_j) v_j.
+
+Taking the inner product of the two expressions gives ||w||^2<0, a
+contradiction. This proves the odd coprime case.
+
+More generally the same argument works for a congruence whose permitted
+residues occupy at most two classes modulo each maximal prime power:
+agreement implies divisibility of the difference by that prime power.
+
+Even coprime q.
+
+All roots are odd. Choose an odd root b and write x=b+2y. Then
+x^2-b^2=4y(y+b).
+
+If 4 divides q, put Q=q/4. The condition is y(y+b)=0 (mod Q), and
+the y interval has length at most sqrt(Q).
+
+If q=2Q with Q odd, the same congruence modulo Q holds and the y
+interval has length at most sqrt(Q/2).
+
+Since gcd(b,Q)=1, modulo each prime-power factor of Q the roots are
+the two disjoint classes y=0 and y=-b. The vector argument applies.
+If Q=1, the interval has length at most1 and contains at most two
+integers. In either case the number is at most omega(q)+1.
+
+General a,q.
+
+Let s^2 be the maximal square divisor of gcd(a,q), and write
+
+    a=s^2*d*A, q=s^2*d*Q,
+
+where d is squarefree and gcd(A,Q)=1. Every root x is divisible by s*d.
+If a prime divides both d and Q, there are no roots: the normalized
+congruence would equate a number with valuation1 to a square modulo
+that prime squared.
+
+Otherwise gcd(d,Q)=1. Put x=s*d*y. The congruence becomes
+
+    y^2 = A*d^(-1) (mod Q),
+
+with a unit right-hand side. The new interval has length at most
+sqrt(Q/d), hence at most sqrt(Q). Apply the coprime result. Since
+omega(Q)<=omega(q), this proves the claim; Q=1 is the elementary
+interval-of-length-at-most1 case.
+
+COROLLARY. For q>1 and N>=2,
+
+    Q(N;q,a) <= (omega(q)+1)*ceil(sqrt(N-1)).
+
+If there are hits, let b be the first square term, so b>=0. All the
+nonnegative roots lie in an interval of length at most
+
+    sqrt(b+q(N-1))-sqrt(b) <= sqrt(q(N-1)).
+
+Cover it by ceil(sqrt(N-1)) intervals of length at most sqrt(q).
+Allowing overlaps at endpoints only makes the upper bound safer.
+
+The factor omega(q) is unbounded. This corollary is not Rudin's
+uniform bound. A q-independent bound for the number of roots in a
+sqrt(q)-length interval would imply Rudin by the same covering argument.
+
+The theorem was also exhaustively checked for every q=2,...,20000,
+all square residues, and all cyclic root intervals: 200,009,999 interval
+checks, no violation. That computation verifies the implementation;
+the proof above establishes the unrestricted lemma.
+
+
+THEOREM B. Let x1<...<xm be distinct integers with xi^2=a (mod q).
+Put
+
+    E=floor((m-1)^2/4),
+    F=product_{j=0}^{m-1} floor(j/2)!,
+    V=product_{i<j}(xj-xi).
+
+Then q^E*F divides V.
+
+Proof.
+
+Consider the polynomials, in increasing degree order,
+
+    P_(2r)(X)   = binomial((X^2-a)/q, r),
+    P_(2r+1)(X) = X*binomial((X^2-a)/q, r).
+
+Take the first m of these. Every P_j(x_i) is an integer, including
+when (x_i^2-a)/q is negative, since generalized binomial coefficients
+at integer arguments are integers.
+
+The degree-j polynomial has leading coefficient
+
+    1 / (q^floor(j/2) * floor(j/2)!).
+
+The determinant of the evaluation matrix equals the Vandermonde
+determinant times the product of these leading coefficients:
+
+    det(P_j(x_i)) = V / (q^E*F),
+
+because sum_{j=0}^{m-1} floor(j/2)=E. The determinant is a nonzero
+integer, proving the divisibility.
+
+If H=xm-x1, the immediate estimate V<=H^(m(m-1)/2) yields
+
+    q^E*F <= H^(m(m-1)/2).
+
+At H<=sqrt(q), the factorial F forces
+
+    log(q) >= m*log(m)-O(m),
+
+and therefore m <= (1+o(1))*log(q)/log(log(q)) as q grows.
+For example, for m=2k:
+
+    E=k(k-1), F=(product_{r=0}^{k-1}r!)^2,
+    F <= q^(k/2),
+
+and Stirling summation gives the stated asymptotic estimate.
+Odd m follows by dropping one root.
+
+The coefficient dependence persists, so this determinant argument
+also stops short of the absolute bound needed for Rudin.
+
+One can sharpen the upper bound on V with monic Chebyshev polynomials
+and Hadamard's inequality:
+
+    V <= m^(m/2) * H^(m(m-1)/2) / 2^((m-1)^2).
+
+The elementary divisibility identity is the main useful point here.
+
+
+EXACT AUXILIARY COUNTEREXAMPLE
+
+q=185640 and residue a=49921 have roots
+
+    9931, 9959, 10061, 10271.
+
+Every squared value is congruent to49921 modulo185640. The span is340,
+and 340^2=115600<185640. Thus "at most three roots in every sqrt(q)
+interval" is false.
+
+Their squares occur at positions0,3,14,37 in
+
+    98624761 + 185640*n.
+
+Four squares in38 terms do not violate Rudin's conjecture.

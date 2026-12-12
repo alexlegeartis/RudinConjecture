@@ -1,0 +1,754 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={A double exponential lower bound for the step in a counterexample to strong Rudin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research note\quad / \quad 12 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\bench}{Q_{24}}
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{1.1em}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad RESEARCH NOTE}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries A double exponential lower bound for the step\\[3pt] in a counterexample to strong Rudin\par}
+\vspace{8pt}
+\noindent
+For integers $a$ and $q_0\ne0$, write $Q(N;q_0,a)$ for the number of squares (including zero) among $a+q_0n$ for $0\le n<N$. Put $Q(N)=\max_{a\in\mathbb Z,\,q_0\ne0} Q(N;q_0,a)$, and $Q_{24}(N)=Q(N;24,1)$. The strong conjecture in~\cite{GJX} asserts equality $Q(N)=Q_{24}(N)$ for every $N\ge6$. All logarithms below are natural.
+
+\begin{theorem}\label{thm:headline}
+For $N\ge6$, set $L=N^{1/4}/(50000\sqrt{\log N})$. Write $\omega(m)$ for the number of distinct prime factors of $m>0$. Unconditionally,
+\[
+ \boxed{\quad\Big(\omega(|q_0|)\le e^L\quad\text{or}\quad
+ |q_0|\le\exp(e^{2L})\Big)
+ \quad\Longrightarrow\quad Q(N;q_0,a)\le Q_{24}(N).\quad}
+\]
+Assuming only the genus-two case of the announced superelliptic height inequality stated in Section~\ref{sec:end}, every counterexample has fewer than $10^{43}$ square terms. In particular $Q(N)=Q_{24}(N)$ for every $N\ge 4\cdot 10^{85}$ under that assumption.
+\end{theorem}
+
+\noindent
+The numerical cutoff leaves the full conjecture open. There is no search over progression lengths in this proof. The main new estimate, Theorem~\ref{thm:main}, concerns the denominator $q$ of a configuration of $K$ squares. Once $\log q\ge \frac12 K\log K$, it forces
+\[
+ \log\log q\gg\sqrt{K/\log K}.
+\]
+In particular the unconditional range above eventually includes $|q_0|\le\exp(N^A)$ and also $\omega(|q_0|)\le N^A$ for every fixed $A$. The explicit constants are conservative.
+
+\paragraph{Idea of the argument.}
+After normalization write $x_i^2=a+qn_i$ at the hits. At the primes of $q$, each root has a sign relative to $x_1$. An elementary polynomial construction bounds every even product of these signs on average. Using products indexed by subsets, we then find many independent columns carrying a large total weight of primes. Each selected column can be approximated to high order at its prime by a common family of Taylor columns. A differential identity makes the dimension of this family much smaller than its cardinality. This is what allows the lower bound from divisibility of a determinant to beat its upper bound from the sizes of its entries.
+
+\paragraph{Structure.}
+Section~\ref{sec:normal} reduces a counterexample to a primitive progression. Sections~\ref{sec:biases}--\ref{sec:jets} prove the determinant estimate. Section~\ref{sec:end} completes both parts of Theorem~\ref{thm:headline}. The appendix supplies the elementary preliminary lower bound on $\log q$ so the argument can be checked without the earlier computations.
+
+\section{Normalization and the benchmark}\label{sec:normal}
+Reverse the progression if necessary. If $g=\gcd(a,q)$, write $g=u^2v$ with $v$ squarefree, and write the terms as $u^2v(A+Bn)$ with $\gcd(A,B)=1$. A square requires $v\mid A+Bn$. If a hit exists then $\gcd(B,v)=1$, and on the single permitted class $n=n_0+vj$ division by $(uv)^2$ gives the primitive progression $(A+Bn_0)/v+Bj$. Its length is at most $\lceil N/v\rceil$. This operation keeps exactly the hits. In a primitive progression with an even step all roots are odd. If $e=v_2(q)$ equals $1$ or $2$, pass to the one class modulo $2^{3-e}$ giving $1\bmod 8$. The resulting progression is still primitive and its step is divisible by $8$. We call a primitive progression whose positive step is odd or divisible by $8$ \emph{normalized}.
+
+For the reference progression the roots in order are $x_{2s}=6s-1$ and $x_{2s+1}=6s+1$, starting with $x_1=1$. The zero-based index of hit $K$ is
+\[
+ t_K=\begin{cases}(3K^2-2K)/8& K\text{ even},\\
+                   (3K^2-4K+1)/8& K\text{ odd}.\end{cases}
+\]
+Hence $K>\bench(N)$ gives $N-1<t_K<3K^2/8$ and $\bench(N)=\sqrt{8N/3}+O(1)$. For primitive $q=24$, the existence of a hit forces $a\equiv 1\bmod24$. The consecutive gaps $t_{j+1}-t_j$ are $2s-1,s$ for $s=1,2,\ldots$. Each parity subsequence is nondecreasing. Among windows of any given number of gaps the first or second minimizes the sum, and the second sum minus the first is the last added gap minus $1$, which is nonnegative. This also covers translated windows starting below zero.
+
+In particular, if $K>Q_{24}(N)$, these operations produce a primitive progression with $K$ hits and step $q\le4|q_0|$ satisfying $q\ne24$. Translate to the first hit and trim to the last. Its indices satisfy $0=n_1<\cdots<n_K=M<3K^2/8$.
+
+\section{Bias of products of local signs}\label{sec:biases}
+
+Let $K\ge2$, $0=n_1<\cdots<n_K\le M<K^2$, and
+$x_i^2=a+qn_i$ with $x_i>0$, $q>1$, $\gcd(a,q)=1$.
+Put
+\[
+ W=\log q,\qquad \Lambda=\log\max(1,a/q),\qquad
+ w_p=v_p(q)\log p\quad(p\mid q).
+\]
+For odd $p\mid q$ let $\sigma_{pi}\in\{\pm1\}$ be specified by
+$x_i\equiv\sigma_{pi}x_1\pmod{p^{v_p(q)}}$.
+If $8\mid q$, define $\sigma_{2i}$ by the analogous congruence
+modulo $2^{v_2(q)-1}$. If $2\mid q$ but $8\nmid q$, set all
+$\sigma_{2i}=1$. At the real place all signs are positive.
+The next estimate treats that place as an additional atom of weight
+$\Lambda$. This avoids an error depending on the size of the first root.
+
+\begin{lemma}\label{lem:bias}
+For every subset $I\subseteq\{1,\ldots,K\}$ of size $2m\ge2$,
+\[
+ \left|\frac{\Lambda+\sum_{p\mid q}w_p\prod_{i\in I}\sigma_{pi}}
+ {W+\Lambda}\right|
+ \le 54\sqrt{\frac{m\log K}{W}}.
+\]
+Equivalently, one may symmetrize the weighted sign distribution by
+including the negative of every word with the same weight. Then the
+same estimate holds for the even characters and all odd biases vanish.
+\end{lemma}
+
+\begin{proof}
+Write $f(T)=\prod_{i\in I}(T+n_i)$ and
+\[
+ C(u)=\prod_{i\in I}(1+n_i u)^{1/2}=\sum_{j\ge0}c_j u^j,
+ \qquad c_0=1 .
+\]
+The coefficients satisfy
+\begin{equation}\label{eq:biascoeff}
+ 4^j c_j\in\mathbb Z,\qquad
+ |c_j|\le 2^{2m+j}K^{2j}.
+\end{equation}
+Indeed for $j\ge1$, $4^j\binom{1/2}{j}$ is a signed twice-Catalan
+number. Each binomial coefficient has absolute value at most one,
+and there are $\binom{2m+j-1}{j}\le 2^{2m+j}$ compositions into
+$2m$ nonnegative parts.
+
+\paragraph{A linear system at one of the two points at infinity.}
+Fix $\epsilon\in\{1,-1\}$ and an integer $D\ge4m$. Put
+$r=D-4m+1$ and $J=D+r$. On $Y^2=f(T)$ seek a function
+$A(T)+B(T)Y$ with $\deg A\le D$ and $\deg B\le D-m$ such that
+\begin{equation}\label{eq:biasjet}
+ R_\epsilon(u):=u^D A(1/u)+\epsilon u^{D-m}B(1/u)C(u)
+ \equiv 0\pmod{u^J}.
+\end{equation}
+Thus the function has a zero of order at least $r$ on the chosen
+branch at infinity and a pole of order at most $D$ on the other.
+Here is the elementary Riemann--Roch count needed for this divisor.
+There are $2D-m+2$ unknowns and $J=2D-4m+1$ equations, so the
+solution space over $\mathbb Q$ has dimension at least $3m+1$.
+For each nonzero solution its norm $A^2-fB^2$ is a nonzero polynomial
+of degree at most $2D-J=4m-1$. This follows by multiplying
+\eqref{eq:biasjet} by the expression on the other branch and using
+that $f$ is squarefree. If all solutions were proportional over
+$\mathbb Q(T)$, they would be polynomial multiples of a single
+coprime pair. The norm bound forces the multipliers to have degree
+at most $2m-1$, giving dimension at most $2m$. Thus two solutions
+are independent over $\mathbb Q(T)$.
+
+\paragraph{Many small solutions.}
+Multiply the equations by $4^{2D}$. By \eqref{eq:biascoeff} the integer
+matrix has entries bounded by $K^{12D}$. Put $b=2D-m+2$ and
+$U=\lfloor K^{28D^2/m}\rfloor$. The coefficient box
+$\{0,\ldots,U\}^b$ has at most
+\[
+ (2bK^{12D}U+1)^J\le\big(K^{14D}(U+1)\big)^J
+\]
+distinct images under this matrix. Some fiber thus has size at least
+\[
+ (U+1)^{3m+1}K^{-14DJ}>(U+1)^{2m},
+\]
+since $14DJ\le28D^2$ and $U+1>K^{28D^2/m}$.
+No affine subspace of dimension at most $2m$ contains this many points
+of the box, by projection onto independent coordinates. Subtract a fixed
+point of this fiber from all its points. The resulting solutions have
+coefficients bounded by $U$ and span a space of dimension at least $2m+1$
+over $\mathbb Q$. By the norm argument, two of them,
+$(A_1,B_1),(A_2,B_2)$, are independent over $\mathbb Q(T)$.
+The nonzero polynomial
+$A_1B_2-A_2B_1$ has coefficients bounded by
+$2(D+1)K^{56D^2/m}\le K^{60D^2/m}$.
+Suppose that
+\begin{equation}\label{eq:biasD}
+                   W>(60D^2/m)\log K .
+\end{equation}
+The polynomial cannot vanish at $T_0=a/q$ by the rational root theorem.
+Hence at $Y_0=\prod_{i\in I}x_i/q^m$ at least one pair gives
+\[
+ 0\ne Z=q^D(A(T_0)+B(T_0)Y_0)\in\mathbb Z.
+\]
+
+\paragraph{Finite places.}
+Put $W_\epsilon=\sum_{p:\,\prod_{i\in I}\sigma_{pi}=\epsilon}w_p$.
+At a prime counted by $W_\epsilon$ write $e=v_p(q)$ and $u_0=q/a$.
+For odd $p$, or for $p=2$ and $e\ge3$, the series converge and
+$Y_0/T_0^m=\epsilon C(u_0)$ in $\mathbb Q_p$.
+Indeed each binomial square root is congruent to $1$ modulo $p^e$
+for odd $p$, and modulo $2^{e-1}$ for $p=2$. For the latter assertion
+use the linear term $n_i u_0/2$ and $v_2(\binom{1/2}{j})\ge-2j$
+for $j\ge2$. These congruences distinguish the two signs of $x_i/x_1$.
+Consequently $Z=a^D R_\epsilon(u_0)$ there.
+The coefficient of $u^j$ in $R_\epsilon$ has denominator dividing $4^j$,
+so $v_p(Z)\ge Je$ for odd $p$ and $v_2(Z)\ge J(e-2)$ at $2$.
+The latter lower bound is automatic for $e\le2$. In particular
+\begin{equation}\label{eq:biasfinite}
+                     \log|Z|\ge J W_\epsilon-2J\log2.
+\end{equation}
+
+\paragraph{The real place.}
+The coefficient bound and the positive sign of $Y_0$ give
+\begin{equation}\label{eq:biasreal}
+ \log |Z|\le DW+D\Lambda-
+ \mathbf 1_{\epsilon=1}J\Lambda+(50D^2/m)\log K .
+\end{equation}
+For details, if $T_0\le4K^2$, then $\max(1,T_0)\le K^4$ and
+$Y_0\le(5K^2)^m\le K^{5m}$. In this case the trivial bound
+$(2D+2)K^{28D^2/m+4D+5m}$ for $|A+B Y_0|$ at $T_0$ suffices even
+after multiplication by $\max(1,T_0)^r$.
+For $T_0>4K^2$ and $\epsilon=-1$, use $Y_0\le 2^m T_0^m$.
+For $T_0>4K^2$ and $\epsilon=1$, on the circle $|u|=1/(4K^2)$,
+the analytic branch with $C(0)=1$ satisfies $|C(u)|\le(5/4)^m$.
+The maximum modulus principle applied to $R_1(u)/u^J$ yields
+\[
+ |A(T_0)+B(T_0)Y_0|
+ \le T_0^{-r}(4K^2)^J(2D+2)K^{28D^2/m}(5/4)^m,
+\]
+as required.
+
+Combining \eqref{eq:biasfinite} and \eqref{eq:biasreal} for both signs gives
+\[
+ J\max(W_++\Lambda,W_-)\le D(W+\Lambda)+(54D^2/m)\log K .
+\]
+The two masses sum to $W+\Lambda$. Their normalized difference is therefore
+bounded in absolute value by
+\[
+ \frac{4m-1}{J}+\frac{108D^2\log K}{mJ(W+\Lambda)}
+ \le \frac{4m}{D}+\frac{108D\log K}{mW}.
+\]
+If $W<1024m\log K$, the asserted estimate is trivial.
+Otherwise set $D=\lfloor\sqrt{mW/(64\log K)}\rfloor\ge4m$,
+which satisfies \eqref{eq:biasD}. Using
+$\sqrt{mW/\log K}/10\le D\le\sqrt{mW/\log K}/8$
+gives the claimed bound.
+\end{proof}
+\section{Independent columns of large total weight}
+\label{sec:tensor-rank}
+
+We give the linear algebra argument independently of the construction
+of the common Taylor columns. In this subsection put
+\[
+ W=\log q,\qquad R=\frac{W}{\log K},\qquad
+ \Lambda=\log\max\{1,x_1^2/q\}.
+\]
+For $p^e\parallel q$ put $\rho_p=\log(p^e)/(W+\Lambda)$, and put
+$\rho_\infty=\Lambda/(W+\Lambda)$. The signs at infinity are all $+1$.
+Write $\chi_p(A)=\prod_{i\in A}\sigma_{pi}$ for any set of indices $A$,
+including $\chi_p(\varnothing)=1$.
+
+\begin{lemma}\label{lem:tensor-rank}
+Take integers $t\ge2$, $h\ge1$, $h+t\le k\le K$ and let $A$ range
+over the $m=\binom{k}{t}$ subsets of size $t$ of $\{1,\ldots,k\}$.
+Assume $s=\omega(q)>0$ and suppose for some $V>0$ that
+\begin{equation}\label{eq:tensor-bias}
+ \left|\rho_\infty+\sum_{p\mid q}\rho_p\chi_p(S)\right|^2
+ \le V/R
+ \qquad (0<|S|\le 2t,\ |S|\text{ even}).
+\end{equation}
+Write $e_j(A)$ for the $j$th elementary symmetric polynomial in the
+$n_i$ with $i\in A$. For $\alpha\in\mathbb Z_{\ge0}^t$, set
+\[
+ f_\alpha(A)=\prod_{j=1}^t e_j(A)^{\alpha_j},\qquad
+ |\alpha|=\sum_{j=1}^t\alpha_j,\qquad D=\binom{h+t}{t}.
+\]
+Suppose $\mathcal U\subset\mathbb R^m$ is a subspace and
+\[
+       m\ge\frac{D R}{V},\qquad
+       \dim\mathcal U+2D\le\frac{D R}{400V}.
+\]
+We can select columns
+\[
+ \big(\chi_p(A) f_\alpha(A)\big)_A,\qquad
+ p\mid q,\quad p\ne2,\quad |\alpha|\le h,
+\]
+linearly independent modulo $\mathcal U$, such that their counts $m_p$
+at the respective odd primes satisfy
+\begin{equation}\label{eq:tensor-lower}
+       \sum_{p\mid q,\ p\ne2} \rho_p m_p
+            \ge \frac{DR}{3sV}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We start by balancing the polynomial columns.
+Let $F$ be the $m\times D$ matrix with columns $f_\alpha$,
+$|\alpha|\le h$. We claim that a positive diagonal row scaling $T$
+and an invertible $D\times D$ matrix $J$ make $B=TFJ$ satisfy
+\begin{equation}\label{eq:tensor-frame}
+              B^\top B=I_D,\qquad (BB^\top)_{AA}=D/m\quad\text{for all }A.
+\end{equation}
+Given any $(h+t)$-element set $S$ of indices, the $D$ rows indexed by
+its $t$-subsets form a basis. Indeed for $A\subset S$, $|A|=t$,
+the polynomial function on rows $E$ given by
+\[
+    \prod_{j\in S\setminus A}\ \prod_{i\in E}(n_j-n_i)
+\]
+is a linear combination of the columns, since each product over $i$
+is affine in the elementary symmetric functions. Among the rows of this
+basis it is nonzero exactly at $A$.
+
+If $k=h+t$, take $T=I$ and $J=F^{-1}$. Otherwise, any nonempty proper
+set of $j$ rows has rank strictly greater than $Dj/m$.
+In fact, the average number of these rows in a uniformly permuted
+basis is $Dj/m$, because permutations of the $k$ indices act transitively
+on the rows. For bases coming from $S$, all permutations are bases.
+If the rank equaled this average then every such basis would contain
+exactly $Dj/m$ of the given rows. Choose $A$ outside the given rows
+and $E$ inside, differing by one index. This is possible by connectivity
+under single exchanges. Choose $S$ containing $A$ but excluding
+the new index of $E$. The displayed polynomial is nonzero at $E$,
+so replacing $A$ by $E$ still gives a basis. This contradicts the rank.
+
+In the case $k>h+t$, minimize
+\[
+    \log\det\!\left(F^\top\operatorname{diag}(\exp u_A)F\right),
+       \qquad \sum_A u_A=0 .
+\]
+A minimum exists. To see this, sort a nonzero admissible $u$ in
+decreasing order, and let $r_j$ be the rank of the first $j$ rows
+in this order. We have $r_j>Dj/m$ for $1\le j<m$.
+Greedily taking the independent rows
+therefore gives a basis with weight
+\[
+  D u_m+\sum_{j<m} r_j(u_j-u_{j+1})
+  >D u_m+\sum_{j<m}(Dj/m)(u_j-u_{j+1})=0 .
+\]
+The maximum basis weight is a continuous function of $u$ and has
+positive minimum on the unit sphere of this hyperplane. Cauchy--Binet
+then shows that the objective tends to infinity with $\|u\|$.
+At a minimum take $T=\operatorname{diag}(\exp(u_A/2))$ and
+$J=(F^\top T^2F)^{-1/2}$. The partial derivatives of the objective are
+the diagonal entries of $BB^\top$. They are all equal and sum to $D$,
+which proves~\eqref{eq:tensor-frame}.
+
+\paragraph{A Gram matrix on subsets.}
+For each place in~\eqref{eq:tensor-bias} define
+$B_p=\operatorname{diag}(\chi_p(A))B$ and put
+$G=\sum_p \rho_p B_p B_p^\top$. We have $\operatorname{tr}G=D$.
+The entry at $(A,E)$ is $(BB^\top)_{AE}$ times the weighted sign
+average for $A\mathbin{\triangle}E$. Thus
+\begin{equation}\label{eq:tensor-trace}
+ \operatorname{tr}(G^2)=\|G\|_{\mathrm F}^2
+ \le \frac{D^2}{m}+\frac{V}{R}\|BB^\top\|_{\mathrm F}^2
+ \le\frac{2VD}{R}.
+\end{equation}
+Let $P$ be the orthogonal projection onto the complement of the sum of
+$T\mathcal U$ and the column spaces of $B_\infty$ and, if present,
+$B_2$. Its codimension is at most $\dim\mathcal U+2D$. By Cauchy--Schwarz,
+\[
+ \operatorname{tr}((I-P)G)
+ \le \|I-P\|_{\mathrm F}\|G\|_{\mathrm F}
+ \le D\sqrt{2/400}<D/10.
+\]
+Consequently $H=PGP$ has trace at least $9D/10$ and
+$\operatorname{tr}(H^2)\le\operatorname{tr}(G^2)$.
+
+\paragraph{Weighted choice of independent columns.}
+Work on the image of $H$, using orthonormal coordinates there.
+On this space $H$ is positive definite and
+$H=\sum_{p\mid q,\ p\ne2} \rho_p Y_pY_p^\top$ with $Y_p=PB_p$
+in these coordinates. By Cauchy--Binet the determinant is a sum over
+bases selected from the columns of all $Y_p$, with each squared
+basis determinant multiplied by the product of its column weights.
+Normalize these terms by $\det H$ to obtain a probability distribution.
+Differentiation with respect to $\rho_p$ in this polynomial identity,
+holding the matrices fixed, shows that the expected number of columns
+from $p$ is
+\[
+                 a_p=\rho_p\|H^{-1/2}Y_p\|_{\mathrm F}^2.
+\]
+Using $\|Y_p\|_{\mathrm F}\le\sqrt D$ and summing over the odd primes,
+\[
+ \operatorname{tr}\sqrt H
+ =\sum_p \rho_p\operatorname{tr}(Y_p^\top H^{-1/2}Y_p)
+ \le\sqrt D\sum_p\sqrt{\rho_p a_p}
+ \le\left(Ds\sum_p \rho_p a_p\right)^{1/2}.
+\]
+H\"older's inequality on the eigenvalues gives
+$(\operatorname{tr}H)^3\le(\operatorname{tr}\sqrt H)^2
+\operatorname{tr}(H^2)$. Hence the expected weight satisfies
+\[
+ \sum_p \rho_p a_p
+ \ge \frac{(9D/10)^3}{Ds\cdot(2V D/R)}
+ \ge \frac{DR}{3sV}.
+\]
+Choose a basis with at least this weight. In each prime block we used
+the invertible change of columns $J$. By multilinearity of a nonzero
+minor we can replace the chosen columns by the same number of original
+columns in each block, retaining independence after projection.
+Undoing the invertible row scaling $T$ now gives independence modulo
+$\mathcal U$ and proves~\eqref{eq:tensor-lower}.
+\end{proof}
+\section{A determinant with common Taylor columns}\label{sec:jets}
+We now prove the growth estimate. The construction below is entirely over
+the integers except for a change of basis in the preceding selection lemma
+and column subtractions over $\mathbb Q_p$.
+
+\begin{theorem}\label{thm:main}
+Suppose $K\ge 320$, $0=n_1<\cdots<n_K< K^2$,
+$x_i>0$ are integers with $x_i^2=a+qn_i$ and $\gcd(a,q)=1$, with
+$W=\log q\ge (K/2)\log K$. Then, writing $R=W/\log K$, we have
+\begin{equation}\label{eq:result}
+ \log R>8\left\lfloor\sqrt{\frac{K}{10^{10}\log K}}\right\rfloor.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $t=\lceil(\log R)/8\rceil$. Thus $t\ge1$ and
+$8(t-1)<\log R\le8t$. Suppose, contrary to~\eqref{eq:result}, that
+\[
+                        K\ge 10^{10}t^2\log K .
+\]
+This supposition implies $K>10^{11}$ and hence $t\ge4$.
+Define
+\[
+ V=10^4t,\quad h=\lceil10^6 t^2\log K\rceil,\quad
+ d=1000th,\quad D=\binom{h+t}{t}.
+\]
+We use the elementary comparisons
+\begin{equation}\label{eq:params}
+ \log K\le 9t,\quad R\ge 5\cdot10^9 t^3,\quad
+ h\le R/4000,\quad s=\omega(q)\le W/t .
+\end{equation}
+In fact $K\le2R$. When $\log K\ge t$, the second bound follows
+from $R\ge K/2$ and our supposition. Otherwise $t>\log K>27$,
+and $R>\exp(8(t-1))$ suffices. The third follows from $K\le2R$
+and the supposition. For the last bound, if $s>W/t$ then
+$\log s>\log R-\log t>t+1$, and $W\ge\log(s!)\ge s(\log s-1)>W$.
+
+Use the notation of Lemma~\ref{lem:tensor-rank}. The squared bias
+bound~\eqref{eq:tensor-bias} follows from Lemma~\ref{lem:bias} since
+$54^2<10^4$. Choose $k\in[h+t,K]$ minimal with
+$m=\binom{k}{t}\ge DR/V$. This is possible since
+\[
+ \frac{\binom{K}{t}}{\binom{h+t}{t}}
+ \ge\left(\frac{K}{h+t}\right)^t\ge 9000^t>\exp(8t)\ge R.
+\]
+As $R>V$, we have $k>h+t$ and the ratio of consecutive binomial
+coefficients is at most two here. Thus $m<2DR/V$.
+
+\paragraph{How to share the Taylor expansion.}
+For a row $A$, put $x_A=\prod_{i\in A}x_i$ and define
+\[
+ P_A(z)=\prod_{i\in A}(1+n_i z)=1+\sum_{j=1}^t e_j(A)z^j,\qquad
+ P_A(z)^{-1/2}=\sum_{\nu\ge0}c_\nu(A) z^\nu .
+\]
+Define the subspace $\mathcal U$ to be spanned over $\mathbb R$
+by the integral columns
+\[
+          \big(x_A f_\alpha(A)4^\nu c_\nu(A)\big)_A,
+          \qquad |\alpha|\le h,\quad 0\le\nu<d.
+\]
+Integrality follows from $4^j\binom{-1/2}{j}=(-1)^j\binom{2j}{j}$.
+The key is that these $dD$ columns have much smaller rank. The
+identity $2P_A(P_A^{-1/2})'+P_A'P_A^{-1/2}=0$ gives
+\[
+  2\nu c_\nu(A)=-\sum_{j=1}^{\min(t,\nu)}
+           (2\nu-j)e_j(A)c_{\nu-j}(A)\qquad(\nu\ge1).
+\]
+If $\nu>0$ and $|\alpha|<h$, multiplication by $f_\alpha$
+therefore expresses the column using lower orders with degrees
+at most $h$. Only order zero and the top polynomial degree need
+be retained. Hence, writing $b=\dim\mathcal U$,
+\begin{equation}\label{eq:dim}
+ b\le D+(d-1)\binom{h+t-1}{t-1}
+ \le D(1+dt/(h+t))\le 1001t^2D .
+\end{equation}
+This gives $b+2D\le DR/(400V)$ by~\eqref{eq:params}.
+
+\paragraph{The lower bound for the determinant.}
+Choose $b$ original columns forming a basis of $\mathcal U$.
+Append the columns supplied by Lemma~\ref{lem:tensor-rank}. The
+combined matrix has a nonzero square minor $\Delta$ using all its
+columns. For any selected odd prime $p$ with $p^e\parallel q$ we have
+\[
+     \chi_p(A)\equiv
+     \frac{x_A}{x_1^t}\sum_{\nu=0}^{d-1}
+                    c_\nu(A)(q/a)^\nu\pmod{p^{ed}} .
+\]
+Indeed each factor $(x_i/x_1)(1+n_iq/a)^{-1/2}$ has square one and
+the prescribed sign modulo $p$, and all coefficients are $p$-integral.
+After multiplying by $f_\alpha(A)$, the right-hand column is in the
+$\mathbb Q_p$-span of the $b$ basis columns. Subtract it from every
+selected column at $p$. Although expressing it in the chosen basis may
+involve denominators at $p$, the subtracted vector itself is integral
+at $p$ and the resulting column is divisible by $p^{ed}$. The determinant
+is unchanged. This argument applies separately at every selected prime.
+Consequently
+\begin{equation}\label{eq:lowerdet}
+ \log|\Delta|\ge d(W+\Lambda)\sum_{p\mid q,\ p\ne2}\rho_p m_p
+ \ge \frac{d W D R}{3sV}
+ \ge \frac{d W D}{30000\log K}.
+\end{equation}
+
+\paragraph{The upper bound.}
+We have $x_K\le x_K+x_1\le qK^2$ by factoring the difference of
+their squares. Also $|e_j(A)|\le 2^t K^{2t}\le K^{3t}$, and
+\[
+ 4^\nu|c_\nu(A)|\le 4^\nu\binom{\nu+t-1}{t-1} K^{2\nu}
+                 \le K^{3\nu+t}.
+\]
+As $m\le K^t$, the norm of a prime column is at most
+$K^{3th+t/2}$. A basis column of $\mathcal U$ has log norm at most
+\[
+ tW+(3th+3d+4t)\log K\le 2t W
+\]
+by $h\le R/4000$ and $d=1000th$. Hadamard's bound and
+\eqref{eq:dim} now give
+\begin{align*}
+ \frac{\log|\Delta|}{d W D}
+ &\le \frac{2t b}{dD}+
+         \frac{m(3th+t/2)}{d R D}\\
+ &\le \frac{2.002t^2}{h}+\frac{0.007}{V}
+ \le \frac{2.002\cdot10^{-6}+6.3\cdot10^{-6}}{\log K}
+ <\frac1{30000\log K}.
+\end{align*}
+This contradicts~\eqref{eq:lowerdet}.
+\end{proof}
+
+\begin{corollary}\label{cor:omega}
+Under the hypotheses of Theorem~\ref{thm:main},
+\[
+ \frac{1}{\omega(q)+1}\le 2^{1-K}+\frac{729K}{R}.
+\]
+In particular $\log\omega(q)\gg\sqrt{K/\log K}$ as $K\to\infty$ in this regime.
+\end{corollary}
+\begin{proof}
+Sample two independent sign words using the weights $\rho_p$ including the real place. The probability that they agree up to global sign is the average over all even subsets $S$ of the squared bias of $\chi_p(S)$. Indeed, for two words agreeing up to sign, the product character is one for every even $S$. Otherwise there is a pair of indices where the product signs differ, and toggling both indices pairs opposite terms. The probability is at least $\sum_p\rho_p^2\ge1/(\omega(q)+1)$ by considering identical places. The empty subset contributes $2^{1-K}$, and the remaining average is at most $54^2 K/(4R)$ by Lemma~\ref{lem:bias}, since the mean size of an even subset is $K/2$. The last assertion follows from~\eqref{eq:result}.
+\end{proof}
+\section{Consequences for strong Rudin}\label{sec:end}
+
+Suppose a progression of length $N\ge6$ beats the benchmark with $K$ squares.
+Use Section~\ref{sec:normal} and trim to the first and last hits, so that
+$0=n_1<\cdots<n_K=M<N$ and $x_i^2=a+qn_i$. Here $q$ is the
+positive normalized step, and $q\le4|q_0|$. We have $q\ne24$ by
+the benchmark calculation and
+\[
+              N\le t_K< 3K^2/8 .
+\]
+If $K\ge320$, the appendix gives $W=\log q\ge(K/2)\log K$.
+In particular $q>1$, the roots are positive and $a=x_1^2$.
+Write $G_K=\sqrt{K/(10^{10}\log K)}$.
+
+\paragraph{Unconditional range.}
+For $K\ge320$, we claim $\log\log |q_0|>4G_K$.
+If $G_K<1$, this follows from $\log |q_0|\ge W-\log4>e^4$.
+If $G_K\ge1$, then $K\ge10^{10}\log K$.
+Theorem~\ref{thm:main} gives
+\[
+ \log |q_0|\ge W-\log4>
+     (\log K)\exp(8\lfloor G_K\rfloor)-\log4>\exp(4G_K).
+\]
+We also claim $\omega(|q_0|)\ge\omega(q)>e^{2G_K}$. Normalization introduces
+no new primes. If $2G_K\le\log(K/2)$ the appendix suffices. Otherwise
+$G_K>1$ and $\log K>23$. Thus
+\[
+ 6G_K>3\log(K/2)>\log K+8+\log(4\cdot729).
+\]
+By Theorem~\ref{thm:main}, $729K/R<e^{-2G_K}/4$. Also
+$2^{1-K}<e^{-2G_K}/4$ since $G_K<\sqrt K$. Corollary~\ref{cor:omega}
+now gives $\omega(q)+1>2e^{2G_K}$. Since $\sqrt N<K\le N$, we have
+$2G_K>L$, proving both unconditional assertions for $K\ge320$.
+
+For $K<320$ we have $N<38400$, so $e^L<2$ and $\exp(e^{2L})<3$.
+Both cases therefore reduce to $\omega(q)\le1$. Recall that $K\ge5$.
+The case $q=1$ is impossible by $K\le1+\sqrt M$.
+If $q$ is an odd prime power, all the roots occupy at most two classes
+modulo $q$. If it is a power of two, then $8\mid q$ and the roots occupy
+at most two classes modulo $q/2$. With $Q=q$ or $q/4$, respectively,
+the root span is less than $\sqrt{qM}$, so $K<2+2\sqrt{M/Q}$.
+For $Q\ge3$ this is impossible for $K\ge7$, by $M<3K^2/8$.
+For $K=5,6$ use $M\le6,11$, respectively. The remaining case $Q=2$
+means $q=8$, where the positive odd roots give $M\ge K(K-1)/2>3K^2/8$.
+
+\paragraph{The only conditional input.}
+We use one inequality announced by Alp\"oge and a collaborator in
+December 2026, as recorded in~\cite[Section 16(b)]{announcement}.
+For a squarefree polynomial $f\in\mathbb Z[T]$ of degree six and a rational
+solution $y^2=f(z)$, assume
+\begin{equation}\label{eq:mordell}
+ h(z)\le 105^{2\cdot10^8}\bigl(1+h(f)\bigr)+105^{4\cdot10^{15}}.
+\end{equation}
+Here $h(z)$ is the logarithm of the maximum of the absolute numerator and
+denominator in lowest terms, and $h(f)$ is the sum of the logarithmic
+heights of the coefficients, with $h(0)=0$. This is the case of degree
+six and exponent two over $\mathbb Q$. We treat~\eqref{eq:mordell} as a
+hypothesis.
+
+\paragraph{The upper bound for $K$.}
+For $K\ge6$, use the first six hits. Then
+\[
+ f(T)=\prod_{i=1}^6(T+n_i),\qquad z=\frac aq,\qquad
+ y=\frac{\prod_{i=1}^6 x_i}{q^3}
+\]
+satisfy~\eqref{eq:mordell}. Indeed the shifts are distinct and
+$y^2=f(z)$. Each coefficient has absolute value at most
+$f(1)\le (M+1)^6\le K^{12}$, so $h(f)\le84\log K$. It follows that
+\[
+ R=\frac{W}{\log K}\le 85\cdot105^{2\cdot10^8}+105^{4\cdot10^{15}},
+ \qquad \log R< 1.9\cdot10^{16}.
+\]
+On the other hand, for $K\ge10^{43}$, the function $G_K$ is increasing and
+$G_{10^{43}}>3\cdot10^{15}$, so Theorem~\ref{thm:main} gives
+$\log R>2.4\cdot10^{16}$. This contradiction proves $K<10^{43}$.
+Finally $N<3K^2/8<4\cdot10^{85}$, proving Theorem~\ref{thm:headline}.
+
+\paragraph{The remaining gap.}
+For $K\ge320$ the two arguments give the simultaneous requirements
+\[
+ \max\big\{\log(K/2),\,8\lfloor G_K\rfloor\big\}
+ \le \log\!\left(\frac{\log q}{\log K}\right)
+ < 1.9\cdot10^{16}.
+\]
+The second lower bound is strict. For $K$ below the cutoff these
+inequalities can be compatible, even when the step has many prime
+factors. For example, at $K=10^6$ the floor is zero. The announced
+height estimate alone therefore leaves room for steps far beyond
+the range covered by the determinant argument.
+
+\appendix
+\section{The starting bound on the step}
+\label{sec:step}
+\small
+
+We give the large-$K$ part of the weighted sign argument from our earlier note, based on~\cite{OSP}. Here $W$ is redefined to exclude a possible factor of four.
+Centering the Gram matrix controls the individual prime powers. Projecting
+onto the largest coordinates then handles the case of few prime factors.
+
+\begin{theorem}\label{thm:step}
+Suppose $\gcd(a,q)=1$, $q>0$, and either $q$ is odd or $8\mid q$.
+Suppose $a+qn$, $0\le n\le M$, contains $K\ge320$ squares, where
+$M\le X:=3K^2/8$. Let $p_i$ denote the $i$th prime and $\omega(q)$ the number of distinct prime divisors. Then either $q=24$ or
+\[
+ \omega(q)\ge K-4,\qquad
+ \log q\ge(K/2)\log K.
+\]
+\end{theorem}
+
+\begin{proof}
+The case $q=1$ is excluded by $K\le1+\sqrt M$. Otherwise write the positive
+roots in increasing order as $x_1,\ldots,x_K$. Put $\delta=1$ for odd $q$
+and $\delta=2$ otherwise, $Q=q/\delta^2$, $T=\delta Q$, $s=\omega(Q)=\omega(q)$.
+The prime powers exactly dividing $Q$ have logarithms
+$\ell_1\le\cdots\le\ell_s$ with $W=\sum\ell_i=\log Q$ and $\ell_i\ge\log p_i$.
+
+At each odd prime power exactly dividing $q$, each root has a sign relative
+to $x_1$, since their squares agree and both are units. At $2^e\parallel q$,
+$e\ge3$, take signs modulo $2^{e-1}$ and weight $\ell=\log(2^{e-2})$.
+Indeed one of the sum and difference of odd roots has valuation exactly
+one. A full sign word therefore fixes a residue modulo $T$.
+
+\paragraph{Small periods.}
+Write $R=2^s$. The roots lie in an interval of length strictly less than
+$\sqrt{qX}$. If $R<K$, two roots have the same word. Thus $T<\sqrt{qX}$, so $Q<X$. Bounding the number of roots per word by $1+\sqrt{X/Q}<2\sqrt{X/Q}$ gives
+\[
+ K<R(1+\sqrt{X/Q}),\qquad Q<3R^2/2.
+\]
+The second inequality excludes $s\ge5$ by the primorial lower bound,
+starting with $2\cdot3\cdot5\cdot7\cdot11>3\cdot4^5/2$.
+Thus $s\le4$ and $R\le16$. For odd prime powers the local ratio of the number of unit roots to the square root of the prime power is at most $2/\sqrt{p^e}$. For the retained factor $2^{e-2}$ of $Q$ the analogous ratio is $2/\sqrt{2^{e-2}}$. Thus $R/\sqrt Q$ is maximized uniquely at $Q=6$ (so $q=24$), with ratio $\sqrt{8/3}$. The next largest ratio is at most $\sqrt{32/15}$, since including $5$ costs a factor $2/\sqrt5$, and changing the exponents at $2$ or $3$ costs at least as much. Thus for $q\ne24$ we get $K<16+\sqrt{32X/15}<K$, a contradiction. Henceforth $R\ge K$.
+
+\paragraph{Centering the sign matrix.}
+Let $G$ be the Gram matrix of the sign words with coordinates weighted by
+$\sqrt{\ell_i}$. If $d$ is the product of the prime powers of $Q$
+where words $i,j$ differ, then
+$\delta d\mid x_i+x_j$ and $\delta Q/d\mid x_i-x_j$.
+Consequently for $i\ne j$,
+\begin{equation}\label{eq:step-distance}
+ -2\log\frac{|x_i+x_j|}{\sqrt q}
+ \ \le\ G_{ij}=W-2\log d\ \le\
+ 2\log\frac{|x_i-x_j|}{\sqrt q}.
+\end{equation}
+This remains true on independently negating roots and their sign words.
+
+With the original positive roots, put $H=x_1^2/q$. Their rescaled span
+is at most $\sqrt{H+X}-\sqrt H\le X/\sqrt{H+X}$. Thus the off-diagonal
+entries lie between $-\log(4(H+X))$ and $\log(X^2/(H+X))$.
+For $\lambda=\log(2(H+X)/X)$ and $B=\log(2X)$, the off-diagonal
+entries of $G+\lambda\mathbf 1\mathbf 1^t$ are bounded by $B$ in absolute value.
+Its squared Frobenius norm is at most $K(W+\lambda)^2+K(K-1)B^2$.
+On writing the matrix as a sum of weighted sign outer products,
+the same norm squared is at least $K^2(\sum_i\ell_i^2+\lambda^2)$,
+since all cross terms are nonnegative. Completing the square in
+$\lambda$ yields
+\begin{equation}\label{eq:step-gram}
+ \sum_i\ell_i^2-\frac{W^2}{K-1}\le\frac{K-1}{K}B^2.
+\end{equation}
+Assume for contradiction $s\le K-5$. By Cauchy--Schwarz,
+\begin{equation}\label{eq:step-U}
+ \sum_{i=1}^s\log p_i\le W\le U:=(K-1)B\sqrt{\frac{s}{K(K-1-s)}}.
+\end{equation}
+
+\paragraph{Projection onto the largest weights.}
+Let $P$ be the sum of the $h$ largest weights $\ell_i$, for $1\le h\le s$.
+Suppose $k\ge2$ roots, possibly signed, have identical signs on these
+coordinates and lie in an interval of length $\sqrt{qY}$.
+Write $r=k\bmod2$. The sum of the corresponding $k^2$ Gram entries is
+at least $k^2P+r(W-P)$, since the sum of $k$ signs has square at least $r$.
+Subtract the diagonal and use \eqref{eq:step-distance} on the remaining
+entries. Rescaling the interval to $[0,1]$ gives
+\begin{equation}\label{eq:step-proj}
+ (k^2-r)P-(k-r)W
+ \le k(k-1)\log Y+2k\log k-4(k-1)^2\log2.
+\end{equation}
+Indeed the product of all pair distances in $[0,1]$ is at most
+$k^{k/2}2^{-(k-1)^2}$ by the Vandermonde determinant and Hadamard's
+inequality. Use the polynomials $T_j(2x-1)$ for $0\le j<k$,
+where $T_j$ is the Chebyshev polynomial of the first kind.
+Their leading coefficients are $1$ for $j=0$ and $2^{2j-1}$ for $j>0$.
+
+\paragraph{The uniform range $K\ge320$.}
+Choose $h\ge5$ with $2h\,2^h\le K<4(h+1)2^h$.
+First, $s<h^2$. Indeed $\prod_{i\le s}p_i\ge s^s$ for $s\ge20$.
+Check $s=20$ directly, then use $p_i\ge3i-5$ for $i\ge3$
+by counting integers coprime to $6$, and $3s-2>\mathrm e(s+1)$.
+For $h^2\le s\le K-5$ we claim
+\[
+ \sqrt{s\big(1-(s+1)/K\big)}\log s>B,
+\]
+contradicting \eqref{eq:step-U}. The left side is log-concave in $s$,
+so it suffices to check the endpoints. At $s=h^2$ it exceeds
+$1.9h\log h>2h\log2+2\log(4(h+1))>B$,
+using $(h^2+1)/(2h\,2^h)<0.09$.
+The middle comparison holds at $5$ and increases by differentiation.
+At $s=K-5$ use $\sqrt{1-u}\ge1-u$ and $(1-u)\log(1-u)\ge-u$ with $u=5/K$ to bound it below by
+$2\log K-10(1+\log K)/K>2\log K+\log(3/4)=B$.
+
+Now $h+3\le s<h^2$ by $2^s\ge K$. Among the $2^h$ projected words,
+one occurs at least $k=2h$ times. Apply \eqref{eq:step-proj} with
+$Y=X$ and $W\le sP/h$. This gives
+\begin{align*}
+ \left(1-\frac{s}{2h^2}\right)P
+ &\le\left(1-\frac1{2h}\right)\log X+
+ \frac{\log(2h)}{h}-4\left(1-\frac1{2h}\right)^2\log2\\
+ &<2h\log2+2\log(h+1)+\log3-1.78.
+\end{align*}
+Here $2h\log2<\log X<2h\log2+2\log(h+1)+\log6$, and the last two terms
+on the first line sum to less than $-1.78$ at $h=5$ and decrease.
+The left side is at least
+\[
+ \left(1-\frac{s}{2h^2}\right)
+ \sum_{j=1}^h\log\big(3(s-h+j-2)\big).
+\]
+This function is concave in $s$ on $[h+3,h^2]$. At the endpoints
+its values are bounded below, respectively, by
+\[
+ \left(1-\frac{h+3}{2h^2}\right)\log\big(3^h(h+1)!\big),
+ \qquad \frac h2\log\big(3(h^2-h-1)\big).
+\]
+Both exceed $10$ at $h=5$ and increase by more than $2$ per unit,
+while the asserted upper bound starts below $10$ and increases by
+less than $1.73$. This contradiction proves the claim in the uniform range.
+
+We have proved $s\ge K-4$. Since $\prod_{i\le s}p_i\ge s^s$, this gives $\log q\ge (K-4)\log(K-4)\ge (K/2)\log K$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{GJX}
+E. Gonz\'alez-Jim\'enez and X. Xarles,
+\href{https://doi.org/10.1112/S1461157013000259}{On a conjecture of Rudin on squares in arithmetic progressions},
+\emph{LMS J. Comput. Math.} \textbf{17} (2014), 58--76.
+\bibitem{OSP}
+A. Kravatskiy, \href{https://github.com/alexlegeartis/OpenSmallProblems/tree/main/results/number-theory/strong-rudin-finite-extension}{Strong Rudin project notes}, in particular
+\emph{Large Steps in a Counterexample to the Strong Rudin Conjecture},
+OpenSmallProblems (2026). The appendix uses the weighted sign construction from that note.
+\bibitem{announcement}
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}{Alp\"oge's 41 Lean files described}, Section~16(b), \texttt{EffectiveMordellSharp.lean} (December 2026).
+For the announcement and status see also
+\href{https://amosturchet.github.io/0812-consequences/}{Consequences of the December 2026 announcement}.
+\end{thebibliography}
+\end{document}

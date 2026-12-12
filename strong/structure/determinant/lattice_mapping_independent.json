@@ -1,0 +1,99 @@
+{
+  "arbitrary_four_root_sets_checked": 14950,
+  "scope": "Every four-subset of roots 1 through 26: exact gcd, lattice map, equal span, and optimized span bound.",
+  "comparison_examples": [
+    {
+      "c": 1,
+      "h": 1,
+      "objective": 6,
+      "count_calls": 0,
+      "optimal_point_count": 1,
+      "offsets": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "H": 5,
+      "G": 6,
+      "s": 1,
+      "Phi": 5,
+      "N": 6,
+      "indices": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "roots": [
+        1,
+        5,
+        7,
+        11
+      ],
+      "q": 24
+    },
+    {
+      "c": 3245,
+      "h": 5,
+      "objective": 4095,
+      "count_calls": 18,
+      "optimal_point_count": 1,
+      "offsets": [
+        0,
+        14,
+        65,
+        170
+      ],
+      "H": 170,
+      "G": 46410,
+      "s": 9931,
+      "Phi": 15,
+      "N": 16,
+      "indices": [
+        0,
+        1,
+        5,
+        15
+      ],
+      "roots": [
+        3245,
+        3385,
+        3895,
+        4945
+      ],
+      "q": 928200
+    },
+    {
+      "c": 381,
+      "h": 9,
+      "objective": 1911,
+      "count_calls": 19,
+      "optimal_point_count": 1,
+      "offsets": [
+        0,
+        105,
+        156,
+        170
+      ],
+      "H": 170,
+      "G": 46410,
+      "s": 36139,
+      "Phi": 7,
+      "N": 8,
+      "indices": [
+        0,
+        3,
+        6,
+        7
+      ],
+      "roots": [
+        381,
+        2271,
+        3189,
+        3441
+      ],
+      "q": 1670760
+    }
+  ]
+}

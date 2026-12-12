@@ -1,0 +1,299 @@
+RUDIN'S CONJECTURE: STRUCTURAL RESEARCH UPDATE
+20 November 2026
+
+STATUS
+
+The unrestricted conjecture has not been proved or disproved in this work.
+The previous computer-assisted deduction of Strong Rudin for 6 <= N <= 78
+remains a separate result, conditional on the published complete finite
+classifications used there. This archive concerns the subsequent global
+structural attack; it does not replace that earlier archive.
+
+The main completed work here is an exact reformulation retaining root location,
+an obstruction to low-degree polynomial constructions, and an infinite family
+showing why location cannot be discarded. All statements below distinguish
+proved deductions, finite computations, and the unproved global target. No
+claim of literature priority or external referee verification is made.
+
+1. THE EXACT OBJECT TO CONTROL
+
+Take a primitive positive root-offset shape
+
+    D = {0=d_0 < d_1 < ... < d_(m-1)=H}, m>=3, gcd(d_1,...,d_(m-1))=1.
+
+Define
+
+    G(D) = gcd_{1<=i<j<m} |d_i d_j(d_i-d_j)|.
+
+Choose Bezout coefficients e_i with sum e_i d_i=1 and define
+
+    s = -sum e_i d_i^2 (mod G).
+
+This residue is unique, odd, and a unit modulo the even integer G. Indeed,
+
+    d_i(d_i+s) = sum_j e_j d_i d_j(d_i-d_j) = 0 (mod G).
+
+Define the determinant-G lattice
+
+    Lambda_D = {(c,h) in Z^2 : c = s h (mod G)}
+
+and the integer-valued functional
+
+    Phi(D) = (H/G) min_{(c,h) in Lambda_D, c>=1,h>=1} (c+Hh).
+
+THEOREM: 1+Phi(D) is exactly the shortest positive arithmetic-progression
+length that can contain squares whose positive roots have primitive offset
+shape D. Positive scaling is allowed; reflecting D gives a different shape.
+Nonprimitive lattice vectors must be allowed.
+
+Every admissible vector constructs actual squares:
+
+    x_i = c+2h d_i, q=4hG,
+    n_i = d_i(c+h d_i)/G,
+    x_i^2 = c^2 + q n_i.
+
+Their index span is H(c+Hh)/G. Conversely, take any roots y_i=u+v d_i,
+u,v positive integers. Put delta=gcd(2u,v), c=2u/delta, h=v/delta,
+R=gcd_i d_i(c+h d_i). Then gcd(R,h)=1, R divides G, and
+(C,K)=((G/R)c,(G/R)h) belongs to Lambda_D. The exact square-difference gcd
+is v delta R, so this vector has precisely the shortest index span of the
+given roots. This proves both directions.
+
+Consequently the main Rudin conjecture is EQUIVALENT to the unproved inequality
+
+    |D|^2 <= C (1+Phi(D))    for one absolute constant C and every primitive D.
+
+This is an exact reformulation, not an easier inequality already established.
+Its benefit is that it separates the arithmetic of the offset shape from an
+explicit, efficiently computable optimization of the root center and scale.
+
+There is also an exact way to score the strong version. Put
+eta(m)=min_{|D|=m} Phi(D). For m>=5, Strong Rudin predicts
+
+    eta(m)=m(3m-2)/8                  when m is even,
+    eta(m)=(m-1)(3m-1)/8            when m is odd.
+
+These are the last square indices in the canonical progression 1+24n:
+its m-th positive root is 3m-1 for even m and 3m-2 for odd m.
+The exceptional small case m=4 is intentionally excluded. Thus one shape
+beating this benchmark refutes the strong version, while the main version
+requires an unbounded sequence of |D|^2/(1+Phi(D)). For example the next
+unresolved square-count threshold after the preceding finite work is m=16:
+the benchmark is Phi=92, and Phi<=91 would give sixteen squares in at most
+92 terms. No such shape has been found or certified here.
+
+Complete proof: determinant/positive_lattice_reduction.md.
+
+2. A STRONGER TARGET, AND WHY IT IS STRONGER
+
+A primitive shape D has SOME realization as congruent-square roots inside an
+interval of width at most sqrt(q) if and only if G(D)>=H^2.
+
+Sufficiency uses roots s+2d_i modulo 4G. Necessity follows from the notation
+above: any common modulus q divides v delta R and hence q<=v^2 G, whereas
+the critical-width hypothesis requires v^2 H^2<=q.
+
+Thus a coefficient-independent bound on |D| when G(D)>=H^2 would prove the
+uniform critical-root conjecture discussed by Cilleruelo and Granville. That
+conjecture implies Rudin. It is not presently proved here. In particular,
+studying G/H^2 alone asks for a stronger result than the positive-lattice
+inequality actually needed for Rudin.
+
+3. EXACT OPTIMIZATION, NOT A CHOICE OF ONE CONVENIENT CENTER
+
+For a trial objective M, the number of positive lattice points under
+c+Hh<=M is
+
+  sum_{h=1}^{floor((M-1)/H)}
+  [ floor((M-(H+s)h)/G) - floor(-s h/G) ].
+
+Two signed Euclidean floor sums evaluate this exactly. Binary search gives
+the minimum and recovers a minimizing vector in O(log^2 G) arithmetic
+operations, using arbitrary-precision integers.
+
+Examples:
+
+  D={0,2,3,5}:         G=6, H=5, (c,h)=(1,1), Phi=5, N_min=6.
+  D={0,14,65,170}:     G=46410, (c,h)=(3245,5), Phi=15, N_min=16.
+  D={0,105,156,170}:   G=46410, (c,h)=(381,9), Phi=7, N_min=8.
+
+The middle example previously had a 38-term realization at h=1. Its actual
+minimum is 16 terms, with square indices {0,1,5,15}. The last is its reflected
+root shape. These examples show why optimizing both center and scale, and
+respecting orientation, changes the conclusions.
+
+The optimizer was checked against 35,721 direct floor sums and all 18,300
+instances with 1<=G<=60, 1<=H<=10, and every residue s. The mapping from
+arbitrary roots to lattice points was additionally checked on every one of
+the 14,950 four-subsets of roots 1,...,26. These are implementation checks;
+the mathematical equivalence has an algebraic proof.
+
+Code and certificates: crt/lattice_optimizer.py, crt/lattice_optimizer_exact.json,
+determinant/verify_lattice_mapping.py, determinant/lattice_mapping_independent.json.
+
+4. A PROVED OBSTRUCTION TO LOW-DEGREE CONSTRUCTIONS
+
+Fix pairwise distinct integer polynomials D_0=0,D_1,...,D_(m-1), remove their
+common polynomial factor, and suppose their remaining maximum degree is h.
+At integer t, divide out the common integer gcd of the values. Let H_t and
+G_t be the diameter and cubic-product gcd of that primitive specialization.
+
+For h=1 and m>=4, or for h=2 or h=3 and m>=5, the family cannot produce
+critical-width clusters for arbitrarily large |t|. More precisely, either
+there is a polynomial additive parallelogram, or G_t/H_t^2=O(1/|t|).
+The constant depends on the fixed family.
+
+The argument is structural. If F is the polynomial gcd of
+D_i D_j(D_i-D_j), then at every root alpha of F all the D_i(alpha) take only
+two values: 0 and one nonzero common value. Multiplicities impose the same
+condition on jets. Polynomial Bezout identities give G_t=O(|t|^deg F),
+whereas H_t is comparable to |t|^h.
+
+For degree two, four evaluation points would place at least five Boolean
+vectors in a weighted level set of the four-cube. An antichain argument forces
+an additive parallelogram. For degree three and five offsets, the full-rank
+case would force six nonzero Boolean vectors in Q^4 with every four linearly
+independent. This is impossible; the attached exact finite certificate checks
+all 5,005 six-subsets, and a separate Fraction-elimination audit verifies
+its witnesses. Lower-rank cases have elementary proofs using polynomial
+relations and multiplicity degree sums. The resulting polynomial gcd degree
+bounds are 1,3,5 for h=1,2,3 respectively.
+
+An additive parallelogram among roots x,x+a,x+b,x+a+b forces q to divide 2ab,
+so q<=2|ab|<=width^2/2. It is incompatible with critical width.
+
+The quantifiers matter: this treats ONE FIXED polynomial family, with constants
+depending on its coefficients. It does not provide a uniform bound over
+arbitrary integer configurations. Higher-degree families, other parameter
+curves, and unrelated large-height points remain possible.
+
+Complete proofs: crt/polynomial_obstruction.md and crt/cubic_obstruction.md.
+Exact certificate: crt/verify_boolean_arc.py and crt/boolean_arc_exact.json.
+
+5. AN INFINITE FAMILY THAT CLUSTERS, BUT PAYS FOR ITS CENTER
+
+For t>=0 put r=1378+3094t and
+
+    u=2r+3, v=r+5, w=5r-1, z=3r-2,
+    D_t={0,7uv,13vw,17uw}, H=17uw,
+    G=1547uv wz,
+    s=60r^3+129r^2-252r-79.
+
+The offsets are primitive and their exact cubic-product gcd is G. The roots
+s+2D_t have equal squares modulo q=4G, at the indices
+
+    0, 25+56t, 116+260t, 303+680t.
+
+They fit strictly inside critical width because
+
+    G-H^2=uw(1751r^2+16354r-14603)>0.
+
+Furthermore, G/H^2 tends to 46410/28900, which is greater than one. Thus the
+four-root possibility persists in a nonconstant polynomial family. The
+five-point cutoff in the low-degree obstruction cannot be lowered to four.
+
+Nevertheless the exact optimized progression length is
+
+    N_min(D_t)=304+680t.
+
+This is not merely the length of one selected realization. The inequality
+s(s+H)<GH proves that (s,1) is the unique minimum of the positive lattice.
+Before the first modular wrap the cost is h(s+H); after a wrap, Hh alone
+already exceeds s+H. The required inequality follows from an explicit
+positive polynomial factorization in the full proof.
+
+Therefore this family supplies four tightly clustered roots but cannot make
+those four selected squares increasingly dense in short progressions, even
+after optimizing all positive centers and scales. It does not bound the total
+number of other squares that a particular progression might contain.
+
+Complete construction and proof: crt/four_root_family.md.
+Eleven exact symbolic identities: crt/verify_four_root_family.py.
+
+6. WHY A FIXED FINITE PATTERN CATALOGUE CANNOT FINISH THE GLOBAL PROOF
+
+A weighted Behrend construction produces, for every fixed M, subsets of
+{0,...,N-1} of size N exp(-O_M(sqrt(log N))) containing no nonconstant affine
+copy of ANY three-or-more-point pattern of normalized span at most M.
+This is much larger than sqrt(N). Therefore forbidding all translates and
+dilations of any fixed finite catalogue of square-index obstructions cannot
+alone force Rudin's bound. These constructed sets are not asserted to be
+realizable square-index sets; they disprove that proposed combinatorial
+implication from the catalogue constraints.
+
+A complementary observation uses the genus-five curve attached to five
+fixed indices. It has only finitely many rational progression candidates
+up to rational square scaling. If no candidate realizes a larger index set,
+one can retain the five anchors and one failed index per candidate. This is
+a finite-candidate Helly lemma. It controls obstruction cardinality for fixed
+anchors, not a uniform obstruction span. Higher-genus uniformity, if assumed,
+would not by itself supply the missing square-root extremal bound.
+
+Audited proofs and exact qualifications: rigidity/audited_pattern_lemmas.md.
+
+7. THE RESULTING STRATEGY AND THE REMAINING GAP
+
+The primary target is the joint constraint between the prime divisibility
+encoded in G(D) and the positive lattice minimum Phi(D). Neither a large G
+nor a tiny root width is a counterexample criterion; the meaningful quantity
+is |D|^2/(1+Phi(D)). An unbounded sequence of these ratios disproves Rudin.
+A uniform bound proves it.
+
+At each prime dividing G, a primitive offset vector reduces projectively to
+a nonzero Boolean vector. Large G therefore measures unusually strong
+simultaneous arithmetic proximity to a finite Boolean locus. The polynomial
+obstructions are exact geometric cases of that constraint. Passing from
+those function-field statements to coefficient-uniform integer statements
+is a real unresolved step, not a specialization formality.
+
+The first unexcluded construction case from this attack is five offsets of
+degree four with polynomial cubic-product gcd degree at least eight, counted
+with multiplicity. Any candidate must then pass exact integer primitivity,
+critical-size, and positive-lattice-cost checks. Finding such a five-root
+family alone would not disprove Rudin: a disproof needs unbounded root counts
+relative to the square root of the optimized progression length.
+
+On the proof side, a sufficient stronger statement is that G(D)>=H^2 forces
+|D| bounded absolutely. The exact Phi formulation leaves open the weaker,
+potentially more accessible alternative that large clusters exist but every
+realization incurs enough center-and-scale cost. A global arithmetic theorem
+controlling this alternative, including exceptional algebraic families,
+is the missing ingredient. None of the completed lemmas establishes it.
+
+8. REPRODUCTION AND SOURCES
+
+Run these commands from the archive root with Python 3. SymPy is required only
+for the symbolic four-root identity checker and any symbolic audit provided.
+
+    python3 crt/verify_boolean_arc.py
+    python3 crt/verify_four_root_family.py
+    python3 crt/lattice_optimizer.py
+    python3 determinant/verify_lattice_mapping.py
+    python3 determinant/check_identities.py
+
+Additional determinant and gcd-height notes are supplementary. In particular,
+any discussion of Vojta-type inequalities is explicitly conditional and is
+not used to claim an unconditional solution.
+
+Primary references:
+
+J. Cilleruelo and A. Granville, Lattice points on circles, squares in
+arithmetic progressions and sumsets of squares, arXiv:math/0608109 (2006),
+especially Section 4, Conjecture 9 and Theorem 11 in that version.
+https://arxiv.org/pdf/math/0608109
+
+E. Gonzalez-Jimenez and X. Xarles, On a conjecture of Rudin on squares in
+arithmetic progressions, LMS Journal of Computation and Mathematics 17(1)
+(2014), 58-76. DOI:10.1112/S1461157013000259. Proposition 2 gives the square
+pattern curves and their genus and rational-point correspondence.
+https://doi.org/10.1112/S1461157013000259
+
+M. Deng, J. Tidor and Y. Zhao, Uniform sets with few progressions via
+colourings, Mathematical Proceedings of the Cambridge Philosophical Society
+179(1) (2025), 79-103. DOI:10.1017/S0305004125000106. Definition 3.1 and the
+paragraph after Lemma 3.2 give the weighted Behrend fact, citing I. Z. Ruzsa,
+Solving a linear equation in a set of integers I, Acta Arithmetica 65(3)
+(1993), 259-282, Theorem 2.3.
+https://doi.org/10.1017/S0305004125000106
+
+Full citations for the supplementary geometric discussion appear in its note.

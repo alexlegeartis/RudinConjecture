@@ -1,0 +1,89 @@
+{
+  "status": "all checks passed",
+  "boolean": {
+    "all_six_subsets_checked": 5005,
+    "rank_method": "Exact Fraction Gaussian elimination",
+    "five_arc_verified": [
+      1,
+      2,
+      4,
+      8,
+      15
+    ],
+    "source_sha256": "c17a1ed5bd8a1e1e270c2661c24ea7068296dd5b067318ea8173fb2c5b88cde1"
+  },
+  "four_root_family": {
+    "core_polynomial_identities_checked": 10,
+    "shifted_center_identity_checked": true,
+    "factored_optimality_margin_checked": true,
+    "symbolic_method": "Exact polynomial expansion in SymPy",
+    "integer_specializations": [
+      {
+        "t": 0,
+        "Phi": 303,
+        "indices": [
+          0,
+          25,
+          116,
+          303
+        ],
+        "h1_optimality_margin_positive": true
+      },
+      {
+        "t": 1,
+        "Phi": 983,
+        "indices": [
+          0,
+          81,
+          376,
+          983
+        ],
+        "h1_optimality_margin_positive": true
+      },
+      {
+        "t": 2,
+        "Phi": 1663,
+        "indices": [
+          0,
+          137,
+          636,
+          1663
+        ],
+        "h1_optimality_margin_positive": true
+      },
+      {
+        "t": 5,
+        "Phi": 3703,
+        "indices": [
+          0,
+          305,
+          1416,
+          3703
+        ],
+        "h1_optimality_margin_positive": true
+      },
+      {
+        "t": 17,
+        "Phi": 11863,
+        "indices": [
+          0,
+          977,
+          4536,
+          11863
+        ],
+        "h1_optimality_margin_positive": true
+      },
+      {
+        "t": 100,
+        "Phi": 68303,
+        "indices": [
+          0,
+          5625,
+          26116,
+          68303
+        ],
+        "h1_optimality_margin_positive": true
+      }
+    ]
+  }
+}

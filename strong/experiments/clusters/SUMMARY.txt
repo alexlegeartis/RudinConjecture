@@ -1,0 +1,51 @@
+SECOND-ROUND RUDIN COUNTEREXAMPLE SEARCH
+
+No counterexample found; no universal proof obtained. All structural searches sampled candidates and may revisit the same progression. They are not exhaustive over their parameter envelopes.
+
+CRT coordinate descent
+For q=24 times successive primes through31, multiply all roots of1 by unit u, sort, minimize exact13-root squared span; coordinate descent changes u modulo one prime-power factor at a time. Also count roots in intervals of floor(sqrt(q)).
+No13-root span of57 terms or fewer; max critical-width root count4.
+DONE q=120120 evals=3535631 restarts=51183 best_N13=586 best_sqrtcluster=3
+DONE q=2042040 evals=1586581 restarts=14995 best_N13=1545 best_sqrtcluster=3
+DONE q=38798760 evals=720358 restarts=4774 best_N13=3694 best_sqrtcluster=3
+DONE q=892371480 evals=345790 restarts=1710 best_N13=12799 best_sqrtcluster=4
+DONE q=25878772920 evals=159748 restarts=596 best_N13=51062 best_sqrtcluster=3
+DONE q=802241960520 evals=77064 restarts=219 best_N13=499955 best_sqrtcluster=3
+TOTAL evals=6425172 seconds=120.055
+Code: crt_search.cpp; command: ./crt_search 120
+
+Coprime inverse triple, short AP
+Sample coprime1<=b<c<=100000. Set G=b*c*(c-b), Bezout beta*b+gamma*c=1, s=-(beta*b*b+gamma*c*c). For every even divisor Q of G with Q>=25000, choose leastpositive odd u=s modQ; enumerate CRT roots d(d+u)=0 modQ in[0,c] when N=c(c+u)/Q+1 is7..1000. q=4Q,a=u*u.
+No strong violation. Maximum count13; its best recorded N was789.
+DONE trials=31352378 divisors=10702971045 evaluations=75705023 seconds=300.000016682
+Code: triple_search.cpp; command: ./triple_search 300 100000 1000
+
+Coprime inverse triple, critical width, large offsets
+Same inverse triple, require evenQ|G and Q>=c*c; enumerate roots d in[0,c], giving roots u+2d in intervalwidth2c<=sqrt(4Q).
+Maximum4 roots; no5-root critical-width cluster found.
+DONE trials=2463443 divisors=1372348047 evaluations=159163933 seconds=300
+Code: cluster_search.cpp; command: ./cluster_search 300 1000000 1000
+
+Coprime inverse triple, critical width, tighter clusters
+Same critical-width search, recording Q/c^2 for clusters with at least4 roots.
+Maximum4 roots; best recorded Q/c^2=187531410/8701^2.
+DONE trials=10146844 divisors=1926672827 evaluations=219010841 seconds=300.000028882
+Code: cluster_tight.cpp; command: ./cluster_tight 300 10000 1000
+
+Generalized inverse triple, first unresolved strong range
+Choose coprime1<=B<C<=10000 and1<=g<=56C; b=gB,c=gC. Divisors Q factor as R*S with R|g, gcd(S,g)=1 and S|B*C*(C-B). Centers satisfy u=g*s modS, gcd(u,Q)=1 and u odd. Enumerate all centers within actual N<=57 bound and all CRT completions d in[0,c]. Checks strong only for N>=7.
+No strong violation. Largest count5, achieved at q185640,a97^2,N44.
+DONE trials=25007802 divisors=17821511805 evals=49624 seconds=120
+Code: triple_general.cpp; command: ./triple_general 120 10000 57
+
+Small exact four-root obstruction
+Exhaustive increasing primitive integer offset quartets {0,a,b,c}, compute G=gcd(ab(b-a),ac(c-a),bc(c-b)); stop at first G>c^2.
+First returned offset quartet {0,14,65,170}; exact certificate recorded below.
+Code: small_four.cpp; command: ./small_four
+
+EXACT FOUR-ROOT CERTIFICATE
+q=185640; residue49921; roots9931,9959,10061,10271. Width340; 340^2=115600<185640. Starting square98624761, the four squares occur at indices0,3,14,37. Thus at most3 critical-width roots is false, but this is not a Rudin counterexample.
+
+Published super-strong uniqueness at N52 immediately implies Q53=12. This is an elementary corollary, not claimed novel. Hypothetical13-in54 forces square positions0,1,52,53, but those alone are possible: q840,a1 has nine squares in54 terms, including roots1,29,209,211 at those positions.
+
+Primary Cilleruelo-Granville arXiv math/0608109, Section4, Conjecture9 asks for an unspecified absolute bound on roots in sqrt(q) intervals. Targeted searches found no primary source giving a5-root example or proving a universal4 bound. Absence of such a search result is not evidence of nonexistence.
