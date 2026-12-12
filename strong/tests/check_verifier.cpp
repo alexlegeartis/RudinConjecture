@@ -6,6 +6,23 @@
 #include <array>
 #include <random>
 
+static void check_multiplier_bound() {
+  for (int num : {1, 2, 17, 103, 8191}) {
+    for (int m = 1; m <= MAXM + 8; m += 2) {
+      for (int side : {-1, 0, 1}) {
+        int den = m * m * num + side;
+        if (den <= 0) continue;
+        int last = side < 0 ? m - 2 : m;
+        int bound = multiplierBound(num, den);
+        assert(last > MAXM ? bound > MAXM : bound == last);
+        if (bound <= MAXM) {
+          assert((i64)(bound + 2) * (bound + 2) * num > den);
+        }
+      }
+    }
+  }
+}
+
 // Direct Legendre table, character sum, and reduction of rational multiples.
 // These tests do not use the cubic rescaling or the fast step-by-two loop.
 static void local_checks() {
@@ -206,6 +223,7 @@ static void two_tests() {
 #endif
 
 int main() {
+  check_multiplier_bound();
 #ifdef EARLY_WINDOW
   precompute();
   known_progressions();

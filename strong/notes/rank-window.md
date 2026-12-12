@@ -247,8 +247,10 @@ $$
 \tag{4}
 $$
 
-This only uses integer arithmetic. The program can retain the shape when
-no adequate bound is obtained.
+This only uses integer arithmetic. The table covers odd multipliers
+through 255. Before using it the verifier checks that (4) excludes
+$m=257$ by strict integer comparison. If not, or if the verifier
+obtains no bound, the rank-one test retains the shape.
 
 ## 3. Testing all remaining multiples and dilations
 
@@ -482,19 +484,19 @@ step interval. The table and search counts can be compared separately.
 | Quantity | Early | Large |
 |---|---:|---:|
 | Primitive shapes up to reflection | 261,390 | 1,655,443,460 |
-| Primitive shapes excluded by rank one | 91,710 | 396,965,203 |
+| Primitive shapes excluded by rank one | 91,391 | 396,941,051 |
 | Translated quartets | 620,620 | 3,977,165,760 |
-| Quartets retained after rank one | 397,678 | 3,006,801,212 |
+| Quartets retained after rank one | 398,602 | 3,006,917,786 |
 | Auxiliary points tested | — | 47,940,827 |
 | Successful rank-two tests | — | 8,512,634 |
-| Quartets retained after both tests | — | 2,989,775,944 |
-| Largest number of chosen positions reached before pruning | 6 | 15 |
+| Quartets retained after both tests | — | 2,989,892,518 |
+| Largest number of chosen positions reached before pruning | 6 | 16 |
 | Complete tuples | 0 | 0 |
 
 The early part can also be run on its own with `make -C strong check-early`.
-The search visits 8,394, 17,263, 22,849, 44,775, 58,770, 111,313,
-144,283, 267,265 and 347,626 prefixes for $K=13,\ldots,21$, respectively.
-The large run visits 2,839,981,078 prefixes starting with the 31,032
+The search visits 8,477, 17,439, 23,067, 45,199, 59,339, 112,491,
+145,797, 270,477 and 351,790 prefixes for $K=13,\ldots,21$, respectively.
+The large run visits 2,858,758,649 prefixes starting with the 31,032
 choices for the first two positive offsets.
 
 For comparison, `make -C strong check-window` runs the smaller standalone
@@ -503,9 +505,9 @@ calculation with rank one alone. Its counts are as follows.
 | Quantity | Count |
 |---|---:|
 | Primitive shapes up to reflection | 404,069,021 |
-| Shapes proved forbidden | 100,575,787 |
-| Translated quartets retained, out of 970,380,600 | 723,531,022 |
-| Recursive searches, counting every visited prefix | 696,769,068 |
+| Shapes proved forbidden | 100,566,967 |
+| Translated quartets retained, out of 970,380,600 | 723,573,542 |
+| Recursive searches, counting every visited prefix | 755,884,314 |
 | Largest number of chosen positions reached before pruning | 17 |
 
 For the smaller parameters the global Kummer space has at most $2(2+6\cdot4)=52$ coordinates

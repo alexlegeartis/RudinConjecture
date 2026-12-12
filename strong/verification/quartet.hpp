@@ -373,6 +373,17 @@ struct Selmer {
     return true;
   }
 };
+// Return the last positive odd m with m^2 * num <= den. The sentinel
+// MAXM + 1 means we cannot certify exclusion using the finite table.
+int multiplierBound(int num, int den) {
+  static_assert(MAXM % 2 == 1);
+  assert(num > 0 && den > 0);
+  // Test the first omitted odd multiplier before using the table.
+  if ((i64)(MAXM + 2) * (MAXM + 2) * num <= den) return MAXM + 1;
+  int m = 1;
+  while ((i64)m * m * num <= den) m += 2;
+  return m - 2;
+}
 int maxIndex(const Quart &q) {
   // h=log2 max(X,Z). Cd,Cu satisfy h([2]P) in [4h-Cd,4h+Cu].
   int cv = bits(q.v);
@@ -391,9 +402,7 @@ int maxIndex(const Quart &q) {
     int num = 3 * (max(bits(x), bits(z)) - 1) - cd;
     if (num > 0 && (k >= 3 || num >= 120)) {
       int den = (3 * HEIGHT + cu) * (1 << (2 * k));
-      int m = 1;
-      while (m <= MAXM && (i64)m * m * num <= den) m += 2;
-      return m - 2;
+      return multiplierBound(num, den);
     }
   }
   return MAXM + 1;

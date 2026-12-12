@@ -411,8 +411,9 @@ whenever the denominator is positive,
  m^2\le
  \frac{(3H_0+C_u)4^j}{3\lfloor h([2^j]T)\rfloor-C_d}.
 \end{equation}
-The code tries $1\le j\le4$ by exact duplication. An inadequate bound
-retains the quartet.
+The code tries $1\le j\le4$ by exact duplication. The table covers odd
+$m\le255$. If no bound is obtained or the bound permits $m=257$,
+the rank-one test retains the quartet.
 
 \subsection{Testing a candidate for $S$}
 For each possible $S$ and dilation $1\le h\le L/d$, any hit at
@@ -585,19 +586,19 @@ rebuilds the tables from scratch. The resulting counts are as follows.
 \begin{tabular}{lrr}
  & Part 1 & Part 2\\\hline
 Primitive shapes up to reflection & 261,390 & 1,655,443,460\\
-Primitive shapes excluded by rank one & 91,710 & 396,965,203\\
+Primitive shapes excluded by rank one & 91,391 & 396,941,051\\
 All translated quartets starting at zero & 620,620 & 3,977,165,760\\
-Retained after rank one & 397,678 & 3,006,801,212\\
+Retained after rank one & 398,602 & 3,006,917,786\\
 Auxiliary points tested & --- & 47,940,827\\
 Successful rank-two tests & --- & 8,512,634\\
-Retained after both tests & --- & 2,989,775,944\\
-Maximum prefix reached & 6 & 15\\
+Retained after both tests & --- & 2,989,892,518\\
+Maximum prefix reached & 6 & 16\\
 Complete tuples & 0 & 0
 \end{tabular}
 \end{center}
 For part 1, the numbers of visited prefixes for $K=13,\ldots,21$ are
-$8394$, $17263$, $22849$, $44775$, $58770$, $111313$, $144283$,
-$267265$, $347626$. For part 2 the search visits $2\,839\,981\,078$
+$8477$, $17439$, $23067$, $45199$, $59339$, $112491$, $145797$,
+$270477$, $351790$. For part 2 the search visits $2\,858\,758\,649$
 prefixes starting with the $31\,032$ choices of $(b,c)$.
 This establishes Proposition~\ref{prop:finite}.
 
