@@ -2,6 +2,8 @@
 
 The task is to exclude a **single** putative minimal counterexample. An asymptotic contradiction can rule out an infinite sequence and still leave a sporadic example. Track which quantifier an argument actually proves.
 
+The [step bound](notes/strong-reductions.pdf) starts from the published result through 52, uses a computer-assisted elliptic curve argument for $13\le K<360$ and a determinant lower bound thereafter. It covers every length for $0<|q_0|\le10^{1816}$. Either of the explicit numerical height hypotheses in Theorem 2 would suffice to remove this restriction. These are stronger than the qualitative conjectures with unspecified constants.
+
 ## Normalize once
 
 Let $q_0$ be the original common difference. Reverse if necessary, remove the common square factor, restrict to the residue class imposed by the remaining squarefree gcd, and divide out the resulting square. This preserves all square hits. Minimality forbids genuine shortening, since the benchmark is nondecreasing. In arguments that start with an arbitrary counterexample instead, the normalization in the [determinant note](notes/rudin-determinant.pdf) allows a new step $q\le4|q_0|$ with no new prime factors.
