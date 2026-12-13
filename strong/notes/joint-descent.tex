@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Halves on every subset from the quartet conditions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Compatible halves}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad SIMULTANEOUS 2-DESCENT}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Halves on every subset from the quartet conditions\par}
+\vspace{8pt}
+
+For distinct nonnegative integers $n_i$ and an even set $S$ of at
+least four indices consider
+\[
+ C_S:\quad y^2=\prod_{i\in S}(T+n_i),\qquad J_S=\operatorname{Jac}(C_S).
+\]
+Fix a rational nonzero square class $c_{ij}=c_{ji}$ for every pair
+of distinct indices, and one bit $\epsilon$. Use the square-class
+coordinates of \href{rank-selection.pdf#page=6}{the rank selection
+argument}, with even product and modulo a common class.
+Define the vector $h_S$ and a local target $b_S$ at two by
+\[
+    (h_S)_i=\prod_{j\in S\setminus\{i\}} c_{ij},\qquad
+    (b_S)_i=5^{\epsilon(1+k_S)n_i},\qquad
+           k_S=\sum_{i\in S}(n_i\bmod 2).
+\]
+Both products over $i$ are squares.
+
+\begin{theorem}\label{extension}
+Suppose for every four-element set $A$ one has
+\[
+    h_A\in\Sel_2(J_A/\QQ),\qquad (h_A)_2=b_A.
+\]
+Then the same is true with $A$ replaced by every even $S$ of
+size at least four.
+\end{theorem}
+
+This is a limitation on a possible strategy for strong Rudin.
+We can attach simultaneous vectors $h_S$ to a progression of squares.
+If the quartet conditions are satisfied exactly, imposing Selmer
+membership for these \emph{same vectors} on larger subsets adds
+nothing. This does not control the dimension of the Selmer groups,
+nor the localization kernels. Those can still give new obstructions.
+
+There is also a benefit. The compatibility of all the quartets can
+force $h_S=1$ for a particular larger $S$. This gives another rational
+division by two and can strengthen a
+\href{selmer-direction.pdf}{local image test} even if localization
+has a kernel. Section 5 reports a finite comparison.
+
+We work throughout with square classes written multiplicatively, except
+for Hilbert exponents and linear algebra over $\FF_2$.
+
+\newpage
+\section{A combinatorial fact}
+Let $L$ be a finite extension of $\QQ_p$ for an odd prime $p$, or
+let $L=\mathbb R$. Its group $V=L^\times/L^{\times 2}$ has size
+at most four. The finite-place assertion follows by taking valuation
+parity and the square class of the residue of the unit part.
+Write $[x,y]_L\in\FF_2$ for the exponent of $-1$ in the quadratic
+Hilbert symbol.
+
+\begin{lemma}\label{colors}
+Let vertices carry labels $v_i\in V$. Suppose symmetric edge
+weights $w_{ij}\in\FF_2$ vanish for equal labels. For a set $U$ put
+$F(U)=\sum_{i<j\in U}w_{ij}$. If $F(A)=0$ for every quartet with
+$\prod_{i\in A}v_i=1$, then $F(S)=0$ for every even set with
+$\prod_{i\in S}v_i=1$.
+\end{lemma}
+\begin{proof}
+The labels occurring an odd number of times are either absent or
+all four different labels. Indeed there are evenly many, and two
+different labels cannot have product one. Partition $S$ into pairs
+of equal labels and at most one quartet of distinct labels. Between
+two pairs the sum of the weights is zero by the quartet hypothesis.
+Between a pair $i,j$ and the remaining quartet, take the member $t$
+of that quartet having the same label as the pair. The edges from
+the pair to $t$ vanish. Replacing $t$ by $i$ and then by $j$ in
+the quartet gives two sums of zero. Adding these proves that the
+edges from the pair to the other three also sum to zero. This proves
+the lemma.
+\end{proof}
+
+Take a finite parameter $t\in L$ with no $t+n_i=0$. Put
+\[
+                 v_i=[t+n_i],\qquad
+                 w_{ij}=[c_{ij},v_i v_j]_L .
+\]
+Then $F(U)$ is exactly the exponent of the product Hilbert pairing
+between $h_U$ and the vector $(t+n_i)_{i\in U}$. Whenever
+$\prod_{i\in U}v_i=1$, the latter represents a point of $C_U(L)$
+relative to infinity. Thus vanishing for the quartets implies
+vanishing on every point of $C_S(L)$ outside the branches.
+Branch points follow by continuity and the two infinities contribute
+the trivial vector.
+
+\newpage
+\section{Proof of the extension theorem}
+We give the local argument so that the passage from points of a curve
+to all divisor classes is explicit. Write $2g+2=|S|$, and let $K$
+be $\QQ_p$ for $p$ odd or $\mathbb R$. On the square-class space
+of $J_S$ the product Hilbert pairing is perfect. Indeed an even
+vector orthogonal to every equal-entry pair must have all entries
+equal by nondegeneracy of the field symbol. The diagonal is precisely
+what we divide out.
+
+The image of $J_S(K)/2J_S(K)$ is its own orthogonal complement.
+First, two point vectors pair trivially by the Steinberg identity
+as in \href{rank-selection.pdf#page=7}{the direct upper bound}.
+This remains true for closed points. Pairing an arbitrary closed
+point with a rational point follows by the projection formula.
+For two closed points, extend to the field of the first, decompose
+the second there and apply the same formula. The product over the
+extension fields equals the original pairing. This uses the
+compatibility of Kummer vectors with restriction and with norms,
+also immediate from the point formulas.
+Since we have a rational point at infinity, rational divisor classes
+are represented by rational divisors, giving isotropy.
+
+For $K=\QQ_p$ the ambient dimension is $4g$ and the local image
+dimension is $2g$. Indeed the compact group $J_S(K)$ has an open
+subgroup isomorphic to $\ZZ_p^g$, on which doubling is bijective.
+On the finite quotient the doubling cokernel and kernel have equal
+size, and all $2g$ dimensions of 2-torsion are rational.
+For $K=\mathbb R$ the ambient dimension is $2g$, and the even
+prefixes of signs are realized by real points between branches.
+They span dimension $g$. This proves the assertion in both cases.
+
+For $p$ odd the quartet assumptions give Kummer classes over $\QQ_p$
+and hence over every finite extension $L$ of $\QQ_p$. By Lemma~\ref{colors}
+and the pairing computation, $h_S$ pairs trivially with every closed
+point by taking norms. Thus it belongs to the local image.
+At the real place the same proof works, as complex norms are positive.
+
+At two, compare coordinates $i,j\in S$ and partition the other
+vertices into pairs $l,m$. For the resulting quartets $A=\{i,j,l,m\}$
+the product of the ratios $(h_A)_i/(h_A)_j$ is
+$(h_S)_i/(h_S)_j$. The target has this property too. In fact if
+$c'_{ij}=5^{\epsilon n_i n_j}$ then
+$\prod_{j\in S\setminus\{i\}}c'_{ij}=(b_S)_i$ modulo squares.
+Therefore $(h_S)_2=b_S$. This target is in the local image by
+Section~2 of the \href{selmer-direction.pdf}{local image proof}:
+use the trivial class when the exponent is even, and its half-point
+at $z=2$ otherwise. This proves Theorem~\ref{extension}.
+\hfill$\square$
+
+\newpage
+\section{Extracting the classes from a progression}
+Assume $n_0=0$ and $0=n_0<n_1<\dots<n_{K-1}$. Suppose
+\[
+  x_i^2=a+qn_i,\qquad q>0,\quad 8\mid q,\quad \gcd(a,q)=1,
+  \qquad x_0>0,\qquad x_i\equiv x_0\bmod4.
+\]
+We choose the indicated \emph{signed} square roots. The prime factors
+of $q$ are not required as input to the test. For the proof let
+\[
+ A_{ij}=\frac{x_i+x_j}2,\qquad
+ D_{ij}=\prod_{\substack{p^e\parallel q,\ p>2\\ x_i\equiv-x_j\bmod p}}p^e,
+ \qquad c_{ij}=[A_{ij}/D_{ij}],\qquad \epsilon=(q/8)\bmod2 .
+\]
+Then each $A_{ij}$ is odd, and $A_{ij}/D_{ij}$ is an odd integer
+dividing $n_i-n_j$. Indeed, the two halves of the sum and difference
+multiply to $q(n_i-n_j)/4$, and each odd prime of $q$ divides only
+one of them since the roots are units there. The sign of $A_{ij}$
+for $i<j$ is the sign of $x_j$ since $|x_i|<|x_j|$.
+
+For an odd prime dividing $q$ the roots modulo $p$ are all $x_0$
+or $-x_0$. Write $\eta_i$ for the bit of this sign. In
+$\prod_{j\in S\setminus\{i\}}D_{ij}$ the exponent modulo two is
+\[
+          e\sum_{j\ne i}(\eta_i+\eta_j)\equiv e\sum_{j\in S}\eta_j
+                       \pmod2 ,
+\]
+where the sum on the left also runs in $S$. This is independent of
+$i$. Hence the $D_{ij}$ drop out of $h_S$ modulo the diagonal.
+
+Apply the half formula in
+\href{selmer-direction.pdf#page=2}{the local image proof}
+with $u=q/a$ and $r_i=x_i/x_0$ for $i\in S$. It applies even when
+$0\notin S$, since putting any chosen branch at zero is just
+translation. It follows that $h_S=\delta(H_S)$ for the rational
+half $H_S$ constructed there. The choices of sign agree with the
+analytic square roots at $z=2w$ since $r_i\equiv1\bmod4$.
+Its local computation gives
+\[
+                    \delta_2(H_S)=b_S
+\]
+for both parities of $k_S$. When $k_S$ is odd the exponents in the
+local formula are all equal modulo two. Equivalently one can use
+primitive positions $(n_i-n_*)/h$ where $n_*=\min_{i\in S} n_i$
+and $h$ is the gcd of their differences. Indeed every $r_i$ is then
+divided by $x_*/x_0$, a common factor. The isomorphism of curves
+preserves the Kummer coordinates since it only multiplies the linear
+factors by $h$.
+
+\newpage
+\section{A test for the next binary digit}
+The sign and prime possibilities of Section 3, the local images at
+two and the Hilbert equations at odd primes all give linear equations
+over $\FF_2$. We use one sign bit per larger endpoint, one variable
+for each odd prime dividing each gap, and a single $\epsilon$.
+The quartet equations suffice for Theorem~\ref{extension} if complete
+local tests are used. With sampled local points they still give
+necessary conditions.
+
+Suppose $\epsilon=0$. The zero vector of all variables always passes
+the linear tests. Nevertheless we can use the solution space to test
+the possibility $\ord_2 q=4$.
+
+\begin{proposition}\label{four}
+Suppose $S$ has both parities present with even counts.
+If all the following hold, then $\ord_2 q\ne4$.
+\begin{enumerate}
+\item Every solution of the joint equations with $\epsilon=0$
+gives $h_S=1$.
+\item The local Kummer images of the rational 2-torsion of $J_S$
+span dimension $|S|-2$ at two.
+\item The localized 2-Selmer image of $J_S$ omits $(5^{n_i})_{i\in S}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose $\ord_2 q=4$. The first condition gives $H_S=2D$ with
+$D\in J_S(\QQ)$. In the notation of
+\href{selmer-direction.pdf#page=4}{the trace lemma}, $H_S=H(2w)$
+where $w=2b$ for a unit $b$. Therefore
+\[
+         \lambda(D)=L(2w)/2\equiv bL(2)\equiv L(2)\pmod{2\Lambda}.
+\]
+As before, one can first translate by the smallest position of $S$.
+This does not change $w$'s valuation, the Kummer vector of the half,
+or the target modulo the diagonal. The second condition rules out
+local points of order four, since their doubles would be nontrivial
+rational 2-torsion with zero local image. Thus all local torsion
+maps to the image of rational torsion. Now $D-H(2)$ is a local double
+plus torsion, so $(5^{n_i})_{i\in S}=\delta_2(H(2))$ belongs to the
+localized Selmer image. This contradicts the third condition.
+\end{proof}
+
+This test does not require injectivity of localization on the
+2-Selmer group. In contrast, the theorem in the local image proof
+works at every valuation when localization is injective.
+Both tests leave open cases where the step is divisible by $32$.
+
+\newpage
+\section{An experiment on the remaining eight-position prefixes}
+We took the $2858$ distinct sets that survived the scaled quartet
+conditions and the six-position tests at depth eight in the
+\href{rank-selection.pdf#page=9}{prefix comparison}. They refer to
+the selected positions including the far endpoint in five sample
+runs of the length verifier. This is a fixed experiment, with no
+extrapolation to larger hit counts.
+
+For any even subset of at least four positions an actual progression
+as in Section 3 forces rank at least one. Indeed translate by the
+smallest position and put $u=q/a\in8\ZZ_2$ in the new coordinates.
+On the disc at $\infty^+$ the form $du/Y$ for
+$Y^2=\prod(1+n_i u)$ has nonzero integral from zero to $u$.
+Its constant term is one, and for $j>0$ the coefficient of $u^j$
+in $1/Y$ has valuation at least $1-2j$ by the binomial formula.
+After integration and division by $u$, the correction has valuation
+at least $1+j-\ord_2(j+1)>0$. As in
+\href{rank-selection.pdf#page=2}{the binary proof}, this computes
+the abelian logarithm, so the point has infinite order relative to
+the chosen infinity.
+
+We apply the tests in the displayed order, counting only new
+exclusions. The rank upper bounds use the Hilbert equations on
+every subset of size four, six or eight. For the rank-two test on
+eight positions use the binary result and the
+\href{rudin-local-rank.pdf}{ternary test} with two odd counts and
+a count at least four, in both cases on primitive positions.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Criterion & Excluded\\\midrule
+Rank upper bound zero & 1024\\
+Rank upper bound one on eight positions with rank at least two & 32\\
+Injective localization with missing vector & 163\\
+Missing vector excludes all remaining values of $q/8$ modulo four & 317\\
+Joint equations force $\epsilon=0$ in a case requiring $\epsilon=1$ & 3\\
+Proposition~\ref{four} excludes the last step residue & 69\\\midrule
+Surviving sets & 1250\\\bottomrule
+\end{tabular}
+\end{center}
+For the fourth row the remaining residues are odd. For the last
+exclusion the remaining residue is two. In both tests we require
+odd index gcd on the subset, so taking primitive positions preserves
+$\ord_2 q$.
+
+The command \texttt{make -C strong check-joint THREADS=8} rebuilds
+the sample and runs \texttt{experiments/selection/joint.py}.
+This includes $379$ controls from known progressions. The comparison
+is independent of the two numerical theorems in the repository.
+The remaining sets are prefixes, with no assertion that they extend
+to full candidate configurations.
+\end{document}

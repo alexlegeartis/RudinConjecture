@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Independent points over signed roots on every quartic}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Independent points}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\newcommand{\hh}{\widehat h}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\C}{\mathbb C}
+\newcommand{\kbar}{\overline{\QQ}}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad ELLIPTIC CURVE RANKS}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Independent points over signed roots\\[3pt]
+on every quartic\par}
+\vspace{9pt}
+Let $0\le n_1<\cdots<n_K\le K^2$ be integers with
+\[
+           x_i^2=a+qn_i,\qquad x_i\in\ZZ_{>0},\quad
+           (a,q)=1,\quad a>0,\quad q>0,\quad 8\mid q.
+\]
+Write $H=h(a/q)=\log\max(a,q)$ for the absolute logarithmic
+height of the parameter. For any set $B$ of four indices choose
+signs $\epsilon_i$ on $B$ and form the elliptic curve
+\[
+               E:\quad Y^2=\prod_{i\in B}(X+\epsilon_i x_i).
+\]
+Use any of its four branch points as origin. Pick a point over
+each of the following $2K-2$ abscissae, including one of the
+two points at infinity on the smooth model.
+\begin{equation}\label{list}
+           \infty,\quad 0,\quad
+      \epsilon_i x_i\ (i\in B),\quad
+                x_l,\ -x_l\ (l\notin B) .
+\end{equation}
+All are defined over multiquadratic extensions of $\QQ$.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that if $H>C K^2\log K$
+then the $2K-2$ points in~\eqref{list} are independent modulo torsion,
+for \emph{every} choice of $B$ and its signs. In fact for
+$H\ge\log K$ their N\'eron--Tate pairing satisfies
+\[
+ \boxed{\quad\langle P_i,P_j\rangle
+                =\ind_{i=j}\,c_i H+O\big(\sqrt{H\log K}\big),\quad}
+\]
+with absolute implied constant. Here $c_i$ is given by the abscissa.
+\[
+ \begin{array}{c|cccc}
+ X&\infty&0&\epsilon_i x_i\ (i\in B)&\pm x_l\ (l\notin B)\\\hline
+ c&3/64&19/64&3/16&3/32
+ \end{array}
+\]
+\end{theorem}
+
+For the original positive signs this improves the asymptotic rank
+estimate of the \href{rank-points.pdf}{earlier argument}. That
+argument also gives a numerical result for $K\ge53$. We do not
+make $C$ explicit here. We will use the theorem of
+\href{https://arxiv.org/abs/1608.04206}{Habegger on quasi-equivalence
+of heights}, with algebraic functions of bounded degree.
+
+\newpage
+\section{What the rank statement gives over the rationals}
+For each abscissa $X$ in~\eqref{list} put
+\[
+              d_X=\left[\prod_{i\in B}(X+\epsilon_i x_i)\right]
+                  \in\QQ^\times/\QQ^{\times2},\qquad d_\infty=1 .
+\]
+These are rational abscissae. The points with a given class give
+the same number of independent rational points on the twist
+$d Y^2=\prod(X+\epsilon_i x_i)$ for any representative $d$.
+Indeed the twist is isomorphic over $\kbar$ to $E$ by multiplying
+the ordinate by $\sqrt d$, and the involution negates points.
+This is a statement on each twist separately. It need not give
+all $2K-2$ points on one rational curve.
+
+\begin{corollary}\label{dense}
+Take the hypotheses of \href{complete-cycles.pdf}{the dense case
+theorem}, with its ordering of the indices. For all sufficiently
+large $K$, for \emph{every} four-element subset $B$ of the
+interior indices there is a rational twist of
+\[
+                     Y^2=\prod_{i\in B}(X+x_i)
+\]
+of rank at least $K-4$ over $\QQ$, with full rational two-torsion.
+One can use the points over $X=y_l$ for all $l\notin B$, with
+$y_l$ the signed roots of that theorem.
+\end{corollary}
+\begin{proof}
+The determinant growth theorem in the
+\href{rudin-determinant.pdf}{step argument} gives
+$\log q/(K^2\log K)\to\infty$, since the dense case implies
+$\log q\gg K^2$ by its prime divisor conclusion.
+Write $Q=q/4$ and $D_{ij}=\gcd((y_i+y_j)/2,Q)$.
+By the dense theorem $|y_i+y_j|/(2D_{ij})$ is a square
+for all $i\ne j$. Each prime power of $Q$ occurs on the edges
+of a cut, so $[D_{ij}]=d_i d_j$ for fixed square classes $d_i$.
+For $l\notin B$ the four factors $y_l+x_i$ have the same sign,
+since only the smallest or largest root may be negated.
+It follows that the class of their product is $\prod_{i\in B}d_i$,
+independent of $l$. Now apply Theorem~\ref{main}. The branch
+points give the two-torsion.
+\end{proof}
+In particular the large-step hypothesis here would force an
+unbounded sequence of ranks if such dense configurations exist
+with $K\to\infty$. No upper bound on rank of the required strength
+is being assumed or proved.
+
+\paragraph{Method.}
+We calculate degrees over a function field and specialize only
+the abscissae of fourth multiples. A local estimate makes the
+remaining discrepancy from canonical height $O(\log K)$.
+The geometric calculation takes at most six roots at a time.
+Most mixed terms vanish by a sign symmetry on a double cover.
+Opposite abscissae of the same root require a separate calculation
+at a finite fiber.
+
+\newpage
+\section{Heights of fourth multiples}\label{four}
+Relabel the four branch points $b_1,\ldots,b_4$, where
+$b_i=-\epsilon_i x_i$, and take the last as origin. Put
+\[
+ t(X)=\frac{(X-b_1)(b_3-b_4)}{(X-b_4)(b_3-b_1)},\qquad
+ \lambda=t(b_2).
+\]
+Over $\kbar$ we use the Legendre model
+$y^2=t(t-1)(t-\lambda)$. Its origin is over $t=\infty$.
+For a point $R$ write $t(R)$ for its projective coordinate.
+The canonical height and the lift of duplication are
+\[
+ \hh(R)=\frac12\lim_{m\to\infty}4^{-m}h(t(2^m R)),\qquad
+ \mathcal D_\lambda(U,V)=
+ \big((U^2-\lambda V^2)^2,4UV(U-V)(U-\lambda V)\big)
+\]
+with $t=U/V$, using $h(\infty)=0$.
+We use the usual pairing
+$(\hh(P+P')-\hh(P-P'))/4$, whose diagonal is $\hh(P)$.
+
+\begin{lemma}\label{trunc}
+For any point $R$ from the list, or the sum or difference of
+two listed points,
+\[
+                 \hh(R)=\frac1{32}h(t(4R))+O(\log K)
+\]
+with absolute implied constant.
+\end{lemma}
+
+We first give the local calculation for the lemma.
+Use the maximum norm, absolute values extending those of $\QQ$,
+and the usual local degree weights divided by the field degree.
+For any representative $Z=(U,V)$ define
+\[
+ C_\lambda(Z)=\log\|\mathcal D_\lambda Z\|-4\log\|Z\|,\qquad
+ G_\lambda(Z)=\lim_{m\to\infty}4^{-m}\log\|\mathcal D_\lambda^m Z\|.
+\]
+All local norms here use the place under consideration.
+The local contribution to $2\hh(P)-h(t(P))$ is
+$G_\lambda(Z)-\log\|Z\|=\sum_{m\ge0}4^{-m-1}C_\lambda(\mathcal D_\lambda^m Z)$.
+This follows by telescoping. The corrections are bounded at each
+place and vanish outside finitely many places, as also seen below.
+
+Put $v(u)=-\log|u|$ locally, with $v(0)=+\infty$.
+Write $b=v(2)$ at finite places and $b=1$ at infinite ones.
+We will use the same local estimates in characteristic zero
+function fields with valuations trivial on constants. In this
+case $b=0$.
+\newpage
+\section{Local estimates}
+First suppose $L=v(\lambda)\ge0$ and $v(1-\lambda)=0$
+at a nonarchimedean place, or $|\lambda|\le1/100$ at an
+infinite place. Define
+\[
+             \beta(P)=\min(L,\max(0,v(t(P)))),\qquad \beta(O)=0 .
+\]
+Then, with $Z$ representing the coordinate of $P$,
+\begin{align}
+ C_\lambda(Z)&=-2\beta(P)+O(b),\label{correction}\\
+ \beta(2P)&=2\min(\beta(P),L-\beta(P))+O(b).\label{fold}
+\end{align}
+For the nonarchimedean calculation let $u=v(t)$.
+If $u<0$ the first entry of the lift has valuation $4u$ at
+$(t,1)$, and if $u>L$ it has valuation $2L$.
+At $u=0,L$ with $L>0$ the same respective formulas hold
+and the second entry has valuation at least that of the first.
+If $0<u<L$, the second entry has valuation $2u+2b$
+and the first has valuation $2\min(2u,L)$ except possibly
+for an increase at $2u=L$. In this last case clipping the
+new valuation at $L$ gives~\eqref{fold} with error at most $2b$.
+The formulas follow in all these cases.
+If $u=L=0$, a positive valuation of $t^2-\lambda$ forces
+$t-1,t-\lambda$ to be units, giving the estimates as well.
+At the origin the lift fixes $(1,0)$.
+
+For an infinite place put $r=|t|$ and $l=|\lambda|$.
+For $r\ge1$ the first entry has magnitude comparable to $r^4$
+and the second is $O(r^3)$. For $r\le l$ the first is comparable
+to $l^2$ and the second is $O(l^2)$. In $l<r<1$ the maximum is
+comparable to $r^2$. Indeed, if $2l\le r\le1/2$ the second
+entry alone has this size, and in the two end ranges the first
+entry does. In the middle range the first is
+$O(\max(r^4,l^2))$ and comparable to this maximum unless
+$1/2\le r^2/l\le2$. In that exceptional range the right side
+of~\eqref{fold} is within $O(1)$ of $L$, so clipping works as
+above. This proves~\eqref{correction} and~\eqref{fold}.
+In particular the telescoping sum gives
+\begin{equation}\label{Green}
+              |G_\lambda(Z)-\log\|Z\||\ll \beta(P)+b
+\end{equation}
+since $\beta(2^mP)\le 2^m(\beta(P)+O(b))$.
+
+\paragraph{Changing coordinates.}
+At other places use $t'=1-t,\lambda'=1-\lambda$ when $1-\lambda$
+is small, or $t'=t/\lambda,\lambda'=1/\lambda$ when $\lambda$ is
+large. Here small means of positive valuation at finite places
+and of magnitude at most $1/100$ at infinite ones. Large means
+the reciprocal is small. If none applies at an infinite place,
+$\lambda$ lies in a fixed compact set away from $0,1,\infty$,
+so the correction is uniformly $O(1)$ by compactness.
+
+\newpage
+Write $Z=S Z'$ for the respective coordinate changes.
+In the first case $S(U,V)=(V-U,V)$ and
+$\mathcal D_\lambda S=-S\mathcal D_{\lambda'}$.
+The norm logs differ by $O(b)$ and $G_\lambda(SZ')=G_{\lambda'}(Z')$.
+In the second case $S(U,V)=(\lambda U,V)$ and
+$\mathcal D_\lambda S=\lambda^3 S\mathcal D_{\lambda'}$.
+Put $L=v(\lambda')$ and use $\beta$ for the new coordinate. Then
+\begin{align*}
+ \log\|S Z'\|-\log\|Z'\| &= L-\beta(P),\\
+ G_\lambda(S Z')-G_{\lambda'}(Z') &= L,\\
+ C_\lambda(S Z') &= C_{\lambda'}(Z')+4\beta(P)-\beta(2P).
+\end{align*}
+The second equality follows by iteration since
+$3(1+4+\cdots+4^{m-1})=4^m-1$.
+Thus~\eqref{Green} in the original coordinates holds with
+$\beta$ calculated in the normalized chart.
+The changes permute the first three branch points and keep
+the origin. The Legendre ordinate can be rescaled over an
+algebraic closure.
+
+\paragraph{Addition near one end of the interval.}
+Use the normalized chart and $u_i=v(t(P_i))$.
+If $\beta(P_i)\le A$ for $i=1,2$ then
+\begin{equation}\label{near}
+                   \beta(P_1\pm P_2)\ll A+b .
+\end{equation}
+It suffices to treat $L>2A+10b$, so $u_i\le A$ for finite points.
+Equal coordinates and the origin follow directly from~\eqref{fold}.
+For distinct finite coordinates put $g_i=y_i/t_i$ and
+$d=v(t_1-t_2)$. The group law gives
+\[
+ t(P_1\pm P_2)=
+       \frac{t_1t_2(g_1\mp g_2)^2}{(t_1-t_2)^2},
+ \qquad
+ t(P_1+P_2)t(P_1-P_2)=
+       \left(\frac{t_1t_2-\lambda}{t_1-t_2}\right)^2 .
+\]
+Since $g_i^2=(t_i-1)(1-\lambda/t_i)$ we have
+$v(g_i^2)\ge\min(0,u_i)-O(b)$. Thus each valuation is at least
+\[
+        u_1+u_2-2d+\min(0,u_1,u_2)-O(b).
+\]
+Their sum is $2(u_1+u_2-d)+O(b)$ since $u_1+u_2<L-10b$.
+Hence each is at most $2A+O(b)$, proving~\eqref{near}.
+
+\newpage
+\section{Applying the local estimates}
+We prove Lemma~\ref{trunc}. In each comparison there are at most
+six indices. Use
+\[
+ A_v=b+\max_{i\ne j}v(n_i-n_j)\quad\text{at finite places},
+        \qquad A_v=\log(2K)\quad\text{at infinite ones},
+\]
+with the maximum over these indices. The weighted sum of $A_v$
+is $O(\log K)$. It suffices to show in the normalized chart
+\begin{equation}\label{end}
+                  \beta(4P)\ll A_v
+\end{equation}
+for each listed point. Indeed~\eqref{near} then handles $4R$
+for the sums and differences. Summing~\eqref{Green} and using
+$\hh(4R)=16\hh(R)$ completes the proof.
+
+Write $Q=q/4$. For finite places with $p\nmid Q$ all branch
+differences have valuation $O(A_v)$ by factoring the difference
+of the squares. Hence $L\ll A_v$. Otherwise put $e=v(Q)$.
+At an infinite place put $e=\log\max(1,a/q)$.
+For two signed roots $z_i,z_j$ of different indices, the valuations
+have the form
+\begin{equation}\label{depth}
+       v(z_i-z_j)=c_v+e\,\ind_{\{\sigma_i=\sigma_j\}}+O(A_v).
+\end{equation}
+At $p\mid Q$, $c_v=v(2)$ and $\sigma$ is the sign of the root
+relative to $x_1$ modulo the full power of $p$ in $Q$, with one
+extra factor two at two. Indeed both roots are units, and one
+of their half-sum and half-difference is a unit. The other has
+valuation $e+v(n_i-n_j)$.
+At infinity use the ordinary signs and
+$c_v=-\tfrac12\log\max(a,q)$. For two different indices the
+sum of the positive roots lies between $\sqrt{\max(a,q)}$ and
+$2\sqrt{\max(a,q)(1+K^2)}$. Factoring the difference of the
+squares proves~\eqref{depth}. When $e$ exceeds a sufficiently
+large multiple of $A_v$, the same estimate includes two opposite
+roots of a common index, and $v(z_i)=c_v+O(A_v)$ at infinity.
+
+Let $b_1,b_2,b_3,b_4$ now denote the branch points as ordered
+in the normalized chart. Applying~\eqref{depth} to $\lambda$
+shows that $L\ll A_v$ unless the first two branch signs agree,
+the last two agree, and the two pairs are opposite.
+Indeed the coefficient of $e$ is the difference of the numbers
+of equal-sign edges in two perfect matchings. A positive
+coefficient requires precisely this split, with value two.
+
+\newpage
+In that case $L=2e+O(A_v)$, and we may assume $e$ exceeds a
+sufficiently large multiple of $A_v$. Write
+\[
+                     t(X)=\frac{X-b_1}{X-b_4}
+                                      \frac{b_3-b_4}{b_3-b_1}.
+\]
+The second quotient has valuation $e+O(A_v)$.
+If $X$ is a signed root from the list, the first has valuation
+$e+O(A_v)$ or $-e+O(A_v)$. Hence $\beta(P)$ is within
+$O(A_v)$ of one endpoint of $[0,L]$. For $X=0,\infty$
+the first quotient has valuation $O(A_v)$, giving
+$\beta(P)=L/2+O(A_v)$. In both cases two applications of
+\eqref{fold} give~\eqref{end}. This proves Lemma~\ref{trunc}.
+\hfill$\square$
+\section{Passing to the function field}\label{function}
+Replace $a/q$ by an indeterminate $T$ and the scaled roots
+$x_i/\sqrt q$ by $z_i$ with $z_i^2=T+n_i$.
+All the specified abscissae, including the branch points, scale
+by the same factor, so the Legendre coordinates specialize to
+those already used. On any finite extension $F/\kbar(T)$
+containing an algebraic function $f$ define
+\[
+       h_T(f)=\frac{[F:\kbar(f)]}{[F:\kbar(T)]}
+\]
+for nonconstant $f$ and zero for constants, including infinity.
+This is the degree of the pole divisor divided by the degree over
+$T$. It can be calculated by summing pole orders normalized over
+the base and averaging over the branches. For example, a simple
+pole in a parameter $w$ with $w^2=T-t_0$ contributes $1/2$
+before the average over the branches above $t_0$.
+
+\begin{lemma}\label{transfer}
+For $f=t(4R)$ with $R$ any of the points, sums or differences of
+Lemma~\ref{trunc}, at a specialization $T_0=a/q$ of height
+$H\ge\log K$,
+\[
+                  h(f(T_0))=h_T(f)H+O\big(\sqrt{H\log K}\big).
+\]
+\end{lemma}
+\begin{proof}
+All the functions in question use only a bounded number of
+operations and square roots on $T$ and integers of size $K^{O(1)}$.
+For the sums and differences one may work with the monic quartic
+and use the Legendre addition formula of Section 3, since their
+initial abscissae are distinct. Duplication is a morphism in
+projective coordinates. The formulas have no exceptional
+specializations at $T_0>0$ with the chosen distinct signed roots.
+For instance the linear fractional map to $t$ is invertible,
+the coordinates in the list are never branch points there and
+the two entries of the duplication lift cannot vanish together.
+
+\newpage
+We include details of the uniform coefficient bound. Starting with
+the field generated over $\kbar(T)$ by at most six $z_i$, one
+can use a single further square root $w$ for $t(P\pm P')$,
+with $w^2$ the product of the two monic quartic values.
+For the point at infinity use value one. Indeed the product of
+the two Legendre ordinates is $w$ times a rational function of the
+$z_i$ by the change of coordinates, since the common scaling factor
+of the ordinates occurs twice. Each homogeneous coordinate can
+therefore be represented by a polynomial in $T,z_i,w$ of bounded
+degree with integral coefficients of size $K^{O(1)}$, after
+clearing common denominators. If the extra square root is needed,
+its nonsquareness is proved in Section~\ref{involution} below.
+In the one exceptional pair its square is a nonzero constant
+integer of size $K^{O(1)}$, so we may instead use its constant
+square root.
+
+For a finite nonconstant function represented by $(A:B)$, multiply
+$BU-A$ over the conjugates of the field extension fixing $T$.
+It is a nonzero polynomial in $T,U$ of bounded degrees with
+coefficient height $O(\log K)$. This follows also by first
+eliminating $w$ when needed and then multiplying over independent
+signs of the $z_i$, using $z_i^2=T+n_i$. If a constant square root
+was used, we may include its number-field conjugate.
+An absolutely irreducible factor defining $f$ has the same bounds.
+For the height assertion, the Gauss norm is multiplicative at the
+finite places. At infinity use the multiplicative Mahler measure,
+which for bounded degrees differs from the coefficient maximum
+by bounded factors, by the one-variable estimate applied
+successively. The other factor has nonnegative projective height.
+For a constant function the same norm calculation gives height
+$O(\log K)$ by a univariate factor, with infinity immediate.
+
+Let $p_0,d_0$ be the positive degrees in $T,U$ of the irreducible
+relation for nonconstant $f$. Then $p_0/d_0=h_T(f)$ by the tower law.
+By \href{https://arxiv.org/pdf/1608.04206\#page=1}{Habegger,
+Theorem 1},
+\[
+    \left|\frac{H}{d_0}-\frac{h(f(T_0))}{p_0}\right|
+       \ll \sqrt{\log K\,\max\{H,h(f(T_0))\}} .
+\]
+This gives $h(f(T_0))\ll H$ and then the claimed estimate.
+If the value is infinity, use the reciprocal function instead,
+with the same degree ratio and the same bounds.
+\end{proof}
+Consequently each desired pairing can be computed to the claimed
+precision by taking the degrees of the fourth multiples.
+All constants stay absolute regardless of how many other roots
+are present.
+
+\newpage
+\section{The geometric diagonal}\label{geometric}
+Over the function field, write $b_i$ for the four signed branches
+and keep the same notation $t,\lambda,P$. Define
+$h_j=h_T(t(2^jP))$ for $0\le j\le2$. Outside $T=\infty$ the
+differences of any two signed roots of distinct indices are units,
+by the constant difference of their squares.
+Thus $\lambda,1-\lambda$ are units there.
+Only $T=\infty$ contributes to $h_{j+1}-4h_j$
+by~\eqref{correction} and the product formula.
+
+At infinity each of the roots admits a choice of leading sign
+in its expansion $\pm\sqrt T(1+n_i/T)^{1/2}$.
+The signs are independent and uniform up to simultaneous reversal
+when averaging over places. Indeed the classes $T+n_i$ are
+independent by the valuations at $-n_i$, and all the expansions
+use the single parameter $1/\sqrt T$. With $v(T)=-1$,
+\[
+           v(z-z')=-\tfrac12+\ind_{\{\text{equal signs}\}}
+\]
+for two signed roots of distinct indices, also for the two
+opposite roots of a common index. Thus the valuation of
+$\lambda$ equals $2$ for the split $12\mid34$, equals $-2$ for
+$13\mid24$ and is zero otherwise. For $14\mid23$ one has
+$v(1-\lambda)=2$. The remaining four-sign patterns give good
+reduction. Each split has probability $1/8$.
+
+For a signed root abscissa $X$ in the list, write $e_{ij}$ for
+the indicator of equal signs and use $X$ as an extra sign.
+For $X=0,\infty$ use the convention $e_{Xi}=0$ for all $i$.
+The valuation of the original coordinate is
+\[
+                v(t(X))=e_{X1}-e_{X4}+e_{34}-e_{31}.
+\]
+Thus its contribution to $h_0$ is the negative part of this number.
+The finite poles of $t$ are as follows. For $X=0$ there is a pole
+of normalized order $1/2$ at $T=-n_4$ where $b_4=0$.
+The same is true if $X=-b_4$. There are no other finite poles
+for any of the listed abscissae.
+
+\paragraph{The corrections.}
+In each split first normalize as in Section 3, so $L=2$.
+For a root abscissa we have $\beta=0$ or $2$ according as the
+sign agrees with the pair containing the fourth branch or the
+other pair. For $X=0,\infty$ we have $\beta=1$.
+At the splits $12\mid34,14\mid23$ the original correction is
+$-2\beta$. At $13\mid24$ the formula for $S$ gives
+$2\beta-\beta(2P)$, with $\beta(2P)=2\min(\beta,2-\beta)$.
+This computes both successive corrections.
+
+\newpage
+Here are the resulting averages $C_0,C_1$ of the two corrections.
+For a root abscissa outside the core, its sign is independent of
+the four branch signs. At $X=-b_i$ it is opposite to the sign of
+$b_i$. Thus the table uses just the eight four-sign patterns
+up to reversal, with the two extra sign choices when applicable.
+\[
+\begin{array}{c|rrrrrr}
+ X&h_0&C_0&C_1&h_1&h_2&h_2/32\\\hline
+ \infty&1/4&-1/2&-1/2&1/2&3/2&3/64\\
+ 0&3/4&-1/2&-1/2&5/2&19/2&19/64\\
+ -b_1,-b_3,-b_4&1/2&-1/2&0&3/2&6&3/16\\
+ -b_2&1/4&1/2&0&3/2&6&3/16\\
+ \pm z_l,\ l\notin B&1/4&-1/4&0&3/4&3&3/32
+\end{array}
+\]
+For example, in the last row $v(t(X))=-2$ when the first
+and third branch signs agree and the fourth and extra signs
+are both opposite, a proportion $1/8$. The first correction
+is $-4$ on half of each of the two splits with finite
+$\lambda$, and $4$ on half of the remaining split.
+It vanishes elsewhere. The next correction is zero since both
+endpoints map to zero. This gives the last row by
+$h_{j+1}=4h_j+C_j$. The table together with Lemmas~\ref{trunc}
+and~\ref{transfer} proves the assertion on the diagonal.
+
+\section{An involution for distinct coordinates}\label{involution}
+Let $F=\kbar(T,z_i:i\text{ used in the comparison})$.
+Write $V(X)=\prod_{i=1}^4(X-b_i)$ and $V(\infty)=1$.
+If $V(X)V(X')$ is nonsquare in $F$, changing the sign of its
+square root interchanges the functions
+\[
+                   t(4(P+P')),\qquad t(4(P-P')) .
+\]
+Indeed the Legendre addition formula only uses the two ordinates
+through their product and their squares. Interchanging the signs
+before duplication suffices. The two functions then have equal
+$h_T$. This conditional assertion holds also when both functions
+are constant.
+
+At $T=-n_i$ for a core index $i$, the variable $z_i$ has order
+one in the local parameter $z_i$. In the list, $V(0)$ has odd
+order at all four such fibers, $V(-b_i)$ has odd order just at
+its own fiber, and all the remaining values have order zero.
+Thus any pair containing $0$ or $-b_i$ has nonsquare product.
+\newpage
+For a pair of different outside indices, or one outside index
+and infinity, the product has the form
+\[
+                        W=\prod_{\{i,j\}\in E_0}(w_i+w_j),
+\]
+where $w_i$ are signed roots and $E_0$ is a nonempty simple
+graph. In fact it joins one or two outside indices to all four
+indices of the core. Suppose $W=f^2$ in $F$. For the sign flip
+$\tau_i$ of $w_i$ we have
+\[
+        \frac{\tau_i(f)}{f}=\pm\prod_{j:ij\in E_0}
+                       \frac{\sqrt{n_j-n_i}}{w_i+w_j},
+\]
+because $(w_j-w_i)(w_i+w_j)=n_j-n_i$.
+The square roots of constants here are fixed by the sign flips.
+For any edge $ij$, applying $\tau_j$ to the right side and
+dividing by its original value gives $(w_i+w_j)/(w_i-w_j)$.
+The expression with $i,j$ interchanged is its negative.
+But both must equal
+\[
+                    \frac{\tau_i\tau_j(f)f}{\tau_i(f)\tau_j(f)}
+\]
+by commutativity. This proves nonsquareness and the equality
+of the two degrees in all these cases.
+
+\section{The opposite pair}\label{opposite}
+The remaining case is $X=z_l$, $X'=-z_l$ for $l\notin B$.
+Here $V(X)V(X')=\prod_{i\in B}(n_i-n_l)$ is a nonzero constant.
+We prove
+\[
+           h_T(t(4(P+P')))=h_T(t(4(P-P')))=6 .
+\]
+Put $R_\pm=P\pm P'$.
+Away from infinity a pole of $t(R_\pm)$ is possible only
+where $X=X'$, by the addition formula and the fact that
+$t(X),t(X')$ and their differences from $1,\lambda$
+are units. This happens at $T=-n_l$.
+There $t(X)-t(X')$ vanishes with normalized order $1/2$.
+The quartic ordinates have fixed product
+$\pm\sqrt{\prod_{i\in B}(n_i-n_l)}$, and the square of each
+at the fiber is $\prod b_i$. The latter product takes the two
+possible values equally often, since changing a single core sign
+interchanges them. Thus for each of $R_+,R_-$ exactly half
+of these branches have the required cancellation of the points.
+On these branches the numerator in the addition formula for
+$t(R_\pm)$ is a unit, giving a pole of normalized order one.
+On the other branches the vanishing factor $g_1\mp g_2$ in that
+formula vanishes to order at least $1/2$ and there is no pole.
+Here the local parameter is $z_l$ and the Legendre change of
+ordinate is regular with nonzero scale at both points.
+
+\newpage
+At infinity, use the original coordinates and abbreviate
+$t_1=t(X)$ and $t_2=t(X')$.
+Set $u_i=v(t_i)$, $s_i=v((t_i-1)(t_i-\lambda)/t_i)$ and
+$d=v(t_1-t_2)$. The addition formula gives
+\[
+             v(t(R_\pm))\ge U=u_1+u_2+\min(s_1,s_2)-2d .
+\]
+Here is the calculation, with $\min s_i$ in the fourth column.
+The exceptional index in a $3+1$ pattern is the singleton.
+The pair in the second column is unordered.
+\[
+ \begin{array}{c|rrrr}
+   \text{branch pattern}&\{u_1,u_2\}&d&\min s_i&U\\\hline
+   4+0&\{0,0\}&0&0&0\\
+   3+1,\ 1&\{0,2\}&0&-2&0\\
+   3+1,\ 2\text{ or }3&\{0,0\}&0&0&0\\
+   3+1,\ 4&\{0,-2\}&-2&-2&0\\
+   12\mid34&\{0,2\}&0&0&2\\
+   13\mid24&\{0,-2\}&-2&-2&0\\
+   14\mid23&\{0,0\}&0&0&0
+ \end{array}
+\]
+Indeed for two arguments $A,B'$ the difference $t(A)-t(B')$
+has valuation
+\[
+ e_{A B'}+e_{14}+e_{34}-e_{A4}-e_{B'4}-e_{31}
+\]
+when using the signed root indicators of Section~\ref{geometric}.
+Apply this to $X,X'$ and to each of $X,X'$ against $b_2,b_3$.
+Thus there is no pole at infinity, giving $h_T(t(R_\pm))=1/2$.
+
+In any split the normalized chart has pattern $12\mid34$.
+The table in that chart gives $\beta(R_\pm)=2$.
+Hence the first corrections are $-4,-4,4$ on the three splits
+with the positive correction at the pole of $\lambda$.
+The next corrections vanish. This gives
+$h_T(t(2R_\pm))=4(1/2)-1/2=3/2$ and the required degree six.
+
+\paragraph{Conclusion.}
+All the mixed terms now have equal fourth-multiple degrees for the
+sum and difference. Lemmas~\ref{transfer} and~\ref{trunc} give the
+asserted error bound. The diagonal entries are at least
+$3H/64-O(\sqrt{H\log K})$. For $H>C K^2\log K$ with $C$ sufficiently
+large, strict diagonal dominance makes the matrix positive definite.
+Any relation modulo torsion would lie in its kernel. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Checks.}
+The companion script \texttt{tests/check\_independent\_points.py}
+checks both sign tables, the local coordinate changes and the
+mixed-pair identities. It does not verify the cited height theorem.
+\end{document}

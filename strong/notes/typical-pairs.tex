@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Repeated sums and gaps for almost every pair of hits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Repeated sums and gaps}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad REPEATED REPRESENTATIONS}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Repeated sums and gaps for almost every\\[3pt]
+pair of hits\par}
+\vspace{8pt}
+Consider a set $\cN$ of $K$ integers in $[0,K^2]$ and integers $a,q$
+such that
+\begin{equation}\label{hyp}
+ a+qn \text{ is a positive square for all }n\in\cN,\qquad
+ q>0,\quad 8\mid q,\quad (a,q)=1 .
+\end{equation}
+This note treats the sparse case of the
+\href{prime-dichotomy.pdf}{prime dichotomy}, meaning
+\begin{equation}\label{sparse}
+                 \#\{\sqrt K/2<p\le\sqrt K:p\mid q\}<K^{1/2-1/2000}.
+\end{equation}
+All prime counts use rational primes, and all logarithms are natural.
+Write $\omega(m)$ for the number of distinct primes dividing $m\ne0$.
+Let $N_-(d)$ and $N_+(t)$ count ordered pairs $u,v\in\cN$
+with $u-v=d$ and $u+v=t$ respectively.
+
+\begin{theorem}\label{main}
+Assume~\eqref{hyp} and~\eqref{sparse}. As $K\to\infty$ almost every
+ordered pair $x,y\in\cN$ satisfies
+\[
+  \omega(x-y)=(2+o(1))\log\log K
+\]
+and simultaneously
+\[
+ \boxed{\quad N_-(x-y)\ \ge\ (\log K)^{2\log 2-1-o(1)},\qquad
+           N_+(x+y)\ \ge\ (\log K)^{\log 2-o(1)} .\quad}
+\]
+The exponents in these lower bounds are approximately $0.386$ and
+$0.693$. Moreover some positive gap has at least
+\[
+     \exp\left(\left(\frac{\log2}{64}-o(1)\right)
+                               \frac{\log K}{\log\log K}\right)
+\]
+representations.
+\end{theorem}
+
+All asymptotics are uniform in $a,q$ without an upper bound on
+either. No assertion of optimality is intended.
+In particular almost every pair belongs both to a system of four
+equal gaps and to a system of three equal sums as used in the
+\href{rational-baker.pdf}{rational fourth-power construction}.
+This implication is unconditional. The hypotheses allow the
+benchmark $1+24n$ of strong Rudin, so the multiplicity conclusions
+alone cannot exclude a counterexample.
+
+\newpage
+\section{The count in other directions}
+For nonzero integers $r,s$ define
+\[
+ N_{r,s}(t)=\#\{(u,v)\in\cN^2:ru+sv=t\},\qquad
+ \rho=\begin{cases}
+     1&-rs\text{ is a square},\\
+     1/2&\text{otherwise}.
+ \end{cases}
+\]
+Put $\mu=\log\log K$. The following result includes the two
+multiplicity bounds of Theorem~\ref{main}.
+
+\begin{theorem}\label{general}
+Under the same assumptions, fix any $\alpha$ with $0<\alpha<1/2$.
+Outside $o(K^2)$ ordered pairs $x,y$, for every $r,s$ with
+$1\le|r|,|s|\le\mu^\alpha$ one has
+\[
+           N_{r,s}(rx+sy)\ge
+          (\log K)^{\,1-2\rho+2\rho\log2-o(1)} .
+\]
+\end{theorem}
+
+For sums, the associated integer $2a+q(x+y)$ is a sum of two
+squares. A prime $p\equiv3\bmod4$ outside the step can divide it
+only if both original squares vanish modulo $p$.
+For primes $p\equiv1\bmod4$ there is an extra source of divisibility.
+On the allowed residues for $x$, the constraint on $y$ becomes
+a permutation of the same set. A random pair then has probability
+near $2/p$ of satisfying the constraint, in a suitable average.
+Both effects make the typical sums occupy a small part of their
+possible range.
+
+The main issue is concentration around this average. We prove it by
+applying the larger sieve again to the subsets picked out by a
+congruence at one prime $p$. Conditioning on a residue class loses
+about $\log p$ in the estimate. For coincidences at primes larger
+than $p$ this costs only a bounded error in the count of distinct
+prime factors. This gives a variance bound sufficient for
+Theorem~\ref{general}.
+
+\section{Primes down to a power of the logarithm}\label{small}
+First we strengthen the sparse estimate at the lower end of the range.
+Write
+\[
+       D(Y)=\#\{Y/2<p\le Y:p\mid q\}.
+\]
+\begin{lemma}\label{dyadic}
+For all sufficiently large $K$, if $(\log K)^{64}\le Y\le K$ then
+\[
+               D(Y)<Y/(\log Y)^3 .
+\]
+Consequently $\sum_{p\le K,\,p\mid q}(\log p)/p=O(\mu)$.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Suppose $T=D(Y)\ge Y/(\log Y)^3$. We give the changes for a
+growing moment in the proof of the \href{prime-dichotomy.pdf}{prime
+dichotomy}, Sections 3--5. In its notation the characters are
+quadratic Dirichlet characters of square classes $b$, represented
+by signed squarefree integers.
+For $|b|\le K^B$, $B=4$ or $8$, use
+\[
+       h_B=\left\lceil\frac{3B\log K}{\log Y}\right\rceil .
+\]
+For arbitrary weights $c_p=\pm1$ on the $T$ step primes, the
+number of classes with absolute average of $c_p\chi_p(b)$ greater
+than a fixed $\delta>0$ is at most
+\[
+            O(1)\,h_B!\left(\frac{Y}{T\delta^2}\right)^{h_B}
+                     \le K^{3B/64+o(1)} .
+\]
+Indeed the proof there bounds the norm of the character Gram matrix
+on the first $\lfloor Y^{h_B}\rfloor$ integers by an absolute
+constant times $Y^{h_B}$, using $Y^{h_B}\ge K^{3B}$.
+Ordered products of $h_B$ primes have at most $h_B!$ representations,
+so the displayed factorial accounts for all dependence on the moment.
+For the exponent use $h_B!\le h_B^{h_B}$,
+$\log h_B\le\mu+O(1)$ and
+$\log\log Y/\log Y\le \log(64\mu)/(64\mu)$.
+
+For clarity, let $Q=q/4$ and $y_i=\pm x_i$ be signed square roots
+of the terms at positions $n_i$. Set
+\[
+ u_{ij}=\frac{(y_i+y_j)/2}{\gcd((y_i+y_j)/2,Q)},\qquad
+ U_{ijkl}=u_{ij}u_{jk}u_{kl}u_{li}.
+\]
+Use the proof of the orientation lemma there with $\delta=1/1000$.
+The three lists for $B=4$ and the products from the third have
+combined size at most $K^{24/64+o(1)}<K^{0.45}$.
+The number of primes in the interval dividing a nonzero gap is now
+$O(\log K/\log Y)$, which is $o(T)$ and hence negligible also for
+the fixed threshold $\delta$. These are the only changes in that
+proof. Thus after at most three deletions there are signs with
+each signed root agreeing with a reference on all but $10\delta T$
+of the step primes.
+
+For every cycle on these vertices $\chi_p(U_{ijkl})=1$ whenever
+all four agree with the reference. The same holds for the squarefree
+representative, so the bound for $B=8$ gives at most
+$K^{24/64+o(1)}$ different classes. But by the non-step prime
+estimate in Section 4 of the prime dichotomy, using~\eqref{sparse},
+the frequency of each is at most $K^{-1/2+o(1)}$. This is impossible.
+The reciprocal sum with log weights follows by summing the dyadic
+bound above $(\log K)^{64}$ and Mertens' estimate below it.
+\end{proof}
+\newpage
+\section{An unusually frequent gap}
+For $Y=(\log K)^{64}$ choose
+\[
+             h=\left\lfloor\frac{\log K}{64\mu}\right\rfloor
+\]
+different primes in $(Y/2,Y]$ outside $q$. There are enough by
+Lemma~\ref{dyadic} and the prime number theorem.
+Let $m$ be their product, so $m\le K$. At each $p\mid m$ the
+positions occupy at most $(p+1)/2$ residues. By the Chinese
+remainder theorem the number of occupied residues modulo $m$ is
+at most $m/\lambda$ with
+\[
+                   \lambda=\prod_{p\mid m}\frac{2p}{p+1}
+                               =(1-o(1))2^h .
+\]
+Thus the number of pairs with positive difference divisible by $m$
+is at least $(K^2\lambda/m-K)/2$, by Cauchy--Schwarz applied to
+the occupation numbers. There are at most $K^2/m$ possible positive
+differences of this form. Hence one occurs at least
+$(\lambda-m/K)/2$ times, as claimed.
+
+\paragraph{Shorter gaps.}
+For each fixed $0<\sigma<1$, one can instead take
+$h=\lfloor\sigma\log K/(64\mu)\rfloor$ and require a positive gap
+at most $K^{1+\sigma}$. Partition the interval into at most
+$2K^{1-\sigma}$ intervals of this length and count collisions
+within each interval and residue. The number of cells is at most
+$2K^{1-\sigma}m/\lambda$. The number of positive multiples of $m$
+up to the new length is at most $K^{1+\sigma}/m$. This gives
+at least $\lambda/4-1/2$ repetitions of one such gap.
+
+\section{A larger sieve estimate for subsets}\label{energy}
+For odd $p\nmid q$ let $\mathcal R_p$ be the set of $(p+1)/2$
+residues $t$ with $a+qt$ a square, including zero.
+Write $\nu_p$ for the uniform probability measure on
+$\mathcal R_p$. For a nonempty subset $B\subseteq\cN$ write
+$\mu_{B,p}$ for its empirical probability measure modulo $p$ and
+\[
+            \Delta_p(B)=\|\mu_{B,p}-\nu_p\|_2^2
+             =\sum_t\mu_{B,p}(t)^2-\frac{2}{p+1}.
+\]
+For $L=|B|$ we claim
+\begin{equation}\label{energybound}
+    \sum_{\substack{p\le K\\p\nmid q}}(\log p)\Delta_p(B)
+       \le 2\log(K/L)+O(\mu+K/L).
+\end{equation}
+We will use the stronger version with $K/L$ in the error
+replaced by $V/L$ when the sum is restricted to $p\le V\le K$.
+
+\newpage
+Indeed with the upper limit $L$, the total log weight of off-diagonal
+collisions for a fixed pair is at most $2\log K$ since the difference
+is a nonzero integer of size at most $K^2$. The diagonal costs
+$L^{-1}\sum_{p\le L}\log p=O(1)$. Subtract
+\[
+      \sum_{\substack{p\le L\\p\nmid q}}\frac{2\log p}{p+1}
+                      =2\log L+O(\mu)
+\]
+by Lemma~\ref{dyadic} and Mertens' estimate. For $V\le L$ just
+restrict the resulting nonnegative sum. For $V>L$ repeat the argument
+up to $V$, keeping $2\log L+O(\mu)$ as a lower bound for the
+subtracted term and allowing $O(V/L)$ for the diagonal.
+Thus
+\begin{equation}\label{stronger}
+    \sum_{\substack{p\le V\\p\nmid q}}(\log p)\Delta_p(B)
+         \ll\log(K/L)+\mu+V/L .
+\end{equation}
+
+\section{A second moment after conditioning}
+Take $r,s$ as in Theorem~\ref{general} and put
+\[
+          Z=\exp(\mu^2),\qquad V=K^{1/\mu^2},\qquad
+          L(t)=a(r+s)+qt .
+\]
+Let $\cP$ consist of primes $Z\le p\le V$ outside $q$.
+They are prime to $2rs$. Write $\cP_+,\cP_-$ according as
+$\chi_p(-rs)$ is $1$ or $-1$. Uniformly for the $r,s$ of the theorem,
+\begin{align}
+  M_+=\sum_{p\in\cP_+}1/p&=\rho(\mu-4\log\mu)+O(1),\notag\\
+  M_-=\sum_{p\in\cP_-}1/p&=(1-\rho)(\mu-4\log\mu)+O(1).\label{recip}
+\end{align}
+Indeed the primes of $q$ in this interval contribute $O(1/\mu)$
+by Lemma~\ref{dyadic}. Apply Mertens and, for $-rs$ nonsquare,
+\href{https://kskedlaya.org/ant/chap-errorbounds2.html}{Siegel--Walfisz}
+and partial summation, since the nonprincipal character has
+conductor at most $4\mu^{2\alpha}\ll\log Z$.
+
+Take independent uniform $x,y$ from $\cN$. Write
+\[
+       X_p=\ind_{\{p\mid L(rx+sy)\}},\qquad
+       H=\sum_{p\in\cP_+}X_p,\qquad v_p=2/(p+1).
+\]
+Here $v_p$ denotes a real number, not a valuation.
+The relation modulo $p$ is
+\[
+      y\equiv \phi_p(x)=-\frac rs x-\frac{(r+s)a}{sq}\pmod p .
+\]
+If $p\in\cP_+$ this is a permutation of $\mathcal R_p$, since
+$a+q\phi_p(x)=-(r/s)(a+qx)$ modulo $p$.
+
+\newpage
+For arbitrary nonempty $B,C\subseteq\cN$ let
+$\Pr_{B,C}$ indicate independent uniform choices from them.
+By subtracting $\nu_p$ in each coordinate, then using Cauchy--Schwarz,
+\begin{equation}\label{cross}
+     |\Pr_{B,C}(X_p=1)-v_p|
+       \le \sqrt{\Delta_p(B)\Delta_p(C)}
+       \le (\Delta_p(B)+\Delta_p(C))/2 \qquad(p\in\cP_+).
+\end{equation}
+In particular, writing $S_p=\EE X_p$ for the original choices,
+\[
+       \sum_{p\in\cP_+}|S_p-v_p|=O(1/\mu),\qquad
+                \EE H=2M_++O(1/\mu)
+\]
+by~\eqref{stronger} with $\log p\ge\mu^2$.
+If $p\in\cP_-$, both $x,y$ must be the single residue $-a/q$.
+Its probability for one choice is at most $v_p+\sqrt{\Delta_p(\cN)}$.
+Consequently
+\begin{equation}\label{bad}
+                  \sum_{p\in\cP_-}\EE X_p=O(1/\mu).
+\end{equation}
+
+\begin{lemma}\label{variance}
+Uniformly for the indicated coefficients, $\operatorname{Var}H\ll\mu$.
+\end{lemma}
+\begin{proof}
+Fix $p\in\cP_+$. For $b\in\mathcal R_p$ let $B_b,C_b$ be the
+subsets in the classes $b,\phi_p(b)$ respectively.
+Write $m_b=|B_b|,n_b=|C_b|$, $w_b=m_b n_b/K^2$.
+Omit classes of weight zero. We have $\sum_b w_b=S_p$.
+The conditional distribution on each rectangle $B_b\times C_b$
+is a product. Therefore by~\eqref{cross} at $\ell>p$,
+and~\eqref{stronger},
+\begin{align*}
+ &\sum_{\substack{\ell\in\cP_+\\\ell>p}}
+                |\EE X_p X_\ell-S_p v_\ell|\\
+ &\quad\ll\frac1{\log p}\sum_b w_b
+    \big(\log(K/m_b)+\log(K/n_b)+\mu+V/m_b+V/n_b\big).
+\end{align*}
+Each of the last two terms contributes at most $V/K$ before
+division by $\log p$. For $m_b\ge K/p^2$ the first term in
+parentheses is at most $2\log p$. For smaller $m_b$, using that
+$t\log(1/t)$ is increasing up to $1/\mathrm e$ gives
+\[
+        \sum_{m_b<K/p^2} w_b\log(K/m_b)
+            \le\sum_b\frac{n_b}K\frac{2\log p}{p^2}
+            \le\frac{2\log p}{p^2}.
+\]
+The same bound holds on interchanging the two sizes. Since
+$\log p\ge\mu^2$, the whole estimate is
+$O(S_p+1/p^2+V/K)$.
+
+\newpage
+Summing over $p$ costs $O(\mu)$ since $V^2/K=o(1)$.
+Replacing $v_\ell$ by $S_\ell$ costs
+$O((\sum S_p)/\mu)=O(1)$. Thus the sum of absolute covariances
+over different primes is $O(\mu)$, and the sum of the diagonal
+variances is bounded by $\EE H$. This proves the lemma.
+\end{proof}
+\paragraph{Number of prime factors of a difference.}
+Take $r=1,s=-1$. Discard the pairs with $x=y$.
+By Lemma~\ref{variance} and~\eqref{recip},
+$H=(2+o(1))\mu$ for almost every pair.
+We check that the other prime factors of $x-y$ contribute $o(\mu)$
+in mean over the distinct pairs. For $p\le K$ outside the step,
+use $S_p=v_p+\Delta_p(\cN)$ for the unrestricted sample.
+The sum of $v_p$ for $p<Z$ or $V<p\le K$ is $O(\log\mu)$.
+The total of $\Delta_p(\cN)$ for $p>\sqrt\mu$ is
+$O(\mu/\log\mu)$ by~\eqref{energybound}. The smaller primes
+contribute at most $\sqrt\mu$ to the factor count.
+To include primes of $q$, observe that the mean log weight of
+the distinct prime divisors outside $q$ up to $K$ on off-diagonal
+pairs is at least
+\[
+           \sum_{\substack{p\le K\\p\nmid q}}
+                   (\log p)(v_p-1/K)\ge2\log K-O(\mu).
+\]
+Here the off-diagonal sum is normalized by $K^2$.
+The total log weight cannot exceed $2\log K$ per pair, so primes
+of $q$ contribute $O(\mu)$ in log weight and $o(\mu)$ in number
+by the same split at $\sqrt\mu$. Finally at most one prime above
+$K$ divides a nonzero difference. Markov's inequality now proves
+the assertion on $\omega$ in Theorem~\ref{main}.
+
+\section{Counting the possible values of a linear form}
+Choose a fixed $\alpha+1/2<\beta<1$, and put
+\[
+                    m=\lfloor2\rho\mu-2\mu^\beta\rfloor .
+\]
+By the second moment and~\eqref{bad}, the random integer $t=rx+sy$
+satisfies
+\begin{equation}\label{ordinary}
+ \#\{p\in\cP_+:p\mid L(t)\}\ge m,\qquad
+                  p\nmid L(t)\ \ (p\in\cP_-)
+\end{equation}
+except with probability $O(\mu^{1-2\beta}+1/\mu)$.
+This remains $o(1)$ after a union bound over all the choices of
+$r,s$.
+
+\newpage
+We count integers $|t|\le X=2\mu^\alpha K^2$ satisfying
+\eqref{ordinary}. Each has at least $2^m$ divisors of $L(t)$
+formed by taking products of at most $m$ distinct primes
+from $\cP_+$. This means divisibility as a congruence, so that
+the argument applies also to $L(t)=0$. Every such product $d$
+is at most $V^m=K^{o(1)}$.
+For each fixed $d$ the condition $d\mid L(t)$ puts $t$ in one
+residue class modulo $d$. For each $p\in\cP_-$ we exclude
+one further residue modulo $p$. All these moduli are coprime
+to $d$.
+
+The upper sieve gives at most
+\begin{equation}\label{upper}
+               O\big((X/d)\exp(-M_-)+K^{1/2}\big)
+\end{equation}
+such integers for each $d$. Indeed apply the fundamental lemma
+(\href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Tao,
+Notes 4, Corollary 19}) at level $K^{1/2}$ with sifting limit $V$
+and densities $1/p$ for the excluded primes and zero otherwise.
+The dimension condition follows by comparison with the product
+over all primes. The remainder at each squarefree modulus is
+$O(1)$ by the Chinese remainder theorem, and the ratio of
+log level to log sifting limit tends to infinity.
+The same upper bound for an empty list follows by counting directly.
+
+The sum of the reciprocals of the products $d$ is at most
+$\prod_{p\in\cP_+}(1+1/p)\le \exp(M_+)$.
+Thus the number of possible $t$ in~\eqref{ordinary} is at most
+\begin{align*}
+   &O\left(2^{-m}\big(X\exp(M_+-M_-)+K^{1/2+o(1)}\big)\right)\\
+   &\hspace{20mm}\le K^2\exp\big(-\gamma\mu+O(\mu^\beta)\big),
+               \qquad \gamma=1-2\rho+2\rho\log 2 .
+\end{align*}
+Take any fixed $\beta<\beta'<1$. The proportion of pairs giving
+such a $t$ with fewer than $\exp(\gamma\mu-\mu^{\beta'})$
+representations is at most $\exp(-\mu^{\beta'}+O(\mu^\beta))$.
+This too remains $o(1)$ on summing over the coefficients.
+Together with~\eqref{ordinary} this proves Theorem~\ref{general}
+and completes Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{Two consequences for selecting subsets}
+\paragraph{Discarding exceptional pairs.}
+For each of the directions in Theorem~\ref{general} one may count
+only representations from an arbitrary fixed collection of
+$K^2-o(K^2)$ ordered pairs. The bound just proved on the number
+of values is unchanged, and the same proof gives the conclusion for
+almost all pairs simultaneously. For instance one can insist that
+the two small classes $[u_{ij}],[v_{ij}]$ used in
+\href{division-fields.pdf}{the division-field argument}
+be independent together with $[-1],[2]$ on the selected pairs.
+That result applies to pairs by restricting its conclusion
+on quadruples to a single edge.
+
+For sums we can discard the diagonal. Each unordered pair is
+then counted at most twice, and distinct unordered pairs of a
+fixed sum are disjoint. For nonzero differences every pair meets
+at most two others with that difference. Hence for almost every
+original pair one can include it in arbitrarily many disjoint
+pairs of equal sum, and also in arbitrarily many disjoint pairs
+of equal difference. These assertions about individual pairs
+do not assert independence of all the classes on the union of
+the chosen pairs.
+
+\paragraph{Larger patterns in a fixed direction.}
+As a separate bound let $b_1,\ldots,b_h$ be distinct integers in
+$[-K^2,K^2]$, with $h$ fixed. The number of integers $u$ with
+$u+b_i\in\cN$ for every $i$ is at most
+\[
+                             K^{\,2^{1-h}+o(1)}.
+\]
+To see this, omit primes dividing $2q\prod_{i<j}(b_i-b_j)$.
+The omitted reciprocal log weight up to $K$ is $O_h(\mu)$
+by Lemma~\ref{dyadic}, Mertens up to $(\log K)^2$ and the
+bound $O_h(\log K)$ on the log of the gap product.
+At each remaining prime the allowed residues for $u$ have size
+at most $2^{-h}p+O_h(\sqrt p)$ by expanding the quadratic character
+indicators and applying the Weil bound to squarefree products of
+different linear factors. Zeros cost $O(h)$.
+For $L$ admissible $u$, the mean log weight of primes up to $L$
+dividing a difference of two distinct $u$ is therefore at least
+$2^h\log L-O_h(\mu)$, by the same collision calculation as in
+Section~\ref{energy}. Compare with $2\log K$. In particular no
+one gap accounts for more than $K^{1/2+o(1)}$ pairs.
+
+\paragraph{Checks and limitations.}
+Run the companion script from the repository root with
+\begin{center}
+\texttt{python3 strong/tests/check\_typical\_pairs.py}
+\end{center}
+It checks the collision and conditioning identities, the congruence
+counts for both types of primes and the lower bound from a product
+of moduli. Neither the finite tests nor the asymptotic statements
+establish strong Rudin or give a low-rank subset.
+\end{document}

@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Three equal gaps and a binary quartic identity}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Three pairs}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad NECESSARY CONDITIONS}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Three equal gaps and a binary quartic identity\par}
+\vspace{9pt}
+
+Let $Q_{24}(N)$ count the squares among $1+24n$ for $0\le n<N$,
+including zero in the convention for a square. We consider the conjecture
+that for each $N\ge6$ this is the maximum over nonconstant integer
+arithmetic progressions of length $N$.
+
+Suppose there is a least counterexample. By the
+\href{profile-window.pdf}{length proof} we can write its square terms
+as $a+4Qn$ with $6\mid Q$, $Q>0$, $(a,4Q)=1$, positive odd roots,
+and $K\ge53$ hit indices from $0$ to $M$, where
+\[
+             M<t_K\le 3K^2/8-K/4.
+\]
+Here $t_K$ is the zero-based index of the $K$th benchmark hit.
+The result below has no upper bound on $Q$. It gives a system of
+equations that a counterexample must satisfy. Its impossibility
+is an open step.
+
+\begin{theorem}\label{main}
+There are three distinct pairs $r_i,r_i+d$ of hits with
+$r_1<r_2<r_3$ and $0<d<3K-10$. Put
+$R=(r_2-r_1)(r_3-r_2)(r_3-r_1)$.
+For \emph{every} such choice there are positive integers
+$a_i,b_i,c_i$ for $0\le i\le3$ and $g$ with $g^2\mid d$ such that
+\[
+ \gcd(a_i,b_i)=1,\qquad
+ \prod_i a_i b_i=Qd/g^2,\qquad \min_i\{a_i,b_i\}>Q^{1/25}.
+\]
+Each prime of $Q$ occurs in just one of these eight integers.
+The coefficients satisfy
+$c_i\mid 64d^3R$ and $\prod_i c_i=(64d^3R)^2$. As polynomials,
+\begin{equation}\label{mainid}
+ \boxed{\quad\sum_{i=0}^3(-1)^i c_i(a_i^2 X+b_i^2 Y)^4
+  =64R\left(\left(\prod_i a_i\right)^2 X^4
+            -\left(\prod_i b_i\right)^2 Y^4\right).\quad}
+\end{equation}
+\end{theorem}
+
+For example, the coefficients of $X^4,Y^4$ give two equations in
+eighth powers. The mixed terms give three simultaneous vanishing
+sums. All five equations have the \emph{same} four coefficients.
+Only the claims about the existence of the gaps and the lower bounds
+on the eight integers use the counterexample assumption.
+
+\section{Finding the three pairs}
+Let $m_j$ count all pairs of hits at distance $j$, let $t=3K-10$,
+and write $z_+=\max(z,0)$. We have
+\begin{equation}\label{excess}
+      \sum_{j=1}^{t-1}(t-j)(m_j-2)_+
+        \ \ge\ t^2-21M>0.
+\end{equation}
+Indeed consider differences of hit indices separated by $1$ to $6$
+places in their sorted list. There are $6K-21$ of these, with sum at
+most $21M$ by telescoping. Thus
+$\sum_{j<t}(t-j)m_j\ge t(6K-21)-21M$. Subtract $t(t-1)$ to get
+the first inequality. For the second,
+$t^2-21M>9K^2/8-219K/4+100$, positive and increasing for $K\ge53$.
+This also gives a quantitative result when there are no four equal
+gaps. In that case at least $(t^2-21M)/(t-1)$ distinct gaps less
+than $t$ occur three times.
+
+\section{Eight factors}
+The rest of the algebra applies whenever there are three pairs of
+positive odd square roots in a primitive progression $a+4Qn$ with
+$Q$ even, including pairs sharing an endpoint. Write
+\[
+ x_i^2=a+4Qr_i,\quad y_i^2=a+4Q(r_i+d),\qquad
+ U_i=(y_i+x_i)/2,\quad V_i=(y_i-x_i)/2 .
+\]
+Thus $U_i>V_i>0$ and $U_iV_i=Qd$. Put
+$g=\gcd(U_1,V_1,U_2,V_2,U_3,V_3)$. A prime of $Q$ cannot divide
+both members of any pair because $U_i+V_i=y_i$ is a unit there.
+It follows that $g^2\mid d$. Put $Z=Qd/g^2$.
+
+\begin{lemma}\label{decomp}
+There are positive integers $a_0,\dots,a_3,b_0,\dots,b_3$ with
+$\prod a_i b_i=Z$ and $\gcd(a_i,b_i)=1$ such that, whenever
+$\{i,j,k\}=\{1,2,3\}$,
+\begin{equation}\label{factors}
+            U_i=g a_0 a_i b_j b_k,\qquad
+            V_i=g b_0 b_i a_j a_k .
+\end{equation}
+For $p\mid Q$ a single factor receives the entire power of $p$ in $Z$.
+\end{lemma}
+\begin{proof}
+For each $p^e\parallel Z$ set $e_i=v_p(U_i/g)$. For $1\le h\le e$
+assign a factor $p$ to the entry whose subset in this table is
+$\{i:e_i\ge h\}$.
+\[
+ \begin{array}{c|cccc}
+       &0&1&2&3\\ \hline
+    a &123&1&2&3\\
+    b &\varnothing&23&13&12
+ \end{array}
+\]
+Here $13$ denotes $\{1,3\}$, for instance. The subsets at a fixed
+prime are nested. The only possible complementary pair would be
+the full and empty sets, excluded since removing $g$ leaves at
+least one $e_i$ equal to $0$ or $e$.
+The counts give~\eqref{factors}. When $p\mid Q$, every $e_i$ is
+zero or $e$, so all subsets for that prime coincide.
+\end{proof}
+
+The prime powers of $Q$ in the eight factors are the eight patterns of
+divisibility of $(U_1,U_2,U_3)$. The proof does not identify a pattern
+with its complement, even if the corresponding root pairs overlap.
+
+\section{A matrix with small minors after division}
+Put $s_i=a_i/b_i$, $z_i=a_i b_i$, and
+\[
+ (A_i,B_i)=(a_i^3 b_i,a_i b_i^3),\qquad
+ m_{ij}=\frac{d}{Z}(A_iB_j-A_jB_i).
+\]
+Thus $m_{ji}=-m_{ij}$. For four different column indices,
+\begin{equation}\label{minor}
+    m_{ij}=d\,\frac{a_i^2 b_j^2-a_j^2 b_i^2}{z_k z_l}
+          =d\,\frac{z_i z_j}{z_k z_l}
+                      \left(\frac{s_i}{s_j}-\frac{s_j}{s_i}\right).
+\end{equation}
+
+\begin{lemma}\label{products}
+All six $m_{ij}$ for $i<j$ are nonzero integers. We have
+$m_{0k}>0$, $m_{ij}<0$ for $1\le i<j\le3$ and
+\begin{equation}\label{opp}
+                m_{0k}m_{ij}=4d(r_i-r_j)
+      \qquad(\{i,j,k\}=\{1,2,3\}).
+\end{equation}
+In particular the six absolute values are three pairs of divisors
+of known integers.
+\end{lemma}
+\begin{proof}
+Write $w_i=U_i/V_i=s_0s_i/(s_js_k)$ by~\eqref{factors}. Then
+\[
+ w_i+1/w_i=(U_i^2+V_i^2)/(Qd)=a/(Qd)+4r_i/d+2.
+\]
+Thus $1<w_1<w_2<w_3$. Since $s_0/s_k=\sqrt{w_iw_j}$
+and $s_i/s_j=\sqrt{w_i/w_j}$, we have $s_0>s_3>s_2>s_1$.
+Multiplying~\eqref{minor} for opposite edges and using
+\[
+  (s_0/s_k-s_k/s_0)(s_i/s_j-s_j/s_i)=w_i+1/w_i-w_j-1/w_j
+\]
+proves the signs and~\eqref{opp}.
+
+At $p\nmid Q$ the denominator $z_kz_l$ in~\eqref{minor} divides
+$d$ locally, since $Z=Qd/g^2$. At $p\mid Q$ let $v$ be the unique
+column index for which $p\mid z_v$. For an edge incident with $v$
+the denominator and the difference in the numerator in~\eqref{minor}
+are units. Hence the valuation of its $m$ is $v_p(d)$. By~\eqref{opp}
+the complementary edge also has integral $m$. This includes the prime
+two and all primes common to $Q$ and $d$.
+\end{proof}
+
+There is an exact converse to~\eqref{opp} at the level of three pairs.
+Given positive integers in~\eqref{factors} with $Q=g^2Z/d$ integral
+and satisfying~\eqref{opp} with~\eqref{minor}, put
+$x_i=U_i-V_i$ and $y_i=U_i+V_i$. Then $y_i^2-x_i^2=4Qd$ and
+$x_i^2-x_j^2=4Q(r_i-r_j)$. Thus one recovers the six squares
+in a progression of the given step. Primitivity and additional square
+terms are separate conditions.
+
+\section{The binary identity}
+Define $C_{ij}=m_{ij}/d$ and $P_i=\prod_{j\ne i}C_{ij}$.
+By~\eqref{opp}, $\prod_{i<j}m_{ij}=-64d^3 R$. Hence
+\[
+ c_i=\prod_{\substack{j<k\\j,k\ne i}}|m_{jk}|,
+ \qquad \frac1{P_i}=\frac{(-1)^i c_i}{64R}.
+\]
+The assertions about the coefficients follow at once.
+
+For $t_i=A_i/B_i=s_i^2$ the numbers $t_i$ are distinct. Factoring
+each determinant gives
+\[
+         P_i=\frac{B_i^2\prod_j B_j}{Z^3}\prod_{j\ne i}(t_i-t_j).
+\]
+For $1\le k\le4$ we have
+$a_i^{2k} b_i^{8-2k}=B_i^2 t_i^{k-1}$. Therefore
+\[
+ \sum_i\frac{a_i^{2k}b_i^{8-2k}}{P_i}
+ =\frac{Z^3}{\prod B_i}\sum_i
+      \frac{t_i^{k-1}}{\prod_{j\ne i}(t_i-t_j)}
+ =\begin{cases}
+ 0&1\le k\le3,\\
+ (\prod a_i)^2 & k=4.
+ \end{cases}
+\]
+The last step compares the coefficient of degree three in Lagrange
+interpolation. Exchanging the rows $A,B$ negates the $P_i$ and gives
+the remaining coefficient $k=0$. Expanding proves~\eqref{mainid}.
+
+\paragraph{Additional three-term equations.}
+The columns $(A_i,B_i)$ have rank two. For any three distinct indices
+$i,j,k$ we also have
+\[
+    m_{jk}\binom{a_i^3 b_i}{a_i b_i^3}
+   +m_{ki}\binom{a_j^3 b_j}{a_j b_j^3}
+   +m_{ij}\binom{a_k^3 b_k}{a_k b_k^3}=0 .
+\]
+These are rational three-term relations with coefficients of size at
+most $4d(r_3-r_1)$. Counting every prime of each $a_i b_i$ in their
+radicals can cost more than the height. A direct application of the
+classical $abc$ conjecture here would require another argument.
+
+\section{Why all eight factors must be large}
+For the least counterexample again, put $W=\log Q$. The
+\href{weighted-signs.pdf}{weighted determinant and primitive list proof}
+gives
+\[
+ W>7218\quad\text{for all }K,\qquad
+ W>7218+8(K-500)\quad\text{for }K\ge500 .
+\]
+This covers $Q=q/4$, in the notation of that proof. In particular
+$Q$ is at least the product of the first $K-4$ primes by the
+\href{strong-rudin.pdf}{prime-factor theorem} and its primorial
+comparison.
+
+For each pattern let $D$ be the product of the full prime powers
+in $Q$ having that pattern. By
+\href{rudin-parity.pdf}{the simultaneous divisibility theorem in Section 3}
+we have
+\[
+  D^{16}\ge Q/H^{15},\qquad
+  H=0.099(3K^2/8)^2 Q^{1/(K-1)} .
+\]
+This estimate applies for $K\ge22$. The sufficient threshold $61$
+there for $D>1$ used a smaller lower bound for $Q$.
+Now
+\[
+  16\log D\ge W-15\log H>
+   (1-15/52)W-60\log K>\tfrac{16}{25} W.
+\]
+For the last inequality, $1-15/52-16/25>7/100$, while
+$60\log500<375<(7/100)7218$. After $500$ the lower bound on
+$(7/100)W$ grows faster than $60\log K$. Each pattern product
+divides the corresponding factor in Lemma~\ref{decomp}, proving
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Reproduction.}
+Run \texttt{python3 strong/tests/check\_three\_gaps.py} from the
+repository root. The test checks the construction on 6,609 triples
+of pairs from actual progressions, including 351 with shared
+endpoints, 94 with $g>1$, and 3,605 where $d$ and $4Q$ have a common
+prime. It checks the signed minor products, coefficients, five moments
+and three-term equations using integers. These examples test the
+algebra, independently of the search for a counterexample.
+
+\end{document}

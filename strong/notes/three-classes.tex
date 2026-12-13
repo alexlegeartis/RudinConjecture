@@ -1,0 +1,663 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Three independent classes on many selected Jacobians}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Three classes}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\cyc}{\mathfrak c}
+\newcommand{\LL}{\mathcal L}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad RANK SELECTION}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Three independent classes on many\\[3pt]
+selected Jacobians\par}
+\vspace{9pt}
+Let $\cN\subseteq [0,K^2]\cap\ZZ$ have $K$ elements and suppose
+\begin{equation}\label{base}
+ x_n^2=a+qn,\quad x_n\in\ZZ_{>0},\quad n\in\cN,\qquad
+           q>0,\quad 8\mid q,\quad (a,q)=1.
+\end{equation}
+We treat the sparse case of the
+\href{prime-dichotomy.pdf}{prime dichotomy}, that is,
+\begin{equation}\label{sparse}
+          \#\{\sqrt K/2<p\le\sqrt K:p\mid q\}< K^{1/2-1/2000}.
+\end{equation}
+Primes are rational primes. Fix $s=2g+2\ge4$, and for each
+$s$-element subset $S\subseteq\cN$ use the smooth model and Jacobian
+\[
+             C_S:\ y^2=\prod_{n\in S}(T+n),\quad J_S=\operatorname{Jac}(C_S).
+\]
+Write $P(t)$ for a point over $T=t$ and $W_0$ for any branch point.
+
+\begin{theorem}\label{main}
+Assume~\eqref{base}--\eqref{sparse}. As $K\to\infty$ there are at least
+\[
+                 \boxed{\quad K^2(\log K)^{\,2^s-s-1-o(1)}\quad}
+\]
+pairs $(S,d)$ with $d$ a positive integer and $S+d\subseteq\cN$,
+for which the following classes are independent modulo torsion:
+\[
+    [\infty^+-W_0],\qquad
+    [P(a/q)-\infty^+],\qquad [P(a/q+d)-\infty^+] .
+\]
+In fact the first class together with rational halves of the other
+two has full joint $2$-adic image as specified in Section~\ref{image}.
+\end{theorem}
+The pairs here can have the same $S$. We give a lower bound
+for the number of different $S$ in a hypothetical large counterexample
+on the next page. All estimates are uniform in $a,q$.
+
+\newpage
+\section{Counts and a second selection}
+In a least counterexample to strong Rudin take the primitive progression
+as in the \href{profile-window.pdf}{length proof}. It has $K$ hits
+in an interval of span $M<3K^2/8$. The
+\href{affine-copies.pdf}{affine copy theorem} shows that for
+sufficiently large $K$, the number of different $d$ for any
+\emph{one} $S$ in Theorem~\ref{main} is $O(\log K/\log\log K)$.
+Indeed fix four elements of $S$. The sets obtained by moving those
+four positions to the right by $d$ are distinct copies of one pattern.
+Consequently in the sparse case at least
+\[
+               K^2(\log K)^{\,2^s-s-2-o(1)}
+\]
+distinct $S$ give rational rank at least three, with the full image.
+For $s=4,6$ the exponents are $10$ and $56$ respectively.
+In the first case these are elliptic curves with full rational
+two-torsion. For a count up to translations, dilations and
+reflections, lose at most one more power of $\log K$. Indeed after
+one fixes the orientation the first four positions always have
+the same pattern in an affine copy of $S$.
+
+There is another way to select three classes. Now the extra
+realization uses a step of absolute value one. Put
+\[
+             \mu=\log\log K,\qquad
+             h=\left\lfloor\frac{\log K}{13\mu}\right\rfloor .
+\]
+\begin{theorem}\label{center}
+Under~\eqref{base}--\eqref{sparse}, for sufficiently large $K$,
+\emph{every} subset $\mathcal A\subseteq\cN$ with $|\mathcal A|\ge K2^{-h/4}$
+contains a set $\mathcal B$ of size at least $2^{h/2}$ with
+\[
+          \mathcal B\subseteq \{m+\epsilon v^2:1\le v\le K\},
+           \qquad |m|\le K^2,\quad \epsilon\in\{1,-1\}.
+\]
+On almost every $s$-element subset $S$ of $\mathcal B$, the conclusions
+on the three classes and their division fields in Theorem~\ref{main}
+hold with $-m$ in place of $a/q+d$. The same $\mathcal A$ also
+contains a set of size at least $2^{h/3}$ whose translate by one
+fixed positive $d$ lies in $\mathcal A$ and for which almost every
+$S$ has the conclusions as in Theorem~\ref{main}.
+\end{theorem}
+
+For context on intersections with $m\pm v^2$ see
+\href{https://arxiv.org/abs/2607.15311}{Croot, Mao, Pohoata and Yip}.
+The argument here uses the special form of the residue sets in
+\eqref{base}, and we prove both assertions directly. The hypotheses
+allow the benchmark $1+24n$ in both theorems. The purpose is to
+quantify which rank obstructions can occur in a general argument.
+
+\newpage
+\section{How far down the prime scales we need to go}\label{primes}
+Set $Y=(\log K)^{13/2}$. The first step is the following estimate.
+The exponent $13/2$ allows us to retain the fourth moment of the
+gap counts when we pass to the rank conditions.
+\begin{lemma}\label{few}
+Under~\eqref{base}--\eqref{sparse}, for sufficiently large $K$,
+\[
+           \#\{Y/2<p\le Y:p\mid q\}<Y/(\log Y)^3 .
+\]
+\end{lemma}
+Write $Q=q/4$, and use $i,j$ as labels of positions $n_i,n_j$,
+with roots $x_i,x_j$. Use the following signed factors for $i\ne j$:
+\[
+    D_{ij}=\gcd((x_i+x_j)/2,Q),\quad
+    u_{ij}=\frac{x_i+x_j}{2D_{ij}},\quad
+    v_{ij}=\frac{n_j-n_i}{u_{ij}}=\frac{D_{ij}(x_j-x_i)}{2Q}.
+\]
+They are integers by the \href{division-fields.pdf#page=4}{pair
+factorization}. Write $[w]$ for the square class of a nonzero
+rational, represented by a signed squarefree integer. Its size
+is the absolute value of this representative.
+
+The following two inputs from the
+\href{division-fields.pdf#page=4}{two-class theorem} use the many
+non-step primes near $\sqrt K$ given by~\eqref{sparse}.
+\begin{itemize}
+\item All but $o(K^2)$ ordered pairs have both $[u_{ij}],[v_{ij}]$
+of size at least $K^{49/100}$. Since $|u_{ij}v_{ij}|\le K^2$,
+their sizes are also at most $K^{151/100}$ on these pairs.
+\item On a proportion at most $K^{-1/2+o(1)}$ of ordered quadruples
+of distinct indices is there \emph{any} dependence among
+$[-1],[2]$ and both classes on each edge. Reversing the orientation
+of an edge changes only a factor of $[-1]$.
+\end{itemize}
+
+Suppose the lemma fails and let $\cP$ be the set of step primes
+in the interval, of cardinality $T\ge Y/(\log Y)^3$.
+For any prescribed signs $w_p$ and any fixed $b>0$, the list of
+classes of size at most $K^b$ with
+\[
+           \left|\EE_{p\in\cP}w_p\chi_p([z])\right|>1/10,
+                 \qquad \chi_p(z)=\left(\frac zp\right),
+\]
+has size at most $K^{2b/13+o(1)}$. This estimate is uniform in
+the weights. We give details, since the elementary estimate in the
+\href{typical-pairs.pdf#page=3}{earlier counting argument} would
+require larger primes.
+
+\newpage
+\paragraph{Counting biased classes.}
+Take $k=\lceil b\log K/\log Y\rceil$ and use the coefficients
+of the ordered products of $k$ distinct primes of $\cP$, with
+weights $\prod w_p$. These are supported on odd squarefree
+integers $n\le Y^k=K^{b+o(1)}$ with sum of squares at most $k!T^k$.
+At any biased class the Jacobi symbol sum on these coefficients
+has absolute value at least $(T/20)^k$.
+To justify the omission of repetitions, put $z_p=w_p\chi_p([z])$
+and negate all terms if needed so that $\sum z_p>T/10$.
+The ordered sum $S_j$ for $j$ distinct primes obeys
+\[
+ S_0=1,\quad S_1=\sum z_p,\quad
+ S_{j+1}=S_1 S_j-j(T_0-j+1)S_{j-1},
+\]
+where $T_0$ counts nonzero $z_p$. Indeed on adding a repeated prime
+its two factors multiply to one and we may choose it outside the
+other $j-1$ nonzero factors. Thus $S_{j+1}\ge (T/20) S_j$ by
+induction since $k=o(T)$.
+
+Use the \href{https://ems.press/content/serial-article-files/31734?nt=1\#page=5}{Heath-Brown
+quadratic large sieve, as stated in Theorem 2.4 of Soundararajan
+and Young}. In the sum of squares over odd squarefree $m\le K^b$,
+it bounds the operator for $(n/m)$ by
+$(K^b+Y^k)K^{o(1)}$ in squared norm. We use $(m/n)$ instead,
+which follows by reciprocity after splitting into classes modulo
+four. Split $[z]$ by its sign and its factor of two, absorbing the
+corresponding characters into the coefficients. Consequently
+the number of biased classes is at most
+\[
+       K^{b+o(1)}k! T^k(20/T)^{2k}
+           \le K^{2b/13+o(1)} .
+\]
+Here $Y^k\ge K^b$, $\log k\le\mu+O_b(1)$ and
+$\log(Y/T)=O(\log\mu)$. The use of $K^{o(1)}$ in the sieve bound
+means the estimate with each fixed positive power and its own
+implied constant.
+
+\paragraph{A path of length two.}
+Fix distinct $i,k$ as endpoints, reusing $k$ as a vertex label.
+At $p^e\parallel q$, $p\in\cP$, write
+$x_i\equiv(-1)^{s_i}x_1\bmod p^e$.
+There are signs $\alpha_i$ such that for $p\nmid n_j-n_i$,
+\[
+ \chi_p(u_{ij})=\chi_p(x_1)\chi_p(-1)^{s_j}
+                 \alpha_i\alpha_j\chi_p(n_j-n_i)^{s_i+s_j}.
+\]
+This is the \href{prime-dichotomy.pdf#page=5}{relative sign formula}.
+Indeed at equal signs use the half-sum and at opposite signs use
+the half-difference. Every full prime power in $D_{ij}$ occurs
+across a partition of the vertices, so its prime-to-$p$ part
+factors in square classes over the endpoints. The factor
+$\chi_p(Q/p^e)^{s_i+s_j}$ also splits in this way.
+
+\newpage
+For distinct $i,j,k$, put
+\[
+       A=\chi_p(n_j-n_i),\qquad B=\chi_p(n_j-n_k),\qquad
+       Z=\alpha_i\alpha_k\chi_p(u_{ij}u_{kj}).
+\]
+Outside primes dividing these two gaps, $A=B=1$ implies $Z=1$.
+Thus $(1+A)(1+B)(1-Z)=0$. The exceptional primes are
+$O(\log K/\log Y)=o(T)$, uniformly, also when we replace the
+symbols of products with symbols of their squarefree representatives.
+Expanding and averaging, at least one of the seven nonconstant
+terms has absolute mean above $1/10$ for large $K$.
+We now show that each case accounts for $o(K^3)$ triples.
+
+\begin{itemize}
+\item For $A$ the list has size $K^{4/13+o(1)}$. Among triples
+$i,j,j'$ with $j\ne j'$ the count with
+$[n_j-n_i]=[n_{j'}-n_i]$ is $K^{2+o(1)}$ at most.
+Indeed for fixed $j,j'$ the product of those two gaps is square,
+giving a difference of squares equal to $(n_j-n_{j'})^2$
+after completing the square and multiplying by four.
+Thus there are $K^{o(1)}$ possibilities for $n_i$ by the divisor
+bound. Including $j=j'$ costs $O(K^2)$ more. By Cauchy--Schwarz
+over $i$ and the list, only $o(K^2)$ pairs give a listed class.
+This argument applies also to $B$.
+\item For $AB$, the list has size $K^{8/13+o(1)}$.
+For fixed $i,k$ each class occurs on at most $K^{o(1)}$ choices of
+$j$, by the \href{division-fields.pdf#page=3}{two-center bound}
+using the Pell equation. This suffices.
+\item For $Z,AZ,BZ,ABZ$ the four classes are $[g_{ij}g_{kj}]$
+where each $g$ is $u$ or $v$ according to the term. The weights
+$\alpha_i\alpha_k$ can depend on $i,k$ and $p$, and are independent of
+$j$. Discard the $o(K^3)$ triples with an exceptional edge as in
+the first input on page 3. Now $b=302/100$ suffices, so each list
+has size at most $K^{6.04/13+o(1)}$.
+
+For a fixed choice of the two factors, let $m_{ik,z}$ count
+middle vertices giving class $z$. Then
+\[
+                  \sum_{i,k,z}m_{ik,z}^2\le K^{7/2+o(1)} .
+\]
+Indeed different middle vertices give a dependence among the
+four edges of a cycle, covered by the second input on page 3.
+Equal middle vertices cost $O(K^3)$. By Cauchy--Schwarz the
+total on the lists is at most
+$(K^{2+6.04/13+o(1)}K^{7/2+o(1)})^{1/2}=o(K^3)$.
+\end{itemize}
+This contradiction proves Lemma~\ref{few}.\hfill$\square$
+
+\newpage
+\section{Two progressions on one set}\label{two}
+Let $\mathcal B\subseteq\cN$ have size $L\ge(\log K)^{27/4}$ and suppose
+\[
+          x_i^2=a+qn_i,\qquad y_i^2=a'+q'n_i
+                     \qquad(n_i\in\mathcal B)
+\]
+with positive integer roots and a second primitive pair $(a',q')$.
+We need just $(a',q')=(a+qd,q)$ for $d>0$, or
+$(a',q')=(-\epsilon m,\epsilon)$ with $\epsilon=\pm1$.
+Suppose there are $T\gg Y/\log Y$ primes in $(Y/2,Y]$ for which
+\begin{equation}\label{good}
+       p\nmid qq'(a'q-aq'),\qquad \chi_p(q'/q)=1 .
+\end{equation}
+Use primes on $u'_{ij},v'_{ij}$ for the factors of the second
+progression when $q'=q$. When $q'=\pm1$ put
+$u'_{ij}=y_i+y_j$ and $v'_{ij}=(n_j-n_i)/u'_{ij}=(y_j-y_i)/q'$.
+They are again integer factors of the gap.
+
+\begin{lemma}\label{three}
+Under these assumptions on $\mathcal B$, for almost every ordered
+sample of $s$ distinct elements the following classes are independent:
+\[
+       [-1],\quad [2],\qquad
+           [n_j-n_i],\quad [u_{ij}],\quad [u'_{ij}]
+                               \quad(i<j).
+\]
+The exceptional proportion is $O_s((\log K)^{-1/4})$.
+\end{lemma}
+\begin{proof}
+Fix a potential relation using at least one edge $ij$, and fix all
+the sampled positions except $n_i,n_j$.
+For primes in~\eqref{good} let $\psi_p$ be the Legendre symbol of
+the product in the relation, using the indicated integers and
+exponents zero or one. If it is a square then $\EE_p\psi_p\ge1/2$
+for large $K$, since the integer is nonzero of size $K^{O_s(1)}$.
+All the factors except the edge $ij$ give weights split over the
+two remaining vertices, of absolute value at most one.
+
+Drop the index $p$ on $\chi_p$ temporarily.
+Up to such weights, the edge itself contributes one of
+\begin{equation}\label{kernels}
+    \chi(n_j-n_i),\quad\chi(x_i\pm x_j),\quad\chi(y_i\pm y_j),
+              \quad\chi\big((x_i\pm x_j)(y_i+y_j)\big).
+\end{equation}
+Indeed use the factors $v,v'$ to absorb a gap class next to a
+$u$ or $u'$. Each $D$ gives only vertex weights by the cut formula.
+The replacements are exact off the two gap zero sets modulo $p$
+for the first and second factors. To keep the zero convention for
+an unreduced product containing $n_j-n_i$, we may need to set
+the entry to zero whenever $n_i=n_j$ modulo $p$.
+
+\newpage
+\paragraph{The operator norm.}
+Choose $\lambda_p^2=q'/q$ modulo $p$ and put $z_i=\lambda_p x_i$.
+Then $y_i^2-z_i^2=C$ with $C=a'-a q'/q\ne0$ in $\FF_p$.
+The residues of pairs $(y_i,z_i)$ may be indexed by $t_i=y_i+z_i$
+in $\FF_p^\times$, since
+\[
+                 2y_i=t_i+C/t_i,\qquad 2z_i=t_i-C/t_i .
+\]
+Each kernel in~\eqref{kernels}, as a matrix on these parameters,
+has operator norm $O(\sqrt p)$ with absolute constant.
+To see this, $\chi(u\pm v)$ on $\FF_p$ has norm $\sqrt p$
+since its row Gram matrix is $pI-\mathbf1\mathbf1^t$.
+Any substitutions on the rows and columns of bounded multiplicity
+retain the bound up to the multiplicity factor, by the norms of
+the two pullback matrices. The functions $x_i,y_i,n_i$ of the
+parameter have multiplicities at most $2,2,4$ respectively.
+In particular making the zero convention adjustment above changes
+only a bounded number of entries per row and per column, with
+operator norm cost $O(1)$.
+
+For the mixed entries use the identities, with $t=t_i$ and $u=t_j$,
+\begin{align*}
+   4(z_i+z_j)(y_i+y_j)&=(t+u)^2(1-C^2/(tu)^2),\\
+   4(z_i-z_j)(y_i+y_j)&=(t^2-u^2)(1+C/(tu))^2 .
+\end{align*}
+Thus up to constant signs and at most one entry per row and column,
+the characters are $\chi(u^2-(C/t)^2)$ and $\chi(t^2-u^2)$
+respectively. This proves the norm estimate also for the mixed
+classes. This part is why we use the split condition in~\eqref{good}.
+
+\paragraph{Averaging two primes.}
+For two different good primes $p,p'$ collect the remaining positions
+according to their two parameters $(t_p,t_{p'})$. Write $r_v$ for
+the resulting counts. The matrix for the product of the two kernels
+is a tensor product and has norm $O(Y)$. Summing the two separate
+vertex weights in each cell bounds the absolute sum of $\psi_p\psi_{p'}$
+over distinct remaining positions by
+\[
+                       O\big(L+Y\sum_v r_v^2\big).
+\]
+The first term allows for the omitted diagonal.
+If two positions are in the same cell then $pp'$ divides their gap.
+Each nonzero gap has $O(\log K/\log Y)$ primes in the interval.
+The average of $\sum_v r_v^2$ over distinct primes is therefore
+\[
+               O\big(L+L^2(\log K/\log Y)^2/T^2\big).
+\]
+
+\newpage
+Including $p=p'$ trivially gives
+\[
+       \EE_{n_i,n_j}\left|\EE_p\psi_p\right|^2
+       \ll_s 1/T+Y/L+(\log K)^2/Y
+                  \ll_s (\log K)^{-1/4}.
+\]
+This handles every edge choice and relation. Taking a union bound
+for fixed $s$ proves the lemma.
+\end{proof}
+
+\section{The three classes and their division fields}\label{image}
+Here are the details of the implication from Lemma~\ref{three}.
+Relabel the sample $0,\ldots,s-1$ with $W_0$ over $-n_0$.
+Put $r=s-2=2g$, $V=J_S[2]$ and let $L_2=T_2 J_S$ denote the
+$2$-adic Tate module, with its symplectic pairing. Write
+\[
+   \Gamma=\ker\big(\GSp(L_2)\longrightarrow\Sp(V)\big).
+\]
+The classes $A,B,B'$ we use satisfy
+\[
+    A=[\infty^+-W_0],\qquad
+    2B=[P(a/q)-\infty^+],\qquad
+    2B'=[P(a'/q')-\infty^+].
+\]
+The two points have ordinates $\prod x_i/q^{s/2}$ and
+$\prod y_i/(q')^{s/2}$. The
+\href{selmer-direction.pdf#page=2}{half formula} applies with either
+sign of the step, taking the ratios $x_i/x_0$ or $y_i/y_0$
+after a translation. The formula is algebraic and requires only
+nonzero roots with no two opposite values.
+
+For these three classes the action on all compatible sequences of
+division points by powers of two has image
+\[
+                            L_2^3\rtimes\Gamma .
+\]
+Here the translation component of a Galois element $\sigma$ is
+$(\sigma Z_j-Z_j)_{j\ge1}$ for each sequence $2^j Z_j=A,B$
+or $B'$ respectively. In this notation $2^j Z_j$ is fixed
+throughout each sequence.
+
+Indeed in the \href{division-fields.pdf#page=6}{Kummer coordinates}
+obtained by dividing the even-model coordinates by the zeroth,
+the halves give, for $1\le j\le r+1$,
+\[
+      c_j(B)=\left[\prod_{k\ne0,j}u_{jk}u_{0k}\right],\qquad
+      c_j(B')=\left[\prod_{k\ne0,j}u'_{jk}u'_{0k}\right] .
+\]
+The diagonal factors cancel. For $q'=\pm1$ the sums themselves
+are $u'$, and otherwise the cut products are squares.
+
+\newpage
+By the first-layer calculation in the
+\href{division-fields.pdf#page=6}{two-class theorem}, $J_S[4]$,
+halves of $A$, and $\zeta_8$ give independent square-root
+generators of total dimension
+\[
+                           r(r+1)/2+1+r+1.
+\]
+Only independence of $[-1],[2]$ and the gaps is used there.
+Both additional sets of Kummer coordinates have dimension $r$
+modulo these and each other by Lemma~\ref{three}. Among the first
+$r$ coordinates only the $j$th contains the edge $j,r+1$ for
+that progression. It follows that $A,B,B'$ and the rational
+two-torsion are independent modulo doubles, using a basis for
+the torsion. This proves independence modulo torsion and also
+shows that none of
+\[
+     2B,\qquad 2B',\qquad 2B+2B',\qquad 2B-2B'
+\]
+is divisible by four in $J_S(\QQ)$.
+
+The dimension count realizes all translations modulo two together
+with the full linear part modulo four and multiplier modulo eight.
+The \href{division-fields.pdf#page=8}{lifting argument} there works
+unchanged for three translations. At the first step, square a lift
+with given translations and trivial linear part modulo four to
+produce those translations at the next layer and zero linear
+increase. Square lifts with zero translations and linear part
+$I+2N_v$ modulo four to obtain the symplectic layer, where
+$N_v(w)=\langle w,v\rangle v$ and $N_v^2=0$.
+The $N_v$ span the symplectic Lie algebra in characteristic two,
+as the corresponding rank-one symmetric matrices span all symmetric
+matrices. An element with trivial translations and linear part at
+the first layer and multiplier $5\bmod8$ gives the missing multiplier.
+From then on squaring lifts the entire layer. Surjectivity on
+the inverse limit follows by compactness.
+
+\section{Counting repeated gaps with their multiplicities}\label{weighted}
+Let $L_d=\#\{n\in\cN:n+d\in\cN\}$ for $1\le d\le K^2$.
+We prove
+\begin{equation}\label{many}
+  \sum_{d:\, L_d\ge(\log K)^{27/4}} L_d^s
+            \ \ge\ K^2(\log K)^{2^s-s-1-o(1)} .
+\end{equation}
+Use primes $p\nmid q$ in
+\[
+                    \exp(\mu^2)<p\le K^{1/\mu^2}.
+\]
+The sum of their reciprocals is $(1+o(1))\mu$ by Mertens'
+theorem and the \href{typical-pairs.pdf#page=3}{sparse prime
+estimate} from $(\log K)^{64}$ to $K$.
+For a squarefree product $b$ of these primes with $b\le\sqrt K$,
+the number of occupied residues modulo $b$ is at most
+\[
+                             \prod_{p\mid b}(p+1)/2 .
+\]
+
+\newpage
+Indeed at each prime there are only $(p+1)/2$ admissible residues
+by~\eqref{base}. By Cauchy--Schwarz the sum of $L_d$ for $b\mid d$
+is at least
+\[
+        \frac12\left(K^2\prod_{p\mid b}\frac2{p+1}-K\right)
+                    \ \ge\ \frac{K^2}4\prod_{p\mid b}\frac2{p+1}.
+\]
+Put $a_0=2^{s-1}-1$ and define
+$w(d)=\prod_{p\mid d}(1+a_0)$ using just the indicated primes.
+Expand in squarefree divisors $b$, with weights $a_0^{\omega(b)}$.
+Including products of up to $\lfloor\mu^2/2\rfloor$ primes in
+the lower bound is allowed since they have $b\le\sqrt K$. It gives
+\[
+       \sum_d L_d w(d)
+            \ge K^2(\log K)^{2a_0-o(1)} .
+\]
+In fact the full product is $\prod_p(1+2a_0/(p+1))$,
+and the mean number of primes in its expansion is
+$\sum_p 2a_0/(p+1+2a_0)=O_s(\mu)$. Thus the stated truncation
+retains a proportion $1-o(1)$ of this product by Markov's inequality.
+
+For any fixed $t>0$, expanding $w^t$ and counting multiples gives
+\[
+    \sum_{d\le K^2} w(d)^t\le
+       K^2\prod_p\left(1+\frac{(1+a_0)^t-1}p\right)
+            \le K^2(\log K)^{(1+a_0)^t-1+o(1)} .
+\]
+Since $27/4<7\le a_0$, the case $t=1$ allows us to discard
+$L_d<(\log K)^{27/4}$ from the lower estimate.
+Now apply H\"older's inequality with $s$ and $t=s/(s-1)$.
+The exponent obtained in~\eqref{many} is exactly
+\[
+            2s a_0-(s-1)((1+a_0)^t-1)=2^s-s-1 .
+\]
+
+\paragraph{Finishing Theorem~\ref{main}.}
+For every remaining gap $d$ take $\mathcal B=\{n\in\cN:n+d\in\cN\}$
+and $(a',q')=(a+qd,q)$. By Lemma~\ref{few} and the prime number
+theorem there are $\gg Y/\log Y$ primes in the required interval
+outside $q$, and omitting primes of $d$ costs $O(\log K/\log Y)$.
+This gives~\eqref{good}. By Lemma~\ref{three} and Section~\ref{image}
+at least $(1-o(1))L_d^s/s!$ subsets work, uniformly in $d$.
+Summing and using~\eqref{many} proves the assertion.\hfill$\square$
+
+\newpage
+\section{Selecting inside a prescribed subset}\label{crt}
+We prove Theorem~\ref{center}. Take any eligible subset $\mathcal A$,
+write $N=|\mathcal A|$, and again use Lemma~\ref{few} at
+$Y=(\log K)^{13/2}$. Among the primes in $(Y/2,Y]$ outside $q$
+with $p\equiv3\bmod4$, choose a sign $\epsilon$ so that
+$\chi_p(\epsilon q)=1$ on a set $\mathcal P$ of size $\gg Y/\log Y$.
+This is possible since changing sign reverses the character
+on these primes.
+
+Let $r_p$ count $n\in\mathcal A$ with $p\mid a+qn$. Then
+\[
+     \sum_{p\in\mathcal P}r_p^2
+       \ll N|\mathcal P|+N^2\log K/\log Y .
+\]
+Indeed two distinct such positions have gap divisible by $p$.
+Consequently
+\[
+             \EE_{p\in\mathcal P}r_p/N
+         \ll N^{-1/2}+\sqrt{\log K/Y}=o(1/h).
+\]
+Choose $h$ distinct primes in $\mathcal P$ with sum of their
+$r_p$ equal to $o(N)$ and let $b$ be their product.
+This is possible by averaging, since $h<|\mathcal P|$.
+Also $b\le Y^h\le\sqrt K$.
+
+For each of the $N-o(N)$ remaining $n$, at each prime $p\mid b$
+the congruence
+\[
+                  v^2\equiv\epsilon(n+a/q)\pmod p
+\]
+has two distinct solutions. By the Chinese remainder theorem at
+least $(1-o(1))K2^h/b$ integers $1\le v\le K$ satisfy all
+the congruences for this $n$. Each gives
+\[
+               m=n-\epsilon v^2,\qquad qm+a\equiv0\bmod b.
+\]
+There are at most $3K^2/b$ such integers $m$ in $[-K^2,K^2]$.
+For a fixed $n,m$ at most one $v$ contributes.
+
+Discard any $m$ with $qm+a$ divisible by at least half the primes
+in $\mathcal P$. There are at most two such $m$ for large $K$.
+For any two different $m$ the two prime sets intersect in
+$O(\log K/\log Y)=o(|\mathcal P|)$ primes, by their nonzero
+difference. Three such sets are impossible by inclusion-exclusion.
+This discards at most $2N$ pairs $(n,v)$, negligible in comparison
+with $NK2^h/b$.
+
+\newpage
+For some remaining $m$ we therefore obtain a set $\mathcal B$ of
+at least
+\[
+                   N2^h/(4K)\ \ge\ 2^{h/2}
+\]
+positions of the desired form. At the second progression
+$(a',q')=(-\epsilon m,\epsilon)$ take the remaining half or more
+of the primes in $\mathcal P$. They satisfy~\eqref{good} since
+$\chi_p(\epsilon/q)=1$ and $a'q-aq'=-\epsilon(qm+a)$.
+This proves the first assertion by Lemma~\ref{three} and
+Section~\ref{image}.
+
+For the other assertion use the same $b$.
+As in Section~\ref{weighted}, $\mathcal A$ occupies at most
+\[
+               \prod_{p\mid b}\frac{p+1}2
+                      =(1+o(1))b/2^h
+\]
+residues modulo $b$, since $h/Y\to0$.
+There are at least $N^2 2^h/(4b)$ pairs with positive difference
+divisible by $b$ for large $K$, using $N\ge K2^{-h/4}$ to
+absorb the diagonal. Thus one of at most $K^2/b$ positive
+differences has at least $2^{h/2}/4\ge2^{h/3}$ starts.
+Use Lemma~\ref{three} on these starts exactly as in the
+proof of Theorem~\ref{main}. This proves Theorem~\ref{center}.
+\hfill$\square$
+
+\paragraph{A count with the small extra parameter.}
+Even requiring this extra parameter to be a small integer, we
+can select $K^{2-o(1)}$ different $S$ with the three independent
+classes. To see this take $\mathcal A=\cN$ and replace $h$ in
+the construction by $\lceil 12\mu\rceil$.
+Now $b=\exp(O(\mu^2))=K^{o(1)}$. The total number of incidences
+$(n,m)$ retained is still $\gg K^2 2^h/b$.
+Discarding all centers with fewer than $(\log K)^{27/4}$ positions
+loses $o(K^2 2^h/b)$, since $2^h\ge(\log K)^{12\log 2}$.
+For every remaining center the number of good $S$ is at least
+the number of its positions for sufficiently large $K$.
+Any pair of positions in an $S$ limits the possible $m$ to
+$K^{o(1)}$ choices by factoring the difference of two squares.
+This proves the count.
+
+\section{A rank-three certificate on the benchmark}
+Take
+\[
+ S=\{10045,373252,764337,4172502\},\qquad d=5005 .
+\]
+In $1+24n$ the roots on $S$ and $S+d$ are respectively
+\[
+     (491,2993,4283,10007),\qquad(601,3013,4297,10013).
+\]
+The twenty classes in Lemma~\ref{three} have binary rank twenty
+by direct factorization. Thus the rational rank is at least three,
+and the full image holds.
+
+For the other direction, translate to the pattern
+$(0,363207,754292,4162457)$ with slots $0,1,2,3$.
+Use the \href{rank-selection.pdf#page=6}{even-model Hilbert symbol
+test}. There are $22$ columns, one real sign and $21$ prime masks.
+Seventeen independent equations are given by the branch points
+at the indicated slots, with the first prime and the prime $13$
+using slots $0,1$, and the prime $5$ using slots $1,2$.
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+p&2&3&5&7&11&13&17&29&31&43&53&61&67&79\\ \hline
+\text{slot(s)}&01&0&12&0&0&01&1&0&0&1&2&0&0&0
+\end{array}
+\]
+The rank is at most $22-17-2=3$ after removing two dimensions of
+rational torsion. This proves equality.
+
+\paragraph{Checks and limitation.}
+The script \texttt{tests/check\_three\_classes.py} checks the finite
+character identities, the new mixed kernels, the independence
+calculation and the counting formulas. It does not verify the cited
+large sieve. We have found families where any rank upper bound of
+two would be decisive. The hypotheses do not force such an upper
+bound. They imply the opposite on almost all the indicated samples.
+A proof of strong Rudin still has to exploit a further distinction
+between a least counterexample and the benchmark.
+\end{document}

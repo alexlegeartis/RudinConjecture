@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Elliptic curve ranks forced by square terms}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Height pairings}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\hh}{\widehat h}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad NECESSARY CONDITIONS}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Elliptic curve ranks forced by square terms\par}
+\vspace{8pt}
+
+Strong Rudin asks whether $1+24n$ maximizes the number of squares
+on $0\le n<N$ among nonconstant integer progressions for every $N\ge6$.
+In a least counterexample write the $K$ square terms with positive roots as
+\[
+  x_i^2=a+4Qn_i,\quad 0=n_0<n_1<\cdots<n_{K-1}=M<3K^2/8,
+  \quad (a,4Q)=1,\quad 6\mid Q,\quad Q>0.
+\]
+We use the \href{profile-window.pdf}{length proof} and
+\href{weighted-signs.pdf}{weighted determinant with primitive lists},
+which give $K\ge53$ and, with natural logarithms,
+\begin{equation}\label{sizes}
+ W=\log Q>
+ \begin{cases}
+ 11082 & K<500,\\
+ 7218+8(K-500)& K\ge500 .
+ \end{cases}
+\end{equation}
+For $i\ne j$ put $A_{ij}=(x_i+x_j)/2$. For $p^e\parallel Q$ either
+$p^e\mid A_{ij}$ or $p\nmid A_{ij}$. Define
+\[
+ D_{ij}=\gcd(Q,A_{ij}),\qquad u_{ij}=A_{ij}/D_{ij}.
+\]
+Then $u_{ij}\mid |n_i-n_j|$. The square classes of these small
+integers determine which twists of an elliptic curve we need.
+
+\begin{theorem}\label{main}
+From any $k=K-2$ positive hit indices choose a set $B$ of four,
+and for each of the $m=k-4$ remaining indices $l$ form
+\[
+   c_l=\prod_{i\in B}u_{il},\qquad
+   E_B:\quad y^2=\prod_{i\in B}(X+x_i).
+\]
+For some choice of $B$ the points of $E_B$ above $X=x_l$ generate
+a group of rank at least $33$ and greater than $0.54m$. Either sign
+of $y$ can be used. Equivalently, sorting these points by the square
+class of $c_l$ gives this lower bound on the sum of their ranks on
+quadratic twists over $\QQ$.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+If $[u_{ij}]=d\,d_i d_j$ on the $k$ indices, in
+$\QQ^\times/\QQ^{\times 2}$ for some classes $d,d_i$, one elliptic
+curve over $\QQ$ with full rational two-torsion has rank at least
+$\max(33,\lfloor0.54(K-6)\rfloor+1)$. This includes the case where
+all the $u_{ij}$ on these indices are squares.
+\end{corollary}
+
+The theorem is a restriction on a hypothetical counterexample.
+There is no known rank upper bound here that gives a contradiction.
+When the $c_l$ have different square classes the theorem does not
+give rank $33$ over $\QQ$ on any individual twist.
+
+\newpage
+\section{Four roots as branch points}
+Fix the $k$ indices under consideration. For $p^e\parallel Q$ define
+$\sigma_i=\pm1$ by $x_i\equiv\sigma_i x_0$ modulo $p^e$ at odd $p$
+and modulo $2^{e+1}$ at two. Indeed both roots are units, and for
+two odd integers one of the half-sum and half-difference is odd.
+Factoring $x_i^2-x_j^2$ gives
+\[
+ D_{ij}=\prod_{\sigma_i\ne\sigma_j}p^e,\quad
+ A_{ij}=D_{ij}u_{ij},\quad
+ \frac{|x_i-x_j|}{2}=\frac{Q}{D_{ij}}\frac{|n_i-n_j|}{u_{ij}},
+\]
+with integral last quotient. Since every prime occurs according to a
+cut of the indices, $[D_{ij}]=d'_i d'_j$ for some square classes $d'_i$.
+For any $B$ the class of $\prod_{i\in B}D_{il}$ is independent of $l$.
+It follows that
+\[
+        \left[\prod_{i\in B}(x_l+x_i)\right]=d_B[c_l]
+\]
+for a fixed class $d_B$. The quartic $E_B$ has four rational branch
+points. Use one as origin, so the others give full rational two-torsion
+and the involution negates a point. Work over the multiquadratic field
+obtained by adjoining the square roots of the displayed products.
+The Galois action on each point is by the sign character of its class.
+Distinct characters give independent subspaces after tensoring with
+$\QQ$ by character orthogonality. Each such subspace of our points
+identifies with their span on a rational quadratic twist.
+This proves the assertion about twists and the corollary once we have
+the rank estimate.
+
+\paragraph{The matrix to be estimated.}
+Choose points $P_l$ over $x_l$. Let $G$ be their canonical height
+pairing matrix with diagonal $\hh(P_l)$ and off-diagonal entries
+$(\hh(P_l+P_j)-\hh(P_l-P_j))/4$. Put
+\[
+       \ell=\log M,\qquad
+       \Lambda=\log(1+a/(4Q)),\qquad H=W+\Lambda,\qquad
+       \alpha=27/392 .
+\]
+Our main estimate, proved below, is that for some $B$,
+\begin{equation}\label{matrix}
+ \boxed{\begin{gathered}
+   G=D-C+E,\qquad D\ \text{diagonal},\quad C\succeq0,\quad E_{ll}=0,\\
+   D_{ll}\ge H/8-5\ell/2-1,\qquad
+   \tr C/m\le\alpha H/2+3\ell+3/2,\qquad
+   |E_{lj}|\le3\ell/4+5/3.
+ \end{gathered}}
+\end{equation}
+Here the matrix $D$ is unrelated to the integers $D_{ij}$.
+The main loss is a positive semidefinite matrix supported, at each
+prime of $Q$, on points having the same sign as all four branch
+indices. Its trace allows us to control this loss without bounding
+each of its off-diagonal entries separately.
+
+\newpage
+\section{Deducing rank from the matrix estimate}
+Write $d,b,f$ for the three bounds in~\eqref{matrix}, respectively.
+If $\Pi$ is orthogonal projection onto the kernel of $G$ and its
+rank is $s$, then
+\[
+          sd\le\tr(\Pi D)=\tr(\Pi C)-\tr(\Pi E)
+                 \le mb+f\sqrt{m(m-1)(s-s^2/m)}.
+\]
+Indeed $\tr(\Pi C)\le\tr C$, and
+$\sum_{l\ne j}\Pi_{lj}^2=s-\sum_l\Pi_{ll}^2\le s-s^2/m$.
+Use Cauchy--Schwarz and divide by $m$ to obtain
+\begin{equation}\label{rankbound}
+             \frac{s}{m}d\le b+\tfrac12\sqrt K f .
+\end{equation}
+A relation among the points modulo torsion is in the kernel.
+Consequently the rank of their span is at least $m-s$.
+
+For $53\le K\le66$ we may take $\ell<7.4$, $H>11082$.
+Substitution gives $s/m<15/47$, hence $m-s\ge33$.
+For all $K\le500$ the weaker estimates $\ell<11.5$, $H>7218$ give
+$s/m<0.46$. In both comparisons the coefficient of $H$ on the left
+at the proposed threshold for $s/m$ is larger than $\alpha/2$.
+For $K>500$ take $H=7218+8(K-500)$, $\ell=\log(3K^2/8)$ in the
+comparison at $0.46$. The difference
+\[
+              0.46 d-b-\tfrac12\sqrt K f
+\]
+is increasing. Its derivative is positive at $500$ and the subtracted
+functions $\ell,\sqrt K,\ell\sqrt K$ are concave there and beyond.
+For $K\ge67$ we have $0.54(K-6)>32$. This gives both rank assertions.
+
+\paragraph{Why the height paired with itself is large.}
+A useful way of reading the remaining proof is to ignore terms of
+size $O(\log M)$ at first. Take signs $\sigma_i$ at a prime and
+put $S=\sum_{i\in B}\sigma_i$. After adding back the diagonal
+contribution of the main loss, the coefficient of the logarithm of
+this prime power in $D_{ll}$ is
+\begin{equation}\label{template}
+      F_l(\sigma)=\frac18+\frac1{48}\sum_{\{i,j\}\subset B}
+                       \sigma_i\sigma_j+\frac1{16}\sigma_l S .
+\end{equation}
+It involves only pair correlations, each determined up to a small
+error by the half-sum formula. The local calculation will also
+bound the smaller terms, with constants needed for the rank estimate.
+
+\newpage
+\section{Local heights and coordinates}\label{local}
+We give details of the normalization. At a place $v$, use an isomorphism
+over the algebraic closure to
+\[
+              y^2=f(t)=t(t-1)(t-\lambda),\qquad
+              \Delta=16\lambda^2(1-\lambda)^2.
+\]
+The projective coordinate $t$ sends a permutation of the branch points
+$b_i=-x_i$ to $0,\lambda,1,\infty$. Write $\lambda_v(P)$ for the local
+height normalized by
+$\lambda_v(P)-\tfrac12\log|t(P)|_v\to-\tfrac1{12}\log|\Delta|_v$
+at the origin. Absolute values extend those on $\QQ$. Sum with the
+usual local degree weights divided by the field degree. We use
+\begin{align}
+ \lambda_v(2P)&=4\lambda_v(P)-\log|2y(P)|_v+
+                        \tfrac14\log|\Delta|_v,\label{double}\\
+ \lambda_v(P-Q)+\lambda_v(P+Q)
+   &=2\lambda_v(P)+2\lambda_v(Q)-\log|t(P)-t(Q)|_v
+                          +\tfrac16\log|\Delta|_v .\label{sum}
+\end{align}
+Here the letter $Q$ in the two-point identity denotes a point.
+The sum of the local heights is the canonical height
+$\hh(P)=\tfrac12\lim_{n\to\infty}4^{-n}h(t(2^nP))$.
+
+\paragraph{Verification of the formulas.}
+For a homogeneous lift of duplication take
+\[
+  \mathcal D(U,V)=((U^2-\lambda V^2)^2,4UV(U-V)(U-\lambda V)).
+\]
+The limit $g_v(Z)=\lim_n4^{-n}\log\|\mathcal D^n(Z)\|_v$
+exists since the change from $4\log\|Z\|_v$ to
+$\log\|\mathcal D(Z)\|_v$ is bounded, using the maximum norm
+and compactness over a finite local extension. The change is zero
+outside a finite set of places by good reduction of the lift.
+Thus $\lambda_v(P)=g_v(t(P),1)/2-\log|\Delta|_v/12$ has the stated
+normalization and global sum by the product formula. Homogeneity
+gives~\eqref{double}.
+
+For~\eqref{sum}, subtract its right side from the left.
+The result is bounded on the local product of curves. Indeed the
+logarithmic singularities cancel by the divisor of $t(P)-t(Q)$,
+whose zeros are $P=\pm Q$ and whose poles have order two along
+$P=O$ and $Q=O$. Locally one divides out these equations in regular
+parameters, including at the intersections. The remaining factors are
+units. The duplication formula and
+\[
+ (t(2P)-t(2Q))^2
+  =\left(\frac{(t(P)-t(Q))^4(2y(P+Q))(2y(P-Q))}
+            {(2y(P))^2(2y(Q))^2}\right)^2
+\]
+from the addition law show that the result quadruples on doubling
+both arguments. Thus it vanishes by boundedness and continuity.
+
+\newpage
+\paragraph{Origin and permutation.}
+With fixed origin the normalized height is invariant under isomorphism.
+For the changes used here $t'=c t+d$, $y'=\pm c^{3/2}y$,
+$\Delta'=c^6\Delta$. Apply~\eqref{double} to the bounded difference.
+Changing origin to another branch adds two-torsion to the coordinates
+of each point. Therefore the local difference
+\[
+       L_v(P,Q)=\lambda_v(P-Q)-\lambda_v(P+Q)
+\]
+is unchanged by any permutation of the chart. The global off-diagonal
+entry is minus one fourth of its weighted sum. For the diagonal we
+average over the four translates by two-torsion,
+\[
+       \overline\lambda_v(P)=\tfrac14\sum_{T\in E[2]}\lambda_v(P+T)
+                             =\lambda_v(2P)/4 .
+\]
+For this equality take a limit in~\eqref{double} at a nonzero
+two-torsion point. It gives
+$4\lambda_v(T)=\log|f'(t(T))|_v-\tfrac13\log|\Delta|_v$.
+Summing gives $\sum_{T\ne O}\lambda_v(T)=-\log|2|_v$
+over those three points. Now sum~\eqref{sum} with $Q=T$ and
+use~\eqref{double}. These arguments also prove the needed
+parallelogram law globally. The quadratic pairing kills torsion.
+
+\section{An elementary formula at finite places}
+At a prime $p$ use valuations in logarithmic units $v=-\log|\cdot|_v$,
+so $v(p)=\log p$. Choose the order of the four branches to have
+$L=v(\lambda)\ge0$ and $v(1-\lambda)=0$. This is possible by the
+six cross-ratio transformations. Put $b=v(2)$ and define
+\[
+ \Phi(u)=
+ \begin{cases}
+ 0&u\le0,\\
+ u^2/(2L)&0\le u\le L,\quad L>0,\\
+ u-L/2&u\ge L ,
+ \end{cases}
+ \quad
+ F(u)=L/6-u/2+\Phi(u)/2.
+\]
+For $L=0$ the two outer formulas suffice. For $u=+\infty$ use
+$F(u)=-L/12$.
+
+\begin{lemma}\label{nonarch}
+For $u=v(t(P))$ one has
+\[
+                         F(u)\le\lambda_v(P)\le F(u)+b/3 .
+\]
+\end{lemma}
+\begin{proof}
+Set $F_0=F-L/6$, $z=v(t-1)$, $w=v(t-\lambda)$,
+$A=(u+z+w)/2$. Duplication sends $u$ to
+$u'=2v(t^2-\lambda)-2A-2b$.
+
+\newpage
+We claim $F_0(u'+2b)=4F_0(u)+A$. For $u<0$ one has $z=w=u$
+and $u'+2b=u$. For $u>L$ one has $z=0,w=L$
+and $u'+2b=L-u$. On $0<u<L$ one has $z=0,w=u$ and
+$u'+2b=2\min(u,L-u)$ except that at $2u=L$ it may be larger,
+where $F_0$ is constant. These give the claim by substitution.
+At $u=0,L$ with $L>0$ the same substitution keeps any excess
+in $z$ or $w$ in $A$. If $L=0$ and $u=0$, a positive $z$ or $w$
+forces $v(t^2-\lambda)=0$, and otherwise both sides vanish.
+
+The slopes of $F_0$ lie in $[-1/2,0]$, so
+$F_0(u')-4F_0(u)-(A+b)$ lies in $[-b,0]$.
+Iterating~\eqref{double} for
+$\lambda_v+\tfrac1{12}\log|\Delta|_v$ shows that its difference
+from $F_0$ is in $[-b/3,0]$. Here the initial difference is bounded
+also at the origin by normalization. Since $v(\Delta)=4b+2L$
+this proves the lemma, using continuity at exceptional points.
+\end{proof}
+
+For $u=v(t)$ put $\beta=\min(L,\max(0,u))$ and
+$J(\beta,\gamma)=\min(\beta,\gamma)-\beta\gamma/L$ on $[0,L]$,
+zero for $L=0$. This is a positive semidefinite kernel, since it is
+the inner product on $[0,L]$ of the centered indicator functions of
+$[0,\beta]$ and $[0,\gamma]$ with Lebesgue measure. Under translation
+by the two-torsion points the four values of $t$ are
+\[
+              t,\quad\lambda/t,\quad(t-\lambda)/(t-1),
+                          \quad\lambda(t-1)/(t-\lambda).
+\]
+Consequently Lemma~\ref{nonarch} gives
+\begin{equation}\label{Fbar}
+ 0\le\overline\lambda_v(P)-
+       \left(\frac L{24}-\frac{J(\beta,\beta)}4+\frac{r}{8}\right)
+                 \le b/3,\qquad
+ r=\max(0,-u,u-L,z-w,w-z-L).
+\end{equation}
+Indeed $u$ and $w-z$ have the same projection to $[0,L]$ and
+at most one is outside that interval. Substituting these two numbers
+and their complements in $F$ proves~\eqref{Fbar}.
+
+\paragraph{The off-diagonal calculation.}
+Take two distinct nonbranch abscissae $t_i,t_j$. Write $u_i,z_i,w_i$
+as above, $s_i=z_i+w_i-u_i$, and similarly for $j$. Put
+\[
+ d=v(t_i-t_j),\qquad s=\min(s_i,s_j),\qquad U=u_i+u_j+s-2d.
+\]
+With $g_i=y_i/t_i$ the addition law gives
+\[
+          t(P_i\mp P_j)=t_i t_j(g_i\pm g_j)^2/(t_i-t_j)^2 .
+\]
+Thus both valuations are at least $U$, and at least one is at
+most $U+2b$.
+
+\newpage
+Define the nonnegative, coordinate-independent quantity
+\[
+  m_{ij}=\max\left(0,\min_{a\ne c\in B}
+     v\left(\frac{(X_i-X_j)(b_a-b_c)}
+                 {(X_i-b_a)(X_j-b_c)}\right)\right),\qquad X_i=x_i .
+\]
+This is a minimum over ordered pairs. Define
+\[
+   R=2F(U)-2F(u_i)-2F(u_j)-d+L/3 .
+\]
+By Lemma~\ref{nonarch} and~\eqref{sum},
+\begin{equation}\label{off}
+ |L_v(P_i,P_j)|\le R+4b/3,\qquad
+ L_v(P_i,P_j)\ge R-8b/3\quad
+ \text{if }v(g_i+g_j)\le s/2+b .
+\end{equation}
+For the second assertion use $F(U+2b)\ge F(U)-b$.
+Replacing $P_j$ by $-P_j$ reverses $L_v$.
+
+\begin{lemma}\label{kernel}
+We have the identity $R=m_{ij}+J(\beta_i,\beta_j)$.
+\end{lemma}
+\begin{proof}
+Compute $m_{ij}$ with the four branches $0,1,\lambda,\infty$.
+For unequal $u_i,u_j$ one gets zero by taking $0,\infty$ in
+a suitable order. For $u_i=u_j=u$ one gets
+\[
+                   m_{ij}=\max(0,d-u-\max(0,s)).
+\]
+To see this, the largest quantity subtracted from $d$ in the minimum
+is the maximum over ordered pairs of
+$v(t_i-b_a)+v(t_j-b_c)-v(b_a-b_c)$, with the usual cancellation at
+infinity. For $u<0$ or $u>L$ the maximum is $u$. For
+$0<u<L$ it is also $u$. At $u=0,L$ the possible excess is the
+larger of the two depths at a nearby branch. If the depths differ,
+$d-u$ is the smaller one. With equal depths it is at least this
+value if the nearby branch is the same. Different nearby branches
+can occur at $L=0$, giving $d=0$ and zero after truncation.
+
+For clarity, substitute
+\[
+ R=d-s+\Phi(U)-\Phi(u_i)-\Phi(u_j).
+\]
+If $u_i<u_j$, then $d=u_i$ and $U=u_j-u_i+s$.
+Here $s_h=u_h$ for $u_h<0$, $s_h=L-u_h$ for $u_h>L$,
+$s_h=0$ in $(0,L)$ and $s_h\ge0$ at the endpoints.
+Thus substitution gives zero if either argument is outside $[0,L]$.
+With both inside it gives $u_i(1-u_j/L)$, also when $s>0$,
+which then requires $u_i=0,u_j=L$. For equal $u$ write $h=d-u$,
+so $U=s-2h$. For $s\le0$ substitution gives $h+J(\beta_i,\beta_i)$.
+For $s>0$ one has an endpoint and $h\ge s$, except for different
+nearby branches at $L=0$. This gives $\max(0,h-s)$ in either case.
+\end{proof}
+
+\newpage
+\section{Substituting the square terms at the finite places}
+Put $e=v(Q)$, $\delta_{ij}=v(n_i-n_j)$ and
+\[
+ A_v=\max_{a,c\in B,\ a\ne c}\delta_{ac},\qquad
+ a_v=\min_{a,c\in B,\ a\ne c}\delta_{ac},\qquad
+ A_{v,l}=\max_{a\in B}\delta_{la}.
+\]
+In this section $e$ includes the factor $\log p$. For $e>0$,
+\begin{equation}\label{valuations}
+ v((x_i-x_j)/2)=
+ \begin{cases} e+\delta_{ij}&\sigma_i=\sigma_j,\\0&\text{otherwise},\end{cases}
+\end{equation}
+and the other choice gives the valuation of the half-sum.
+For $e=0$ each valuation lies in $[0,\delta_{ij}]$.
+
+\paragraph{The diagonal.}
+Let $I_l$ be one if $e>0$ and the four branch signs and the sign
+of $l$ all agree, zero otherwise. We claim
+\begin{equation}\label{diagv}
+ \left|\overline\lambda_v(P_l)+e I_l/2-e F_l(\sigma)\right|
+                    \le A_v/4+A_{v,l}/8+b/3 .
+\end{equation}
+Ignore the term with factor $e$ when $e=0$.
+Here is the calculation of the three quantities in~\eqref{Fbar}
+if all the $\delta$'s in~\eqref{valuations} are set to zero.
+\[
+ \begin{array}{c|c|ccc|c}
+ \text{branch signs}&\text{extra sign}&L&J(\beta_l,\beta_l)&r&
+                  \overline\lambda_v+e I_l/2\ \text{(main term)}\\ \hline
+ 4+0&\text{same}&0&0&0&e/2\\
+ 4+0&\text{other}&0&0&0&0\\
+ 3+1&\text{majority}&0&0&2e&e/4\\
+ 3+1&\text{minority}&0&0&0&0\\
+ 2+2&\text{either}&2e&0&0&e/12
+ \end{array}
+\]
+The last column is exactly $e F_l(\sigma)$, by~\eqref{template}.
+
+For error control relabel the branch points so that
+\[
+ t(X)=\frac{(X-b_1)(b_3-b_4)}{(X-b_4)(b_3-b_1)},\qquad \lambda=t(b_2).
+\]
+$L$ is the range of the valuations of the three products of
+differences from matchings of the four branches. When the signs
+are not split $2+2$, or $e=0$, this range is at most $2A_v$
+and the table allows any relabelling for the main term.
+The term $L/24-J/4$ is in $[-L/48,L/24]$.
+Each entry in the maximum defining $r$ changes by at most
+$A_v+A_{v,l}$, because each nonzero candidate is the valuation
+of a cross ratio with $X_l$ and three branches. Thus~\eqref{diagv}
+holds in these cases.
+
+\newpage
+In the split $2+2$ case we can take $1,2$ and $3,4$ as the two
+sign pairs. Then $L=2e+\delta_{12}+\delta_{34}$, and
+\[
+ u_l=\begin{cases}
+  2e+\delta_{34}+\delta_{l1}&\sigma_l=\sigma_3,\\
+  \delta_{34}-\delta_{l4}&\sigma_l=\sigma_1.
+ \end{cases}
+\]
+The other argument $w_l-z_l$ in~\eqref{Fbar} is obtained by
+swapping $1,2$ and $3,4$ simultaneously. Thus $r\le A_{v,l}$ and
+$\min(\beta_l,L-\beta_l)\le A_v$. This bounds $J$ by $A_v$,
+and the change from $L/24=2e/24$ in the table is nonnegative
+and at most $A_v/12$. This proves~\eqref{diagv}. In all cases we
+have proved
+\begin{equation}\label{Jsize}
+                          J(\beta_l,\beta_l)\le A_v .
+\end{equation}
+
+\paragraph{The off-diagonal.}
+For two extra indices $i,j$ we have
+\begin{equation}\label{depth}
+               0\le m_{ij}-2e I_i I_j\le\delta_{ij}+a_v .
+\end{equation}
+If both indicators are one, each denominator in the cross ratio for
+$m_{ij}$ consists of two sums of roots. After division by two
+each is a unit. Formula~\eqref{valuations} then gives equality in the
+upper bound. For $e=0$ simply choose the pair realizing $a_v$.
+For $e>0$ and mixed branch signs choose two opposite branch signs.
+If the extra signs agree we can put an opposite sign in the denominator
+to cancel the $e$ from $x_i-x_j$. For uniform branch signs and at
+least one different extra sign choose a pair realizing $a_v$ and
+use~\eqref{valuations}. This gives~\eqref{depth} in all cases.
+
+We next show that on the off-diagonal
+\begin{equation}\label{offv}
+ \left|L_v(P_i,P_j)-2e\,\epsilon_i I_i\,\epsilon_j I_j
+             -\eta_i\eta_j J(\beta_i,\beta_j)\right|
+                  \le\delta_{ij}+a_v+8b ,
+\end{equation}
+with signs $\epsilon_i=\pm1$ and $\eta_i\in\{0,1,-1\}$ common
+to all comparisons at this place. Both subtracted matrices are
+positive semidefinite. The common choices for each point are essential.
+
+For $\min(\beta_i,L-\beta_i)>2b$, the relation
+$g_i^2=(t_i-1)(1-\lambda/t_i)$ gives $v(g_i^2+1)>2b$.
+Fix a square root of $-1$ and choose $\eta_i=\pm1$ so that
+$\eta_i g_i$ differs from it to valuation $>b$. This is possible
+by factoring $g_i^2+1$. Elsewhere take $\eta_i=0$.
+If both signs are nonzero then
+$v(\eta_i g_i+\eta_j g_j)=b$ and $s=0$.
+Whenever a sign is zero, $J(\beta_i,\beta_j)\le2b$.
+
+\newpage
+For $I_i=I_j=1$, the $t_i,t_j$ have equal valuations and
+\[
+         v(g_i^2/g_j^2-1)\ge2e .
+\]
+In fact $g_i^2$ is a fixed constant times
+$(X_i-b_2)(X_i-b_3)/((X_i-b_1)(X_i-b_4))$.
+Taking the ratio, pair the two quotients as cross ratios. Their
+differences from one have valuation at least $2e$ by~\eqref{depth}.
+If $e>b$, fix one such $g_j$ as reference and choose the signs
+$\epsilon_i$ so that $\epsilon_i g_i/g_j$ differs from one to
+valuation $>b$. Then
+$v(\epsilon_i g_i+\epsilon_j g_j)=s/2+b$ for every such pair.
+Where the $\eta$'s are also nonzero the two sign products agree.
+Indeed the sign giving the smaller valuation of a sum or difference
+is unique under either of these strict inequalities.
+
+Apply~\eqref{off} and Lemma~\ref{kernel}, reversing signs as needed.
+When both indicators are one and $e>b$, we can use the second
+inequality of~\eqref{off} with the chosen signs, discarding at
+most $2b$ from the $J$ term. When both $\eta$'s are nonzero the
+same reasoning applies with those signs. When neither comparison
+is available, use the absolute bound. If $0<e\le b$, choose the
+$\epsilon$'s arbitrarily and allow an error of $4b$ for a term of
+size at most $2b$. In the three cases the total error beyond
+$\delta_{ij}+a_v$ is at most the maximum of
+$8b/3+2b$, $8b/3+4b$ and $4b/3+2b+4b$. This is less
+than or equal to $8b$, proving~\eqref{offv}.
+
+\section{Real places}
+Order $b_1<b_2<b_3<b_4$ and now choose
+\[
+  t(X)=1+c\frac{X-b_1}{X-b_4},\qquad
+  c=\frac{b_4-b_3}{b_3-b_1},\qquad\lambda=t(b_2).
+\]
+Thus $0<\lambda<1$ and $t_l=t(X_l)>1$. In particular the
+Legendre ordinates are real, and their signs may depend on the
+embedding. All $x_i$ here are between
+$\sqrt{4Q}\exp(\Lambda/2)$ and $\sqrt{4QM}\exp(\Lambda/2)$.
+By factoring the difference of the squares, the largest root
+difference divided by the smallest is at most $M^{3/2}$.
+It follows that
+\[
+       \min(\lambda,1-\lambda)\ge 1/(4M^3).
+\]
+Indeed each is a quotient of products of two differences.
+For real $t\ge1$ duplication stays in this range, with infinity
+allowed, and the lift from Section~\ref{local} gives
+\[
+  \frac13\log(1-\lambda)
+       \le \lambda_\infty(P)-\tfrac12\log t
+                         +\tfrac1{12}\log|\Delta|\le 0 .
+\]
+Each correction from the first coordinate in the lift is
+$\log(1-\lambda/t^2)$ with weights $4^{-j}$ for $j\ge1$.
+Applying this to $2P_l$ gives
+\begin{equation}\label{realdiag}
+ \overline\lambda_\infty(P_l)
+     \ge \tfrac1{24}\log(1-\lambda)-\tfrac1{48}\log16
+     \ge -\ell/8-1/6 .
+\end{equation}
+
+\newpage
+Write $\xi_l=\log|g_l|$ and $\rho_l=\operatorname{sgn}(g_l)$.
+The function $g_l^2=(t_l-1)(1-\lambda/t_l)$ increases strictly
+with $t_l>1$. The points have distinct $\xi_l$. Both sums and
+differences remain on the real identity component $t\ge1$.
+By addition and
+the real height bound,
+\[
+ \left|L_\infty(P_i,P_j)-\rho_i\rho_j k(\xi_i-\xi_j)\right|
+    \le -\tfrac13\log(1-\lambda),\qquad
+       k(u)=\log\frac{1+\exp(-|u|)}{1-\exp(-|u|)} .
+\]
+We need a matrix with a controlled diagonal. For this, note
+\[
+  \exp(k(\xi_i-\xi_j))
+    =\frac{(|g_i|+|g_j|)^2}{|t_i-t_j|(1-\lambda/(t_it_j))}
+    \le\frac{4\max(t_i,t_j)}{|t_i-t_j|}\le64M^2 e^{2\Lambda}.
+\]
+For the last step use, with $i,j$ interchanged if needed,
+\[
+ \frac{t_i}{|t_i-t_j|}
+     =\frac{|X_i-b_3||X_j-b_4|}{|X_i-X_j||b_3-b_4|}.
+\]
+Each numerator factor is at most twice the largest root under
+consideration and each denominator factor is at least $4Q$
+divided by twice this largest root.
+
+Put $T=2\Lambda+2\ell+\log64$, $\delta=\exp(-T)$, and
+$k_\delta(u)=k(|u|+\delta)$. The kernel $k_\delta$ is positive
+semidefinite on the line. In fact
+\[
+ k_\delta(u)=2\sum_{\substack{n\ge1\\ n\ \mathrm{odd}}}
+                         e^{-n\delta}e^{-n|u|}/n ,
+\]
+and $e^{-n|x-y|}$ is the inner product on $\RR$ of the functions
+$\sqrt{2n}\exp(-n(x-s))\one_{s\le x}$ and its counterpart for $y$.
+We have $T\le k_\delta(0)\le T+\log3$ by
+$2/\delta\le\coth(\delta/2)\le1+2/\delta$.
+For $u=\xi_i-\xi_j$ the bound $k(u)\le T$ implies $|u|\ge2\delta$.
+Integrating $1/\sinh x\le1/x$ then gives
+$0\le k(u)-k_\delta(u)\le\log(3/2)$.
+Consequently
+\begin{equation}\label{realoff}
+ \left|L_\infty(P_i,P_j)-\rho_i\rho_j k_\delta(\xi_i-\xi_j)\right|
+            \le \ell+\tfrac13\log4+\log(3/2).
+\end{equation}
+
+\section{Assembling the matrix and selecting the four indices}
+For a fixed $B$ form $C$ by summing the following matrices with
+the local degree weights.
+\begin{itemize}
+ \item At finite places take one fourth of the two matrices
+ subtracted in~\eqref{offv}, including their diagonals.
+ \item At real places take one fourth of
+ $\rho_i\rho_j k_\delta(\xi_i-\xi_j)$, including its diagonal.
+\end{itemize}
+These are all positive semidefinite.
+
+\newpage
+Put $D=\diag(G+C)$ and $E=G+C-D$. Since
+$\sum_v \delta_{ij}\le\ell$ and $\sum_v a_v\le\ell$ at finite
+places,~\eqref{offv} and~\eqref{realoff} give
+\[
+ |E_{ij}|\le\tfrac14\big(3\ell+8\log2+\tfrac13\log4+\log(3/2)\big)
+                   <3\ell/4+5/3 .
+\]
+Here and below the sums at all places over one rational prime have
+total weight one.
+
+Include a sign vector with all signs positive at infinity and weight
+$\Lambda$. With the other sign vectors weighted by $e=v(Q)$,
+let $\langle\cdot\rangle$ denote unnormalized summation of total
+mass $H$. For every pair
+\begin{equation}\label{pair}
+  -\ell-\log4\ \le\
+  \langle \sigma_i\sigma_j\rangle
+   =H-2\log(A_{ij}/u_{ij})\ \le\ 2\ell .
+\end{equation}
+This follows from the real size bounds on the roots and
+$1\le u_{ij}\le M$.
+By~\eqref{diagv},~\eqref{realdiag} and $k_\delta(0)\ge 2\Lambda$,
+\begin{align*}
+ D_{ll}
+ &\ge\langle F_l(\sigma)\rangle
+       -6\ell/4-4\ell/8-\tfrac13\log2-\ell/8-1/6 \\
+ &\ge H/8-\tfrac38(\ell+\log4)-\tfrac{17}8\ell
+                        -\tfrac13\log2-1/6
+  \ \ge\ H/8-5\ell/2-1 .
+\end{align*}
+We used $F_l(+,\dots,+)=1/2$, the six core differences
+bounding $\sum_v A_v$ and four more bounding $\sum_v A_{v,l}$.
+
+To control $\tr C$ choose $B$ uniformly among the four-element
+subsets and $l$ uniformly outside $B$. For any fixed signs, the
+chance that these five signs all agree is at most
+\[
+         \alpha+(1-\alpha)\EE_{i\ne j}\sigma_i\sigma_j .
+\]
+Indeed first choose a uniform subset of size $51$, then sample the
+five indices inside it. If $z$ of the $51$ signs are negative,
+the inequality on this subset is
+\[
+ \frac{\binom z5+\binom{51-z}5}{\binom{51}5}
+ \le 1-(1-\alpha)\frac{4z(51-z)}{51\cdot50}.
+\]
+The right side minus the left is a positive constant times
+$z(51-z)(25-z)(26-z)$, nonnegative at the integers.
+
+Extend $I_l$ to be one at infinity. Using~\eqref{pair} gives
+\[
+  \EE_{B,l}\langle I_l\rangle/2\le\alpha H/2+(1-\alpha)\ell .
+\]
+The remaining terms on the diagonal of $C$ cost at most
+$6\ell/4$ at finite places by~\eqref{Jsize} and
+$\ell/2+\tfrac14\log192$ at the real places. Thus some $B$ gives
+$\tr C/m\le\alpha H/2+3\ell+3/2$. This finishes~\eqref{matrix}
+and Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{Application and checks}
+For a proposed counterexample, the condition in Corollary~\ref{cor}
+has an equivalent description using only triples. It holds precisely
+when all triangle products $[u_{ij}u_{ih}u_{jh}]$ have the same
+class $d$. One direction follows by multiplication. Conversely fix
+an index $i$ and use $d_i=1$ and $d_j=d[u_{ij}]$ for $j\ne i$.
+On a single twist the rational equation can be written
+\[
+                 c y^2=\prod_{i\in B}(X+x_i)
+\]
+where $c$ represents the common class of the right side evaluated
+at the other roots. In particular its rational two-torsion does not
+require adjoining any of those square roots.
+
+For context, the
+\href{https://dujella.github.io/tors/tors.html}{table of Andrej Dujella}
+consulted on 13 December 2026 lists rank at least $15$ for the
+largest example with torsion exactly $(\mathbb Z/2\mathbb Z)^2$
+and smaller lower bounds for the larger torsion groups containing
+this subgroup. These are records for constructions. They place no
+upper bound on the rank in the corollary.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 strong/tests/check\_rank\_points.py}.
+The test uses rational comparisons for the constants, finite
+valuations of cross ratios and the local kernel formulas. It
+checks 6,852 local charts on 500 choices of six actual roots, the
+real size estimates and 5,600 further local pairs. The
+height argument is a mathematical proof draft. The tests alone
+do not establish the rank implication.
+
+\paragraph{Scope.}
+Only the bounds~\eqref{sizes} and $K\ge53$ use the computer-assisted
+results on strong Rudin. The matrix calculation works independently
+of these bounds, with the size assumptions on the positive roots
+and with at least $51$ indices. Large rank on one twist requires
+control of square classes in addition to this calculation. No such
+control for arbitrary sets of hits, and no contradiction in the
+large-rank case, is asserted here.
+
+\end{document}

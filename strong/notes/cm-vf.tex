@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Falsifiable abc for Legendre parameters with complex multiplication}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Algebraic numbers}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Complex multiplication}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\Ga}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Pic}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\VF}{\mathrm{VF}}
+\newcommand{\LL}{\frac{L'}{L}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad A SPECIAL CASE OF UNIFORM \emph{ABC}}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Falsifiable \emph{abc} for Legendre parameters\\[3pt]
+with complex multiplication\par}
+\vspace{9pt}
+\noindent
+Let $z$ be an algebraic number other than $0,1$. Write $F=\QQ(z)$,
+$d_F=\log|\disc F|/[F:\QQ]$, and $h=h(z:1-z:1)$ for the absolute
+logarithmic projective height with the maximum norm. With
+$r_F=[F:\QQ]^{-1}\sum_{\mf p}\log N\mf p$ over the finite primes where
+$z$ or $1-z$ is not a unit, van Frankenhuijsen~\cite[Conj.~3.4]{vf}
+asks whether always
+\begin{equation}\label{vf}\tag{VF}
+                    h\ \le\ d_F+r_F+1+4\sqrt h .
+\end{equation}
+All logarithms are natural. We prove a result in which even the
+finite radical can be dropped.
+
+\begin{theorem}\label{main}
+Suppose $y^2=x(x-1)(x-z)$ has complex multiplication by the order
+of conductor $f\ge1$ in the imaginary quadratic field $K$ of
+fundamental discriminant $-d$. Then
+\begin{equation}\label{goal}
+                       h\le d_F+1+4\sqrt h
+\end{equation}
+in each of the following circumstances.
+\begin{enumerate}
+\item Assuming the Riemann hypothesis for the single primitive
+quadratic Dirichlet $L$-function $L(s,\chi_{-d})$, for every $f$.
+\item Unconditionally, for every $f$ if $d\le 2^{30}$
+\emph{(computer-assisted)}.
+\item Unconditionally, for every $f$ outside a set of base discriminants
+$d$ having $O_\varepsilon(X^\varepsilon)$ elements up to $X$, for each
+$\varepsilon>0$. For every $K$ it holds if $\log f\ge d/6$.
+\end{enumerate}
+\end{theorem}
+
+Part~1 would follow in particular under the extended Riemann hypothesis
+for Dedekind zeta functions, since $\zeta_K(s)=\zeta(s)L(s,\chi_{-d})$.
+This hypothesis appears in the recent announcement discussed
+in~\cite{Ann}. We use it only as a hypothesis. The other parts are
+independent of the announcement, of \emph{abc} and of IUT.
+
+\paragraph{Scope.}
+The CM condition amounts to the algebraic number
+$j(z)=256(1-z+z^2)^3/(z^2(1-z)^2)$ being a singular modulus.
+The degrees and heights in this family are unbounded. The family
+does not include a general rational parameter. The links between
+uniform \emph{abc}, CM heights and exceptional zeros were developed by
+Granville--Stark and T\'afula~\cite{Ta}. Here we need uniform numerical
+estimates in both $d$ and $f$, and a lower bound for the discriminant
+of the \emph{minimal} field.
+
+\newpage
+\section{Estimating the height}
+
+Write $A=\frac12\log d$, $B=\log f$, $\chi=\chi_{-d}$, and
+$T=\LL(1,\chi)$. Put $\OO_f=\ZZ+f\OO_K$ and
+$h_f=|\Cl(\OO_f)|$. We use the main theorem of complex multiplication
+for orders~\cite{CM,Milne}. The conjugates of $j(z)$ are the $h_f$
+distinct values $j(\tau)$ obtained from the ideal classes of $\OO_f$.
+They are algebraic integers. Choose the representatives
+$\tau=x+iy$ in the standard modular fundamental domain, so
+$y\ge\sqrt3/2$. Let $\avg_f$ denote the mean over the classes. Set
+\[
+ Y_f=\avg_f \tfrac\pi3 y,\qquad
+ k(\tau)=\tfrac\pi3 y-\log y+U(\tau),\qquad K_f=\avg_f k(\tau),
+\]
+where the absolutely convergent series for $U$ is
+\[
+ U(\tau)=4\sum_{n\ge1}\left(\sum_{a\mid n}\frac1a\right)
+                    \cos(2\pi nx)e^{-2\pi ny}.
+\]
+Since $e^{\pi\sqrt3}>230$ and $\sum_{a\mid n}1/a\le n$, we have
+$|U|<0.018$. By concavity of the logarithm and $\log(\pi/3)>0.018$,
+\begin{equation}\label{mean}
+                   Y_f-\log Y_f\le K_f .
+\end{equation}
+
+\begin{lemma}\label{arch}
+One has $h\le Y_f+0.55$. In particular if $h>16$ then
+$h-\log h\le K_f+0.55$.
+\end{lemma}
+\begin{proof}
+Use absolute values extending the usual ones on $\QQ$, with the local
+degree weights divided by $[F:\QQ]$. By the product formula $6h$ is
+the weighted sum of the logarithms of
+\[
+         R_v=\frac{\max(1,|z|_v,|1-z|_v)^6}{|z(1-z)|_v^2}.
+\]
+At a finite prime $R_v=1$ unless $z$ or $1-z$ is not a unit. In the
+latter case $|1-z+z^2|_v=\max(1,|z|_v,|1-z|_v)^2$, so
+$R_v=|j(z)/256|_v\le |256|_v^{-1}$ by integrality.
+
+At an archimedean place we can permute the terms of the triple,
+changing signs and scaling to arrange $|z|\le|1-z|\le1$. This preserves
+$j$ and $R_v$. Write $Q=e^{2\pi y}>230$ for the representative of
+the corresponding conjugate of $j$. By~\cite[Lemma~4.2]{BHK},
+$|j|\le Q+2079$. If $|z(1-z)|\le 1/4$, we have
+$|1-z+z^2|\ge3/4$, whence $R_v\le(Q+2079)/108<Q/10$.
+Otherwise $R_v<16<Q/10$. Each conjugate of $j$ occurs equally often.
+Thus $h\le Y_f+(8\log2-\log10)/6<Y_f+0.55$. If $h>16$, use
+monotonicity of $u-\log u$ above one and~\eqref{mean}.
+\end{proof}
+
+\newpage
+\section{Passing to nonmaximal orders}
+
+We will use
+\begin{equation}\label{kronecker}
+          K_1=A+T+\log2-\gamma,\qquad K_f\le K_1+B,
+\end{equation}
+where $\gamma$ is Euler's constant. For the first identity see
+\cite[Lemma~4.1]{Ta}, or apply Kronecker's first limit formula.
+Indeed, for a lattice $M$ with basis $1,\tau$ up to homothety,
+\[
+ E(M,s)=\sum_{0\ne v\in M}\frac{\operatorname{area}(\CC/M)^s}{|v|^{2s}}
+ =\frac{\pi}{s-1}+\pi\big(k(\tau)+2\gamma-2\log2\big)+O(s-1).
+\]
+For the maximal order, multiply the sum over ideal classes by
+$(2/\sqrt d)^s/|\OO_K^\times|$ to get $\zeta_K(s)$.
+The ratio of the constant term to the residue of $\zeta_K$ at one is
+$\gamma+T$, which gives the formula.
+
+\begin{lemma}\label{raise}
+For each rational prime $p$, $K_{pf}-K_f\le\log p$.
+\end{lemma}
+\begin{proof}
+Sum $E(M',s)$ over the $p+1$ index $p$ sublattices of $M$.
+A vector in $pM$ occurs $p+1$ times and every other vector once.
+The sum equals $(p^s+p^{1-s})E(M,s)$, hence
+\[
+          \sum_{M'} k(M')=(p+1)k(M)+(p-1)\log p .
+\]
+Here $k$ depends only on the homothety class by the limit formula.
+
+For clarity we describe the classes on the left. Locally at $p$ take
+$M_p=\ZZ_p+p^a\omega\ZZ_p$ up to scaling, where $a=v_p(f)$ and
+$\OO_K=\ZZ+\omega\ZZ$. The sublattices are the inverse images of lines
+in $M_p/pM_p$. If a line contains a unit of the maximal order,
+scaling by that unit gives $\ZZ_p+pM_p$, of conductor exponent $a+1$.
+For $a=0$ the other lines correspond to ideals of norm $p$ and number
+$1+\chi(p)$. They stay at conductor $f$. For $a>0$ the one remaining
+line gives $p(\ZZ_p+p^{a-1}\omega\ZZ_p)$, of conductor exponent $a-1$.
+Away from $p$ nothing changes.
+
+Averaged over the starting classes, the target classes for each
+conductor occur uniformly, with repetitions. Indeed multiplying both
+lattices locally by a finite id\`ele of $K$ preserves index and multiplier
+orders. It permutes starting classes and gives a bijection on the
+sublattices of representatives, up to rescaling the parent. Its action
+on the target classes is transitive by the id\`ele description of
+$\Cl(\OO_{f'})$. This also accounts for extra automorphisms.
+Consequently
+\[
+ K_{pf}-K_f=
+ \begin{cases}
+  (p-1)\log p/(p-\chi(p)),& p\nmid f,\\
+  \big((p-1)\log p+K_f-K_{f/p}\big)/p,&p\mid f.
+ \end{cases}
+\]
+Induction proves the claim and hence the second part of~\eqref{kronecker}.
+\end{proof}
+
+\newpage
+\section{How much discriminant survives in the smaller field?}
+
+Choose the principal singular modulus $j_f=j(\CC/\OO_f)$, which is
+real. Put $L_f=\QQ(j_f)$ and let $H_f=K(j_f)$ be the ring class field.
+Then $L_f$ is the fixed field of ordinary complex conjugation in $H_f$,
+$[H_f:L_f]=2$ and $H_1\subseteq H_f$. Write $d_M=\log|\disc M|/[M:\QQ]$
+for any number field. Define
+\[
+  g=2^{\omega(d)-1},\qquad R=A\min(1,g/h_1),\qquad
+  D_0=A-R,\qquad D'=d_{H_f}-A.
+\]
+Here $\omega$ counts distinct prime factors. Both $D_0,D'$ are
+nonnegative, the second by the discriminant tower formula.
+
+\begin{lemma}\label{field}
+One has $d_F\ge d_{L_f}\ge D_0+D'$.
+\end{lemma}
+\begin{proof}
+The first inequality holds because $\QQ(j(z))$ is conjugate to $L_f$.
+Since $H_1/K$ is unramified at finite primes, $d_{H_1}=A$.
+The group of $H_1/\QQ$ is $\Cl(\OO_K)\rtimes\langle c\rangle$,
+with complex conjugation $c$ acting by inversion. This follows by
+conjugating ideals in the Artin map. For each $p\mid d$, inertia
+has order two and is generated by a reflection. The fraction of primes
+over $p$ with inertia exactly $\langle c\rangle$ is at most
+$|\Cl(\OO_K)[2]|/h_1$. In fact the reflections conjugate to $c$ are
+$b^2c$ for $b$ in the class group and occur with equal frequency if
+they occur at all.
+
+For the bound $|\Cl(\OO_K)[2]|\le g$, a class fixed by conjugation
+has a conjugation-invariant representative. Indeed if
+$\overline I=\alpha I$, write $\alpha=b/\overline b$ by Hilbert~90,
+then use $bI$. Factoring ideals shows that these classes are generated
+by the ramified prime ideals. Their squares are principal and there
+is a nonempty relation from $(\sqrt{-d})$ after removing rational
+factors. For $d=4$ the sole ramified ideal is $(1+i)$.
+
+The relative different for $H_1/L_1$ is trivial at a finite prime unless
+the inertia just described is $\langle c\rangle$. There its exponent
+equals the absolute different exponent since $L_1/\QQ$ is unramified
+at the prime below. The absolute exponents and residue degrees are
+constant over $p$. This works at $p=2$ as well. Summing gives
+$d_{H_1}-d_{L_1}\le R$.
+
+Finally $L_1\subset L_f$ and $H_f=H_1 L_f$. The relative discriminant
+of $H_f/L_f$ divides the extension of that of $H_1/L_1$. Indeed the
+degree remains two and a local integral basis before base change spans
+a suborder afterwards. Thus $d_{H_f}-d_{L_f}\le d_{H_1}-d_{L_1}\le R$,
+as required.
+\end{proof}
+
+\newpage
+\section{The conductor contribution}
+
+Put $E=B-D'$ and let $U_0=1.4$ for $d=3,4$, zero otherwise.
+\begin{lemma}\label{conductor}
+For every $d,f$ we have
+\[
+  E\le 1.15+\tfrac12 D'+2U_0,\qquad
+  E\le 3.3+1.23\sqrt{D'}+2U_0.
+\]
+\end{lemma}
+\begin{proof}
+The conductor-discriminant formula~\cite[Theorem~3.27]{CFT} gives
+\begin{equation}\label{cost}
+                  E=\sum_{p^a\parallel f}\log p
+                               \sum_{i=1}^{a}\frac{h_{f/p^i}}{h_f}.
+\end{equation}
+Here are details on the normalization. In
+$\Cl(\OO_f)=K^\times\backslash\mathbb A_{K,\mathrm{fin}}^\times/
+\widehat\OO_f^\times$ each character kills the rational local units.
+At $p^a\parallel f$ the least $b\ge0$ for which it is trivial on
+$(\ZZ_p+p^b\OO_{K,p})^\times$ gives conductor $p^b\OO_{K,p}$.
+At split primes the two exponents agree because the character on
+the units factors through their ratio. At inert primes the assertion
+follows from the unit filtration. At a ramified prime an odd exponent
+$2j+1$ is impossible. Modulo $\mf p^{2j+1}$, the units at level $2j$
+are represented by rational units since $\mf p^{2j}=p^j\OO_{K,p}$
+and the residue field is $\mathbb F_p$. This includes level zero.
+There are exactly $h_{f/p^i}$ characters with $b\le a-i$ by the
+displayed quotient. The norm is $p^{2b}$ and $[H_f:\QQ]=2h_f$,
+so $D'$ is the sum of the mean exponents $b$ times $\log p$.
+This proves~\eqref{cost}.
+
+The same quotient gives
+$h_f/h_1=f\prod_{p\mid f}(1-\chi(p)/p)/[\OO_K^\times:\OO_f^\times]$
+by counting units modulo $p^a$ and dividing out rational units.
+Thus $h_{f/p^i}/h_f\le 1/(p^{i-1}(p-1))$, apart from the extra unit
+index when $f=p^i$ and $d=3,4$. The additional cost is at most
+$2\log p/(p-1)\le1.4$. Writing $E_*$ for the sum with the indicated
+upper bounds and no extra units gives
+$E\le E_*+U_0$. Keeping only positive terms in
+$1.5E_* -0.5 B$ gives
+\[
+         1.5E-0.5B\le\log2+\tfrac14\log6+1.5U_0<1.15+1.5U_0.
+\]
+Indeed only $p^i=2,4,3$ contribute. This proves the first bound.
+
+For the second, the geometric series for $p=2,3$ cost at most
+$2\log2+(3/4)\log3<2.22$. For the other primes Cauchy--Schwarz
+gives cost at most $\sqrt B$ since
+\[
+ \sum_{p\ge5}\frac{p^2\log p}{(p-1)^4}
+ \le (5/4)^4\left(\frac{\log5}{25}+\frac{\log5+1}{10}\right)<1 ,
+\]
+using all odd integers and the integral test. Now
+$B\le1.15+1.5D'+1.5U_0$. Substitute, use
+$\sqrt{1.15+1.5U_0}\le1.08+U_0$ and $\sqrt{1.5}<1.23$.
+\end{proof}
+
+\newpage
+\section{Two numerical criteria for all conductors}
+
+Let $s=D_0+D'$. Solving $h\le s+1+4\sqrt h$ gives
+$h\le F(s)=(2+\sqrt{s+5})^2$. By Lemma~\ref{field} this suffices.
+Put
+\[
+     G(s)=F(s)-\log F(s)-s=9+4\sqrt{s+5}-2\log(2+\sqrt{s+5}).
+\]
+Since $F(s)>16$ and $u-\log u$ increases above one,
+Lemma~\ref{arch} and~\eqref{kronecker} show that it suffices to prove
+\begin{equation}\label{target}
+                   P+E\le G(s),\qquad P=K_1+0.55-D_0.
+\end{equation}
+Indeed $K_f+0.55\le s+P+E$. We use
+\[
+       G(s)\ge 15+\tfrac12s\quad(0\le s\le20),\qquad
+       G(s)\ge 8+3\sqrt{s+5}\quad(s\ge0).
+\]
+For the first bound $G$ is concave, $G(0)>15$ and $G(20)>25$.
+For the second use $2\log(2+u)\le u+1$ for $u\ge2$.
+
+\begin{proposition}\label{criterion}
+Each of the following two conditions on the fundamental discriminant
+implies~\eqref{goal} for all conductors.
+\begin{align}
+                  P+2U_0&\le13.75,\label{small}\\
+                  P+2U_0&\le 2\sqrt{D_0+1.5}+2.2.\label{big}
+\end{align}
+\end{proposition}
+\begin{proof}
+Under~\eqref{small}, for $s\le20$ the first bound in
+Lemma~\ref{conductor} gives $P+E\le14.90+0.5s$.
+For $s\ge20$ the second gives
+$P+E\le17.05+1.23\sqrt s\le8+3\sqrt{s+5}$. The final inequality
+holds at $20$ and the difference increases thereafter.
+
+Under~\eqref{big}, Cauchy--Schwarz gives
+\[
+ P+E\le 5.5+2\sqrt{D_0+1.5}+1.23\sqrt{D'}
+    \le 5.5+\sqrt{4+1.23^2}\sqrt{s+1.5}<8+3\sqrt{s+5}.
+\]
+\end{proof}
+
+\paragraph{Unconditional consequence for almost all fields.}
+By Lamzouri~\cite[Corollary~2.5]{Lam}, for every $\varepsilon>0$,
+$|T|\ll_\varepsilon \log\log d$ apart from $O_\varepsilon(X^\varepsilon)$
+fundamental discriminants up to $X$. Since the principal class has
+$y=\sqrt d/2$, we have $Y_1\ge\pi\sqrt d/(6h_1)$. Equations~\eqref{mean}
+and~\eqref{kronecker} give $Y_1<2A$ for sufficiently large
+nonexceptional $d$, so $h_1>e^A/(4A)$. Also
+$2^{\omega(d)}\le5d^{1/4}$, by taking out the primes below $16$.
+Consequently $R=o(1)$ and $P=O_\varepsilon(1+\log\log d)$, giving
+\eqref{big}. The explicit assertion for large $f$ is proved below.
+
+
+\newpage
+\section{An explicit estimate under the Riemann hypothesis}
+
+We give details to control moderate conductors without an implicit
+asymptotic constant. The only analytic hypothesis in this section is
+that every nontrivial zero of $L(s,\chi)$ has real part $1/2$.
+
+\begin{lemma}\label{logder}
+One has $T<3.4+2A/15$ for all $d$, and $T<2\sqrt A$ for $A\ge60$.
+\end{lemma}
+\begin{proof}
+For an integer $Y>1$ set
+\[
+ M(Y)=\sum_{p^k\le Y}(-1)^{k+1}(\log p)(p^{-k}-Y^{-1}).
+\]
+We claim that
+\begin{equation}\label{smoothed}
+ (1-Y^{-1/2})^2 T
+ \le M(Y)+\frac{2A-\log\pi-\gamma}{\sqrt Y}
+                 -\frac{2A-\log(2\pi)-\gamma}{Y}.
+\end{equation}
+For the details put $\mathcal L(s)=(d/\pi)^{(s+1)/2}
+\Gamma((s+1)/2)L(s,\chi)$. The character is primitive, real and
+odd. The functional equation and Hadamard product give
+\begin{align*}
+ \LL(0,\chi)&=-T-2A+\log(2\pi)+\gamma,\\
+ \sum_\rho\frac1{\rho(1-\rho)}
+ &=\frac{\mathcal L'}{\mathcal L}(1)-
+   \frac{\mathcal L'}{\mathcal L}(0)
+ =2T+2A-\log\pi-\gamma .
+\end{align*}
+The sum runs over the nontrivial zeros with multiplicity.
+In the first line use $\Gamma'/\Gamma(1)=-\gamma$ and
+$\Gamma'/\Gamma(1/2)=-\gamma-2\log2$.
+Apply the residue theorem to
+$-\LL(1+w,\chi)Y^w/(w(w+1))$, initially on $\Re w=1$.
+Mellin inversion of the linear weight gives
+\[
+ \sum_{n\le Y}\chi(n)\Lambda(n)(1/n-1/Y)
+ = -T+\frac{\LL(0,\chi)}Y+
+      \sum_\rho\frac{Y^{\rho-1}}{\rho(1-\rho)}
+       -\sum_{j\ge1}\frac{Y^{-2j}}{2j(2j-1)} .
+\]
+Here $\Lambda$ is the von Mangoldt function. To justify the shift,
+move to negative half-integer real parts. On each fixed strip choose
+heights tending to infinity at distance $\gg_d1/\log t$ from zero
+ordinates, using the $O_d(\log t)$ zero count in unit intervals.
+The standard partial fraction estimate for $L'/L$ then gives
+$O_d(\log^2 t)$ on the horizontal sides, with the strip fixed.
+On the left line $\Re w=-b$ for $b>2$ the functional equation,
+Stirling's formula and the convergent Dirichlet series bound the integral
+by $O_d(Y^{-b}\log(2b)/b)$. These standard estimates also follow by
+subtracting the Hadamard log derivative at $2+it$, where its real part
+is $O_d(\log(2+|t|))$ and bounds the nearby zero count.
+
+The negative of the prime sum is at most $M(Y)$. At each prime the
+maximum over $\chi(p)=0,\pm1$ is attained at $-1$ since the alternating
+weights decrease. The Riemann hypothesis makes $\rho(1-\rho)>0$
+and $|Y^{\rho-1}|=Y^{-1/2}$. Dropping the last negative sum and
+substituting the two displayed log derivative formulas proves~\eqref{smoothed}.
+
+For $Y=256$, direct summation gives $M(Y)<3.071$.
+Since $\log\pi+\gamma>1.72$ and $\log(2\pi)+\gamma<2.42$,
+\[
+ T<\frac{256(3.071)-16(1.72)+2.42+30A}{225}<3.4+\frac{2A}{15}.
+\]
+For $A\ge60$ use $Y=\lceil A\rceil^2$. The elementary bound
+\[
+ M(Y)\le\sum_{n\le Y}\Lambda(n)(1/n-1/Y)
+       \le \frac{\log(Y!)}Y\le\log Y
+\]
+follows by counting the multiples of each prime power. Therefore
+$T\le(2\log(A+1)+2)/(1-1/A)^2<2\sqrt A$.
+The last inequality holds at $60$ and the ratio of the two bounds
+decreases thereafter.
+\end{proof}
+
+\subsection*{Proof of part 1 of Theorem~\ref{main}}
+
+We have $P\le R+T+0.67$ by~\eqref{kronecker}. For $A\le8.5$ use
+$R\le A$ and Lemma~\ref{logder} to get $P+2U_0<13.75$.
+Here $U_0\ne0$ requires $A<0.7$.
+
+For $A\ge8.5$, equations~\eqref{mean},~\eqref{kronecker} and
+Lemma~\ref{logder} give
+\[
+     Y_1-\log Y_1\le A+3.4+2A/15+0.12<2A-\log(2A).
+\]
+The right inequality holds at $8.5$ and persists by differentiation.
+It follows that $Y_1<2A$. Using the principal class again gives
+$h_1>e^A/(4A)$ and
+\[
+     R<4A^2e^{-A}\,2^{\omega(d)-1}\le10A^2e^{-A/2}.
+\]
+In fact $R<7.6$ throughout this range. If $\omega(d)\le8$, substitute
+$A=8.5$ in $512 A^2e^{-A}$. If $\omega(d)=9$, the product of the
+first nine primes gives $A>9.6$, so use $1024 A^2 e^{-A}$ at $9.6$.
+If $\omega(d)\ge10$ the first ten primes give $A>11.25$, so use
+$10A^2e^{-A/2}$ at $11.25$. All three functions decrease on their
+indicated intervals. For $A\ge15$ the last bound gives $R<1.5$.
+
+For $8.5\le A\le15$ we obtain $P<7.6+3.4+2+0.67<13.75$.
+For $15\le A\le60$ we similarly get $P<1.5+3.4+8+0.67<13.75$.
+Finally if $A\ge60$ then $P<2\sqrt A+2.17$ and $A\le D_0+1.5$.
+Thus either~\eqref{small} or~\eqref{big} applies for every $A$.
+\hfill$\square$
+
+\subsection*{An explicit unconditional bound for large conductors}
+
+For every class at conductor one, $y=\sqrt d/(2a)\le\sqrt d/2$
+by reduction of quadratic forms. Since
+$-\log y\le\frac12\log(4/3)<0.144$ and $|U|<0.018$, it follows that
+\[
+           P\le Y_1+0.712-D_0\le \frac{11}{21}\sqrt d+0.712.
+\]
+If $\log f\ge d/6$, the first estimate in Lemma~\ref{conductor}
+gives $d\le6(1.15+1.5D'+2U_0)\le9(D'+5)$. The second gives
+\[
+ P+E\le 0.712+3.3+2.8+(11/7+1.23)\sqrt{s+5}<8+3\sqrt{s+5}.
+\]
+This proves~\eqref{target} and completes part~3 of Theorem~\ref{main}.
+
+\paragraph{Counting orders.}
+Only $O_\varepsilon(\sqrt X/(\log X)^{1/2-\varepsilon})$ discriminants
+$-df^2$ of absolute value at most $X$ can fail~\eqref{goal}. Indeed
+those with $d\le\log X$ have $f<X^{1/6}$ by the preceding result.
+For larger $d$ sum $\sqrt{X/d}$ over exceptional base discriminants
+in successive dyadic intervals starting at $\log X$. Part~3 bounds
+the sum by a geometric series for $0<\varepsilon<1/2$.
+
+\paragraph{The family is unbounded.}
+For fixed $K$ and $f=p^a$, the class number formula gives $h_f\to\infty$
+as $a\to\infty$. The recurrence in Lemma~\ref{raise} gives
+$K_f\to\infty$, hence $Y_f\to\infty$ by $K_f\le Y_f+0.162$.
+The estimate $|j(\tau)|\ge e^{2\pi y}-2079$ gives
+$\log^+|j(\tau)|\ge2\pi y-\log4160$ by splitting at $e^{2\pi y}=4160$.
+The ordinary height of $j(z)$ thus tends to infinity. The rational
+formula for $j(z)$ bounds that height by $6h+O(1)$.
+
+\newpage
+\section{An unconditional computation on fundamental discriminants}
+
+For $d=3,4$ the single reduced class has $y=\sqrt d/2$, so
+\eqref{small} follows directly. Otherwise $U_0=0$.
+Since $\log y\ge\log(\sqrt3/2)>-0.144$ and $|U|<0.018$,
+\[
+                      P\le Y_1+0.712-D_0 .
+\]
+We check $Y_1-D_0\le13$ for every fundamental $-d$ in the range of
+part~2. There is no enumeration over $f$.
+
+By reduction of positive definite binary quadratic forms the classes
+are represented by $[a,b,c]$, $b^2-4ac=-d$, $|b|\le a\le c$,
+with $b\ge0$ on $|b|=a$ or $a=c$. Primitivity is automatic for a
+fundamental discriminant. We have
+\[
+                  Y_1=\frac{\pi\sqrt d}{6h_1}\sum_{[a,b,c]}1/a .
+\]
+The verifier accumulates these sums for blocks of $d$. It loops over
+$a$ with $3a^2$ at most the block maximum, $0\le b\le a$ and $c\ge a$.
+For fixed $a,b$ the values $d$ start at $4a^2-b^2$ and increase by
+$4a$. We count $b>0$ twice unless $b=a$ or $c=a$. An independent
+sieve tests that the odd part is squarefree and that $d\equiv3\bmod4$
+or $d\equiv4,8\bmod16$. It also computes $\omega(d)$.
+
+Put $n=\lfloor\log_2 d\rfloor$, $r=\lceil2^{16}\sqrt d\rceil$ and
+$S=\sum\lceil2^{32}/a\rceil$ with the same multiplicities.
+Since $A\ge n/3$ and $\pi<22/7$, it suffices to check
+\[
+                  11rS\le 7\cdot 2^{48}\big(39h_1+n(h_1-g)\big).
+\]
+Here $g\le h_1$ is also checked. All comparisons are integral.
+For $d\le2^{30}$ even counting every possible $b$ at every
+$a\le\sqrt{d/3}$ gives fewer than $2^{31}$ forms. Thus $S<2^{63}$
+and the products including a factor of $1000$ for reporting fit in
+unsigned 128-bit arithmetic. Also $4a^2+4a<2^{31}$.
+
+The run through $2^{30}$ covered $326\,378\,404$ fields and
+$3\,290\,848\,321\,912$ reduced forms. The largest rounded upper bound
+for $Y_1-D_0$ was $6.969$ at $d=708$. The rounding is upwards to
+thousandths. This finishes part~2.\hfill$\square$
+
+\paragraph{Reproduction.}
+Run \texttt{make -C strong check-cm THREADS=12} at the repository root.
+The source is \texttt{strong/verification/cm.cpp}. The supporting checks
+in \texttt{strong/tests} test small discriminants by direct enumeration
+and check the numerical inequalities with rational bounds.
+
+
+\begin{thebibliography}{9}\small
+\bibitem{vf} M. van Frankenhuijsen,
+\href{https://arxiv.org/pdf/2010.09493\#page=10}{Two restricted ABC
+conjectures}, Conjecture~3.4 and Sections~2.1--2.2.
+\bibitem{Ta} C. T\'afula,
+\href{https://arxiv.org/pdf/1911.07215\#page=15}{On Landau--Siegel
+zeros and heights of singular moduli}, Lemma~4.1.
+\bibitem{CM} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.783/2015/LectureNotes22.pdf}{Elliptic
+curves, Lecture~22}, complex multiplication and ring class fields.
+\bibitem{Milne} J. S. Milne,
+\href{https://jmilne.org/math/CourseNotes/MF.pdf\#page=129}{Modular
+functions and modular forms}, the main theorem for orders.
+\bibitem{CFT} J. S. Milne,
+\href{https://jmilne.org/math/CourseNotes/CFT.pdf\#page=174}{Class field
+theory}, the conductor-discriminant formula.
+\bibitem{BHK} Yu. Bilu, P. Habegger and L. K\"uhne,
+\href{https://arxiv.org/pdf/1805.07167\#page=15}{No singular modulus is
+a unit}, Lemma~4.2.
+\bibitem{Lam} Y. Lamzouri,
+\href{https://arxiv.org/pdf/1410.1603\#page=8}{The distribution of
+Euler--Kronecker constants of quadratic fields}, Corollary~2.5.
+\bibitem{Ann} M. Rubinstein,
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}
+{Alp\"oge's 41 Lean files described}, item~1, for context only.
+\end{thebibliography}
+\end{document}

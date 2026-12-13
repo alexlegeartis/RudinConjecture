@@ -1,0 +1,702 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Strong Rudin and a proposed global inequality for elliptic curves}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Conditional argument}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sel}{\mathbf 1_{\mathrm{sel}}}
+\newcommand{\bb}{\mathbf 1}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\bench}{Q_{24}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad CONDITIONAL RESULTS}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Strong Rudin and a proposed global\par
+\vspace{3pt}\noindent inequality for elliptic curves\par}
+\vspace{8pt}
+\noindent
+For a nonconstant progression $a+qn$ of integers let $Q(N;q,a)$ count the
+squares, including zero, with $0\le n<N$. Set $\bench(N)=Q(N;24,1)$.
+The original strong conjecture of Gonz\'alez-Jim\'enez and Xarles~\cite{GJX}
+asks whether
+\begin{equation}\label{eq:goal}
+             \max_{q\ne0,\,a}Q(N;q,a)=\bench(N)\qquad(N\ge6).
+\end{equation}
+All logarithms are natural unless a base is indicated.
+
+\paragraph{Status.}
+This is a research draft. The global input below is conjectural.
+The proposed proof of Zhou's Proposition~1.9~\cite{Zhou} invokes a
+disputed part of inter-universal Teichm\"uller theory (IUT).
+We separate the exact numerical assertion used in this argument from its
+proposed justification. No proof of that assertion is claimed here.
+The rational $abc$ estimate in Theorem~A of~\cite{Zhou} would not suffice
+for the substitution made below. The fields we use have degree at most eight
+before adjoining torsion.
+
+\begin{theorem}[Conditional, computer-assisted]\label{thm:main}
+If the global estimate in Hypothesis~\ref{hyp:global} holds, then
+\eqref{eq:goal} holds for every $N\ge6$.
+\end{theorem}
+
+The computer-assisted lower bound for the step is given separately
+in~\cite[Theorem 1]{bounds}. That note also proves two other reductions
+of~\eqref{eq:goal}, independent of the present global hypothesis.
+
+The five hits are used in two ways. A pivot hit gives a root $b$ with
+$\log b\ge(\log q)/2$. The remaining four give a cross ratio. At primes of
+$b$ an average over the signs of four radicals produces local orders of size
+$4\ord_p b$ with probability $3/8$. The global inequality limits these
+orders. A separate small prime, chosen using eight hits, supplies
+irreducibility for the auxiliary torsion representations. Keeping the
+dependence on the place of the field above each rational prime is essential.
+
+\section{The elementary form of the global input}\label{sec:global}
+Here we give the input entirely in terms of local fields and elliptic curves.
+The derivation from the precise claims of~\cite{Zhou} is given in
+Section~\ref{sec:source}. The statement applies to elliptic curves
+independently of any configuration of squares.
+
+Take an elliptic curve $E/F$ over a number field, set $J=j(E)$ and
+$F_0=\QQ(J)$. Let $\ell\ge5$ be prime and $D=F(E[\ell])$. Use the following
+conditions.
+\begin{itemize}
+\item $F/F_0$ is Galois of degree prime to $\ell$, $D/F_0$ is Galois,
+$\sqrt{-1}\in F$,
+$E[6]\subset E(F)$, and $E$ has semistable reduction over $F$.
+\item The Galois image on $E[\ell]$ over $F$ contains
+$\operatorname{SL}_2(\FF_\ell)$. Exclude the four values
+\[
+ J\in\{0,\ 2^6 3^3,\ 2^2 73^3/3^4,\ 2^{14}31^3/5^3\}.
+\]
+\item $S$ is a nonempty set of finite places $v$ of $F_0$ of residue
+characteristic $p\ne\ell$, with $\ord_v J<0$ and $\ell\nmid\ord_v J$,
+using integer-normalized valuations.
+\end{itemize}
+For each finite $v$ use an extension $w$ to $D$, and use $v_p(p)=1$
+on local fields. Define
+\[
+ e_v=e(D_w/\QQ_p),\quad d_v=v_p(\mathfrak D_{D_w/\QQ_p}),\quad
+ a_v=\frac{1}{e_v}\left\lceil\frac{e_v+1}{p-1}\right\rceil,\quad
+ b_v=\max_{n\ge0}\left(n-\frac{p^n}{e_v}\right).
+\]
+Here $\mathfrak D$ is the different. Put $z_v=-v_p(J)$ for $v\in S$
+and $z_v=0$ otherwise. The local numbers are independent of the extension
+$w$ by the Galois assumption. Write $\EE_{v\mid p}$ for the
+average weighted by $[(F_0)_v:\QQ_p]/[F_0:\QQ]$. In averages of tuples the
+coordinates are sampled independently with these weights. Write
+$\ell_*=(\ell-1)/2$.
+
+\begin{hypothesis}[Global log-volume bound, numerical consequence]\label{hyp:global}
+Under these conditions let $u=(v_0,\ldots,v_j)$ range over places above
+$p$ and put
+\[
+ B_{p,j}(u)=
+ \left\lceil
+ \max\left\{\sum_{i=0}^j(d_{v_i}+a_{v_i})-\max_{0\le i\le j}d_{v_i},
+             (j+1)v_p(2p)\right\}
+ -\frac{j^2}{2\ell}z_{v_j}
+ \right\rceil+\sum_{i=0}^j b_{v_i}.
+\]
+Then
+\begin{equation}\label{eq:hyp}
+ -\frac{1}{2\ell}\sum_p \EE_{v\mid p}z_v\log p
+ \ \le\ \frac{\ell+5}{4}\log\pi+
+ \sum_p\frac{1}{\ell_*}\sum_{j=1}^{\ell_*}\EE_{u\mid p} B_{p,j}(u)\log p .
+\end{equation}
+\end{hypothesis}
+For $p>2$ unramified in $D$ with no $v$ above $p$ in $S$, the
+summand vanishes. The right side in~\eqref{eq:hyp} uses no unknown
+constants.
+
+\subsection{An averaged consequence}
+Set
+\[
+ A_\ell=\frac{\ell(\ell+5)}{\ell^2+\ell-12},\quad
+ B_\ell=\frac{4\ell}{\ell^2+\ell-12},\qquad
+ D_v=d_v+a_v+b_v.
+\]
+The letter $D$ without a subscript continues to denote the torsion field.
+Fix a number $H\ge\ell$ and suppose that $D$ is tamely ramified outside
+$2,3,\ell$, with $e_v\le12H$ away from those primes. Define
+\[
+ c_p=\begin{cases}
+ 1 & p\in\{2,3,\ell\},\\
+ 1/(p-1)& p\le12H+1,\ p\notin\{2,3,\ell\},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Under Hypothesis~\ref{hyp:global} we have
+\begin{equation}\label{eq:avg}
+ \frac16\sum_p\EE_{v\mid p} z_v\log p
+ \le A_\ell\left(\log\pi+\sum_p\EE_{v\mid p}D_v\log p\right)
+      +B_\ell\sum_p\left(\EE_{v\mid p}\bb_{v\in S}+c_p\right)\log p .
+\end{equation}
+
+Indeed, put $R=\sum_i(d_{v_i}+a_{v_i})$, $d_* =\max_i d_{v_i}$,
+$e_*=\max_i e_{v_i}$ and $\lambda=j^2z_{v_j}/(2\ell)$.
+By the local different bound
+$1-1/e_v\le d_v\le 1-1/e_v+v_p(e_v)$, and the formula for $a_v$,
+$R\ge(j+1)v_p(2p)$. We claim
+\[
+ \lceil\max(R-d_*,(j+1)v_p(2p))-\lambda\rceil
+ \le R-\lambda+\{\lambda\}+c_p.
+\]
+For the second argument of the maximum use integrality. For the first
+the rounding loss beyond $R-\lambda$ is at most $1-d_*\le1/e_*$.
+This works for the exceptional primes and when $e_*\ge p-1$.
+At every remaining prime, tameness and $e_*\le p-2$ give
+$d_{v_i}+a_{v_i}=1$. Thus $R$ is an integer and the ceiling is at most
+$R-\lfloor\lambda\rfloor$. This proves the claim without requiring
+equal ramification indices in a tuple.
+
+Now $\{\lambda\}\le\bb_{v_j\in S}$. Averaging first over $u$, then over
+$j$, uses the means $(\ell+5)/4$ for $j+1$ and $(\ell+1)/24$ for
+$j^2/(2\ell)$. Rearranging~\eqref{eq:hyp} gives~\eqref{eq:avg}.
+
+\section{The elliptic curves used in the reduction}\label{sec:curve}
+Let $L$ be a multiquadratic number field and let $\lambda\in L\setminus
+\{0,1\}$. Put
+\begin{align*}
+ E &: y^2=x(x-1)(x-\lambda),&
+ J&=2^8\frac{(1-\lambda+\lambda^2)^3}{\lambda^2(1-\lambda)^2},\\
+ F_1&=L(\sqrt{-1},\sqrt{\lambda},\sqrt{1-\lambda}),&
+ F&=F_1(E[3]),\qquad D=F(E[\ell]).
+\end{align*}
+We take $\ell\ge241$. For a place of $L$ above $p\ge5$ set
+\[
+ m=\max(0,v_p(\lambda),v_p(1-\lambda))-
+       \min(0,v_p(\lambda),v_p(1-\lambda)).
+\]
+Then $2m=\max(0,-v_p(J))$. Indeed if $m>0$ one of $\lambda,1-\lambda$
+has positive valuation or both have the same negative valuation. Substitution
+gives the equality in either case. For $J=0$ the right side is understood
+as zero.
+
+\begin{lemma}\label{lem:local}
+The extensions $F/F_0$ and $D/F_0$, $F_0=\QQ(J)$, are Galois and
+$[F:F_0]$ is prime to $\ell$. The curve over $F$ is semistable.
+At $p\ge5$ with $p\ne\ell$ the following bounds hold.
+\begin{enumerate}
+\item If $m=0$ then $e_v=e(L/\QQ)$ at this prime and $D_v=1-1/e_v$
+with $e_v\le2$.
+\item If $m>0$ then $e_v\le12\ell$, improved to $6\ell$ when
+$L$ is unramified at $p$. These places are tame.
+\end{enumerate}
+At the three exceptional primes the ramification bounds are
+\[
+\begin{array}{c|ccc}
+ p&2&3&\ell\\\hline
+ e_v\le&1536\ell&192\ell&12\ell^2\\
+ v_p(e_v)\le&9&1&1.
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The field $L$ is Galois over every intermediate field. The six cross-ratio
+transforms of $\lambda$ are the roots, with multiplicity, of the sextic
+obtained by fixing $J$ in the displayed formula. They are generated by
+$\lambda\mapsto1-\lambda$ and $\lambda\mapsto1/\lambda$. Their square roots
+and those of their complements belong to $F_1$. Thus $F_1/F_0$ is Galois.
+All the transforms give curves isomorphic over $F_1$ by translation,
+permutation and scaling of the three roots, with the necessary square roots
+in $F_1$. Hence the two torsion fields are Galois over $F_0$ as well.
+Only $2,3$ divide $[F:F_0]$ since $|\operatorname{GL}_2(\FF_3)|=48$.
+
+At odd primes scale to an integral parameter using the reciprocal if needed.
+The invariants $16\lambda^2(1-\lambda)^2$ and $16(1-\lambda+\lambda^2)$
+give good or multiplicative reduction over $F_1$. At $2$ the rational
+$3$-torsion over $F$ gives semistability. We use the usual good-reduction,
+semistability and Tate-curve facts collected in~\cite[Proposition 2.1]{Zhou}.
+For a semistable elliptic curve adjoining torsion of prime order distinct
+from the residue characteristic is unramified in the good case, and the
+ramification index divides that prime in the multiplicative case.
+
+At an odd prime the ramification indices in $L/\QQ$ and in $F_1/L$ are
+at most two by the local squareclass group. When $m=0$, the square roots
+adjoined to $L$ are roots of units, and the model already has good reduction.
+When $m>0$ at $p\ne 2,3,\ell$, the successive bounds therefore give
+$2\cdot2\cdot3\ell$, with the first factor absent for $L$ unramified.
+At $3$ use $2\cdot2\cdot48\cdot\ell$, with each index dividing the
+corresponding factor. At $2$ use $4\cdot8\cdot48\cdot\ell$ since the
+compositum of all quadratic extensions of $\QQ_2$ has ramification index
+four. It is generated by $\zeta_8$ and $\sqrt5$.
+
+At $\ell$ the ramification index up to $F$ divides $12$. In the local
+extension from $F$ to $D$ the inertia group is a subgroup of
+$\operatorname{GL}_2(\FF_\ell)$. With no wild inertia it is cyclic, of
+order at most $\ell^2-1$ by the eigenvalues. Otherwise the wild subgroup
+has order $\ell$, since this is the $\ell$-part of the order of the ambient
+group. Its unique fixed line is inertia-stable. In an upper triangular
+basis the kernel of the diagonal map is the wild subgroup and the diagonal
+image is cyclic of order dividing $\ell-1$. This gives the last bound.
+\end{proof}
+
+\subsection{The choice of auxiliary primes}
+Suppose an odd prime $p_0\ge5$ splits completely in $L$, with $m=0$ at
+some place above it. At this place the trace of Frobenius of $E$ is
+an even integer $a_0$, since the three nonzero points of order two are
+rational. Hasse's bound gives the positive integer
+\[
+                  d=p_0-(a_0/2)^2,\qquad 1\le d\le p_0 .
+\]
+We require
+\begin{equation}\label{eq:ell}
+            241\le\ell\le H,\qquad
+                  \left(\frac{-d}{\ell}\right)=-1 .
+\end{equation}
+This excludes $\ell=p_0$. Take $S$ to consist of all places of $F_0$
+above $p\ge5$, $p\ne\ell$, with $\ord_v J<0$ and
+$\ell\nmid\ord_v J$. On extending $v$ to $L$ this is equivalent, at these
+primes, to $m>0$ and $\ell\nmid 2m$. Here $2m$ is an integer since
+$e(L/\QQ)\le2$ at odd primes. Indeed $-\ord_v J$ is $2m$ times a
+ramification index dividing two.
+
+If $S\ne\varnothing$, the Galois action on $E[\ell]$ over $L$ is
+irreducible because the Frobenius polynomial at the chosen place over
+$p_0$ has discriminant $-4d$. At a place in $S$, the valuation of the
+Tate parameter after extension to $F$ is prime to $\ell$. Tate
+uniformization therefore gives an element of order $\ell$ in the image
+over $F$, and hence over $L$. Such a nonidentity unipotent has a unique
+fixed line. By irreducibility over $L$, its conjugates in the image over $L$
+include one with a different fixed line. Taking these two lines as a basis,
+the powers of the two unipotents give both elementary unipotent subgroups.
+They generate $\operatorname{SL}_2(\FF_\ell)$. Both elements belong to the
+image over $F$ by normality and the prime-to-$\ell$ index.
+
+Thus~\eqref{eq:avg} applies. If $S$ is empty we use the trivial inequality
+with zero left side. For the four excluded $j$-invariants only the last
+can have a selected place, and the entire left side is then at most
+$(\log5)/2<\log\pi$. This also gives~\eqref{eq:avg}, since $D_v\ge0$
+by $b_v\ge-1/e_v$.
+
+For $p\ge5$ and $c\ge1$ put
+\[
+ U_p(c)=\frac{\bb_{p\le c+1}}{p-1}
+         +\max\left(0,\max_{n\ge1}\left(n-\frac{p^n}{c}\right)\right).
+\]
+This vanishes for $p>c+1$. If $p\ne2,3,\ell$ and $e_v\le c$ then
+$D_v\le 1+U_p(c)$ by tameness and
+$a_v=(1+\lfloor e_v/(p-1)\rfloor)/e_v$.
+At the exceptional primes use $b_v\le\log e_v/\log p$, which follows
+by putting $t=n-\log e_v/\log p$ and using $t\le p^t$.
+For $p=\ell$ we have $b_v\le 2$, since for $n\ge3$,
+$\ell^n/(12\ell^2)\ge n-2$. In particular, with
+\[
+ A=1.02,\qquad B=0.017,\qquad \gamma=1.04,
+\]
+we have $A_\ell<A$, $B_\ell<B$ and $A_\ell+B_\ell<\gamma$.
+The archimedean term, three exceptional primes and all $c_p$ in
+\eqref{eq:avg} cost at most
+\begin{align}
+ C(H)={}& A\big(\log\pi+11\log 2+\log(1536H)
+                  +\tfrac52\log3+\log(192H)+(4+1/240)\log H\big)
+                       \notag\\
+ &+ B\left(\log(6H)+
+               \sum_{5\le p\le12H+1}\frac{\log p}{p-1}\right).
+ \label{eq:wild}
+\end{align}
+All sums indexed by $p$ are over rational primes. Here we used
+$D_v\le 1+v_p(e_v)+1/(p-1)+b_v$.
+
+For a fixed $\ell$, put
+\[
+ R_{p,\ell}=
+ \begin{cases}
+ A_\ell D_v+B_\ell\Sel & p\ne\ell,\\
+ 0 & p=\ell.
+ \end{cases}
+\]
+For $p\ge5$ we have, with the averages now taken in $L$,
+\begin{equation}\label{eq:usable}
+   \sum_{p\ge5}\EE_{v\mid p}
+         \left(\frac m3\Sel-R_{p,\ell}\right)\log p\le C(H).
+\end{equation}
+In this formula $\Sel$ is zero for $p=\ell$. The averages are unchanged
+on extending the base of averaging from $F_0$ to $L$, by the local degree
+formula and the Galois property in Lemma~\ref{lem:local}.
+
+\section{Five square terms}\label{sec:pivot}
+Let $x_i^2=a+qn_i$ be five distinct positive square terms with
+$\gcd(a,q)=1$, $24\mid q$, $q>0$. Use the fifth as pivot and set
+\[
+ b=x_5,\qquad X=\log b,\qquad D_i=n_5-n_i\ (1\le i\le4),\qquad
+ V=\prod_{i<j}|n_i-n_j|,\qquad B_5=\prod_{i=1}^4|D_i|.
+\]
+Suppose $X\ge22$, $\max |n_i-n_j|\le X^2$.
+Choose square roots of the $D_i$, allowing either sign, and put
+\[
+ Y_i=\frac{x_i}{\sqrt{D_i}},\qquad
+ Y_i^2=\frac{b^2}{D_i}-q,\qquad
+ L=\QQ\big(\sqrt{D_4/D_1},\sqrt{D_4/D_2},\sqrt{D_4/D_3}\big).
+\]
+Write $ij=Z_i-Z_j$ for $Z_i=\pm Y_i$, using the eight sign choices
+up to simultaneous negation. Then
+\[
+ (C_1,C_2,C_3)=((12)(34),-(13)(24),(14)(23)),\qquad
+ \lambda=-C_1/C_2,\qquad 1-\lambda=-C_3/C_2 .
+\]
+The identity $\sum C_i=0$ is obtained by expansion. Each $C_i\ne0$
+since the four $Y_i^2$ are distinct. All $C_i$ are in $L$.
+Assume there is a prime $5\le p_0\le500$ with $p_0\nmid bV$ at which
+the four $D_i$ have the same quadratic character. Then $p_0$ splits
+completely in $L$ and the $Y_i^2$ are integral and distinct modulo
+$p_0$. This gives $m=0$ for every sign choice at all places above $p_0$.
+In particular $1\le d\le500$ in~\eqref{eq:ell}.
+
+\begin{lemma}\label{lem:primes}
+Set $H=503$ if $X\le\exp(20)$ and $H=\lfloor\sqrt X\rfloor$ otherwise.
+For each sign choice there is a nonempty set $\mathcal L$ of primes as
+in~\eqref{eq:ell}, such that for every prime $p$ and every integer
+$1\le m\le4X$ at most one third of the primes $\ell\in\mathcal L$ satisfy
+$p=\ell$ or $\ell\mid m$.
+\end{lemma}
+\begin{proof}
+Take all primes in~\eqref{eq:ell}. Put $y=\log X$. For $y\le20$ there
+are at least 12 choices for each $d\le500$, by direct enumeration.
+Since $4\exp(20)<241^4$, at most three can divide $m$.
+For $20<y\le1000$, the interval $[241,20000]$ is available and gives at
+least 1000 choices for each $d$. In this case and for $y>1000$, it
+suffices to have at least $5+3y/5$ choices, since
+\[
+         3\left(1+\frac{y+\log4}{\log241}\right)<5+3y/5 .
+\]
+
+Suppose $y>1000$ and there are fewer primes than this. Form a list of
+those primes and all primes below $241$, omitting the divisors of $4d$.
+Its length $s$ is at most $60+3y/5$. Among the positive integers
+$u\le H$ congruent to $-1$ modulo $4d$, inclusion-exclusion gives at least
+\[
+ \frac{H}{4d}\prod_{p\text{ listed}}(1-1/p)-2^s
+ \ \ge\ \frac{\exp(y/2)}{4000(s+1)}-2^s>0
+\]
+integers coprime to this list. The product bound uses the $i$th listed
+prime in increasing order being at least $i+1$. For the final inequality
+substitute $s=60+3y/5$ and take logs. It holds at $1000$ and the difference
+increases by differentiation. For such an odd $u$ the Jacobi symbol
+$(-d/u)$ is $-1$ by quadratic reciprocity, since $u\equiv-1\bmod 4d$.
+A prime divisor of $u$ must then be on the list, a contradiction.
+\end{proof}
+
+\begin{proposition}[A numerical upper bound]\label{prop:height}
+Under Hypothesis~\ref{hyp:global} and the assumptions above on the five
+terms and $p_0$, let
+\[
+ P_H(b)=\sum_{\substack{p\ge5\\p\mid b}}U_p(6H)\log p,\qquad
+ G_H(V)=\sum_{p\ge5}\min(1,v_p(V)/2)U_p(12H)\log p .
+\]
+Then
+\begin{equation}\label{eq:upper}
+ \boxed{\displaystyle
+ \frac{11}{100} X \le
+ C(H)+\frac43\log H+\left(\frac\gamma2+\frac1{96}\right)\log V
+ +\frac14\log B_5+A G_H(V)+\frac{3A}{8}P_H(b).}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Average~\eqref{eq:usable} over the eight sign choices, using for each
+one the uniform average over the set $\mathcal L$ in
+Lemma~\ref{lem:primes}. The set may depend on the signs. The average over
+$L$ above $p$ is the same for each curve as a measure on places of $L$.
+At a fixed place we may extend $v_p$ further to evaluate the four $Y_i$.
+The spread of the three valuations $v_p(C_i)$ is $m$, since division by
+$C_2$ subtracts the same valuation from all three.
+
+Write, at $p\ge5$,
+\[
+ t=v_p(b),\quad r_i=v_p(D_i),\quad R=\sum_i r_i,\quad r=\max_i r_i,
+ \qquad g_{ik}=v_p(D_i-D_k),\quad G=\sum_{i<k}g_{ik}.
+\]
+In particular $R+G=v_p(V)$. The factorization
+\begin{equation}\label{eq:factor}
+ (Y_i-Y_k)(Y_i+Y_k)=\frac{b^2(D_k-D_i)}{D_iD_k}
+\end{equation}
+accounts for all the local possibilities needed here. If $t>0$ then
+$p\nmid q$ and each $r_i$ is zero or at least two, since $p\mid D_i$
+would imply $p\mid x_i$ and $p^2\mid D_i$.
+
+\paragraph{Lower bound on the selected orders.}
+Suppose $t>0$ and $2t>r$. All four $Y_i$ are units whose squares reduce
+to $-q$. With probability $3/8$ the reductions of the signed $Z_i$ consist
+of two copies of each of the two opposite roots. For such a split, two
+entries $C_i$ are units. In the remaining entry, with pairs $ij,kl$,
+each difference has positive valuation. By~\eqref{eq:factor} their sum is
+\[
+                   m=4t-R+g_{ij}+g_{kl}.
+\]
+Here $m$ is a positive integer. Since $t\le X/\log5$ and
+$g_{ij},g_{kl}\le 2\log X/\log5$, we have $m\le4X$.
+If $t\ge2$, at most a third of the primes are omitted by
+Lemma~\ref{lem:primes}. For this split the average of $m\Sel/3$ is at
+least
+\[
+ \frac{4t}3-\frac R3-\frac{4t}{9}\ \ge \frac{4t}3-\frac R3-(t-1).
+\]
+Indeed one can apply the factor $2/3$ to $m\ge4t-R$.
+If $t=1$ then $R=0$. The condition $\ell\mid m$ implies
+$G\ge\ell-4\ge237$, in which case $G/96\ge4/3$. Thus the bound in this
+case is $4/3-G/96-(4/3)\bb_{p=\ell}$ before averaging over $\ell$.
+When $2t\le r$ we can use zero as a lower bound, since $t/2\le R/4$.
+There are no primes $2$ or $3$ in $b$.
+
+Taking the sign average, using zero also on nonsplit choices, and summing
+over $p\ge5$ with weights $\log p$, we obtain
+\begin{equation}\label{eq:orders}
+ \sum_{p\ge5}\EE\left(\frac m3\Sel\right)\log p\ \ge \frac X2-\frac38\sum_{p\mid b}(v_p(b)-1)\log p
+ -\frac14\log B_5-\frac1{96}\log V-\frac43\log H .
+\end{equation}
+In the last term we used $\sum_{p\ge5}\bb_{p=\ell}\log p=\log\ell$
+for each sign choice and auxiliary prime. In particular this estimate
+does not require the prime sets for different sign choices to agree.
+
+\paragraph{Upper bound on the local costs.}
+We claim that
+\begin{align}
+ \EE R_{p,\ell}\le{}&
+ \frac38\bb_{t>0}\left(\gamma+A U_p(6H)\right)
+ +\frac\gamma2(R+G)
+ + A\min(1,(R+G)/2)U_p(12H).
+ \label{eq:cost}
+\end{align}
+First, for $R+G\ge2$ the last two terms suffice directly by
+Lemma~\ref{lem:local}. When $R=1$, $G=0$, we have $t=0$.
+One $Y_i$ has valuation $-1/2$ and the three others are integral.
+The differences among the latter have valuation zero by~\eqref{eq:factor}.
+All three $C_i$ therefore have valuation $-1/2$. This gives $m=0$,
+and the cost is at most $A/2$.
+
+Now suppose $R=0$. Then $L$ is unramified at $p$, and the cost is zero
+if $m=0$ and at most $\gamma+A U_p(6H)$ otherwise. For $t=0$ each
+$d_{ik}=v_p(Z_i-Z_k)$ is nonnegative with expectation $g_{ik}/2$
+by~\eqref{eq:factor}. It is integral since all square roots adjoined at
+this odd prime are roots of units. Thus $\Pr(m>0)\le G/2$.
+For $t>0$ the two-against-two split again has probability $3/8$.
+Outside this split the valuations of the three entries would be equal
+if the equal-reduction pairs all had $g_{ik}=0$. Indeed different
+reductions give valuation zero and equal reductions give $2t+g_{ik}$.
+Each pair has equal reductions with probability $1/2$. The union bound
+therefore gives $\Pr(m>0)\le3/8+G/2$. This proves~\eqref{eq:cost}, also
+when $p=\ell$ since that cost was set to zero.
+
+Combine~\eqref{eq:usable}, \eqref{eq:orders} and \eqref{eq:cost}.
+The total cost from the base terms supported on $b$ is at most
+\[
+ \frac38\sum_{p\mid b}(v_p(b)-1+\gamma)\log p\le\frac{3\gamma}{8}X .
+\]
+Since $1/2-3\gamma/8=11/100$, this gives~\eqref{eq:upper}.
+\end{proof}
+
+\section{Passing to the extremal problem}\label{sec:norm}
+Use the theorem through length $52$ of~\cite{GJX}. A least
+counterexample of length $N$ has $K=\bench(N)+1\ge13$ hits, including
+both endpoints by minimality. Reverse to make $q$ positive. If
+$\gcd(a,q)=u^2v$ with $v$ squarefree, write the progression as
+$u^2v(a'+q'n)$, $(a',q')=1$. A hit implies $v\mid a'+q'n$.
+There is just one possible residue class of $n$ modulo $v$,
+since the existence of a hit forces $(v,q')=1$. Restrict to that
+class and divide by $(uv)^2$. This gives a primitive progression
+with all the hits, so $v=1$ by minimality. Write the new progression
+as $a+qn$ with $(a,q)=1$, and the square indices as
+$0=n_0<n_1<\cdots<n_{K-1}=M=N-1$.
+
+The $K$th benchmark hit has zero-based index
+\[
+ t_K=\begin{cases}(3K^2-2K)/8& K\text{ even},\\
+                   (3K^2-4K+1)/8& K\text{ odd}.
+       \end{cases}
+\]
+Indeed its roots are the positive integers coprime to six. Hence
+$M<t_K<3K^2/8$. One class modulo $d>1$ has length at most
+$\lceil N/d\rceil$. If this is at least six, its hit count is at most
+$\bench(\lceil N/d\rceil)<K/\sqrt d+3/4$ by minimality and
+$t_i>3(i-3/4)^2/8$ for $i\ge2$. If the step is odd, the odd squares
+come from one class modulo $8$ and the even squares from one class
+modulo $4$. This gives $K<K(1/\sqrt8+1/2)+3/2$, impossible.
+For an even step all roots are odd and all hits lie in one class modulo
+$8/\gcd(8,q)$, forcing $8\mid q$ by minimality. Similarly $3\nmid q$
+would give $K<K(1/\sqrt3+1/3)+3/2$ by separating unit squares modulo
+three and multiples of nine. This is impossible for $K\ge17$. For
+$K=13,14,15,16$ the sharper upper bound
+$\bench(\lceil t_K/3\rceil)+\bench(\lceil t_K/9\rceil)$ gives
+$11,13,13,14$ respectively. Thus $24\mid q$. No root is zero.
+
+The normalization here agrees with that of~\cite[Section 1]{bounds},
+since no passage to a shorter progression was needed.
+By~\cite[Theorem 1]{bounds} the normalized step satisfies
+\begin{equation}\label{eq:window}
+   q>2^{7500}\quad(13\le K<360),\qquad
+   \log q>\tfrac{23}2 K\quad(K\ge360).
+\end{equation}
+For each pivot other than the first hit, $b>\sqrt q$ so
+$X=\log b>(\log q)/2\ge\max(K,22)$. In particular $M<X^2$.
+
+\subsection{Selecting the pivot}
+With $H_0=503$ the elementary sums needed below satisfy
+\begin{equation}\label{eq:sums}
+ \sum_{p\ge5} U_p(6H_0)\log p/p <8.13,\qquad
+ \sum_{p\ge5} U_p(6H_0)\log p <1503.
+\end{equation}
+For a given $p\ge5$, at most $K/p+2$ roots are divisible by $p$.
+Indeed all such hits are in a single class modulo $p^2$, since $p\nmid q$
+if a root is divisible by $p$. For class length at least six use the
+preceding bound with $d=p^2$. For smaller lengths use five if $K/p\ge3$,
+and otherwise use $1+M/p^2<1+3(K/p)^2/8<K/p+2$.
+Consequently
+\begin{equation}\label{eq:pivsum}
+ \sum_{b\text{ a hit root}} P_{H_0}(b)<8.13K+3006.
+\end{equation}
+
+For $13\le K\le64$ take all pivots except the first one, and attach
+any eight consecutive hits including that pivot. Their span is at most
+$154$ for $K\le21$ and at most $1536$ otherwise.
+For $65\le K\le10^5$, take pivots other than the first hit
+having seven successors within span $8K$, and use these eight hits.
+The sum of all the spans of eight consecutive hits is at most $7M$.
+Thus the number of eligible pivots exceeds $43K/64-8$.
+Choose an eligible pivot minimizing $P_{H_0}(b)$. By~\eqref{eq:pivsum},
+\[
+ P_{H_0}(b)\le
+ \begin{cases}
+ 260&13\le K\le21,\\
+ 155&22\le K\le64,\\
+ 105&65\le K<360,\\
+ 26&360\le K\le10^5.
+ \end{cases}
+\]
+There is a prime $5\le p_0\le500$ dividing neither $b$ nor any of the
+$28$ differences in the chosen block of eight. In fact
+$\sum_{5\le p\le500}\log p>472$, but the contribution of the primes
+in $b$ is at most $1.2P_{H_0}(b)$, since $U_p(3018)\ge1-p/3018>5/6$
+there. The contribution from the differences is at most $28\log l$ for
+block span $l$. In the four ranges one can take $l\le154,1536,2872,800000$,
+respectively. In each range these two contributions sum to less than $472$.
+At least four of the other seven indices give the same quadratic character
+for their differences from the pivot. Use them for the four remaining hits.
+
+For $K>10^5$ take $p_0=73$. Exclude the first hit and the roots divisible
+by $73$ when minimizing the pivot cost, still giving $P_{H_0}(b)<22$.
+There are at least eight distinct index residues modulo $73$ by the
+single-class estimate $K/\sqrt{73}+3/4$. Choose representatives of seven
+classes different from the pivot class and again take four with the same
+character. This completes the hypotheses on the five hits for every $K$.
+
+\subsection{The numerical comparison}
+We bound the right side of~\eqref{eq:upper} first for $X>\exp(20)$.
+Put $y=\log X>20$. Here $H=\lfloor\sqrt X\rfloor$,
+$\log V\le20y$, $\log B_5\le8y$ and $\log(12H+1)<y$.
+Using $\sum_{5\le p\le12H+1}(\log p)/(p-1)\le y(1+y)$
+in~\eqref{eq:wild} gives $C(H)<20y+y^2$.
+Each of $G_H(V),P_H(b)$ is bounded by the sum of
+$U_p(12H)\log p$ over $p\le12H+1$. Every summand is at most
+$\log(12H)+(\log p)/4<5y/4$. Thus both sums are at most $16Hy$.
+Inserting these bounds into~\eqref{eq:upper} gives
+$0.11X<50\sqrt X\log X$, impossible since $50y\exp(-y/2)$
+decreases for $y\ge20$ and starts below $0.11$.
+
+Now let $X\le\exp(20)$, so $H=H_0=503$.
+In this range $C(H)<65$. For five positions in span $l$, we have
+$B_5\le l^4$ and $V\le 5^{5/2}2^{-16}l^{10}<e^{-7}l^{10}$.
+For the latter bound scale the points to $[0,1]$ and use the five
+polynomials $T_j(2x-1)$, $0\le j\le4$, for the Chebyshev polynomials
+$T_j$. Their leading coefficients have product $2^{16}$ and Hadamard's
+bound gives $5^{5/2}$ for the absolute determinant.
+For $K>10^5$ we can instead use $l\le X^2$ and $V\le X^{20}$.
+
+An upper bound $v$ for $\log V$ bounds $G_H(V)$ as follows. Spend a
+budget $v/2$ in order of increasing primes $p\ge5$, at most $\log p$
+at each prime, valuing each unit spent at $U_p(12H)$. This is an upper
+bound since these values are nonincreasing and the actual total spent is
+$\sum\min(1,v_p(V)/2)\log p\le v/2$. This gives the following table.
+The first five columns after the range column are upper bounds. The
+last is a strict lower bound.
+\begin{center}
+\small
+\begin{tabular}{r|rrrrr|r}
+$K$ & $\log l$ & $\log V$ & $G_H(V)$ & $P_H(b)$ & RHS of~\eqref{eq:upper}
+ & $0.11X$\\\hline
+$13$--$21$ &5.04&44&56&260&259&285\\
+$22$--$64$ & 7.34 &67&77&155&255&285\\
+$65$--$359$ & 8 &73&83&105&247&285\\
+$360$--$500$ & 8.30 &76&85&26&221&227\\
+$501$--$10^5$ & 13.6 &129&120&26&289&316\\
+$>10^5$ &40&400&253&22&593&11000
+\end{tabular}
+\end{center}
+The last column uses~\eqref{eq:window} in the first five rows, and
+$X>K$ in the last. The script \texttt{check\_conditional.py} verifies the finite
+numerical bounds by rational interval arithmetic. Every row contradicts
+\eqref{eq:upper}. This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Exactly which proposed result would imply the input?}\label{sec:source}
+We use the numbering and definitions of Zhou's preprint,
+version 2 dated 9 December 2026~\cite{Zhou}. Its Proposition~1.9 is
+a global lower bound on a sum of local log-volumes. Its stated proof
+invokes the $\mu_6$ version of the disputed IUT inequality.
+We detail the reduction to make clear what is being assumed.
+It can also be read as a separate deduction of Hypothesis~\ref{hyp:global}
+assuming the indicated statements of the preprint.
+
+In Lemma~1.6 of~\cite{Zhou}, take the punctured curve from $E/F$ and
+the bad places to be $S$. Proposition~2.1(v) identifies the field of
+moduli with $F_0$. Multiplicative reduction follows from semistability
+and the negative valuation of $J$. The local order of the Tate parameter
+in $F$ is $-\ord_v J$ times the ramification index in $F/F_0$, so it is
+prime to $\ell$. The four excluded values are exactly the exceptions in
+Proposition~2.2, which supplies the core condition. The remaining
+hypotheses of Lemma~1.6 are explicit in Section~\ref{sec:global}.
+This specifies the data required in Proposition~1.9.
+
+By Definition~1.7 and the valuation of the Tate parameter, equation
+(1.3) of~\cite{Zhou} gives $\log(\mathfrak q)=\sum_p\EE_{v\mid p}z_v\log p$.
+The local fields in Definition~1.8 above a prime $p$ are completions
+$D_w$ above the $j+1$ independently sampled places. The distinguished
+last factor has exponent $j^2z_{v_j}/(2\ell)$, which lies in its value
+group by (1.2) of the preprint. The quantity $d'_I$ in Lemma~1.1(iii)
+is the sum of the $j+1$ normalized different exponents minus their
+maximum. Inserting that quantity in Lemma~1.4(ii), equation (1.1),
+bounds the finite local log-volume above by
+$B_{p,j}(u)\log p$ from Hypothesis~\ref{hyp:global}.
+The archimedean log-volume is at most $(j+1)\log\pi$ by Lemma~1.5(iii).
+The product weights from Definition~1.8 give precisely the expectations
+in~\eqref{eq:hyp}. Averaging and summing as prescribed in equations
+(1.4)--(1.6), then applying the asserted inequality (1.7) of
+Proposition~1.9, gives~\eqref{eq:hyp}.
+
+In particular no specialization of Proposition~1.10 to larger fields
+has been assumed. The derivation of~\eqref{eq:avg} treats mixed local
+tuples directly. All the subsequent estimates use elementary local
+quantities, with no unspecified height constant. This does not resolve
+the status of Proposition~1.9 or of its IUT input.
+
+\begin{thebibliography}{9}\small
+\bibitem{GJX} E. Gonz\'alez-Jim\'enez and X. Xarles,
+\href{https://doi.org/10.1112/S1461157013000259}{On a conjecture of Rudin
+on squares in arithmetic progressions},
+\emph{LMS J. Comput. Math.} \textbf{17} (2014), 58--76.
+\bibitem{bounds} \href{strong-reductions.pdf}{Strong Rudin, a lower bound
+for the step and two explicit height reductions}, companion note and verifier.
+\bibitem{Zhou} Z.-P. Zhou,
+\href{https://arxiv.org/abs/2503.14510v2}{Inter-universal Teichm\"uller theory
+and explicit Diophantine results over the rational numbers. I},
+arXiv:2503.14510v2, 9 December 2026. Cited for a proposed inequality.
+\end{thebibliography}
+\end{document}

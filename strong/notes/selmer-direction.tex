@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={A local condition on the 2-Selmer image in strong Rudin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad The local Selmer image}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad LOCALIZATION AT TWO}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries A local condition on the 2-Selmer image\\[2pt]
+in strong Rudin\par}
+\vspace{8pt}
+Let $S=\{n_0,\dots,n_{2g+1}\}$ consist of distinct nonnegative
+integers with $n_0=0$ and $g\ge1$. Suppose the number $k$ of odd
+positions is positive and \emph{even}. Let $C$ be the smooth projective
+curve and $J$ its Jacobian given by
+\[
+ C:\quad y^2=\prod_{i=0}^{2g+1}(T+n_i),\qquad J=\operatorname{Jac}(C).
+\]
+Write $\infty^\pm$ for the points with $y/T^{g+1}$ tending to $\pm1$.
+Use the local Kummer coordinates of
+\href{rank-selection.pdf#page=6}{the rank selection argument},
+vectors of square classes with square product modulo a common factor.
+Define
+\[
+ \sigma:\Sel_2(J/\QQ)\longrightarrow J(\QQ_2)/2J(\QQ_2),
+ \qquad
+ \boxed{\quad \chi_S=(5^{n_i})_{i=0}^{2g+1}.\quad}
+\]
+Here $\sigma$ is localization, with its target identified by Kummer
+coordinates. The notation $\chi_S$ initially specifies a vector
+in the ambient square-class space.
+
+\begin{theorem}\label{main}
+If $\sigma$ is injective and $C(\QQ)$ contains a point with
+$0\ne1/T\in8\ZZ_2$, then $\chi_S\in\operatorname{im}\sigma$.
+In particular, this is necessary if all $a+qn_i$ are integer squares
+with $a$ odd and $8\mid q$, $q\ne0$. For these simultaneous squares,
+if $\ord_2 q=3$, the conclusion holds even without injectivity.
+\end{theorem}
+
+Thus, for positions with even counts in both parities, there is a
+specific vector to seek in the image. This complements the odd
+counts in the \href{rank-selection.pdf}{binary rank test}. One may
+use any certified upper space for the Selmer group if localization
+is injective on that space and its image omits the vector.
+
+\paragraph{Example.}
+The eight positions
+\[
+              0,\ 3,\ 8,\ 15,\ 24,\ 35,\ 63,\ 120
+\]
+are realized by $1+n$. We prove that the genus-three Jacobian
+has rank exactly two but the vector is missing. In particular no
+progression with odd start and nonzero step divisible by eight
+realizes all eight positions.
+
+The strategy is related to
+\href{https://arxiv.org/pdf/1506.04286#page=4}{Stoll's Selmer version of
+Chabauty's method}. We determine a single direction for all valuations
+of the parameter by tracing points at roots of auxiliary polynomials.
+The remaining selection problem is to force an obstruction in an
+arbitrary configuration exceeding the benchmark.
+
+\newpage
+\section{An explicit half of a point}\label{half}
+We use the following formulas also over finite extensions of $\QQ_2$.
+For general $g$ the verification of the Kummer coordinates in the rank
+selection argument uses $D=\prod_{i>0}n_i$, $X=D/T$ and
+$W=D^g y/T^{g+1}$, so $W^2=\prod_{i>0}(X+D/n_i)$.
+Write $\delta$ for the Kummer map. A finite point relative to
+either infinity gives the classes of $T+n_i$. Replace a zero
+entry by the product of the other entries at a branch point.
+For closed points take norms. The map is injective on the quotient
+by doubles.
+
+Suppose $u\ne0$ and take $r_i$ with $r_i^2=1+n_i u\ne0$ all in
+the field. Let $P$ have $T=1/u$ and $u^{g+1}y=\prod_i r_i$.
+There is a divisor class $H$ over that field with
+\begin{equation}\label{halfclass}
+      2H=[P-\infty^+],\qquad
+      \delta(H)_i=\prod_{j\ne i}(r_i+r_j)
+               \quad\text{modulo squares and a diagonal.}
+\end{equation}
+
+Indeed, put $V^2=1-uT$ and separate the even and odd parts
+\[
+        \prod_i(r_i+V)=A(T)+V B(T),\qquad
+        A(T)^2-u^{2g+2}y^2=(1-uT)B(T)^2.
+\]
+We have $\deg A=g+1$, leading coefficient $(-u)^{g+1}$, and
+$d=\deg B\le g$. Also $B(-n_i)=\prod_{j\ne i}(r_i+r_j)\ne0$
+by evaluation at $V=\pm r_i$. Let $D_B$ be the divisor of degree $d$
+over the roots of $B$ on the sheet $u^{g+1}y=A(T)$ with multiplicity.
+The finite zero divisor of $u^{g+1}y-A(T)$ is $P+2D_B$.
+At the infinity with sign $(-1)^g$ it has a pole of order $g+1$.
+At the other infinity the pole order, taken as a signed integer,
+is $2d-g$ by the product identity. Let $c_+,c_-$ be these signed
+orders at $\infty^+,\infty^-$, respectively. Then $c_+$ is odd,
+$c_-$ even, so
+\[
+ H=\left[\tfrac{c_+-1}2\infty^+
+         +\tfrac{c_-}2\infty^- - D_B\right]
+\]
+has the required double. Evaluating the Kummer vector of the divisor
+gives the values $B(-n_i)$ up to a common factor. This proves
+\eqref{halfclass}, including a possible degree drop of $B$.
+
+\newpage
+\section{A disc and a family of square classes}
+Set
+\[
+ Z=z(z+1),\qquad u=4Z,\qquad v=1+2z,\qquad e_i=n_i\bmod 2\in\{0,1\}.
+\]
+Write $a_i=(n_i-e_i)/2$ and take
+\[
+ r_i(z)=v^{e_i}\left(1+8a_i Z/v^{2e_i}\right)^{1/2},
+ \qquad Y=\prod_i r_i(z).
+\]
+These functions are analytic for $|z|_2<R$ with $1<R<\sqrt2$,
+using the binomial series at one. Use $Y=u^{g+1}y$ to define $P(z)$,
+with $P(0)=\infty^+$. At all $z\ne 0,-1$ in the disc take $H(z)$
+from~\eqref{halfclass}. No analytic dependence of the divisor
+representing $H(z)$ is required.
+
+For $i\ne j$ let $\epsilon_{ij}=1$ if the parities differ, $0$ otherwise.
+The functions
+\[
+ b_{ij}(z)=\frac{r_i(z)+r_j(z)}{2(1+z)^{\epsilon_{ij}}},
+ \qquad \beta_i(z)=\prod_{j\ne i} b_{ij}(z)
+\]
+are analytic on the same disc. In fact $r_i=v^{e_i}+4Z D_i(z)$
+with $D_i\in\ZZ_2[[z]]$ analytic there and $D_i\equiv a_i\bmod2$.
+For the binomial index $l\ge2$ use
+$\ord_2(8^l\binom{1/2}{l})=l+s_2(l)\ge3$, where $s_2(l)$ is the
+binary digit sum. Thus
+\[
+ b_{ij}=\begin{cases}
+  1+2e_i z+2Z(D_i+D_j)&e_i=e_j,\\
+  1+2z(D_i+D_j)&e_i\ne e_j.
+ \end{cases}
+\]
+The exponents of $1+z$ removed in the products for different $i$
+have the same parity. Therefore
+$\delta(H(z))=(\beta_i(z))$. We have
+$\beta_i\in1+2z\ZZ_2[[z]]$ with convergence beyond the closed unit disc.
+
+For $z=2w$, $w\in\ZZ_2$ nonzero, we obtain
+\[
+ \beta_i(2w)\equiv1+4w\left((k-1)e_i+\sum_j a_j\right)\pmod8 .
+\]
+Indeed $\sum_{j\ne i}(a_i+a_j)=2g a_i+\sum_j a_j$.
+Since $k$ is even the diagonal cancels to give
+\begin{equation}\label{bit}
+                 \delta(H(2w))=\chi_S^{\,w\bmod 2}.
+\end{equation}
+For $u\in8\ZZ_2$ nonzero choose the unique even $z=2w$ satisfying
+$u=4z(z+1)$, by Hensel's lemma. One of the two signs for $P$ is
+then $P(2w)$. For simultaneous squares with $u=q/a$, all $r_i(2w)$
+are rational as $a$ itself is a square. Thus $H(2w)$ is rational.
+If $\ord_2 q=3$ then $w$ is odd, proving the last assertion of
+Theorem~\ref{main}.
+
+\newpage
+\section{Tracing points to divide out an arbitrary power of two}
+Let $\lambda$ be the abelian logarithm on $J(\QQ_2)$ with values
+in its Lie algebra. Write $\Lambda=\lambda(J(\QQ_2))$.
+It is a compact $\ZZ_2$-module since the logarithm is continuous
+and additive. Its kernel is the torsion subgroup, by the local
+isomorphism near the identity.
+
+We also use $\lambda$ over finite extensions. The function
+\[
+  L(z)=\tfrac12\lambda([P(z)-\infty^+])=\sum_{j\ge1} L_j z^j
+\]
+is analytic with radius greater than one. Indeed $k$ is even, so
+$Y$ is an analytic unit as a function of $u$ on $|u|_2<R^2/4$.
+This gives a disc on the curve. Abelian integrals there are computed
+by primitives of the regular differentials, by
+\href{https://arxiv.org/pdf/1504.00694#page=24}{Katz--Rabinoff--Zureick-Brown,
+Lemma 3.23}. Composing with $u=4z(z+1)$ proves the claim.
+Away from $0,-1$ we have $L(z)=\lambda(H(z))$.
+
+\begin{lemma}\label{trace}
+For every $w\in\ZZ_2\setminus\{0\}$ one has
+\[
+               \frac{L(2w)}w-L(2)\ \in\ 2\Lambda .
+\]
+\end{lemma}
+\begin{proof}
+Consider the formal series
+\[
+           F(X)=\frac{(1-2wX)^{1/w}}{1-2X}.
+\]
+It belongs to $1+2X\ZZ_2[[X]]$, since for $j>0$ the numerator
+coefficient is $(-2)^j\prod_{a=0}^{j-1}(1-aw)/j!$, of valuation at
+least $s_2(j)\ge1$. Its linear coefficient is zero.
+
+Factor its truncation through degree $N$ as
+$F_N(X)=\prod_l(1-z_l X)$ over an algebraic closure, omitting
+zero $z_l$. Every $|z_l|_2<1$ by reduction of the reversed monic
+polynomial. The power sums $p_j=\sum_l z_l^j$ belong to $\ZZ_2$.
+Taking the formal logarithmic derivative and comparing through
+degree $N$ gives
+\[
+             p_j=2^j(w^{j-1}-1)\qquad(1\le j\le N).
+\]
+In particular $p_1=0$. Take the sum $D_N=\sum_l H(z_l)$ in the
+Jacobian. This is a rational point over $\QQ_2$ because the formula
+of Section~\ref{half} is Galois equivariant. Its Kummer coordinates
+are the products $\prod_l\beta_i(z_l)$ by the norm formula.
+
+\newpage
+Each of these products belongs to $1+4\ZZ_2$. In fact each factor
+differs from one by an element of valuation strictly greater than
+one and the product is in $\QQ_2$. Write
+\[
+                  \log\beta_i(z)=\sum_{j\ge1}c_{ij}z^j .
+\]
+All $c_{ij}$ belong to $2\ZZ_2$ by the series for $\log(1+x)$.
+They tend to zero since $\beta_i-1$ has norm at most $1/2$ on the
+closed unit disc and norm less than one on a slightly larger disc.
+For $N$ sufficiently large all $c_{ij}$ for $j>N$ are multiples
+of eight. Consequently
+\[
+    \log\left(\prod_l\beta_i(z_l)\right)=\sum_{j\ge1}c_{ij}p_j
+                        \in8\ZZ_2 .
+\]
+Here the index one contributes zero and for $2\le j\le N$ the
+power sum is a multiple of four. On $1+4\ZZ_2$ the logarithm
+preserves the valuation of the difference from one, so the products
+belong to $1+8\ZZ_2$ and are squares. Thus $D_N\in2J(\QQ_2)$.
+
+It follows that
+\[
+  2\Lambda\ni\lambda(D_N)=\sum_{j\ge1} L_j p_j
+         \ \longrightarrow\ \sum_{j\ge1}L_j2^j(w^{j-1}-1)
+                   = L(2w)/w-L(2).
+\]
+The tails tend uniformly to zero as $L_j\to0$ and all $p_j$ are
+integral. Closedness of $2\Lambda$ finishes the proof.
+\end{proof}
+
+\section{Passing from the logarithm to the Selmer image}
+Suppose $\sigma$ is injective. If a rational class is locally a
+double at two, it is globally a double by the Kummer injection.
+Moreover \emph{each} of its local halves is then rational, since
+all 2-torsion is rational. Inducting from zero shows that all local
+torsion of 2-power order is rational. The local odd-order torsion
+consists of doubles.
+
+If $D\in J(\QQ)$ and $\lambda(D)\in2\Lambda$, subtract a local
+double having the same logarithm. The difference is torsion.
+By the preceding paragraph $\delta(D)$ locally equals the image of
+a rational torsion class, and injectivity gives this equality globally.
+Thus some $D'\in J(\QQ)$ has $\lambda(D')=\lambda(D)/2$.
+
+Now take $P(2w)$ as above. As $[P(2w)-\infty^+]$ is a local double,
+$H(2w)$ is rational. Write $w=2^e b$ with $b$ a unit.
+Lemma~\ref{trace} gives $L(2w)\in2^e\Lambda$. Applying the preceding
+division $e$ times gives a rational class of logarithm
+$L(2w)/2^e\equiv L(2)\bmod 2\Lambda$. Its difference from $H(2)$
+is locally a double plus torsion. Hence $\delta(H(2))$ belongs to
+the localized Selmer group. By~\eqref{bit} this is $\chi_S$,
+proving Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{A certificate with rank exactly two}
+Use $S=(0,3,8,15,24,35,63,120)$ and number the indices from zero.
+For an upper bound we use Section 5 of
+\href{rank-selection.pdf#page=6}{the rank selection argument}.
+The proof there applies verbatim to $2g+2$ entries with $g$ sign
+columns and $2g$ rational 2-torsion dimensions, using the odd-degree
+change of variables in Section~\ref{half} here. There are three
+sign columns. For $p=2,3,5,7,11,13,17,19$ the dimensions of the
+pair spaces modulo the diagonal are respectively
+$5,5,5,5,2,2,1,1$. Use the following local values for the equations
+of Hilbert symbols. The ranks are cumulative.
+\begin{center}
+\begin{tabular}{rlr}\toprule
+$p$& $t$ & rank\\\midrule
+2 & $0,-3,-8,-15,-24,-35,-63,-1$ & 8\\
+3 & $0,-3,-8,-24,-63$ & 13\\
+5 & $0,-3,-8,-15,-35$ & 18\\
+7 & $-3,-8$ & 20\\
+11 & $-24$ & 21\\\bottomrule
+\end{tabular}
+\end{center}
+This bounds the Selmer dimension by $29-21=8$.
+
+Let $W_i$ be the branch point at $-n_i$. For the point $P$ with
+$T=1$ take $r=(1,2,3,4,5,6,8,11)$ and use~\eqref{halfclass}.
+Here are the local coordinates modulo squares and the diagonal.
+Divide by entry zero, keep entries $1$ to $7$ in order and encode
+$2^v u$ with odd $u$ by the single octal digit
+\[
+   (v\bmod2)+2\big((u-1)/2\bmod2\big)
+           +4\big((u^2-1)/8\bmod2\big).
+\]
+\begin{center}
+\begin{tabular}{ll}\toprule
+Classes & Rows\\\midrule
+$[W_i-W_0]$, $i=1,2,3$ & \texttt{2452616\quad6661667\quad7412716}\\
+$[W_i-W_0]$, $i=4,5,6$ & \texttt{0307004\quad4452016\quad3432336}\\
+$[\infty^+-W_0]$ and $H$ & \texttt{3472376\quad6317254}\\
+$\chi_S$ & \texttt{4040440}\\\bottomrule
+\end{tabular}
+\end{center}
+The nine rows are independent over $\FF_2$. The first eight come
+from rational classes and hence span the upper bound. This proves
+injectivity of $\sigma$, rank $8-6=2$ and the omission of $\chi_S$.
+Theorem~\ref{main} excludes all rational points with
+$0\ne1/T\in8\ZZ_2$. The check
+\texttt{python3 strong/tests/check\_direction.py}
+reconstructs both tables and tests the power-sum calculation.
+\end{document}

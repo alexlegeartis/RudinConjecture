@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Binary and ternary tests for selecting a Jacobian in strong Rudin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Selecting a Jacobian}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad LOCAL RANK AND GLOBAL DESCENT}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Binary and ternary tests for selecting a Jacobian\\[2pt]
+in strong Rudin\par}
+\vspace{8pt}
+Suppose $a+qn$ is an integer square for all $n$ in a set $A$ of $K$
+distinct indices. For an even subset $S\subset A$ of size $2g+2$ put
+\[
+  C_S:\quad y^2=\prod_{n\in S}(T+n),\qquad J_S=\operatorname{Jac}(C_S).
+\]
+We use the smooth projective curve and write $\infty^\pm$ for the
+two points above infinity, labelled by the limiting value of $y/T^{g+1}$.
+
+\begin{theorem}\label{main}
+Suppose $q\ne0$, $8\mid q$ and $a$ is odd. If $|S|\ge6$ and the
+number of ones in the first binary digit on which $S$ differs is odd,
+then $\rk J_S(\QQ)\ge2$. For $K\ge53$ at least
+\[
+ \boxed{\quad\frac{11\,747\,542}{22\,957\,480}\binom K6\quad}
+\]
+six-element subsets have this property. The limiting minimum
+proportion of such subsets among arbitrary sets of $K$ integers is $16/31$.
+\end{theorem}
+
+A least counterexample to strong Rudin can be taken primitive with
+$24\mid q$, all square roots positive and $K\ge53$, by the
+\href{profile-window.pdf}{length argument}. Strong Rudin asks whether
+$1+24n$ maximizes the count for every length $N\ge6$ among nonconstant
+integer arithmetic progressions.
+
+In particular, finding \emph{one} of the indicated sextuples with
+$\dim_{\FF_2}\Sel_2(J_S/\QQ)\le5$ rules out the whole set $A$.
+Sections 4--5 give additional tests at three and a direct way to certify
+the upper bound. The last two sections report experiments suggested by
+a separate review of this project. The review supplied the example
+$(0,7,13,22,28,35)$ and a first computation for two residue patterns
+modulo three. We give an independent descent using the original six
+positions.
+
+\paragraph{Unresolved step.}
+The counting theorem guarantees the lower rank requirement. It does
+not force a conflicting upper bound. For example, the benchmark itself
+passes all the necessary tests. A general selection argument would have
+to use more information, such as strict excess over the benchmark.
+
+\newpage
+\section{An analytic disc at two}
+For $S$ with least element $n_0$ put $h=\gcd_{n\in S}(n-n_0)$.
+Replace $n$ by $(n-n_0)/h$, $a$ by $a+qn_0$ and $q$ by $hq$.
+The curves are isomorphic over $\QQ$ by $T=hT'-n_0$ and
+$y=h^{g+1}y'$. Oddness of the number of ones at the first differing
+binary digit is now equivalent to oddness of the number $k$ of odd
+positions. Indeed subtraction can at most interchange the two
+classes at that digit, and the total size is even.
+
+We work in the new coordinates. Set $u=1/T$, $Y=yu^{g+1}$.
+For $k$ odd use
+\[
+ v=1+2z,\qquad Z=z(z+1),\qquad u=4Z,\qquad v^2=1+u .
+\]
+On a strict neighbourhood of $|z|_2\le1$ let
+\[
+ H(z)=\prod_{n\ {\rm even}}(1+nu)^{-1/2}
+      \prod_{n\ {\rm odd}}\left(1+\frac{(n-1)u}{v^2}\right)^{-1/2},
+ \qquad Y=v^k/H(z).
+\]
+Each binomial series has constant coefficient one. This describes
+an open disc containing both infinities. More explicitly take
+$|z|_2<R$ with $1<R<\sqrt 2$. Then $|v|_2=1$ and every argument
+added to one has norm less than $R^2/8<1/4$. The binomial series
+converge, since $\binom{-1/2}{j}=(-1)^j\binom{2j}{j}/4^j$.
+The inverse on the image is given by
+$v=YH/(1+u)^{(k-1)/2}$ and $z=(v-1)/2$, where $H$ depends only on
+$u$. In fact $|u|_2<R^2/4$ is equivalent to $|z|_2<R$ in this chart.
+The two infinities have $z=0,-1$.
+
+The point above $T=a/q$ is rational since $y$ can be taken as
+$\prod_{n\in S}x_n/q^{g+1}$ for $x_n^2=a+qn$. We can choose its sign
+so $z=2w$ with $w\in\ZZ_2$ nonzero. Indeed $u=q/a\in8\ZZ_2$ and
+$z(z+1)=u/4$ has a unique even solution by Hensel's lemma.
+Write this point as $P$.
+
+For $0\le i<g$ use the regular differentials
+\[
+ \frac{u^i\,du}{4^{i+1}Y}=Z^i F(z)\,dz,\qquad
+ F(z)=(1+2z)^{1-k}H(z).
+\]
+By \href{https://arxiv.org/pdf/1504.00694#page=24}{Katz--Rabinoff--Zureick-Brown,
+Lemma 3.23} and their
+\href{https://arxiv.org/pdf/1504.00694#page=17}{Definition 3.1}, the
+abelian integral on an open disc is computed by analytic primitives.
+This applies at bad reduction. These integrals pair the logarithms
+of divisor classes with differentials, so independent rows of integrals
+give independence of the corresponding rational classes modulo torsion.
+
+\newpage
+\section{Independence of two or three classes}
+If $F(z)=1+\sum_{j\ge1}f_j z^j$, then
+\begin{equation}\label{coeff}
+               \ord_2 f_j\ \ge\ \lceil j/2\rceil+1 .
+\end{equation}
+For a positive binomial index $b$ the factor from $H$ is a multiple of
+$2^b\binom{2b}{b} Z^b$, possibly times $v^{-2b}$, so gains at least
+$b+1$ powers of two. A further degree $l$ from any integral power of
+$v$ gains at least $l$ powers of two. In $v^{1-k}$ alone the linear
+coefficient is divisible by four, and degree $j\ge2$ gains at least
+$j$ powers. Products preserve the stated estimate.
+
+Put $J_i(z)=\int_0^z Z^i F(z)\,dz$ and $I_i=J_i(-1)$. For the
+indices available up to $i=2$,
+\[
+ I_0\in\ZZ_2,\qquad I_1\in 1/6+\ZZ_2,\qquad
+ I_2\in-1/30+\ZZ_2.
+\]
+Indeed the three leading integrals follow from $F=1$. For $j\ge1$
+the denominators in the correction have valuation at most
+$\lfloor\log_2(j+5)\rfloor\le\lceil j/2\rceil+1$, covered by~\eqref{coeff}.
+For $z=2w$ the following are congruences of power series with
+integral coefficients tending to zero:
+\begin{equation}\label{near}
+  J_0(2w)/(2w)\equiv1,\qquad J_1(2w)/(2w)\equiv w,\qquad
+  J_2(2w)/(2w)\equiv0 \pmod2 .
+\end{equation}
+The contribution from a monomial $z^j$ in the integrand is
+$(2w)^j/(j+1)$. For $j\ge2$ it vanishes modulo two. For $j=1$
+use that $f_1$ is even.
+
+Thus the first two columns of the row $2I$ reduce to $(0,1)$, while
+the row from $P$ divided by $2w$ begins with $(1,w)$. The classes
+$[\infty^- -\infty^+]$ and $[P-\infty^+]$ are independent.
+This proves the rank assertion of Theorem~\ref{main}.
+
+\begin{corollary}\label{three}
+If $g\ge3$ and two progressions as in Theorem~\ref{main} realize the
+same $S$ passing its binary test, with different $a/q$, then
+$\rk J_S(\QQ)\ge3$.
+\end{corollary}
+\begin{proof}
+Use distinct $w_1,w_2$. Subtract the normalized short rows
+in~\eqref{near} and divide by $w_2-w_1$. This preserves integrality
+of the error after division by two, by the difference of powers formula
+and convergence of the series. The resulting row reduces to $(0,1,0)$.
+The doubled long row reduces to $(0,1,1)$ and the first short row
+to $(1,w_1,0)$, as required.
+\end{proof}
+
+\newpage
+\section{How many sextuples must pass the binary test?}
+Let $b(k)$ be the minimum number that pass among all sets of $k$
+integers. For $k<6$ put $b(k)=0$. Splitting into the two classes
+at the first differing digit gives the exact recursion
+\begin{equation}\label{recur}
+ b(k)=\min_{1\le j<k}\left(b(j)+b(k-j)+
+          \sum_{i=1,3,5}\binom ji\binom{k-j}{6-i}\right)\quad(k\ge6).
+\end{equation}
+The sum counts the qualifying sextuples that meet both classes.
+Sextuples inside a class use the next digit at which they differ.
+Conversely one can double arbitrary minimizing sets of the two
+sizes and add one to all entries of the second, so the bound is sharp.
+
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$k$ & 13 & 22 & 53 & 56\\\midrule
+$b(k)$ & 860 & 37\,841 & 11\,747\,542 & 16\,619\,024\\
+$\binom{k}{6}$ & 1\,716 & 74\,613 & 22\,957\,480 & 32\,468\,436\\\bottomrule
+\end{tabular}
+\end{center}
+For transparency the whole computation through $56$ is as follows.
+\begin{verbatim}
+from math import comb
+b = [0]*6
+for k in range(6,57):
+    b.append(min(b[j]+b[k-j]+sum(comb(j,i)*comb(k-j,6-i)
+                 for i in (1,3,5)) for j in range(1,k)))
+\end{verbatim}
+Averaging over the $k$-subsets of a larger set shows that
+$b(k)/\binom k6$ is nondecreasing. This proves the claimed finite
+proportion. Already $k=13$ suffices for a strict majority.
+
+For the limit, sample six times with replacement. A constant sample
+does not qualify. At a split of proportions $x,1-x$ write $d=2x-1$.
+The probability of an odd split is $(1-d^6)/2$. The identity
+\[
+ \frac{1-d^6}{2}+\frac{16}{31}\big(x^6+(1-x)^6-1\big)
+           =\frac{15}{62}d^2(1-d^2)(1+2d^2)\ge0
+\]
+shows by induction that the probability of qualifying is at least
+$(16/31)(1-k^{-5})$. The probability of a collision is at most
+$15/k$, so using distinct samples gives the same lower limit.
+For $\{0,\ldots,2^m-1\}$ all splits are equal and the identity is
+an equality throughout. Monotonicity now gives the limit, completing
+Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{Two more tests at three}
+Suppose $q\ne0$, $3\mid q$, $3\nmid a$, and $|S|=6$. Use the
+normalized positions of Section~1. In
+\href{rudin-local-rank.pdf}{the earlier local rank argument},
+the patterns $(5,1,0)$ and $(4,1,1)$ of counts modulo three force
+rank at least two. The two remaining patterns with odd counts often
+work too.
+
+\begin{proposition}\label{ternary}
+Choose representatives $b,c$ for the two odd classes with counts
+$3,3$ or $3,1$, respectively. Set
+\[
+ A=\sum_{n\equiv b}\frac{n-b}{b-c},\qquad
+ B=\sum_{n\equiv c}\frac{n-c}{b-c},
+\]
+where the congruences are modulo three. If the applicable expression
+below is nonzero modulo three, then $\rk J_S(\QQ)\ge2$.
+\[
+ \begin{array}{c|c|c|c}
+ \text{counts at } b,c,\text{other}& F_0&F_1&\text{expression}\\\hline
+ (3,3,0)&1&1-w^{-1}&4+(A-B)/3\\
+ (3,1,2)&(1+w)^{-1}&w^{-1}-2/(1+w)&-2-A/3
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+Use Section 3 of the earlier argument with $w=v^2=(T+b)/(T+c)$.
+The forms $F_i H\,dv$ are regular by its equation for the space of
+differentials. Here $H$ is the product of the binomial corrections.
+The points at infinity have $v=\pm1$ and the rational point $P$ has
+$v=v_0\in 1+3\ZZ_3$, $v_0\ne1$, after choice of sign.
+That section justifies integration between $-1$ and $1$ by partial
+fractions, with simple poles contributing zero. In particular
+\[
+ H=1-\tfrac12\left(A(1-1/w)+B(w-1)+C(w-1)/(w+1)\right)+\cdots ,
+\]
+where $C=\sum_{n\not\equiv b,c}(2n-b-c)/(b-c)$.
+A correction of total order $j\ge1$ has coefficients in $3^j\ZZ_3$
+after partial fractions. Its product with either form loses at most
+$\lfloor\log_3(2j+3)\rfloor$ powers of three under integration
+by the pole orders at $0,\infty,\pm\sqrt{-1}$. Thus the long
+integrals are integral and corrections of order $j\ge2$ vanish
+modulo three.
+
+The leading integrals for $F_1$ are $4$ and $-2$. In the first row
+the linear corrections that can survive are $-A v^{-4}/2$ and
+$-Bv^2/2$, whose integrals are $A/3,-B/3$. In the second row only
+$A v^{-4}/2$ can survive, contributing $-A/3$. Hence the last
+column is the long integral of $F_1 H$ modulo three.
+The short row from $1$ to $v_0$, divided by $v_0-1$, reduces to
+$(F_0(1),0)$, where $F_0(1)$ is a unit. This follows by the integral
+Taylor expansions and $j>\ord_3(j+1)$ for $j>0$. The two rows
+are independent whenever the stated test passes.
+\end{proof}
+
+\newpage
+\section{A direct upper bound using six positions}
+Here we derive the method used by the experiment. It bounds the
+dimension of the entire 2-Selmer group from above. It does not need
+a list of generators of $J_S(\QQ)$ or even full local images.
+
+For a field $K=\QQ$ or $\QQ_v$ use vectors of six square classes in
+$K^\times/K^{\times 2}$ with square product, modulo simultaneous
+multiplication by a common class. The vector attached to a finite
+point is $(T+n_i)_{i=0}^5$. At a branch point replace the zero entry
+by the product of the rest, and use the trivial vector at either
+infinity. Multiply the vectors of points in degree-zero divisors,
+taking norms for closed points. This gives the Kummer map on
+$J_S(K)/2J_S(K)$.
+
+To check the assertion, put $d_i=n_i-n_0$ for $i>0$,
+$D=\prod_{i>0}d_i$, and take
+\[
+ X=D/(T+n_0),\qquad W=D^2y/(T+n_0)^3,\qquad
+ W^2=\prod_{i>0}(X+D/d_i).
+\]
+Dividing by coordinate zero and retaining the last five is an
+isomorphism onto five square classes of square product. Now
+$X-e_i=(D/d_i)(T+n_i)/(T+n_0)$ for $e_i=-D/d_i$, and the constants
+cancel on degree-zero divisors. The special values follow by continuity,
+or by the odd-degree formulas in
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/83397#page=6}{Stoll,
+Lemmas 4.1 and 4.3 and Proposition 4.2}. There are four dimensions
+of rational 2-torsion. Consequently an upper bound $s$ for the
+dimension of the space satisfying all local conditions gives
+$\rk J_S(\QQ)\le s-4$.
+
+\paragraph{Columns.}
+Order the $n_i$ increasingly. Encode a vector by its sign and the
+parities of its prime valuations, all modulo the full mask of six ones.
+Use two sign columns, the prefixes of lengths two and four. For each
+prime $p$ use a basis of the span of the pairs $\{i,j\}$ with
+$p\mid n_i-n_j$, modulo the full mask. The column of a pair places
+$p$ in those two slots, with all other slots one. Use $-1$ in the
+same way for signs. No prime dividing no gap is needed.
+
+Indeed local vectors at the real place have negative entries in
+an even prefix. Complex norms are positive. For a finite prime consider
+a closed point over an extension of $\QQ_p$. If $T$ has negative
+valuation the valuations are all equal. Otherwise the nonunits can
+occur only in one residue class of $n_i$ modulo $p$, and the product
+is square. The same holds for the parity mask after taking norms
+since all valuations are multiplied by the same residue degree.
+These arguments extend to branch points by continuity. Local classes
+are represented by rational divisors since there is a rational point.
+They give the asserted restrictions on every Selmer vector. Columns
+at different places are independent by unique factorization.
+
+\newpage
+\paragraph{Rows.}
+For a prime $p$ take any $t\in\QQ_p$ for which $\prod(t+n_i)$ is
+a square, including zero, and let $b$ be its local vector. Impose
+\begin{equation}\label{pair}
+             \prod_{i=0}^5 (c_i,b_i)_p=1
+\end{equation}
+on the global candidate $c$, using the quadratic Hilbert symbol.
+Both products of coordinates are squares, so the equation is
+unchanged by either diagonal. It is linear over $\FF_2$.
+
+For verification, let $c$ first come from a point with parameter
+$t'$ over an extension $L$ of $\QQ_p$. For $t'\ne t$ and away from
+branches use the Steinberg identity
+\[
+ \left(\frac{t'+n_i}{t'-t},\frac{-(t+n_i)}{t'-t}\right)_L=1 .
+\]
+On multiplication, every constant factor drops out by the two square
+products and even length. For $t'=t$ use $(x,x)_L=(x,-1)_L$.
+Take limits at branch points. Finally
+$(N_{L/\QQ_p} x,b_i)_p=(x,b_i)_L$ for $b_i\in\QQ_p^\times$,
+by the projection formula. This proves~\eqref{pair} for closed points
+and hence for the full local image. See also
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=119}{Milne,
+Class Field Theory, Chapter III, Section 4} for the symbol.
+
+In additive notation let $v(x)$ denote valuation parity and $l(x)$
+the nonsquare bit of the unit part at odd $p$. At $p=2$ put
+$l(x)=(u-1)/2$ and $m(x)=(u^2-1)/8$ modulo two for odd unit part $u$.
+The exponents of $-1$ used for $(x,y)_p$ are
+\[
+ \begin{cases}
+ v(x)l(y)+l(x)v(y)+\frac{p-1}2 v(x)v(y)&p>2,\\
+ v(x)m(y)+m(x)v(y)+l(x)l(y)&p=2 .
+ \end{cases}
+\]
+Subtract the rank of the rows from the number of columns to obtain
+$s$. Every omitted row can only weaken the resulting bound.
+
+\paragraph{Certificate for the review example.}
+Take $(0,7,13,22,28,35)$. With two sign columns and respectively
+$4,3,2,3,2,2$ columns for $2,3,5,7,11,13$, there are $18$ in total.
+Use the following local values. Row ranks are cumulative.
+\begin{center}
+\begin{tabular}{rlr}\toprule
+$p$& $t$ & rank\\\midrule
+2 & $0,-7,-13,-22,-28,-1$ & 6\\
+3 & $0,-7,-13,-22$ & 9\\
+5 & $0,-7,-13,1$ & 11\\
+7 & $0,-7,-28,-14$ & 12\\
+11 & $0,-7,-13,-28$ & 13\\\bottomrule
+\end{tabular}
+\end{center}
+This gives $s\le5$ and rank at most one. The three odd indices
+contradict Theorem~\ref{main} for any $8\mid q$ with $a$ odd. The
+example also has counts $(4,1,1)$ modulo three.
+\newpage
+\section{Experiments on six positions}
+The code is in \texttt{verification/rank\_selection.hpp} and
+\texttt{experiments/selection/study.cpp}. The short run takes
+\begin{verbatim}
+make -C strong check-selection-small THREADS=8
+\end{verbatim}
+from the repository root. It uses C++17 with OpenMP, GMP and the
+undefined behavior sanitizer. The elementary certificate above and
+the finite recursion can be checked separately with
+\texttt{python3 strong/tests/check\_selection.py}.
+
+We took every six-element set of minimum zero and maximum at most
+$45$. The preliminary tests require gcd one, span at least $12$, no
+four-term arithmetic progression, and span at least seven after
+translation and division by the gcd for each five-element subset.
+The profile test then requires a common state for all fifteen quartets
+as in the \href{profile-window.pdf}{length proof}. We imposed no
+endpoint conditions. We rejected a surviving set if one of the
+rank lower bounds at two or three applies and Section 5 gives $s\le5$.
+The last column counts these rejections with no active quartet rule.
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+Counts at 3 & Total & Preliminary & Profile & Rejected & No rule\\\midrule
+$2,2,2$&165375&157362&8832&981&35\\
+$3,2,1$&631050&604908&28026&5452&102\\
+$3,3,0$&95550&93457&5200&1158&29\\
+$4,1,1$&143325&136971&3025&843&8\\
+$4,2,0$&136500&132122&4568&604&18\\
+$5,1,0$&46956&42812&440&84&0\\
+$6,0,0$&3003&0&0&0&0\\\midrule
+All&1221759&1167632&50091&9122&192\\\bottomrule
+\end{tabular}
+\end{center}
+The two rows tested in the review give $843+84=927$, as reported.
+The other rows add $8195$. These are counts of obstructions to a
+primitive realization with $24\mid q$. For example, a set excluded
+by the test at two need not be excluded for odd steps.
+
+\paragraph{Controls.}
+All $12376$ sextuples from $1+24n$ through index $100$ passed.
+The original test at three applied to $1224$ of them. At least one
+test applied to $9609$. We checked six more translations and dilations
+of each, reducing to primitive positions before applying the rank
+tests. For a second family we took $q$ from $24$ through $2400$ in
+steps of $24$ and $1\le a<75$ with $a\equiv1\bmod8$ and $\gcd(a,q)=1$.
+Use at most the first eleven positions from roots $1$ through $200$.
+Among $14818$ sextuples, $11433$ were eligible and none was rejected.
+
+\newpage
+\section{Experiments on longer prefixes}
+For the comparison use
+\begin{verbatim}
+make -C strong check-selection THREADS=8
+\end{verbatim}
+This also runs the short tests. It observes a temporary copy of the
+length verifier at $K=52,53,55,56,60$, keeping the search itself
+unchanged. A sample consists of the left prefix and the specified
+right endpoint after the candidate count and parity tests, just
+before the next position is tried. Depth counts all these positions
+including that endpoint. At depths $8,9,10,11$ there were respectively
+$9\,552\,811$, $283\,351$, $1325$ and $4$ such samples with states.
+
+We checked the proper-span inequality of the length proof on every
+arithmetic subprogression between selected positions and excluded
+four squares in progression. The latter is the classical theorem of
+Fermat. The rows labelled \emph{scaled} add the following test.
+In the notation of the length proof write $R=(1-a)/q$ and $z=q/8$.
+Consider a quartet of first index $j$ and gcd $h$ even, with
+$p^2\nmid h$ for all primes $p\ge5$. Its normalized progression
+is primitive by the proof there. If its primitive rule is
+$R'\equiv A+Bz'\pmod4$ then
+\[
+     R\equiv j+h(A+Bh z)\pmod{2^{2+\ord_2 h}},
+\]
+since $R=j+hR'$ and $z'=hz$. A rule requiring $R'\notin\ZZ_2$
+excludes $R\equiv j\pmod{2^{\ord_2 h}}$ for integral $R$.
+For nonintegral $R$ only the first type of rule is contradictory.
+We combine all these conditions with the original state.
+
+The entries count distinct sets, identifying states after filtering.
+The last four columns count sets excluded by at least one sextuple
+using the indicated test. The tests overlap. The original patterns
+at three are labelled $3a$, those of Proposition~\ref{ternary} are $3b$.
+\begin{center}
+\small
+\begin{tabular}{rlrrrrr}\toprule
+Depth & Screen & Sets & At 2 & $3a$ & $3b$ & Union\\\midrule
+8 & elementary &2620712&2575712&1040379&2327972&2600219\\
+8 & scaled &53190&46991&14497&45185&50332\\
+9 & elementary &48409&48381&40195&47916&48384\\
+9 & scaled &8&8&6&6&8\\
+10 & elementary &93&93&93&93&93\\
+10 & scaled &0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+No depth-eleven set passes the elementary screen. All $25$ survivors
+at depth nine before scaling occur in $1+n$, $1+3n$ or $25+3n$.
+After scaling, $2858$ sets at depth eight still pass all the tests.
+The experiment gives neither a general selection theorem nor a
+length range beyond the separate length proof.
+\end{document}

@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Independent points from affine copies of a four-term pattern}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Affine copies}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\newcommand{\hh}{\widehat h}
+\newcommand{\D}{\mathcal D}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad RANK SELECTION}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Independent points from affine copies\\[3pt]
+of a four-term pattern\par}
+\vspace{9pt}
+Let $\cN\subseteq [0,M]\cap\ZZ$ be a set of positions of square terms
+in a primitive arithmetic progression,
+\[
+   x_n^2=a+qn,\quad x_n\in\ZZ_{>0},\quad n\in\cN,\qquad
+   (a,q)=1,\quad a,q>0.
+\]
+Use the logarithmic height $H=h(a/q)=\log\max(a,q)$ and write
+\[
+             R=\max(M,10^5),\qquad \ell=\log R .
+\]
+Fix a pattern $B=\{0,b_1,b_2,b_3\}$ with $0<b_1<b_2<b_3=L$ integers
+and $\gcd(b_1,b_2,b_3)=1$. Count the \emph{distinct sets}
+\[
+              r+dB\subseteq\cN\qquad(r,d\in\ZZ,\ d\ne0)
+\]
+and write $c(B)$ for their number. Reflections are allowed.
+The primitivity of $B$ makes every rational affine copy in $\cN$
+of this form. Put
+\[
+ E_B:\quad y^2=f(u)=u(u+b_1)(u+b_2)(u+b_3),\qquad
+ \rho(B)=\rk E_B(\QQ),
+\]
+using the branch point at zero as origin on the smooth model.
+
+\begin{theorem}\label{main}
+For every integer $s\ge10$ with $H\ge(31/5)s^2\ell$ one has
+\[
+        \boxed{\quad \rho(B)\ \ge\
+             \min\{c(B),\,1+\lfloor 7s/10\rfloor\} .\quad}
+\]
+In fact choose any one parametrization of each copy. On $E_B$
+the points at
+\[
+              u_{r,d}=\frac{a/q+r}{d},\qquad
+              y_{r,d}=\frac{\prod_{n\in r+dB}x_n}{q^2 d^2}
+\]
+from any $1+\lfloor 7s/10\rfloor$ or fewer distinct copies
+are independent modulo torsion. The copies may overlap.
+\end{theorem}
+
+For example, if a pattern of rank two occurs in a least counterexample
+to strong Rudin, it can occur at most twice in total, over \emph{all}
+translations, scales and orientations.
+
+\newpage
+\section{Consequences for strong Rudin}\label{consequence}
+Strong Rudin asks whether $1+24n$ maximizes the number of squares
+on $0\le n<N$ among nonconstant integer arithmetic progressions
+for every $N\ge6$. In a least counterexample we can use the
+\href{profile-window.pdf}{primitive normalization} and the
+\href{weighted-signs.pdf}{weighted determinant with primitive lists}.
+They give the hypotheses above with
+\[
+ K=|\cN|\ge53,\qquad M<3K^2/8,\qquad
+          H>7218+8\max(0,K-500).
+\]
+In particular $H>620\ell$. For $K\le500$ use $R=10^5$.
+For larger $K$ compare derivatives, using $620\cdot2/500<8$.
+
+\begin{corollary}\label{least}
+In a least counterexample, for \emph{every} pattern $B$,
+\[
+           \rho(B)\ge\min\{c(B),8\}.
+\]
+For sufficiently large $K$, simultaneously for every $B$,
+\[
+  \boxed{\quad c(B)\le\rho(B)\le
+              (12+o(1))\frac{\log K}{\log\log K}\quad}
+                    \qquad(c(B)>0).
+\]
+In particular the number of common starts $r$ for any four distinct
+prescribed translates $r+t_i$ is bounded by the same quantity.
+\end{corollary}
+
+We prove the rank upper bound in Section~\ref{upper}. It depends
+only on the differences within the pattern. It does not depend on
+the potentially enormous $a,q$. For fixed $B$ its bound is constant.
+
+\paragraph{Why more than one copy matters.}
+Realizing a single quartet gives a point on $E_B$. When the step is
+small many different copies can give dependent points.
+For instance $1+24n$ has both $B=\{0,1,2,5\}$ and $1+25B$
+among its hits. These copies give exactly the same point.
+Section~\ref{examples} shows how to exclude this configuration
+in any least counterexample.
+Theorem~\ref{main} uses the height of the \emph{same} progression in
+all the copies. This allows a rank upper bound computed for one
+quartet to constrain other parts of the set.
+
+\paragraph{Method.}
+The abscissae of the sums and differences of two points satisfy a
+single irreducible equation of bidegree $(4,2)$. We give a quantitative
+height estimate tailored to this equation. Its precision is needed to
+treat the smallest cases of the corollary. The argument uses integer
+linear algebra and a resultant. It needs no conjecture on heights or
+ranks.
+
+\newpage
+\section{An explicit height comparison on the pattern curve}
+Write $e,b,c$ for the elementary symmetric functions of
+$b_1,b_2,b_3$ in orders $1,2,3$, respectively. Then $c=b_1b_2b_3$.
+With $X=c/u$ and $Y=cy/u^2$ the cubic model is
+\[
+  Y^2=\prod_{i=1}^3(X-e_i)=X^3+b X^2+e c X+c^2,
+                     \qquad e_i=-c/b_i .
+\]
+In particular $|e_i|,|e_i-e_j|\le L^2$. The abscissa and ordinate
+of the point of a copy in this model are
+\[
+   X=\frac{c d}{T+r},\qquad
+   Y=c\,\frac{\prod_{n\in r+dB}x_n}{x_r^4},
+                     \qquad T=a/q .
+\]
+Use the usual canonical height $\hh$ with
+$2\hh(U)=\lim_{k\to\infty}4^{-k}h(X(2^k U))$.
+We use its standard quadraticity and the resulting positive definite
+pairing modulo torsion, as in
+\href{https://doi.org/10.1007/978-0-387-09494-6}{Silverman,
+The Arithmetic of Elliptic Curves}, Theorem VIII.9.3.
+We include all needed error estimates.
+
+\begin{lemma}\label{explicit}
+For every rational point $U$, taking $h(\infty)=0$, one has
+\[
+ -\frac{22\log L+\log256}3
+       \le 2\hh(U)-h(X(U)-e_1)
+       \le \frac{4\log L+\log16}3.
+\]
+For a point $P$ of a copy and any point $U$ these give
+\begin{align}
+ H-11\ell&\le 2\hh(P)\le H+5\ell,\label{diag}\\
+                  2\hh(U)&\ge h(X(U))-10\ell .\label{comparison}
+\end{align}
+\end{lemma}
+\begin{proof}
+Shift the three roots by $-e_1$ to $0,A,B'$.
+Write the shifted abscissa as $v/w$ in lowest terms, including
+$1/0$ at the origin. A homogeneous lift of duplication is
+\[
+    F=(v^2-A B'w^2)^2,\qquad
+    G=4vw(v-Aw)(v-B'w).
+\]
+For any shifted root $t$ set $c_t=\prod_{t'\ne t}(t-t')$
+over the other two shifted roots. Then
+\[
+       F-tG=\big((v-tw)^2-c_t w^2\big)^2 .
+\]
+In particular $\gcd(F,G)$ divides $4(A B'(A-B'))^2$.
+Indeed a prime dividing $w$ cannot divide $F$.
+For any other prime use the root $t$ where
+$k=\ord_p(v-tw)$ is largest. If $2k>\ord_p(c_t)$,
+the identity gives valuation $2\ord_p(c_t)$ for $F-tG$.
+Otherwise $\ord_p G\le\ord_p 4+3k$. Both bounds suffice.
+
+\newpage
+Put $N=\max(|v|,|w|)$. Trivially
+$\max(|F|,|G|)\le16 L^4 N^4$.
+For the reverse estimate suppose first $|v|>2 L^2 |w|$.
+Then $|F|\ge9N^4/16$. Otherwise $w\ne0$ and $N\le2 L^2|w|$.
+If $v/w$ is within $1/2$ of any shifted root $t$, use
+$|c_t|\ge1$ in the identity to get $|F-tG|\ge9|w|^4/16$.
+If it is farther from every root then $|G|\ge |w|^4/2$.
+In all cases
+\[
+                  \max(|F|,|G|)\ge N^4/(64 L^{10}).
+\]
+Since the gcd is at most $4L^{12}$, subtracting $4\log N$ from
+the log height of the duplicate in these coordinates gives an
+error between $-\log(256L^{22})$ and $\log(16 L^4)$. Summing
+over successive duplications with weights $4^{-j-1}$ gives the
+first assertion. The shift has bounded height cost independent
+of the point for the fixed curve.
+
+For a copy, the shifted coordinate is
+\[
+       X-e_1=\frac{-e_1 T+c d-e_1 r}{T+r}.
+\]
+Both the integral matrix of this transformation and its adjugate
+have maximum absolute row sum at most $3R^3$, since $|d|L\le M$.
+Applying each to a primitive pair gives
+$|h(X-e_1)-H|\le3\ell+\log3$.
+For an arbitrary point
+$h(X-e_1)\ge h(X)-2\ell-\log2$.
+Combining these estimates and using $\ell\ge\log(10^5)$
+proves~\eqref{diag} and~\eqref{comparison}.
+\end{proof}
+
+\section{The equation of two abscissae}\label{relation}
+Consider two distinct copies with parameters $r_i,d_i$,
+$i=1,2$. We first let $T$ be an indeterminate and write
+\[
+         U_i=T+r_i,\qquad u_i=U_i/d_i.
+\]
+Take points $P_i$ over $u_i$ on the quartic and write $Z$ for
+the cubic coordinate $X(P_1+P_2)$ or $X(P_1-P_2)$.
+The following polynomial in $T,Z$ is obtained by multiplying
+the displayed expression by $d_1^2 d_2^2$:
+\begin{align}
+ \frac{\Phi(T,Z)}{d_1^2 d_2^2}
+   &=(u_1-u_2)^2 Z^2 \notag\\
+   &\quad-2\big((u_1+u_2)(c+e u_1u_2)
+                      +2b u_1u_2+2u_1^2u_2^2\big)Z\notag\\
+   &\quad+(c-e u_1u_2)^2
+            -4\big(c(u_1+u_2)u_1u_2+b u_1^2u_2^2\big).\label{phi}
+\end{align}
+
+\newpage
+\begin{lemma}\label{polynomial}
+The integral polynomial $\Phi$ is absolutely irreducible of degrees
+$4$ in $T$ and $2$ in $Z$. Its roots in $Z$ are the two
+abscissae above. With $[T^i Z^j]$ denoting a coefficient, one has
+\begin{equation}\label{weighted}
+   \|\Phi\|_*:=\sum_{i,j}|[T^i Z^j]\Phi|\,R^i L^{2j}
+                       \le 1000 R^4 L^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $X_i=c/u_i$ with ordinates $Y_i$. On the cubic the two
+abscissae are
+\[
+           (Y_1\mp Y_2)^2/(X_1-X_2)^2-b-X_1-X_2 .
+\]
+Taking their sum and product gives~\eqref{phi}.
+The coefficient of $T^4 Z$ is $-4$, and $u_1-u_2$ is not the zero
+function. The product $Y_1^2 Y_2^2$ is nonsquare over
+$\overline{\QQ}(T)$ since up to square factors it is
+\[
+             \prod_{n\in r_1+d_1B}(T+n)
+             \prod_{n\in r_2+d_2B}(T+n).
+\]
+An index in just one copy gives a simple zero. Thus the two
+abscissae are quadratic conjugates, even for overlapping copies.
+A common zero of the three coefficients in $Z$ would require
+$u_1=u_2=w$ and then $f(w)=0$, since the middle coefficient
+before clearing denominators becomes $-4f(w)$. The constant
+coefficient there equals $f'(w)^2$ at a root of $f$, and
+is nonzero. This proves absolute irreducibility.
+
+For~\eqref{weighted} use $\|U_i\|_*\le2R$, $|d_i|\le R/L$
+and $e\le3L$, $b\le3L^2$, $c\le L^3$.
+For instance $\|d_2 U_1+d_1 U_2\|_*\le4R^2/L$ and
+$\|c d_1 d_2+e U_1U_2\|_*\le13 R^2 L$.
+Using submultiplicativity, the contributions in order $Z^2,Z,1$
+are at most
+\[
+           16,\quad 104+48+64,\quad 169+64+192
+\]
+in units of $R^4 L^2$. This gives the stated bound.
+\end{proof}
+
+After specializing $T=a/q$ with $H$ as in Theorem~\ref{main},
+the abscissae $X_1,X_2$ are still distinct. Indeed a root of
+$d_2(T+r_1)-d_1(T+r_2)$ has height at most $\log(2R^2)$
+when the polynomial is nonconstant. Both roots in $Z$ of
+the specialized equation are therefore finite and rational.
+
+\newpage
+\section{A bidegree $(4,2)$ height estimate}
+A quadratic relation can have rational roots of very different
+heights after specialization. We need a lower bound for each of
+the two heights. The following is an explicit version for the
+degrees and coefficient estimates of Lemma~\ref{polynomial}.
+For general results on this question see
+\href{https://arxiv.org/abs/1608.04206}{Habegger on quasi-equivalence
+of heights}. We give the proof here to control all constants.
+
+\begin{lemma}\label{transfer}
+Suppose $\Phi$ satisfies Lemma~\ref{polynomial}, $3\le L\le R$
+and $R\ge10^5$. If $\Phi(T_0,Z_0)=0$ for rational $T_0,Z_0$
+and $H=h(T_0)\ge(31/5)s^2\ell$ for an integer $s\ge10$, then
+\[
+                      h(Z_0)\ge (2-2.45/s)H .
+\]
+\end{lemma}
+\begin{proof}
+Write $m=2s+1$, $B_0=2.7s^2$. We seek a nonzero polynomial
+$U\in\ZZ[T,Z]$ of bidegree at most $(m-1,s-2)$ such that
+\begin{equation}\label{gap}
+              \Phi U=A+T^m C,\qquad
+          \deg_T A,\deg_T C\le3,\qquad
+          \deg_Z A,\deg_Z C\le s .
+\end{equation}
+Cancel all coefficients of $T^i Z^j$ with
+$4\le i<m,\ 0\le j\le s$.
+There are $n=(m-4)(s+1)=2s^2-s-3$ equations on
+$m(s-1)=n+2$ unknowns.
+
+Use an integer box for the coefficients of $U$, with entries
+ranging from zero to
+$\lfloor R^{B_0-i} L^{-2j}\rfloor$ at position $(i,j)$.
+Put $\lambda=\log L/\ell\le1$ and
+\[
+              b_0=B_0-(m-1)/2-(s-2)\lambda .
+\]
+The number of box points exceeds $R^{(n+2)b_0}$ by averaging
+the exponents. At a row $(i,j)$ of the system, the absolute value
+of the image is at most $1000 R^{B_0+4-i}L^{2-2j}$ by~\eqref{weighted}.
+Thus the number of images is bounded by the product of
+$2001 R^{B_0+4-i}L^{2-2j}$ over those rows.
+All the powers multiplying $2001$ here are at least one.
+Now the mean $i$ has increased by two and the mean $j$ by one
+relative to the box of coefficients. The product is at most
+\[
+                     R^{n(b_0+2+2/3)}
+\]
+since $2001\le R^{2/3}$. Finally
+\[
+    2b_0-\tfrac83 n\ge
+    2(2.7s^2-2s+2)-\tfrac83(2s^2-s-3)
+                 =(s-10)^2/15+16/3>0 .
+\]
+
+\newpage
+Subtracting two distinct box points with the same image gives
+a nonzero $U$ satisfying~\eqref{gap} and the absolute box bounds.
+Write $\|\cdot\|_1$ for the sum of absolute coefficients.
+From $\|U\|_*\le(n+2)R^{B_0}$ and~\eqref{weighted},
+\[
+    \max(\|A\|_1,R^m\|C\|_1)
+       \le1000(n+2)R^{B_0+6}\le R^{2.78s^2}.
+\]
+Indeed $1000(n+2)\le R^{0.08s^2-6}$ at $s=10$ and the inequality
+persists by logarithmic differentiation.
+
+The polynomial $C$ is nonzero, since $\deg_T(\Phi U)\ge4$.
+It has degree in $T$ below that of the irreducible $\Phi$.
+Thus the resultant $\mathcal R=\operatorname{Res}_Z(\Phi,C)$
+is nonzero. Its coefficient norm satisfies
+\[
+ \|\mathcal R\|_1\le (s+2)!\,\|\Phi\|_1^s\|C\|_1^2
+             \le(s+2)!\,R^{7s+5.56s^2-2m}<R^{6s^2}.
+\]
+Here we used the determinant expansion and
+$(s+2)!\le R^{s^2/10}$, which follows from
+$(s+2)\log(s+2)\le(s^2/10)\log(10^5)$ for $s\ge10$.
+The rational root theorem now excludes $\mathcal R(T_0)=0$.
+In particular $C(T_0,Z_0)\ne0$.
+
+By~\eqref{gap}, $T_0^m=-A(T_0,Z_0)/C(T_0,Z_0)$.
+Homogenize both polynomials to the common bidegree $(3,s)$
+and evaluate at primitive pairs of integers. This gives
+\[
+      mH\le 3H+s h(Z_0)+2.78s^2\ell .
+\]
+Since $m=2s+1$ and $2.78/(31/5)<0.45$, the claimed estimate follows.
+\end{proof}
+
+\section{Independence of the copies}
+Apply Lemma~\ref{transfer} to both roots of~\eqref{phi} at $T_0=a/q$.
+For the matrix $G$ of the pairing with quadratic form $2\hh$,
+we obtain by~\eqref{comparison}, for $i\ne j$,
+\[
+ G_{ii}+G_{jj}\pm 2G_{ij}=2\hh(P_i\pm P_j)
+                  \ge (2-2.45/s)H-10\ell .
+\]
+Together with~\eqref{diag} this implies
+\[
+     G_{ii}\ge H-11\ell>0.98H,\qquad
+     |G_{ij}|\le 1.225 H/s+10\ell<1.4H/s .
+\]
+The last inequalities use $s\ge10$ and $H\ge 6.2s^2\ell$.
+For at most $1+\lfloor 7s/10\rfloor$ copies the matrix is therefore
+strictly diagonally dominant with positive diagonal. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{An elementary upper bound}\label{upper}
+Write $b_0=0$ in this section and set
+\[
+  V=\prod_{0\le i<j\le3}(b_j-b_i),\quad
+  \epsilon_p=\begin{cases}
+    2&\text{if three members of $B$ are congruent modulo $p$},\\
+    1&\text{otherwise}.
+  \end{cases}
+\]
+There is the following estimate with no reference to a progression:
+\begin{equation}\label{rank}
+                 \rho(B)\le-1+\sum_{p\mid V}\epsilon_p .
+\end{equation}
+Use the usual full two-descent on the cubic with roots
+$e_i=-c/b_i$. Its Kummer map embeds $E_B(\QQ)/2E_B(\QQ)$
+into triples of rational square classes of square product,
+by $([X-e_i])_{1\le i\le3}$. At a branch fill the zero entry
+with the product of the other entries, and at the origin use
+three ones. See for example
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/83397\#page=6}{Stoll,
+Section 4}, or the \href{rank-selection.pdf#page=6}{descent note}.
+
+At the real place at most one dimension occurs by the ordering
+of the three roots and the product condition.
+At $p$, if $X$ is nonintegral its valuation is even, by the cubic
+equation. If $X$ is integral, only the coordinates with the same
+residue as $X$ can have odd valuations. These facts apply also at
+a branch by the convention above. Thus a prime contributes at
+most one dimension of valuation parities for a colliding pair,
+or two dimensions when all three roots coincide modulo $p$.
+Now
+\[
+                e_i-e_j=b_k(b_i-b_j),\qquad
+                   \{i,j,k\}=\{1,2,3\}.
+\]
+It follows that the product of the three absolute differences is
+$V$. All three roots coincide modulo $p$ exactly when three of
+$0,b_1,b_2,b_3$ coincide there. Indeed if one $b_i$ vanishes then
+at least one other must vanish, and otherwise $b_1,b_2,b_3$ must
+coincide. The converse follows by the same formulas.
+The dimension is therefore at most $1+\sum\epsilon_p$.
+Subtract the two dimensions from rational two-torsion to
+obtain~\eqref{rank}.
+
+In particular $\sum_{p\mid V}\epsilon_p\log p\le\log V$,
+since three congruent positions contribute at least three powers
+to $V$. If $c(B)>0$ then $V\le L^6\le M^6$. In a least counterexample
+this gives $\log V\le12\log K$. For $z=\log K/(\log\log K)^2$
+the contribution of primes through $z$ to the sum of the
+$\epsilon_p$ is at most $2z$, and the remaining contribution
+is at most $12\log K/\log z$.
+
+\newpage
+This proves the upper estimate of Corollary~\ref{least} uniformly.
+Take $s=\lfloor\sqrt{H/(6.2\ell)}\rfloor$. The lower bound on
+$H$ in Section~\ref{consequence} gives $s\ge10$ and
+$s\gg\sqrt{K/\log K}$ as $K\to\infty$.
+Consequently $1+\lfloor 7s/10\rfloor$ eventually exceeds the rank
+upper bound, proving $c(B)\le\rho(B)$ by Theorem~\ref{main}.
+For the assertion about starts, sort the four prescribed offsets,
+subtract the smallest and divide by their common gcd after subtraction.
+Different starts give distinct copies of this one pattern.
+This completes the proof of the corollary.\hfill$\square$
+
+\section{A pattern that distinguishes the benchmark}\label{examples}
+Take $B=\{0,1,2,5\}$. In the benchmark $1+24n$ these are the
+first four hits, with roots $1,5,7,11$. For every $k>0$ coprime
+to six the positions
+\[
+                         \frac{k^2-1}{24}+k^2 B
+\]
+are again hits with roots multiplied by $k$. All these sets give
+exactly the same $(u,y)$ on the quartic.
+
+Here is a short certificate that $\rho(B)\le1$. In the cubic model
+the three roots in order of index are $-10,-5,-2$. There are at most
+four binary columns as in Section~\ref{upper}, given by
+\[
+        (1,-1,-1),\qquad(2,1,2),\qquad(1,3,3),\qquad(5,5,1).
+\]
+The column $(2,1,2)$ alone cannot be a local image at five.
+Indeed if $X$ is nonintegral all three unit parts after removing
+the common power of five have the same square class modulo five.
+For integral $X$, the required residues force both $X+10$ and
+$X+5$ to have even valuation, with respective unit classes
+nonsquare and square. Away from $X\equiv0\bmod5$ they have the
+same unit class, and at $X\equiv0\bmod5$ at least one of the
+two valuations is one. At a branch with $X=-10$ or $-5$ the
+other coordinate has valuation one as well.
+The first two classes agree at $X=-2$.
+Thus the global image has dimension at most three, giving
+the asserted bound. Consequently no least counterexample can
+contain two different copies of this pattern.
+
+\paragraph{Scope.}
+The argument controls repetitions of quartets. A single gap
+appearing many times supplies many pairs of translated quartets
+by choosing four of its starts. Those choices can give different
+patterns. We have no proof that a pattern must repeat more often
+than its rank permits. In particular Corollary~\ref{least} does
+not settle strong Rudin.
+
+\paragraph{Verification.}
+The companion script \texttt{tests/check\_affine\_copies.py}
+checks the integer estimates, addition and duplication identities,
+specializations and an auxiliary polynomial construction.
+\end{document}

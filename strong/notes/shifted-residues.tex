@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={An inverse question for shifted quadratic residues and strong Rudin}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Shifted residues}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\e}{\mathrm e}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad INVERSE SIEVE}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries An inverse question for shifted quadratic\\[3pt]
+residues and strong Rudin\par}
+\vspace{8pt}
+Suppose $\cA$ consists of $K$ integers in $[0,M]$, where
+$M\le(3/8+o(1))K^2$. At each odd prime $p$ in a list $\cP$, suppose
+we are given a residue $s_p$ and a sign $\epsilon_p$ with
+\begin{equation}\label{qr}
+           \leg{n-s_p}p\in\{0,\epsilon_p\}\qquad(n\in\cA).
+\end{equation}
+The list can depend on $K$ and is assumed to contain almost all
+primes on every polynomial scale below $K$. Precisely, for each
+fixed $0<\eta<1/2$ we assume
+\begin{equation}\label{list}
+     \#\{p\in\cP:Y<p\le2Y\}=(1+o(1))Y/\log Y
+              \quad(K^\eta\le Y\le K^{1-\eta})
+\end{equation}
+uniformly. There is no assumption on correlations between shifts.
+This setting includes the case of few step primes in strong Rudin.
+
+\begin{theorem}\label{main}
+Fix $A\ge 2$ and $\eta>0$. For sufficiently large $K$, if the set is
+not contained in a translate or reflection of the benchmark positions
+\[
+        \mathcal B=\{(v^2-1)/24:v>0,\ (v,6)=1\},
+\]
+then the following estimates hold uniformly for all $c,b\in\ZZ$
+with $(c,b)=1$, $1\le b\le K^A$, $|c|\le K^A$.
+\begin{enumerate}
+\item For $K^\eta\le Y\le K^A$ and some $\delta=\delta(A,\eta)>0$,
+\[
+ T_Y(c,b)=\#\{p\in\cP:Y<p\le 2Y,\ c+b s_p\equiv0\bmod p\}
+                         \ \le\ Y^{1-\delta}.
+\]
+\item Set $X=\max(|c|,bK^2)$. For every nonzero squarefree
+integer $d$ of either sign,
+\[
+ \boxed{\quad
+ \#\{n\in\cA:c+bn=d w^2,\ w\in\ZZ_{>0}\}
+                 \ \le\ K^{o(1)}
+                \left(1+\frac{K}{(X|d|)^{1/4}}\right).\quad}
+\]
+\end{enumerate}
+\end{theorem}
+
+\newpage
+\section{Consequences and the remaining inverse question}
+In the absence of the benchmark containment, every shift $m$ of
+polynomial size satisfies
+\[
+       \#\{n\in\cA:n=m\pm v^2,\ v\in\ZZ\}\le K^{1/2+o(1)} .
+\]
+This bears on the \href{three-classes.pdf}{construction of a second
+progression}. It is possible to force many intersections by the
+Chinese remainder theorem. Already $K^{1/2+\epsilon}$ such
+intersections with one shift would suffice for the conclusion of
+benchmark containment.
+
+\begin{corollary}\label{explicit}
+Under the hypotheses of Theorem~\ref{main}, in the absence of
+benchmark containment, uniformly for $X=K^{2+o(1)}$,
+\[
+       T_Y(c,b)\ \le\
+       \begin{cases}
+           K^{4/15+o(1)}&Y=K^{1/2+o(1)},\\
+           K^{4/7+o(1)}&Y=K^{1+o(1)}.
+       \end{cases}
+\]
+\end{corollary}
+
+\paragraph{Strong Rudin.}
+In a least counterexample let $\cA$ be the hit positions, so
+$x_n^2=a+qn$ there with $q>0$ and $(a,q)=1$. Set
+$\cP=\{p>2:p\nmid q\}$, $s_p=-a/q\bmod p$,
+$\epsilon_p=(q/p)$ using the Legendre symbol. Condition~\eqref{qr}
+is automatic. In the case
+\[
+              \#\{\sqrt K/2<p\le\sqrt K:p\mid q\}<K^{1/2-1/2000},
+\]
+the \href{prime-dichotomy.pdf}{prime dichotomy} gives~\eqref{list},
+also up to $K^A$. The length of the position interval is too small
+for benchmark containment. Indeed the consecutive gaps in
+$\mathcal B$ are $2j-1,j$ for $j=1,2,\ldots$. The smallest sum of
+$K-1$ consecutive gaps is the first such sum, by the two increasing
+subsequences and direct comparison of starts one and two.
+The span in a counterexample is strictly smaller.
+Independently, even containment of $K-o(K)$ positions in that
+span would force two affine copies of $\{0,1,2,5\}$, impossible by
+the \href{affine-copies.pdf}{rank theorem}. We give details below.
+
+Thus the estimates apply to the sparse case of any least
+counterexample. For example, the primes in Corollary~\ref{explicit}
+are precisely those in the indicated list and interval dividing
+$ab-qc$. This includes the prime divisors of \emph{any} term
+$a+qm$ with $|m|\le K^2$, not just the hits.
+
+\newpage
+\paragraph{The converse problem.}
+Here is another restriction, proved in Section~\ref{fourier}.
+For distinct primes $p,r\in\cP$, let $s_{pr}$ be the residue
+modulo $pr$ reducing to $s_p,s_r$ respectively. Write
+$e(u)=\exp(2\pi i u)$.
+
+\begin{proposition}\label{four}
+Suppose there is no benchmark containment. Let $Y=K^{1+o(1)}$.
+In \emph{every} subset $\cQ$ of $\cP\cap(Y,2Y]$ of cardinality
+$T\ge4K$ there are two subsets $\cQ_1,\cQ_2$ and a positive integer
+$h\le4Y^2/K^2$ such that
+\[
+ \boxed{\quad
+ \left|\sum_{\substack{p\in\cQ_1,\ r\in\cQ_2\\p\ne r}}
+               e\left(\frac{h s_{pr}}{pr}\right)\right|
+                      \gg \frac K Y T^2 .\quad}
+\]
+The subsets may be chosen disjoint.
+\end{proposition}
+
+For example, one can take $Y=10K\log K$ in the sparse case of
+strong Rudin. The frequency is $O(\log^2 K)$ and the correlation
+relative to $T^2$ is at least a constant times $1/\log K$.
+Yet no one fraction $-c/b$ with $X=K^{2+o(1)}$ can account for
+more than $K^{4/7+o(1)}$ of the residues $s_p$.
+
+A sufficient inverse statement for this case would show that any
+assignment of residues with these correlations in every such subset
+agrees with one such rational number at $K^{4/7+\epsilon}$ primes
+for some fixed $\epsilon>0$. The sufficient statement needs only
+the implied constant in the proposition, which is absolute.
+We have no proof of this inverse statement. Proposition~\ref{four}
+makes no claim that a single correlation forces agreement.
+This approach concerns sufficiently large $K$ in the sparse case.
+Even a proof of the inverse statement would leave the other case
+and a finite range for strong Rudin.
+
+\paragraph{Comparison with the benchmark.}
+For $\mathcal B$, $s_p=-1/24$ at all $p>3$ is possible.
+Taking $h=24$ gives $e(-1/(pr))$ for every term in the sum.
+Theorem~\ref{main} is an assertion about such simultaneous agreement
+at many primes. A separate optimal choice at each prime in~\eqref{qr}
+is allowed in the hypotheses.
+
+\newpage
+\section{The cost of a different shift}\label{cost}
+Fix $c,b$ in the range of Theorem~\ref{main}. For $n\in\cA$ with
+$c+bn\ne0$, write $c+bn=d w^2$ with $w>0$ integral and $d$ a signed
+squarefree integer. Then $(bd,w)$ need not be one, but
+$(b,dw)=1$. Denote the number of such $n$ at a given $d$ by $R_d$.
+Write $\rho(b)$ for the number of square roots of $1$ modulo $b$,
+taking $\rho(1)=1$. It is at most $2^{\omega(b)+1}=K^{o(1)}$.
+Here $\omega$ counts distinct prime factors. All estimates are
+uniform with $A$ fixed, and we may assume $R_d>0$ and $|d|\le2X$.
+
+For a real $Y\ge2$ write $U_Y$ for the number of primes in
+$\cP\cap(Y,2Y]$ with
+\[
+           p\ge5,\quad p\nmid bd,\quad c+bs_p\not\equiv0\bmod p.
+\]
+Put $L=1+K^2/\sqrt{X|d|}$.
+\begin{lemma}\label{local}
+With absolute implied constants,
+\[
+              R_d\ll \rho(b)L,\qquad
+              R_d U_Y\ll \rho(b)(L+Y^2).
+\]
+\end{lemma}
+\begin{proof}
+The roots $w$ belong to a real interval of length
+$O(bK^2/\sqrt{X|d|})$. If $X=bK^2$, just use $|d|w^2\le2X$.
+Otherwise $|d|w^2\ge X/2$ since $M<K^2/2$, and the result follows
+by subtracting square roots.
+There are at most $\rho(b)$ possible residues $r\bmod b$ for $w$,
+since $dw^2\equiv c\bmod b$ and all roots are units.
+For each one put $w=r+bj$. Then $j$ belongs to an interval of
+length $O(L)$. This proves the first inequality.
+
+At every prime counted by $U_Y$ we have
+\[
+          n-s_p=\frac{d(r+bj)^2-c-bs_p}{b}\pmod p .
+\]
+This is a nondegenerate quadratic in $j$, meaning that it has
+degree two and distinct roots over the algebraic closure.
+Its character sum over all $j$ has absolute value one. Indeed
+$\sum_z\leg{z^2-a}p=-1$ for $a\ne0$ modulo $p$, by
+counting $(z-t)(z+t)=a$. At most two inputs give zero.
+By~\eqref{qr} at most $(p+3)/2$ residues of $j$ are available.
+
+\newpage
+Let $B$ be the set of these $j$ for the fixed $r$, translated
+into an interval of integers $[0,L']$ with $L'=O(L)$.
+Put $F(\alpha)=\sum_{j\in B}e(j\alpha)$.
+By orthogonality and Cauchy--Schwarz,
+\[
+ \sum_{a=1}^{p-1}|F(a/p)|^2
+    \ge\left(\frac{2p}{p+3}-1\right)|B|^2
+    \ge\frac14|B|^2 .
+\]
+All fractions in this sum over all $U_Y$ primes are separated on
+the circle by at least $1/(4Y^2)$. Integrate on disjoint arcs of
+this length about them, bounding the value of $|F|^2$ at the
+center by the mean on its arc plus the integral of
+$2|F F'|$ there. Parseval and Cauchy--Schwarz give
+\[
+          U_Y |B|^2/4\le(4Y^2+4\pi L')|B|.
+\]
+Summing the resulting size bounds over the residues gives the
+second assertion of the lemma.
+\end{proof}
+
+\section{The number of possible square classes}\label{classes}
+Let $T=T_Y(c,b)$, on the polynomial scales of
+Theorem~\ref{main}. On all these $T$ primes we have $p\nmid b$.
+For every represented class $d$, choose one $n,w$ representing it.
+Then
+\[
+       \leg d p=\epsilon_p\leg b p
+                        \qquad(p\nmid d w)
+\]
+by~\eqref{qr}. There are $O_{A,\eta}(1)$ primes dividing $dw$ on
+the relevant scale. The choices of $d$ may lead to different exceptions.
+
+\begin{lemma}\label{count}
+Let $F_D$ count represented classes $d$ with $D\le |d|<2D$.
+For each fixed integer $j\ge1$ we have
+\[
+                       F_D T^j\le K^{o(1)}(D+Y^j).
+\]
+\end{lemma}
+\begin{proof}
+We use the
+\href{https://ems.press/content/serial-article-files/31734?nt=1\#page=5}{Heath-Brown
+quadratic large sieve as stated by Soundararajan and Young,
+Theorem 2.4}. For coefficients supported on odd positive squarefree
+integers $m\le M_1$ it gives
+\[
+ \sum_{\substack{l\le L_1\\ l\ \mathrm{odd,\ squarefree}}}
+ \left|\sum_m a_m\leg lm\right|^2
+ \ll_\epsilon (L_1+M_1)(L_1M_1)^\epsilon\sum_m |a_m|^2
+\]
+for each fixed $\epsilon>0$. Here $(l/m)$ is the Jacobi symbol.
+The displayed orientation follows by splitting modulo four
+and applying quadratic reciprocity if needed.
+
+\newpage
+Use $a_m$ supported on products of $j$ distinct primes among the
+$T$ primes, with value $\prod_{p\mid m}\epsilon_p(b/p)$.
+For each represented $d$, the expression $\sum_m a_m(d/m)$
+has absolute value $\gg_{j} T^j$ for $T$ sufficiently large in terms
+of $A,\eta,j$. Indeed every term is one except possibly on products
+meeting the bounded exceptional set. For smaller $T$ we may use the
+trivial bound $F_D\ll D$. To apply the sieve, separate $d$ by sign
+and parity and absorb the resulting factor $(-1/m)$ or $(2/m)$ or
+both into the coefficients. Take $M_1=(2Y)^j$, $L_1=2D$.
+Since $\sum_m |a_m|^2\le T^j$, the lemma follows.
+\end{proof}
+
+\section{When nearly all the shifts agree}\label{all}
+The following detection argument will deal with single outlying
+positions, including those for which the class of $c+bn$ is large.
+
+\begin{lemma}\label{detect}
+Suppose $d'$ is a signed squarefree integer with
+$1\le |d'|\le K^{2+o(1)}$. If $(d'/p)=1$ at all but a proportion
+$o(1)$ of primes in $(Y,2Y]$, uniformly for $K^\eta\le Y\le K^{9/10}$
+for each sufficiently small fixed $\eta>0$, then $d'=1$
+for all sufficiently large $K$.
+\end{lemma}
+\begin{proof}
+Otherwise take the primitive quadratic Dirichlet character
+$\chi$ of conductor $f\le4|d'|$ corresponding to $d'\ne1$.
+Let $V=K^{9/10}$ and $D_0=K^{1/20}$.
+By the \href{https://arxiv.org/pdf/1203.5219\#page=1}{Burgess bound
+with $r=2$, as in Heath-Brown, equation (1)}, for $m\le D_0$,
+\[
+ \sum_{\substack{n\le V\\m\mid n}}(1-\chi(n))
+       =V/m+O\left(1+(V/m)^{1/2}f^{3/16+\epsilon}\right).
+\]
+At $\epsilon=1/200$ the total error over $m\le D_0$ is
+$O(K^{\,9/20+1/40+3/8+1/100+o(1)})=O(K^{0.86+o(1)})$.
+Apply the dimension-one
+\href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{fundamental
+lemma of the sieve, Tao, Notes 4, Corollary 19} to these
+nonnegative weights with sifting limit $z=K^{2\eta}$ and level
+$D_0$. Densities are $1/m$ and Mertens' product gives the dimension
+condition. Choose $\eta$ so small that $\log D_0/\log z$ is
+sufficiently large.
+
+\newpage
+We obtain
+\[
+           \sum_{\substack{n\le V\\p\mid n\Rightarrow p\ge z}}
+                        (1-\chi(n))\gg_\eta V/\log K .
+\]
+Each nonzero contribution must involve a prime $p\in[z,V]$
+with $\chi(p)\ne1$. By hypothesis these primes have count
+$o(V/\log K)$ and sum of reciprocals $o(1)$, by summing dyadic
+intervals. Each has $O_\eta(1+V/(p\log K))$ possible cofactors.
+Indeed for $Z=V/p<z$ there is just one. For $Z\ge z$ use the
+upper sieve on $[1,Z]$ at level $Z^{1/2}$ with sifting limit
+$Z^\eta\le z$, giving $O_\eta(Z/\log Z)$. Thus the contribution is
+$o(V/\log K)$, a contradiction.
+\end{proof}
+
+\paragraph{From many agreements to one class.}
+Suppose, on a sequence with $K\to\infty$, that
+$T_Y(c,b)=Y^{1-o(1)}$ on some scales $K^\eta\le Y\le K^A$.
+Take $j$ fixed with $j\eta>A+2$. Lemma~\ref{count} gives
+$K^{o(1)}$ possible classes, summing over $O_A(\log K)$ dyadic
+intervals since $|d|\le2X\le2K^{A+2}$.
+Thus $R_{d_*}\ge K^{1-o(1)}$ for some $d_*$.
+By Lemma~\ref{local},
+\[
+                   X|d_*|\le K^{2+o(1)},
+ \qquad X=K^{2+o(1)},\qquad |d_*|,b\le K^{o(1)}.
+\]
+Use that lemma again at $d_*$ and at a new scale $Y'$.
+With $L\le1+K$ we obtain
+\[
+ \frac{U_{Y'}}{Y'}\ \ll\ K^{o(1)}
+                \left(\frac1{Y'}+\frac{Y'}K\right).
+\]
+Thus at \emph{every} scale $K^{\eta'}\le Y'\le K^{9/10}$ with
+fixed small $\eta'>0$, the fraction of all primes that belong to
+$\cP$ and match $-c/b$ tends uniformly to one by~\eqref{list}.
+For any other represented class $d$, the product $dd_*$ is a
+quadratic residue at these primes, with $O_{\eta',A}(1)$ possible
+exceptions per interval. Take $d'$ representing the square class
+of $dd_*$. As $|d'|\le2X|d_*|$, Lemma~\ref{detect} gives $d=d_*$.
+All estimates are uniform, so this applies even to the last
+exceptional position. There can still be one zero of $c+bn$.
+
+\newpage
+\section{Recovering the benchmark and proving the estimates}
+We have shown that for $K-1$ or more positions,
+$c+bn=d_* w^2$. The positive $w$ belong to an interval of length
+at most $\sqrt{bM/|d_*|}$, since $\sqrt{v}-\sqrt{u}\le\sqrt{v-u}$
+for $v\ge u\ge0$. The residue count used in Lemma~\ref{local} gives
+\[
+         K-1\le\rho(b)\left(1+\sqrt{\frac{M}{b|d_*|}}\right).
+\]
+As $\rho(b)=K^{o(1)}$, we require
+$\rho(b)/\sqrt{b|d_*|}\ge\sqrt{8/3}-o(1)$.
+
+For an odd prime power $p^k$ the ratio $\rho(p^k)/\sqrt{p^k}$
+is $2/p^{k/2}$, by factoring the difference of two squares.
+At powers $2^k$ with $k=1,2$ the values of $\rho$ are $1,2$,
+and thereafter they equal four since a root must be
+$\pm1\bmod 2^{k-1}$. Multiplicativity now gives the unique maximum
+$\sqrt2\cdot2/\sqrt3=\sqrt{8/3}$ at $b=24$. There is an absolute
+gap to all other $b$, since every extra prime $p\ge5$ contributes
+a factor at most $2/\sqrt5$.
+Hence $b=24$, $d_*=\pm1$ and the zero case cannot occur.
+All roots are coprime to six. It follows that
+\[
+      n=d_*\,\frac{w^2-1}{24}+\frac{d_*-c}{24}\qquad(n\in\cA),
+\]
+and the last term is an integer. This proves benchmark containment.
+
+Consequently, in its absence we have a uniform power saving for
+$T_Y(c,b)$ as claimed in part 1 of Theorem~\ref{main}. Otherwise
+taking savings tending to zero produces the sequence just ruled out.
+The exponent may be chosen depending only on $A,\eta$. Indeed in
+the sequence argument for a fixed sufficiently small $\eta'$ in
+Lemma~\ref{detect} we need only~\eqref{list} on these scales with
+a relative error tending to zero. A sequence of different families
+with putative savings tending to zero can be diagonalized to give
+these errors at most $1/j$ at its $j$th member.
+
+\paragraph{The size of one class.}
+Use $L$ from Lemma~\ref{local}. For $Y=\sqrt L\ge K^{\eta'}$
+we have $U_Y\gg Y/\log Y$ by part 1,~\eqref{list} and the omission
+of $O_{A,\eta'}(1)$ prime factors of $bd$. Hence
+$R_d\ll K^{o(1)}\sqrt L$. For $\sqrt L<K^{\eta'}$ the first
+bound of Lemma~\ref{local} costs at most another factor
+$K^{\eta'}$. Let $\eta'$ tend to zero to prove part 2.
+
+\newpage
+\paragraph{The two numerical exponents.}
+For a dyadic range $D\le |d|<2D$ accounting for
+$\gg_A K/\log K$ positions, part 2 gives
+\begin{equation}\label{lower}
+               F_D\ge K^{-o(1)}\min\{K,(XD)^{1/4}\}.
+\end{equation}
+In particular the number of different classes is always
+$\ge K^{2/3-o(1)}$. Indeed $F_D\ll D$ and $X\ge K^2$.
+For $X=K^{2+o(1)}$, write $D=K^u$,
+$Y=K^\beta$, so $2/3-o(1)\le u\le2+o(1)$.
+By Lemma~\ref{count} for every fixed $j\ge1$,
+\begin{equation}\label{upper}
+    T_Y(c,b)\le
+           K^{(\max(u,j\beta)-1/2-u/4)/j+o(1)} .
+\end{equation}
+The following choices give Corollary~\ref{explicit}, by substituting
+the endpoints and using convexity on each interval. Errors $o(1)$
+in the parameters are absorbed into the exponent.
+\[
+ \begin{array}{c|c|c|c}
+ \beta & u & j &\text{exponent at most}\\\hline
+ 1 &[2/3,10/7]&1&4/7\\
+   &[10/7,2]&2&4/7\\\hline
+ 1/2 &[2/3,1]&2&1/6\\
+   &[1,26/15]&3&4/15\\
+   &[26/15,2]&4&4/15
+ \end{array}
+\]
+
+\paragraph{Relation to the rank bound.}
+Suppose only that $K-o(K)$ positions come from a translate or
+reflection of $\mathcal B$ in the given span.
+Their roots are coprime to six and lie in an interval $[u,v]$
+with $v^2-u^2\le24M\le(9+o(1))K^2$.
+Counting residues gives $v-u\ge(3-o(1))K$. Hence $u=o(K)$ and
+$v=(3+o(1))K$. Thus all but $o(K)$ positive integers through $3K$
+coprime to six occur. Among the $\gg K$ choices of $j\le K/4$
+coprime to six, only $o(K)$ can fail to supply all four roots
+$j,5j,7j,11j$. Each successful choice gives a distinct affine
+copy of $\{0,1,2,5\}$, since the four squares are
+$j^2(1+24\cdot\{0,1,2,5\})$. This proves the assertion on page 2.
+In particular, for an actual least counterexample one can dispense
+with detection of all the outlying positions. Detecting classes up to
+$K^{o(1)}$ suffices since the number of classes is $K^{o(1)}$
+and Lemma~\ref{local} bounds their sizes. For this shorter route the
+P\'olya--Vinogradov bound suffices in Lemma~\ref{detect}.
+
+\newpage
+\section{Fourier analysis of pairs of shifts}\label{fourier}
+Here we prove Proposition~\ref{four}. Let $\chi_p$ denote the
+quadratic character modulo $p$ and write
+\[
+  G(n)=\sum_{p\in\cQ}\epsilon_p\chi_p(n-s_p),\quad L=K^2,\qquad
+  f(t)=\left(\frac{\sin(\pi t/L)}{\pi t/L}\right)^2,\quad f(0)=1.
+\]
+Use the Fourier transform with kernel $e(-t\xi)$.
+The identity $\widehat f(\xi)=L(1-L|\xi|)_+$ follows by convolution
+of interval indicators. We have $f(t)>1/2$ on $[0,M]$ for
+large $K$, since $M/L<2/5$ and $\sin(x)/x\ge1-x^2/6$ there
+for $x=\pi t/L$.
+On $\cA$, $G(n)=T-O(K^{4/7+o(1)})$ by~\eqref{qr} and
+Corollary~\ref{explicit} with $c=-n$ and $b=1$. Hence
+\[
+  \sum_{n\in\ZZ} f(n)|G(n)|^2\ge(1/2-o(1))KT^2.
+\]
+The diagonal terms $p=r$ contribute at most $T\sum_n f(n)=TL$,
+using Poisson summation. This is at most $KT^2/4$.
+The sum over distinct primes must therefore be $\gg KT^2$.
+
+For $p\ne r$, set $m=pr$ and $\chi_m=\chi_p\chi_r$.
+The product of the two shifted characters is
+$\chi_m(n-s_{pr})$. Splitting into residues and using Poisson
+summation gives
+\begin{align}
+ \sum_{n\in\ZZ}f(n)\chi_m(n-s_{pr})
+   &=\frac{L}{\sqrt m}\kappa_m
+       \sum_{0<|h|<m/L}
+        \left(1-\frac{L|h|}m\right)\chi_m(h)
+                          e\left(\frac{h s_{pr}}m\right),\label{poisson}\\
+ \kappa_m&=\frac1{\sqrt m}\sum_{a\bmod m}\chi_m(a)e(a/m).
+ \notag
+\end{align}
+Indeed the periodization of $f$ converges uniformly on compact sets
+by quadratic decay and has a finite Fourier series by the formula
+for $\widehat f$. In the character sum a nonunit $h$ gives zero
+and a unit gives the stated factor by a change of variable.
+For primes, $|\kappa_p|=1$ by orthogonality and
+$\overline{\kappa_p}=\chi_p(-1)\kappa_p$.
+The Chinese remainder theorem and quadratic reciprocity give
+\[
+  \kappa_{pr}=\kappa_p\kappa_r\,\chi_p(r)\chi_r(p)
+     =\kappa_p\kappa_r\,(-1)^{(p-1)(r-1)/4}.
+\]
+
+\newpage
+\paragraph{Extracting two subsets.}
+Fix $h$ in~\eqref{poisson}, summing over primes where it contributes.
+Write $x=\log(p/Y)$, $y=\log(r/Y)$, $D=|h|L/Y^2$.
+The real weight is $L/Y$ times
+\[
+           w_D(x+y)=\exp(-(x+y)/2)\,(1-D\exp(-x-y))_+ .
+\]
+On $0\le t\le2\log 2$ and $0<D\le4$, the function $w_D$ is
+bounded, its slopes are bounded and its first derivative has
+bounded total variation, all absolutely. This follows by
+differentiating on either side of $\log D$, with one possible jump
+of the derivative.
+
+Let $B_h$ be the maximum of
+\[
+       \left|\sum_{\substack{p\in\cQ_1,r\in\cQ_2\\p\ne r}}
+                       e(hs_{pr}/(pr))\right|
+\]
+over pairs of subsets, allowing overlap.
+Partition each prime list by the value of $p\bmod4$, of
+$\kappa_p$ and of $\epsilon_p\chi_p(h)$. There are a bounded
+number of parts, and the factor
+$\epsilon_p\epsilon_r\kappa_{pr}\chi_{pr}(h)$ is constant on each
+rectangle. On each, inclusion of the weight $w_D(x+y)$ costs
+at most an absolute factor in the bound $B_h$.
+For detail, for $t\ge0$ use
+\[
+ w_D(t)=w_D(0)+w_D'(0+)t+
+          \int_{(0,2\log 2]}(t-v)_+\,d w_D'(v)
+                      \qquad(0\le t\le 2\log 2).
+\]
+The final measure uses the right derivative.
+The linear terms are integrals of indicators of intervals in one
+variable. The function $(x+y-v)_+$ is the length of
+$\{z\in[-\log 2,2\log 2]: z<x,\ v-z<y\}$, so it too is an
+integral of rectangle indicators. This proves the claimed cost.
+
+Thus the sum over distinct primes is
+$O((L/Y)(Y^2/L)\max_h B_h)$. Negative $h$ give the same maximum
+as positive ones by conjugation. Comparing with the lower bound
+gives $\max_h B_h\gg KT^2/Y$. Finally color each prime independently
+red or blue with equal probabilities. Restrict $\cQ_1$ to red
+primes and $\cQ_2$ to blue ones. The expectation of the resulting
+sum is a quarter of the original sum, so some disjoint pair
+retains a quarter of its absolute value. This proves
+Proposition~\ref{four}.\hfill$\square$
+
+\paragraph{Checks.}
+The companion script
+\texttt{python3 strong/tests/check\_shifted\_residues.py}
+checks the finite identities, the exponents and the Fourier formula.
+It does not establish a uniform threshold for these asymptotic results.
+\end{document}

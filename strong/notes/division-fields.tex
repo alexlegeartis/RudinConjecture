@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Two rational points and their division fields on split hyperelliptic Jacobians}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Division fields}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad RANK SELECTION}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Two rational points and their division fields\\[2pt]
+on split hyperelliptic Jacobians\par}
+\vspace{8pt}
+Let $\cN$ be any set of $K$ integers in $[0,K^2]$. On an ordered
+sample of $s=2g+2$ distinct elements, $g\ge1$, use the smooth curve
+and its Jacobian
+\[
+  C:\quad y^2=\prod_{i=0}^{s-1}(T+n_i),\qquad J=\operatorname{Jac}(C).
+\]
+Write $W_i$ for the branch over $-n_i$, and $\infty^\pm$ for the
+infinities with $y/T^{g+1}\to\pm1$. There is a rational class
+\[
+  A=[\infty^+-W_0],\qquad 2A=[\infty^+-\infty^-].
+\]
+If $x_n^2=a+qn$ for positive integers $x_n$ at every $n\in\cN$,
+with $q>0$ divisible by eight and $(a,q)=1$, write $x_i=x_{n_i}$ and
+\[
+          P=(a/q,\prod_i x_i/q^{g+1}),\qquad
+                  2B=[P-\infty^+].
+\]
+The rational half $B$ is recalled in Section~\ref{kummer}.
+
+\begin{theorem}\label{main}
+Fix $0<\eta<1/2$. Suppose $s$ is fixed or grows subject to
+\[
+              s(s-1)\le(1/2-\eta)\log_2 K .
+\]
+Then the following assertions hold outside a proportion
+$O(K^{-\eta+o(1)})$ of samples.
+\begin{enumerate}
+\item For arbitrary $\cN$, $A$ has infinite order and the full
+$2$-adic Galois image described on page 2 holds for $A$.
+\item In the setting with square roots, assume
+\[
+              \#\{\sqrt K/2<p\le\sqrt K:p\mid q\}
+                                    < K^{1/2-1/2000}.
+\]
+Then $A,B$ are independent modulo torsion and their joint image
+is full. In particular
+\[
+   \boxed{\quad \rk J(\QQ)\ge2,\qquad
+                [P-\infty^+]\in 2J(\QQ)\setminus4J(\QQ).\quad}
+\]
+\end{enumerate}
+For fixed $s$ the exceptional proportion in both parts is
+$K^{-1/2+o(1)}$ or smaller.
+\end{theorem}
+
+\newpage
+\section{The image and the distinction between the cases}
+Set $r=2g$. Write $V=J[2]$ and $L=T_2 J$, the inverse limit of
+the $2^h$-torsion. Thus $L$ is free of rank $r$ over $\ZZ_2$,
+with the alternating pairing from the principal polarization,
+after choosing compatible roots of unity. Write
+\[
+       \Gamma=\ker\big(\GSp(L)\longrightarrow\Sp(V)\big).
+\]
+Every two-torsion point is rational. The Weil pairing makes the
+multiplier of the Galois action on $L$ the cyclotomic character.
+For each of $m$ rational points $P_i^*$ choose a compatible sequence
+of division points $Z_{i,h}$, where $Z_{i,0}=P_i^*$ and
+$2Z_{i,h+1}=Z_{i,h}$. For $\gamma\in\Gal(\overline{\QQ}/\QQ)$
+put
+\[
+        b_i(\gamma)=(\gamma Z_{i,h}-Z_{i,h})_{h\ge1}\in L.
+\]
+The map sending $\gamma$ to the translations $b_i$ and its linear
+action on $L$ is a homomorphism. The full image in
+Theorem~\ref{main} means its image equals
+\[
+                          L^m\rtimes\Gamma.
+\]
+Take $m=1$ and the point $A$ in part 1, or $m=2$ and $A,B$ in
+part 2. Changing division sequences conjugates the action by a
+translation. Adding rational two-torsion to a chosen point also
+preserves fullness, since on the kernel of the linear action
+division of torsion contributes no translation.
+
+\paragraph{Consequences for strong Rudin.}
+For a least counterexample to strong Rudin the hypotheses in the
+\href{prime-dichotomy.pdf}{prime dichotomy} hold. Asymptotically
+that argument in the case of many prime divisors gives
+$[P-\infty^+]\in2^hJ(\QQ)$ for $h$ growing with $K$, on almost
+all samples of any fixed even size. Theorem~\ref{main} gives
+exactly one division by two in the complementary case.
+The latter includes the benchmark $1+24n$ for large $K$.
+Thus for the benchmark and for any configuration in this latter
+case, the \href{rank-selection.pdf}{rank selection test} using a
+six-position Jacobian with rank at most one could only use an
+exceptional subset. The estimate permits as many as
+$K^{11/2+o(1)}$ exceptional six-position subsets. It does not show
+that a useful subset must occur under strict excess over the benchmark.
+
+\paragraph{Method.}
+The first layer is a question of independence of quadratic
+characters. We prove that almost every tuple has all the needed
+independence. We then lift the first layer by squaring elements
+of the Galois image, keeping track of the multiplier modulo eight.
+
+\newpage
+\section{Independence of the gap classes}
+We use signed square classes in $\QQ^\times/\QQ^{\times 2}$,
+written multiplicatively. First consider the list
+\begin{equation}\label{gaps}
+            [-1],\quad [2],\quad [n_j-n_i]\quad(i<j).
+\end{equation}
+For $s=O(\sqrt{\log K})$ the proportion of samples for which this
+list is dependent is at most
+\begin{equation}\label{first}
+                     4\cdot 2^{\binom s2}K^{-1/2+o(1)} .
+\end{equation}
+All $o(1)$ terms in this section and the next are uniform over
+the tuples, the sets $\cN$ and the choices of coefficients in
+a proposed dependence.
+
+To see this, fix a nonempty collection of edges occurring in a
+relation and a choice of powers of $[-1]$ and $[2]$. Choose one
+edge, leave its endpoints free, and fix all other positions.
+The relation on the remaining ordered pair $x,y$ is
+\begin{equation}\label{rect}
+                  [x-y]=f(x)h(y)
+\end{equation}
+for two functions taking values in the group of square classes.
+Every other edge has at most one free endpoint.
+Two distinct values $y,z$ have at most $K^{o(1)}$ common choices
+of $x$. Indeed $[(x-y)(x-z)]=h(y)h(z)$, so for a fixed signed
+squarefree $c$ we have
+\[
+                      (2x-y-z)^2-cw^2=(y-z)^2 .
+\]
+If $c=1$, use the divisor bound. Otherwise the integer
+$2x-y-z+w\sqrt c$ has at most $\tau((y-z)^2)$ possible principal
+ideals in the quadratic field by unique factorization of ideals.
+Each conjugate absolute value is between $1/(4K^2)$ and $4K^2$.
+There are $O(\log K)$ generators per ideal in this range by
+the unit count in the \href{prime-profile.pdf#page=3}{two-center lemma}.
+The bound is independent of the size of $c$.
+
+Summing the squares of the numbers of allowed $y$ over $x$ gives
+at most $K^{2+o(1)}$ by the common-neighbor count, including
+$y=z$. Cauchy--Schwarz gives at most $K^{3/2+o(1)}$ admissible
+pairs among $(K-s+2)(K-s+1)$ possible ones. This proves~\eqref{first}
+by a union bound, since $[-1]$ and $[2]$ are independent.
+The argument also works for a set in $[0,K^D]$ with any fixed
+$D>0$, changing the bound on conjugate absolute values accordingly.
+
+
+\newpage
+\section{Two independent classes per edge}
+For part 2 of Theorem~\ref{main} set $Q=q/4$, and for $i<j$ put
+\[
+  D_{ij}=\gcd((x_i+x_j)/2,Q),\qquad
+  u_{ij}=\frac{x_i+x_j}{2D_{ij}},\qquad v_{ij}=\frac{n_j-n_i}{u_{ij}}.
+\]
+We use $u_{ji}=u_{ij}$. By the
+\href{prime-dichotomy.pdf#page=3}{cycle calculation}, $v_{ij}$ is
+an integer and there are classes $d_i$ with $[D_{ij}]=d_i d_j$.
+Indeed each prime power of $Q$ occurs on the edges crossing one
+partition of the positions, and one can multiply the prime powers
+on one side at each vertex.
+
+We claim that the classes
+\begin{equation}\label{both}
+                 [-1],\quad [2],\quad [u_{ij}],\quad [v_{ij}]
+                                 \qquad (i<j)
+\end{equation}
+are independent outside a proportion
+\begin{equation}\label{second}
+                      4\cdot 4^{\binom s2}K^{-1/2+o(1)} .
+\end{equation}
+Equivalently one can use $[u_{ij}],[n_j-n_i]$ on every edge.
+Use primes $p$ in $(\sqrt K/2,\sqrt K]$ not dividing $q$.
+There are $T\gg\sqrt K/\log K$ of them by the size hypothesis
+and the prime number theorem.
+
+Fix a potential dependence containing at least one edge. Freeze all
+positions except its two endpoints. Let $V_0$ be the signed integer
+product in the proposed relation. For a prime on the list write
+$\psi_p=\chi_p(V_0)$ using the ordinary Legendre symbol, zero on
+multiples of $p$. If the relation holds, then
+$\EE_p\psi_p\ge1-O(s^2/T)\ge1/2$ for large $K$, since the nonzero
+integer $V_0$ has absolute value at most $2K^{2\binom s2}$.
+We bound the second moment over the two free positions.
+
+Writing the free positions as $n_i,n_j$ in slot order, the edge
+contributes one of
+\[
+  \chi_p(u_{ij}),\qquad \chi_p(v_{ij}),\qquad
+                          \chi_p(n_j-n_i).
+\]
+Since $v_{ij}=D_{ij}(x_j-x_i)/(2Q)$, the first two are respectively
+$\chi_p(x_j+x_i)$ and $\chi_p(x_j-x_i)$ times a constant and
+a product of signs on the two vertices. This uses $p\nmid Q$,
+so the factors $d_i$ can be represented by integers prime to $p$.
+All other contributions also factor over the two free positions.
+
+\newpage
+For distinct primes $p,p'$ put $m=pp'$. In the first two cases
+use the residues $t_i=x_i\bmod m$, and in the last use
+$t_i=n_i\bmod m$. Let $r_t$ count available positions in each
+residue. The sum of $\psi_p\psi_{p'}$ over distinct free positions
+differs by at most $K$ from a bilinear form
+\[
+ \sum_{u,v\bmod m} A_u B_v\,\chi_p(v\pm u)\chi_{p'}(v\pm u),
+                \qquad |A_u|\le r_u,\quad |B_v|\le r_v .
+\]
+Indeed the vertex weights are summed inside residue classes, and
+allowing equality of the free positions adds at most $K$ terms.
+The operator norm of the matrix is $\sqrt m$,
+by the quadratic character sum for two linear factors at a prime
+and the Chinese remainder theorem. The form has absolute value
+at most $\sqrt m\sum_t r_t^2$.
+
+In all cases equality of residues implies $n_i\equiv n_j\bmod m$.
+Each nonzero gap of size $\le K^2$ has only $O(1)$ ordered prime
+pairs from this interval with $pp'$ dividing it.
+Hence $\sum_t r_t^2$ has mean $O(K+K^2/T^2)$ over distinct
+prime pairs. Including the diagonal $p=p'$ trivially gives
+\[
+ \EE_{n_i,n_j}|\EE_p\psi_p|^2
+               \ll T^{-1}+K^{-1}+\sqrt K(1/K+1/T^2)
+               =K^{-1/2+o(1)} .
+\]
+This proves~\eqref{second} by the union bound. Under the growth
+condition on $s$ the exceptional proportions in both~\eqref{first}
+and~\eqref{second} are at most $K^{-\eta+o(1)}$.
+
+\paragraph{A size consequence.}
+The same bound for one edge holds with the right side of the
+class relation replaced by any prescribed signed squarefree
+integer of size $\le K^2$, which removes only $O(1)$ primes.
+Consequently for any fixed $\epsilon>0$, almost every pair has
+the absolute squarefree parts of \emph{both} $u_{ij}$ and $v_{ij}$
+greater than $K^{1/2-\epsilon}$. This follows by summing the bound
+over the $O(K^{1/2-\epsilon})$ possible representatives of smaller
+size. The factorization into two divisors here uses the actual
+square roots and the step.
+
+\newpage
+\section{Kummer coordinates and the first layer}\label{kummer}
+Translate the positions so $n_0=0$ and use the translated $a$.
+Put $D=\prod_{i>0} n_i$ and $e_i=-D/n_i$ for $i>0$.
+With $X=D/T,\ Y=D^g y/T^{g+1}$ we have
+\[
+                         Y^2=\prod_{i>0}(X-e_i).
+\]
+In this model $W_0$ is the unique infinity. Use the
+\href{small-primes.pdf#page=3}{Kummer coordinates}
+$c_j(R)$ for $R\in J(\QQ)$, $1\le j\le r+1$.
+These are the square classes of the pairings of its Kummer
+cocycle $\gamma\mapsto\gamma Z-Z$ ($2Z=R$) with
+$T_j=[W_j-W_0]$ under the Weil pairing. The $T_j$ generate
+$V$ with their sum as sole relation. In particular these coordinates
+detect $J(\QQ)/2J(\QQ)$. Adjoining their square roots gives the
+field of definition of all halves of $R$, since all of $V$ is
+rational. For a point relative to $W_0$ evaluate $X-e_j$,
+filling any zero entry by the product of the other entries.
+
+\paragraph{Torsion.}
+For $i\ne j$ positive and for $A$ this gives
+\begin{align}
+  c_j(T_i)&=[e_i-e_j]
+        =\left[(n_i-n_j)\prod_{k\ne0,i,j}n_k\right],
+       & c_j(A)&=[D/n_j]. \label{torsion}
+\end{align}
+The diagonal entries are determined by the product relation.
+It follows that the field $\QQ(J[4])$ is obtained by adjoining
+square roots of $-1$ and all $e_i-e_j$ with $1\le i<j\le r+1$.
+Indeed the two orders give both signs. The classes in this list
+are independent by~\eqref{gaps}, since the gap between each
+$i,j>0$ occurs only in that entry. Modulo these classes the
+$c_j(A)$ span a space of dimension $r$. In the basis $[n_i]$ their
+columns are the all-ones vector plus the $j$th basis vector over
+$\FF_2$, with the sum relation and no other relation, since $r+1$
+is odd. The class of $2$ is independent of the combined list.
+
+The $T_i$ are independent modulo doubles apart from their sum
+relation. Indeed for any coefficients $b_i\in\FF_2$,
+the $[n_i-n_j]$ coefficient in $c_j(\sum b_kT_k)$ for $i\ne j$
+is $b_i+b_j$. All such coefficients vanish only when the $b_i$
+agree. Together with the calculation for $A$ this gives
+$r+1$ independent classes in $J(\QQ)/2J(\QQ)$.
+
+
+\newpage
+\paragraph{The half of the progression point.}
+For part 2 use the \href{selmer-direction.pdf#page=2}{half formula}
+with $u=q/a,\ r_i=x_i/x_0$.
+It produces $B\in J(\QQ)$ with $2B=[P-\infty^+]$
+and with even-model coordinates $\prod_{k\ne i}(r_i+r_k)$
+modulo a diagonal class. The formula follows by separating the
+even and odd parts of $\prod_i(r_i+Z)$ for $Z^2=1-uT$.
+The ratio of the coordinates at $j$ and $0$ gives $c_j(B)$,
+since $X-e_j=(D/n_j)(T+n_j)/T$ and constants disappear on
+degree-zero divisors. Thus
+\[
+ c_j(B)=\left[\prod_{k\ne0,j}(x_j+x_k)(x_0+x_k)\right]
+       =\left[\prod_{k\ne0,j} u_{jk}u_{0k}\right].
+\]
+The product of the $D$ factors is a square because $s-2$ is even.
+In the last expression we set $u_{jk}=u_{kj}$ if $j>k$.
+By~\eqref{both} these classes have dimension $r$ modulo all the
+preceding classes, including $[2]$. In fact among the first $r$
+coordinates only the $j$th has the edge $[u_{j,r+1}]$.
+This also gives $r+2$ independent classes of rational points
+modulo doubles.
+
+\paragraph{Rank and exact division.}
+The rational torsion subgroup contributes dimension $r$ modulo
+doubles by the structure theorem for finitely generated abelian
+groups. We have already accounted for this by $J[2]$, so the
+selected rational points are independent even modulo torsion.
+Indeed divide the coefficients of a proposed relation modulo torsion
+by their common power of two and reduce the resulting relation
+modulo doubles and torsion. In part 2, if $2B=4R$ with $R$ rational,
+then $B-2R\in J[2]$, which is impossible by independence.
+This proves the assertions about rank and division.
+
+\paragraph{Size of the first image.}
+Write $d=r(r+1)/2$. For the selected $m$ points the field obtained
+from their halves, $J[4]$ and a primitive eighth root of unity has
+degree
+\[
+                             2^{d+1+rm+1}.
+\]
+This follows from the independent square classes just computed
+and $\QQ(\zeta_8)=\QQ(\sqrt{-1},\sqrt2)$. This degree counts the
+image on translations modulo two, linear part modulo four and
+multiplier modulo eight.
+
+\newpage
+\section{Lifting the image}
+Write $\langle\, ,\,\rangle$ for the symplectic pairing on $V$ and
+$*$ for its adjoint. For any linear part congruent to $I$ modulo
+$2^h$, $h\ge1$, write it as $I+2^h C$ modulo $2^{h+1}$.
+If its multiplier is $1+2^h c$ modulo $2^{h+1}$ then
+\[
+               C+C^*=cI\quad\text{over }\FF_2 .
+\]
+The space of $C$ with $c=0$ has dimension $d$ since it corresponds
+to symmetric bilinear forms. It is spanned by
+$N_v:u\mapsto\langle u,v\rangle v$, with $N_v^2=0$.
+Indeed outer squares span the symmetric matrices, including each
+symmetric off-diagonal pair by adding three outer squares.
+The possible $C$ allowing either $c$ have dimension $d+1$,
+by using projection onto the first half of a symplectic basis
+for $c=1$.
+
+It follows that the image counted on the preceding page has every
+combination of $m$ translations modulo two, $C$ for $h=1$, and the
+extra bit of the multiplier modulo eight. Indeed the dimension
+count gives that degree as an upper bound and equality holds.
+
+For $h\ge2$ consider the kernel of reduction modulo $2^h$ on the
+linear part and modulo $2^{h-1}$ on translations. The next layer
+of such an element consists of $C$ as above and
+$w\in V^m$ from the translation $2^{h-1}w$ modulo $2^h$.
+These data add under multiplication. We show the Galois image
+contains lifts for every choice in this layer.
+\begin{itemize}
+\item At $h=2$, square elements with linear part $I$ modulo four
+and arbitrary translations modulo two. This gives all $w$ with
+$C=0$. Squaring elements with translations zero modulo two and
+linear part $I+2N_v$ modulo four gives $w=0$ and $C=N_v$.
+Finally an element with translations zero modulo two, linear
+part $I$ modulo four and multiplier $5$ modulo eight supplies
+$c=1$. These span the layer.
+\item For $h\ge3$ square lifts from the preceding layer.
+The linear part squares to $I+2^h C$ modulo $2^{h+1}$.
+The translation $t=2^{h-2}w$ modulo $2^{h-1}$ goes to
+$(I+M)t\equiv2^{h-1}w\bmod 2^h$ for linear part
+$M\equiv I\bmod 2^{h-1}$.
+\end{itemize}
+We obtain surjectivity at each finite level and then on the
+inverse limit since the image is compact. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Checks.}
+The companion script \texttt{python3 strong/tests/check\_division\_fields.py}
+checks the class ranks, the first two lifting steps and the Kummer
+coordinates in examples. The uniform estimates are theoretical.
+\end{document}

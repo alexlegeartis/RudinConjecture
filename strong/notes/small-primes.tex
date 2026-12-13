@@ -1,0 +1,776 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Small primes detect division on most split hyperelliptic Jacobians}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Detecting division}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Fr}{\operatorname{Frob}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad LOCALIZATION FOR POWERS OF TWO}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Small primes detect division on most\\[2pt]
+split hyperelliptic Jacobians\par}
+\vspace{8pt}
+Fix $g\ge1$, put $r=2g$, $s=r+2$, and choose a constant
+\[
+  0<\theta<\frac{1}{16(r^2+2)}.
+\]
+Let $\mathcal N$ be a set of $K$ integers in $[0,K^2]$. Suppose
+that independent uniform $x,y\in\mathcal N$ satisfy
+\begin{equation}\label{energy}
+ \Pr(b\mid x-y)\ll b^{-1/2}(\log K)^a\qquad (1\le b\le K^2)
+\end{equation}
+for some fixed $a\ge0$. This holds in particular for the hit
+positions of a least counterexample to strong Rudin. Use the primes
+\[
+ \cP=\{p:\sqrt K/2<p\le\sqrt K,\quad p\equiv3\bmod4\},\qquad
+             H=\lfloor\theta\log_2 K\rfloor .
+\]
+For $s$ distinct members $n_0,\dots,n_{s-1}$ of $\mathcal N$ put
+\[
+ \Delta=\prod_{i<j}|n_i-n_j|,\qquad
+ J=\operatorname{Jac}(C),\qquad
+ C:\quad y^2=\prod_{i=0}^{s-1}(T+n_i),
+\]
+using the smooth projective curve. Almost all means with
+$o(K^s)$ exceptions as $K\to\infty$.
+
+\begin{theorem}\label{main}
+For almost all choices, simultaneously for $1\le h\le H+1$,
+reduction induces an injection
+\[
+ \boxed{\quad J(\QQ)/2^h J(\QQ)\ \lhook\joinrel\longrightarrow\
+       \prod_{\substack{p\in\cP\\ p\nmid\Delta}}
+                J(\FF_p)/2^h J(\FF_p).\quad}
+\]
+In fact localization is injective on the subgroup of
+$H^1(\QQ,J[2^h])$ unramified outside the primes of $2\Delta$
+and infinity. In particular it is injective on the $2^h$-Selmer
+group.
+We can delete any $o(2^{-H}|\cP|)$ primes, even depending on the tuple.
+\end{theorem}
+
+All constants may depend on $g,a,\theta$ and the constant
+in~\eqref{energy}. No prime distribution hypothesis is used.
+The bound on $H$ grows with $K$. Divisibility by $2^h$ for one
+fixed configuration at \emph{every} $h$ does not follow.
+
+\newpage
+\section{Applications and outline}
+\paragraph{Every least counterexample.}
+Write $m(d)$ for the number of unordered pairs at distance $d>0$.
+The bound $\sum_d m(d)^2\ll K^2(\log K)^{2a}$ implies~\eqref{energy}
+by Cauchy--Schwarz over the $\lfloor K^2/b\rfloor$ multiples of $b$,
+adding $1/K$ for equality. But no such second moment bound is needed.
+Indeed, in a least counterexample of length $N< K^2$ each residue
+class modulo $b\ge2$ gives a shorter progression, so it contains at
+most $O(1+\sqrt{N/b})$ hits by minimality and the trivial bound for
+lengths below six. This gives~\eqref{energy} with $a=0$.
+
+\paragraph{A first application to division.}
+Consider the setting of the \href{sparse-gaps.pdf}{few equal gaps
+theorem}. Thus $K$ hits give
+\[
+ x_i^2=b+qn_i,\qquad
+ 0=n_0<n_1<\cdots<n_{K-1}<3K^2/8,\quad
+ b\ge0,\quad q>0,\quad \gcd(b,q)=1,
+\]
+with $x_i$ nonnegative integers, $q$ odd or divisible by eight,
+and every $m(d)\le3$. On a subset of $s$ hits use $C,J$ as above,
+renumbering the chosen positions. Take
+\[
+       P=\left(b/q,\frac{\prod_i x_i}{q^{g+1}}\right),\qquad
+       \infty^+:\ y/T^{g+1}\longrightarrow1 .
+\]
+\begin{corollary}\label{application}
+In this setting, for each fixed $g,\theta$ as on page one,
+\[
+               [P-\infty^+]\in 2^{H+1}J(\QQ)
+                     \qquad\text{on almost all $s$-sets}.
+\]
+Moreover
+\[
+       \liminf_{K\to\infty}
+          \frac{\ord_2 q}{\log_2 K}\ \ge\ \frac{1}{96}.
+\]
+\end{corollary}
+\begin{proof}[Proof of the first assertion]
+By the \href{sparse-gaps.pdf#page=6}{small prime sign argument},
+on a set of $K-o(K)$ hits the roots are positive, $24\mid q$ for
+large $K$, and at every odd $p\le K/10^5$ we have $p\mid q$ and
+all the $x_i$ are congruent modulo $p$. This includes every
+$p\in\cP$ eventually. Thus $P$ reduces to $\infty^+$ at good
+primes in $\cP$, since in the coordinate $1/T$ the second coordinate
+$y/T^{g+1}=\prod_i x_i/b^{g+1}$ reduces to one. Use
+Theorem~\ref{main}. The second assertion will follow by a calculation
+at two in Section~\ref{binary}.
+\end{proof}
+
+\paragraph{Strategy.}
+At a prime $p\equiv3\bmod4$, write the Frobenius action on
+$2^{l+1}$-torsion as $I+2A$. Certain rank $r-1$ reductions of $A$
+modulo two single out a quadratic character of a putative obstruction.
+To test this character we also need $2^l\mid\det A$.
+For fixed $A\bmod2$, the expected fraction $2^{1-l}$ for the latter
+condition comes from a commutator of two inertia elements.
+
+The arithmetic difficulty is that the quadratic character can change
+with the positions. Its squarefree representative factors into labels
+on pairs. Three applications of Cauchy--Schwarz remove these labels,
+leaving a finite-field problem where the commutator can vary one
+factor at a time. This gives simultaneous tests for all possible
+characters. Linear algebra and induction give the injection.
+
+\newpage
+\section{Two-torsion and its quadratic characters}\label{kummer}
+We spell out the conventions to track the row tested by Frobenius.
+The calculation works over any field of characteristic different
+from two with all branch points rational. Write $W_i$ for the
+branch over $-n_i$. We identify
+\[
+  V=J[2]=\{u\in\FF_2^s:\textstyle\sum_i u_i=0\}/\langle\mathbf1\rangle,
+  \qquad \langle u,v\rangle=\sum_i u_i v_i .
+\]
+An index pair represents $[W_i-W_j]$ and $(-1)^{\langle u,v\rangle}$
+is the Weil pairing. The classes $T_i=[W_i-W_0]$ for $i>0$ generate,
+with the single relation $\sum_{i>0}T_i=0$.
+Put $d_i=n_i-n_0$, $D=\prod_{i>0}d_i$ and shift the variable
+so that the first position is zero. Then
+\[
+ X=D/T,\quad Y=D^g y/T^{g+1},\qquad
+ Y^2=\prod_{i>0}(X-e_i),\qquad e_i=-D/d_i.
+\]
+Here $W_0$ maps to the point at infinity. We use the ordinary
+split descent as in \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83397#page=6}{Stoll,
+Lemmas 4.1 and 4.3}.
+
+For a rational class $U\in J$ write $\delta(U)$ for the cocycle
+$\gamma\mapsto\gamma Z-Z$ with $2Z=U$. For any $V$-valued
+cocycle $z$, let $c_v(z)$ be the square class giving the character
+$\gamma\mapsto(-1)^{\langle z(\gamma),v\rangle}$.
+For $i\ne j$ positive, we have
+\begin{equation}\label{off}
+ c_{T_j}(\delta(T_i))=[e_i-e_j],\qquad
+            e_i-e_j=(n_i-n_j)\prod_{k\ne 0,i,j}d_k .
+\end{equation}
+
+For clarity, these descriptions follow from the divisor formula for
+the Weil pairing. If $v$ is represented by $D_v$ with $2D_v=\operatorname{div}f_v$,
+then $c_v(\delta(U))$ is represented by $f_v(D_U)$ for a disjoint
+degree-zero divisor representing $U$. Indeed take
+$2D_Z=D_U+\operatorname{div}h$. By Weil reciprocity a square root
+is $f_v(D_Z)/h(D_v)$, whose Galois changes of sign are the indicated
+Weil pairings. Divisors can be moved to have disjoint support.
+For $v=T_j$ use $f_v=X-e_j$. At $W_0$ its leading coefficient
+is one in the parameter $X^g/Y$. Thus evaluation on $W_i-W_0$
+gives~\eqref{off}. Equivalently move the latter divisor by a
+function with leading term $X^g/Y$ at $W_0$, finite and nonzero
+at $W_j$. Reciprocity gives the same square class, since the pole
+order two is even. The pairing of $T_i,T_j$ is the ratio
+$(e_i-e_j)/(e_j-e_i)=-1$ with these normalizations.
+The sum relation comes from $Y$, and the pairing matrix has rank
+$r$, proving the description of $V$.
+
+\newpage
+If $\gamma$ acts on $J[4]$ by $I+2B$, the endomorphism $B$ of
+$V$ sends $U\in V$ to $\delta(U)(\gamma)$. In particular
+\begin{equation}\label{signB}
+ (-1)^{\langle B T_i,T_j\rangle}
+      =\gamma\big(\sqrt{e_i-e_j}\big)/\sqrt{e_i-e_j}
+                   \quad(i\ne j).
+\end{equation}
+For an automorphism negating $\sqrt{-1}$, the off-diagonal entries
+for $ij,ji$ add to one. Hence $B$ belongs to the affine space
+\[
+         \cA=\{B\in\operatorname{End}(V):B+B^*=I\},
+\]
+where the star is the adjoint under the symplectic form.
+Conversely all $\binom{r+1}{2}$ bits in~\eqref{signB} with $i<j$
+may be prescribed independently to specify an element of $\cA$.
+Indeed the other off-diagonal entries are determined, the diagonal
+is forced by the sum relation, and both row and column sums are
+zero since $r$ is even.
+
+We will also need geometric inertia in a family over a line where
+one position $n_i=x$ varies and all others are distinct constants.
+At $x=n_j$ a generator of tame inertia acts modulo four by
+\begin{equation}\label{trans}
+       I+2N_{ij},\qquad N_{ij}u=\langle u,t_{ij}\rangle t_{ij},
+       \qquad t_{ij}=[W_i-W_j].
+\end{equation}
+Take a third branch as $W_0$ in~\eqref{off}. Exactly one unordered
+pair $ij$ has a difference $e_i-e_j$ with a simple zero, and all
+others are units locally. The sign calculation~\eqref{signB}
+therefore gives~\eqref{trans}.
+
+Here and below we use the basic good reduction properties of
+Jacobians. Away from the collisions in odd characteristic, the
+smooth proper hyperelliptic family has an abelian scheme as its
+relative Jacobian. Its $2^h$-torsion is finite \'etale, and division
+of a section by $2^h$ is a finite \'etale cover as well. This gives
+unramifiedness and compatibility with specialization. In the varying
+family the Galois group on $2^h$-torsion is a 2-group, since all
+two-torsion is rational. In particular its ramification in odd
+characteristic is tame.
+
+\section{A local calculation and linear algebra}\label{linear}
+Let $l\ge1$. On $J[2^{l+1}]$ at a good prime $p\in\cP$ write
+arithmetic Frobenius as
+\[
+              F=I+2A,\qquad A\bmod 2=B\in\cA.
+\]
+Here $A$ is a matrix over $\ZZ/2^l$ in a basis lifting one of
+$V$, and its determinant modulo $2^l$ is well defined.
+
+\newpage
+Suppose $\rk B=r-1$ and $\det A=0\bmod 2^l$. Then
+\begin{equation}\label{intersection}
+       (F-I)J[2^{l+1}]\cap V=\im B .
+\end{equation}
+Indeed $A$ has an invertible $(r-1)$-minor, so invertible row and
+column operations put it in the form $\operatorname{diag}(1,\dots,1,0)$.
+The identity follows in that form and the row operations transform
+both subspaces alike. If $v$ spans $\ker B^*$ then $\im B=v^\perp$.
+Thus whenever the image of a $V$-valued cocycle becomes a coboundary
+on $J[2^{l+1}]$ at $p$, its value at $F$ pairs trivially with $v$.
+The test uses the kernel of the \emph{adjoint}.
+
+\begin{lemma}\label{affine}
+For fixed nonzero $v$, the rank $r-1$ members of $\cA$ with
+$B^*v=0$ affinely span the whole set of members with $B^*v=0$.
+\end{lemma}
+\begin{proof}
+The equation is $Bv=v$. Complete $v$ by a vector $z$ with
+$\langle v,z\rangle=1$ and write $U=\langle v,z\rangle_{\rm span}^\perp$.
+The possible maps have the form
+\[
+  Bz=c v+b,\qquad
+  Bu=\langle b,u\rangle v+Cu\quad(u\in U),\qquad C+C^*=I_U ,
+\]
+where $c$ is arbitrary and $b\in U$. They have rank $r-1$ when
+$\im C+\langle b\rangle=U$. Choose $C_0$ invertible, for instance
+the blocks $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$
+on symplectic pairs. For $C=C_0$ we can use all $c,b$.
+For $C=C_0+u\langle u,\cdot\rangle$ we can choose some $b$ since
+the corank is at most one. These rank-one additions span the
+self-adjoint maps, because the corresponding symmetric forms are
+spanned by squares of linear forms in the sense of outer products.
+This proves the assertion, including $U=0$.
+\end{proof}
+
+We give a second linear algebra fact in the form needed below.
+Let $\cW$ be a vector space over $\FF_2$ with independent elements
+$z_0$ and $a_{ij}$ for $1\le i<j\le r+1$.
+Define a bilinear map $L:V\times V\to\cW$ by
+\[
+ L(T_i,T_j)=a_{ij},\quad L(T_j,T_i)=a_{ij}+z_0\quad(i<j),
+\]
+filling in the diagonal by the sum relation. Thus for linear
+functionals $\omega$ on $\cW$ with $\omega(z_0)=1$ we get all
+of $\cA$ from $\langle B_\omega u,v\rangle=\omega(L(u,v))$.
+
+\newpage
+\begin{lemma}\label{bilinear}
+Suppose $f:V\to\cW$ is linear and for every such $\omega$ with
+$B_\omega$ of rank $r-1$ we have
+\[
+       B_\omega^* v=0\ \Longrightarrow\ \omega(f(v))=0 .
+\]
+Then there is a single $t\in V$ such that $f(v)=L(t,v)$ for all $v$.
+\end{lemma}
+\begin{proof}
+For fixed $v\ne0$, Lemma~\ref{affine} and the free coordinates of
+$\omega$ off the specified independent list give the same conclusion
+without the rank condition. The equations on $\omega$ now say
+$\omega(z_0)=1$ and $\omega(L(u,v))=0$ for all $u$. This system
+is nonempty. The linear forms vanishing on that affine set are
+precisely the span of $L(u,v)$, so $f(v)=L(t_v,v)$ for some $t_v$.
+
+For different nonzero $v,w$, apply the linearity of $f$ to
+$v,w,v+w$ and evaluate under all $\omega$. Subtract evaluations
+corresponding to maps differing by $K=u\langle u,\cdot\rangle$.
+For $u$ with $\langle u,v\rangle=\langle u,w\rangle=1$ this gives
+\[
+                     \langle u,t_v+t_w\rangle=0 .
+\]
+All such $u$ span $(v+w)^\perp$, by independence of $v,w$.
+Thus $t_v+t_w=c_{vw}(v+w)$ for some bit $c_{vw}$.
+For any three different nonzero vectors the three corresponding
+pair sums are distinct, nonzero and add to zero. Consequently
+all three bits are equal. We obtain $t_v=t+c v$ with common $t,c$.
+If $c=1$, the function $v\mapsto\langle B_\omega v,v\rangle$ would
+be linear, whereas its polarization is $\langle v,w\rangle$ because
+$B_\omega+B_\omega^*=I$. This contradiction proves the lemma.
+\end{proof}
+
+\section{Varying Frobenius at three branch positions}\label{finite}
+Fix $B_0\in\cA$ of rank $r-1$, and take $w,v$ spanning its right
+kernel and the kernel of its adjoint, respectively.
+These vectors are independent, since $B_0w=0$ and $B_0v=v$.
+There are three different indices $i,j,k$ with
+\begin{equation}\label{triple}
+    \langle [N_{ij},N_{ik}]w,v\rangle
+   =(w_i+w_j)(v_i+v_k)+(w_i+w_k)(v_i+v_j)=1 .
+\end{equation}
+The bracket here is the matrix commutator $XY-YX$ and
+$w_i,v_i$ use representatives in the even vectors.
+For any fixed $i$, the two vectors of differences from coordinate
+$i$ are independent, so some two-column minor is nonzero.
+The formula follows from $\langle t_{ij},t_{ik}\rangle=1$.
+
+\newpage
+For $p\equiv3\bmod4$, view the following function of $s$ positions
+over $\FF_p$ as zero whenever two positions coincide. Otherwise,
+using Frobenius of the corresponding Jacobian, put
+\[
+  G_{p,l}=\ind_{B=B_0}
+           \left(\ind_{\det A=0\bmod 2^l}-2^{1-l}\right).
+\]
+Its value is independent of the lift of the chosen basis of $V$.
+Fix all positions except $n_i=x,n_j=y,n_k=z$, so the function
+becomes a real array in three variables. Define the box norm by
+\[
+ \|G\|_\Box^8=
+ \EE_{x_0,x_1,y_0,y_1,z_0,z_1}
+     \prod_{\epsilon,\eta,\nu\in\{0,1\}}
+                   G(x_\epsilon,y_\eta,z_\nu),
+\]
+with uniform independent arguments. This is nonnegative by averaging
+first over the two copies of $x$.
+
+\begin{lemma}\label{box}
+Uniformly in the fixed positions and in $l\ge1$,
+\[
+                     \|G_{p,l}\|_\Box^8\ll_g
+                                     2^{4r^2 l}p^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+For $l=1$ the function is zero. Assume $l\ge2$.
+We may suppose the other fixed positions are distinct.
+Except on a proportion $O_g(1/p)$, the four values
+$y_0,y_1,z_0,z_1$ are distinct from each other and the fixed positions.
+Fix such values and let $x$ vary. We claim
+\begin{equation}\label{cheb}
+        \left|\EE_x\prod_{\eta,\nu} G_{p,l}(x,y_\eta,z_\nu)\right|
+                       \ll_g 2^{4r^2 l}p^{-1/2}.
+\end{equation}
+
+Take the compositum over $\FF_p(x)$ of the four fields of
+$2^{l+1}$-torsion. Its Galois group has order at most $2^{4r^2l}$,
+since there are at most $2^{r^2l}$ matrices congruent to $I$
+modulo two on each factor. There are $O_g(1)$ possible branch
+places including infinity, and the extension is tame.
+Frobenius at rational unramified places is distributed over
+the coset inducing the $p$-power map on the constant field.
+For a conjugacy-invariant function bounded by one, the difference
+between its mean and the uniform coset mean is
+$O_g(2^{4r^2 l}p^{-1/2})$. Indeed apply
+\href{https://arxiv.org/pdf/1404.6345#page=3}{Kosters, Corollary 1.3},
+summing the errors over the coset. Its size cancels the denominator
+in that estimate. The geometric genus is $O_g(2^{4r^2 l})$ by
+Riemann--Hurwitz. Discarding the excluded rational places costs
+$O_g(1/p)$. The product in~\eqref{cheb} is such a function because
+every conjugating matrix reduces to $I$ modulo two.
+
+\newpage
+To show that the coset mean vanishes, take tame inertia generators
+at $x=y_0$ and $x=z_0$. Their group commutator $U$ is geometric.
+It acts trivially on every factor except $(y_0,z_0)$, since on
+each other factor at least one of the two generators acts trivially.
+On the distinguished factor, by~\eqref{trans},
+\[
+         U\equiv I+4[N_{ij},N_{ik}]\pmod8 .
+\]
+For $0\le j'\le l-2$ repeated squaring gives
+\[
+         U^{2^{j'}}\equiv I+2^{j'+2}[N_{ij},N_{ik}]
+                                            \pmod {2^{j'+3}}.
+\]
+We use arbitrary lifts of the bracket in these congruences.
+
+In the uniform coset mean multiply the Frobenius variable $F$ on
+the left by $U^a$, averaging over $0\le a<2^{l-1}$. On the
+distinguished factor this preserves $B$. If $B=B_0$, adding
+$2^{j'}$ to $a$ changes $A$ by $2^{j'+1}[N_{ij},N_{ik}]$ modulo
+$2^{j'+2}$. The determinant therefore changes by $2^{j'+1}$
+modulo $2^{j'+2}$. Indeed the adjugate of $B_0$ is
+$w\langle\,\cdot\,,v\rangle$, since its rank is one and both
+kernel lines are specified over $\FF_2$. The linear term of the
+determinant change is given by~\eqref{triple}. It follows bit by
+bit that the determinant runs through all even classes modulo $2^l$
+once. Thus the average of the distinguished factor is zero, including
+the case $B\ne B_0$. This proves~\eqref{cheb}.
+
+The average over $x_0,x_1$ in the box is the square of the mean
+in~\eqref{cheb}, which in absolute value is also at most one.
+Using just one copy of the bound gives the stated result. Squaring
+the bound gives the additional estimate
+\begin{equation}\label{box2}
+           \|G_{p,l}\|_\Box\ll_g 2^{r^2l}p^{-1/8}.
+\end{equation}
+\end{proof}
+
+\section{Eliminating labels on pairs}\label{labels}
+For a probability space with three independent coordinates
+$x,y,z$ and a bounded real array $G$, the same definition gives
+a box norm. For pair functions with absolute value at most one
+and real weights $\rho_x,\rho_y,\rho_z$ on single coordinates,
+\begin{equation}\label{CS}
+ \left|\EE\,G(x,y,z) f_{xy}f_{xz}f_{yz}\rho_x\rho_y\rho_z\right|
+       \le \|G\|_\Box\|\rho_x\|_2\|\rho_y\|_2\|\rho_z\|_2 .
+\end{equation}
+Apply Cauchy--Schwarz in $y,z$ to discard $f_{yz},\rho_y,\rho_z$
+and expand with two copies of $x$. Next use Cauchy--Schwarz
+in $x_0,x_1,z$ to discard both copies of $f_{xz},\rho_x$.
+Finally apply it in $x_0,x_1,y_0,y_1$ to discard the four copies of
+$f_{xy}$, leaving the box. Single-coordinate factors of modulus
+at most one can be included in the pair functions.
+
+\newpage
+Choose one divisor $b_{uv}(d)$ of each positive gap $d$ for each
+pair of slots $u<v$, by arbitrary fixed rules. Set
+\[
+           b=\pm\prod_{u<v} b_{uv}(|n_u-n_v|).
+\]
+On zero gaps define the labels to be one. Write $\chi_p$ for the
+Legendre symbol. Take the $n_u$ independently and uniformly in
+$\mathcal N$. We claim
+\begin{equation}\label{aver}
+ \EE_{\mathbf n}
+ \left| \frac1{|\cP|}\sum_{p\in\cP}\chi_p(b)G_{p,l}(\mathbf n)\right|^2
+             \ll K^{-1/2+o(1)}+2^{4r^2l/3}K^{-1/12+o(1)} .
+\end{equation}
+The same holds for $b=1$. The diagonal in the square costs at most
+$1/|\cP|\ll K^{-1/2}\log K$ by the prime number theorem in
+progressions. For two different primes $p,p'$ set $m=pp'$ and
+define the residue density
+\[
+ \rho(c)=\frac{m}{K}\#\{n\in\mathcal N:n\equiv c\bmod m\}.
+\]
+Condition on all positions other than the three of~\eqref{triple}.
+For each of those three, sample a uniform residue modulo $m$ and
+then a uniform member of $\mathcal N$ in that class, with a dummy
+value for empty classes. Giving this sample weight $\rho(c)$
+recovers its original law. The product $G_{p,l}G_{p',l}$ uses only
+the residues and is defined even on the dummy choices using their
+residues. Its box norm is the product of the two box norms over
+$\FF_p$ and $\FF_{p'}$ by the Chinese remainder theorem.
+Both symbols of $b$ together factor over pairs in the enlarged
+sampling spaces. By~\eqref{CS} and~\eqref{box2} the contribution
+for these primes is bounded by
+\[
+  \min(1,C_g\|\rho\|_2^3\,2^{2r^2l}m^{-1/8})
+           \ll_g \|\rho\|_2^2\,2^{4r^2l/3}m^{-1/12},
+\]
+using $\min(1,U)\le U^{2/3}$ for $U\ge0$.
+
+The mean of $\|\rho\|_2^2$ over these prime pairs is $K^{o(1)}$.
+Indeed
+\[
+ \|\rho\|_2^2=\frac{m}{K^2}\left(K+2\sum_{m\mid d}m(d)\right).
+\]
+Here $m\le K$, each positive $d\le K^2$ admits only boundedly many
+ordered prime pairs in the given range with $pp'\mid d$, and
+$\sum_d m(d)<K^2/2$. Thus the mean is $O((\log K)^2)$ regardless
+of the distribution of the gaps. This proves~\eqref{aver}.
+
+For each slot pair, list the divisors of $d$ in increasing order,
+padding by ones to the maximum list length for $1\le d\le K^2$.
+This length is $K^{o(1)}$ by the elementary divisor bound.
+There are only $K^{o(1)}$ ways to select a list index per pair.
+For any one tuple these rules account for \emph{every} square class
+supported on $\Delta$ and the sign.
+
+\newpage
+Consequently for almost every tuple, uniformly for $1\le l\le H$,
+all $B_0$ of rank $r-1$, and every signed squarefree $b$ with
+$|b|\mid\Delta$, we have
+\begin{equation}\label{disc}
+      \frac1{|\cP|}\sum_{p\in\cP}\chi_p(b)G_{p,l}(\mathbf n)
+                                              =o(2^{-l}).
+\end{equation}
+Indeed use~\eqref{aver} at threshold $2^{-l}/\log K$ and sum the
+probabilities. The second term costs at most
+$K^{(4r^2/3+2)\theta-1/12+o(1)}=o(1)$ and the first costs $o(1)$ as
+well. Repeated positions have probability $O_s(1/K)$ and can be
+discarded. This step allows the chosen divisors to depend on
+\emph{all} the positions.
+
+\section{Quadratic character patterns}\label{quadratic}
+It remains to show that the conditions modulo four and a prescribed
+value of one further character occur with positive frequency.
+We give details, adapting the
+\href{sparse-gaps.pdf#page=4}{four-cycle character estimate}.
+Let $t=\binom{s}{2}$ and let $\cW$ now be the space of rational square
+classes supported on $\Delta$ and the sign, written additively.
+
+\begin{lemma}\label{chars}
+For almost every tuple, the following properties hold.
+\begin{enumerate}
+\item $[-1]$ and the $t$ positive gap classes are independent.
+\item On any subspace of $\cW$ of dimension at most $t+2$
+containing $[-1]$, each character taking $[-1]$ to $-1$ is realized
+by $\chi_p$ at $\gg_g|\cP|$ primes $p\in\cP$ with $p\nmid\Delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part 1, use the following elementary bound. For fixed
+$u\ne v$ in $\mathcal N$ and a prescribed signed square class, there
+are $K^{o(1)}$ possible $x\in\mathcal N\setminus\{u,v\}$ with
+$(x-u)(x-v)$ in that class. Indeed for its squarefree representative
+$c$, put $z=2x-u-v$ to get $z^2-cw^2=(u-v)^2$. Count divisors if
+$c=1$. Otherwise there are at most $\tau((u-v)^2)$ ideals of the
+specified norm in $\QQ(\sqrt c)$ and $O(\log K)$ generators per
+ideal in our size range. Both conjugate absolute values are between
+$1/(4K^2)$ and $4K^2$, and a real quadratic unit of absolute value
+greater than one has size at least $(1+\sqrt5)/2$ by its trace.
+This is the \href{prime-profile.pdf#page=3}{two-center bound}.
+
+Fix a nonempty graph of gaps whose product is to be a square.
+If a vertex $x$ has degree at least two, fix all other positions.
+The square classes of its incident signed differences are supported
+on the sign and the primes of the differences of the fixed positions.
+Indeed a prime outside that set divides at most one incident difference,
+so has even order there. There are $K^{o(1)}$ choices of classes by
+the divisor bound for an integer at most $K^{2t}$. Two incident
+edges now leave $K^{o(1)}$ choices for $x$.
+
+Otherwise the graph is a matching. Freeze all but one edge. The
+absolute difference on this edge must be in a fixed class. The graph
+of all such pairs on $\mathcal N$ has common neighbor counts
+$K^{o(1)}$ by the two-center bound with class $1$ or $-1$.
+Summing squared degrees gives at most $K^{2+o(1)}$, hence at most
+$K^{3/2+o(1)}$ edges. This proves part 1 by the finite union bound,
+since a product of positive gaps cannot have class $[-1]$.
+
+\newpage
+For part 2 put $Z=\sqrt K$ and use all odd primes in $(Z/2,Z]$,
+of number $L$. For a signed squarefree $b\ne1$, $|b|\le K^{2t}$,
+call $b$ exceptional if
+\[
+           \left|\sum_{Z/2<p\le Z}\chi_p(b)\right|>2^{-t-4}L .
+\]
+There are $O_g((\log K)^j)$ such $b$ for $j=12t+2$.
+To see this take the primitive quadratic Dirichlet characters
+of parameters $b$, of conductor at most $4K^{2t}$, as vectors on
+the first $N=\lfloor Z^j\rfloor$ positive integers. Two different
+vectors have inner product at most $16K^{4t}$ in absolute value
+by cancellation over a complete period. Thus their Gram matrix has
+operator norm at most $N+O(K^{6t})\ll N$ by its absolute row sums.
+Apply this bound to the list of multiplicities of ordered products
+of $j$ primes in $(Z/2,Z]$. Its squared Euclidean norm is at most
+$j! L^j$. The sum over $b$ of the $2j$-th powers of the displayed
+character sums is therefore $O_g(N L^j)$, proving the count.
+
+By \href{https://kskedlaya.org/ant/chap-errorbounds2.html}{Siegel--Walfisz},
+for any fixed $C$ all exceptional $|b|$ exceed $(\log K)^C$
+eventually. In fact for smaller conductors one can sum the
+prime number theorem in progressions with arbitrarily large
+fixed logarithmic saving. For each such exceptional $b$, the
+event $|b|\mid\Delta$ implies that some gap is divisible by a
+divisor of $|b|$ at least $|b|^{1/t}$. The probability is
+\[
+          \ll_g(\log K)^a\tau(|b|)|b|^{-1/(2t)}
+                     \ll_g(\log K)^a|b|^{-1/(4t)} .
+\]
+Take $C>4t(j+a+2)$ and sum over the exceptions.
+Thus with probability $1-o(1)$ all nonidentity classes in
+$\cW$ have character sums of absolute value at most $2^{-t-4}L$.
+
+Discard the $O_s(\log K)$ primes dividing $\Delta$.
+On a subspace of dimension $d\le t+2$, expand the indicator of the
+desired character as $2^{-d}$ times a signed sum of the $2^d$
+character evaluations, with positive constant term. Its sum
+over these primes is at least
+$2^{-d}(L-(2^d-1)2^{-t-4}L)-O_s(\log K)\gg_g L$.
+All the primes counted are three modulo four, proving part 2.
+\end{proof}
+
+\newpage
+\section{Injectivity}\label{finish}
+Take a tuple satisfying Lemma~\ref{chars} and~\eqref{disc}.
+The elements
+\[
+        z_0=[-1],\qquad a_{ij}=[e_i-e_j]\quad(1\le i<j\le r+1)
+\]
+of $\cW$ are independent by~\eqref{off}, since the gap between
+each $i,j>0$ appears only there. They define $L$ as in
+Lemma~\ref{bilinear} with
+\[
+                         L(u,v)=c_v(\delta(u)).
+\]
+For $p\nmid2\Delta$ define $\omega_p$ on $\cW$ by
+$(-1)^{\omega_p([b])}=\chi_p(b)$. At $p\in\cP$ this gives
+$B_{\omega_p}=B$ of Frobenius by~\eqref{signB}.
+
+For each $B_0\in\cA$ of rank $r-1$, each class $[b]\in\cW$ and
+bit $\epsilon$, suppose the prescription
+\[
+          \omega(z_0)=1,\qquad B_\omega=B_0,\qquad
+                   \omega([b])=\epsilon
+\]
+is consistent. Then for each $1\le l\le H$ it occurs at a good
+prime $p\in\cP$ with
+\begin{equation}\label{full}
+                      \det A=0\bmod 2^l .
+\end{equation}
+Indeed without~\eqref{full} Lemma~\ref{chars} counts
+$\gg_g|\cP|$ such primes. Multiply $G_{p,l}$ by
+$(1+(-1)^\epsilon\chi_p(b))/2$ and sum, using~\eqref{disc} for
+$1,b$. The count with~\eqref{full} is the unrestricted count
+times $2^{1-l}$, up to $o(2^{-l}|\cP|)$, so it stays positive after the stated deletions. The unrestricted
+counts used at $h=1$ also stay positive.
+
+We now prove localization injective on the unramified-outside
+subgroup in Theorem~\ref{main}. For $h=1$ the module $V$ is
+constant. A cocycle is a homomorphism, and each component character
+$c_v$ belongs to $\cW$. Indeed its quadratic extension is unramified
+outside $2\Delta$ and infinity, and $2\mid\Delta$ by parity.
+If the cocycle vanishes locally on our primes, Lemma~\ref{chars}
+forces all these characters to be trivial. For a nontrivial
+character there is always a functional giving it bit one and
+giving $[-1]$ bit one, even if those classes coincide.
+
+Suppose the assertion holds for $h=l$ and consider a class at
+$h=l+1$ locally trivial at all the indicated primes. Under the map
+induced by multiplication by two it is zero by induction. Thus
+it is the image of a class $z\in H^1(\QQ,V)$, by the exact
+sequence
+\[
+         0\longrightarrow V\longrightarrow J[2^{l+1}]
+                     \xrightarrow{\,2\,}J[2^l]\longrightarrow0 .
+\]
+The class $z$ is unramified outside the same places. On inertia
+at other primes both modules in the inclusion are trivial as
+representations, so the inclusion induces an injection on first
+cohomology there.
+
+\newpage
+Apply Lemma~\ref{bilinear} with $f(v)=c_v(z)$. If its hypothesis
+failed for some $v,\omega$, we could use the prescription just proved
+for $B_0=B_\omega$, $[b]=c_v(z)$ and $\epsilon=1$.
+At the resulting prime the cocycle value $z(F)$ would pair
+nontrivially with $v\in\ker B_0^*$. But the image of $z$ is
+locally a coboundary on $J[2^{l+1}]$, so~\eqref{intersection}
+precludes this. The lemma gives $z=\delta(t)$ for $t\in V$ by
+nondegeneracy of the pairing. Since any half of $t$ belongs to
+$J[4]\subseteq J[2^{l+1}]$, the image of this cocycle there
+is a coboundary. This proves the induction.
+
+At good primes of odd residue characteristic the local Kummer
+condition is unramified by finite \'etale division.
+Thus the Selmer assertion follows. For global rational points
+the Kummer injection and the same unramifiedness give the
+reduction assertion. Indeed if the reduction of a rational point
+is divisible by $2^h$ in $J(\FF_p)$, a local division point lifts
+by Hensel's lemma. This completes Theorem~\ref{main}.\hfill$\square$
+
+\section{A consequence at the prime two}\label{binary}
+We prove the second assertion of Corollary~\ref{application} with
+elementary valuations on a cubic. Take $g=1$ and any $\theta<1/96$
+positive. By the residue estimate of the
+\href{sparse-gaps.pdf#page=2}{few equal gaps proof}, each position
+class modulo four has size $\gg K$. By Sections 1--2 of the
+\href{second-descent.pdf}{two descents proof}, on a subset of
+size $K-o(K)$ the positive roots agree modulo four and $8\mid q$.
+Choose a quartet with all four positions distinct modulo four
+on this subset, satisfying the first assertion of the corollary.
+
+Translate the least position to zero and keep $b$ for the translated
+constant. Use the cubic in Section~\ref{kummer} and its usual group
+law with origin $O$ over $X=\infty$. Write $v$ for $\ord_2$,
+$u=q/b$ and $Z=\prod x_i/b^2$.
+The point $[P-\infty^+]$ is represented by
+\[
+                     R=(Du,DZ)-(0,D).
+\]
+Since $Z\equiv1\bmod4$, the slope in this addition is
+$(Z+1)/u$ of valuation $1-v(q)$. The cubic is integral, so
+\begin{equation}\label{size}
+                    v(X(R))=2-2v(q)\le-4 .
+\end{equation}
+The three root differences $e_i-e_j$ have valuations at most
+two by~\eqref{off}.
+
+\newpage
+For a finite point $U$ with $v(X(U))\le-4$ define its depth to be
+$-v(X(U))/2$. A positive integer multiple $mU$ has depth
+$\operatorname{depth}(U)+v(m)$. In fact doubling increases the
+depth by one, by the duplication formula with monic quartic
+numerator and denominator $4Y^2$. Adding two such points of
+different depths gives the smaller depth. For a cubic
+$Y^2=X^3+a_2X^2+a_4X+a_6$ the addition formula has denominator
+$(X_1-X_2)^2$ and numerator
+\[
+ X_1X_2(X_1+X_2+2a_2)+a_4(X_1+X_2)+2a_6-2Y_1Y_2 .
+\]
+When $v(X_1)<v(X_2)$ the term $X_1^2 X_2$ uniquely dominates.
+These rules applied in binary give the assertion, including
+nontorsion of $R$.
+
+For any nontorsion $U\in E(\QQ_2)$ on this cubic some multiple
+$mU$ with $1\le m\le 2^{24}+1$ has depth at least two.
+Otherwise all these multiples have integral coordinates
+$\xi=4X,\ \eta=8Y$, since a negative $X$-valuation is even.
+Two have the same pair of residues modulo $2^{12}$. Their
+difference has depth at least two as follows. In these coordinates
+write
+\[
+            \eta^2=f(\xi)=\prod_{i=1}^3(\xi-4e_i).
+\]
+The root differences have valuation at most four. If $v(\eta_1)\le7$
+the slope for the difference has valuation at most $8-12$ by
+$(\eta_1+\eta_2)/(\xi_1-\xi_2)$. In this case equal $\xi$ is
+impossible for distinct points with the stated congruence.
+Otherwise $v(f(\xi_1))\ge16$, so some $\xi_1-4e_i$ has valuation
+greater than four and the others have valuation at most four.
+Hence $v(f'(\xi_1))\le8$. The difference quotient of $f$ for
+$\xi_1,\xi_2$ agrees with this derivative modulo $2^{12}$.
+Divide it by $\eta_1-\eta_2$ to obtain the slope, again of
+valuation at most $8-12$. This includes the tangent formula if
+the points are negatives. For unequal $\xi$ the difference
+quotient is nonzero, so $\eta_1-\eta_2\ne0$. Thus the difference
+of the two multiples has $\xi$-valuation at most $-8$, as required.
+
+Now $R=2^{H+1}U$ over $\QQ$. Choose the stated multiple of $U$.
+Computing the depth of $mR$ in two ways and using~\eqref{size} gives
+\[
+                  v(q)-1+v(m)\ge H+1+2 .
+\]
+In particular $v(q)\ge H-20$. Letting $\theta$ tend to $1/96$
+proves Corollary~\ref{application}.\hfill$\square$
+
+\paragraph{Scope.}
+The detection theorem bounds the kernel of localization, without
+bounding the rank of the Jacobian. Every finite list of good primes
+allows nonzero multiples of any nontorsion point to reduce to zero.
+The open step is to use the common parameter or the requirement
+that the points lie on the curves to preclude this simultaneous
+division in a counterexample to strong Rudin.
+
+The script \texttt{python3 strong/tests/check\_small\_primes.py}
+checks the linear systems, determinant orbits and local cubic tests.
+\end{document}

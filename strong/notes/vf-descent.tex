@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Falsifiable abc under irreducible inverse images}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Algebraic numbers}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Falsifiable \emph{abc}}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\vf}{\mathrm{VF}}
+\raggedbottom
+\begin{document}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad A DESCENT IN THE FIELD DEGREE}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries Falsifiable \emph{abc} under irreducible inverse images\par}
+\vspace{9pt}
+\noindent
+For $x\in\overline\QQ\setminus\{0,1\}$ write $E=\QQ(x)$ and use natural logs.
+Let $h(x)$ be the absolute logarithmic height of $(x:1-x:1)$ with the
+maximum norm at infinity. Write
+\[
+ d_E=\frac{\log|\disc E|}{[E:\QQ]},\qquad
+ r_E(x)=\frac{1}{[E:\QQ]}\sum_{\mf p\in S_E(x)}\log N\mf p,
+ \qquad s(x)=d_E+r_E(x),
+\]
+where $S_E(x)$ consists of the finite primes where $x$ or $1-x$
+is not a unit. Put $\delta(x)=h(x)-s(x)$. In this notation
+\href{https://arxiv.org/pdf/2010.09493\#page=10}{van Frankenhuijsen's
+Conjecture~3.4} asks for
+\begin{equation}\label{vf}\tag{VF}
+                    \delta(x)\le 1+4\sqrt{h(x)}
+\end{equation}
+at every $x$. The constant one counts the archimedean places.
+The following implication is unconditional.
+
+\begin{theorem}\label{main}
+Let $f=U/V$, with coprime $U,V\in\ZZ[X]$ of maximum degree $m\ge2$,
+permute $\{0,1,\infty\}$. Define $\ell=\log(\|U\|_1+\|V\|_1)$
+using the sums of the absolute values of the coefficients.
+Suppose $f(y)=x$ and $U-xV$ is irreducible of degree $m$
+over $E$. Then
+\begin{align}
+ m\delta(y)&\le \delta(x)-(m-1)d_E+\ell+m\log2, \label{defect}\\
+ h(x)&\le m h(y)+\ell. \label{reverse}
+\end{align}
+In particular, if $\ell\le(4/5)m\sqrt{h(y)}$ and \eqref{vf} holds
+at $x$, it holds at $y$. The same implication holds whenever
+$\|U\|_1+\|V\|_1\le 20^m$.
+\end{theorem}
+
+\begin{corollary}\label{root}
+If $X^m-x$ is irreducible over $\QQ(x)$, then \eqref{vf} at $x$
+implies \eqref{vf} at every $m$th root of $x$. This can be iterated,
+interspersing any of the six permutations of the three marked points.
+\end{corollary}
+\begin{proof}
+Use $U=X^m$ and $V=1$. The permutations preserve the minimal field,
+height and radical, since on the projective triple they only permute
+coordinates, change signs and rescale.
+\end{proof}
+For instance take $x=1-p$ for any prime $p\equiv3\bmod4$.
+Here $h(x)=\log p\le r_\QQ(x)$. Eisenstein at two applies to
+$X^m+p-1$ for every $m$. The conclusion covers heights unbounded
+even with $m$ fixed, by~\eqref{reverse}.
+
+\newpage
+\section*{Proof of the descent}
+
+Write $F=\QQ(y)$, so $E\subset F$ since $x=f(y)$ and $[F:E]=m$.
+For any number field $K$ use absolute values extending the usual ones
+on $\QQ$, with weight $w_v=[K_v:\QQ_v]/[K:\QQ]$. Here $\QQ_v$ denotes
+the completion at the place below $v$. At a finite prime $\mf p$ of $K$,
+\[
+           w_v\log|z|_v=-\ord_{\mf p}(z)\log N\mf p/[K:\QQ].
+\]
+The usual two-coordinate height $h_2(z)$ uses $\max(1,|z|_v)$.
+The triangle inequality gives $h_2(z)\le h(z)\le h_2(z)+\log2$.
+Evaluating $U,V,U-V$ at $y$ bounds their maximum by
+$\max(1,|y|_v)^m$, with an extra factor $e^\ell$ at infinity.
+This proves~\eqref{reverse}.
+
+Set $P=U-xV=a_m\prod_{i=1}^m(X-y_i)$. For each place $v$ of $E$,
+work in an algebraic closure of $E_v$ and put
+\[
+ M_v=|a_m|_v\prod_i\max(1,|y_i|_v),\qquad
+ D_v=\max(1,|x|_v,|1-x|_v).
+\]
+Since the $y_i$ comprise all conjugates with their local multiplicities,
+the product formula for $a_m$ gives
+\[
+         \sum_v w_v\log M_v=m h_2(y),\qquad
+         \sum_v w_v\log D_v=h(x).
+\]
+At infinity $\log M_v$ is the circle average of $\log|P(e^{it})|$
+by Jensen's formula, or by integrating each linear factor.
+Thus $M_v\le e^\ell D_v$. At a finite place $M_v$ is the maximum
+absolute value of the coefficients of $P$, by multiplicativity of
+the Gauss norm. Indeed after scaling two polynomials to have maximum
+coefficient norm one, their reductions have nonzero product.
+It follows that $M_v\le D_v$ at all finite places.
+
+Consider a prime $\mf p\in S_E(x)$ with no prime in $S_F(y)$ above
+it. Every $y_i$ and $1-y_i$ is then a unit, so $M_v$ equals
+\emph{each} of $|P(0)|_v$, $|P(1)|_v$ and $|a_m|_v$. Homogenize
+to degree $m$ when evaluating at $\infty$. Since $f$ permutes the
+three marks, the three values $P(0),P(1),a_m$ are, in some order,
+nonzero integer multiples of $x,1-x,1$. At least one of the latter
+has absolute value strictly below $D_v$. Thus $M_v<D_v$, with
+\[
+          w_v\log(D_v/M_v)\ \ge\ \frac{\log N\mf p}{[E:\QQ]} .
+\]
+This covers primes of bad reduction too. Let $B$ be the sum of the
+right hand side over these missing primes. For every other prime in
+$S_E(x)$ some prime above contributes, with residue degree at least
+one. Consequently
+\[
+       m h_2(y)\le h(x)+\ell-B,\qquad
+       m r_F(y)\ge r_E(x)-B .
+\]
+Subtract, use $d_F\ge d_E$ by the discriminant tower formula, and add
+$m\log2$ for the third coordinate. This proves~\eqref{defect}.
+
+\newpage
+\section*{The square-root error}
+
+Write $T=h(y)$. For $T\le16$, \eqref{vf} follows from $s(y)\ge0$.
+Otherwise $\sqrt T>4$ and, with $\ell/m\le(4/5)\sqrt T$, we have
+$\ell/m\le T/5$. Assume \eqref{vf} at $x$. Combining the two estimates,
+\begin{align*}
+ \delta(y)
+ &\le \log2+\frac{1}{m}+\frac{\ell}{m}
+                 +\frac4{\sqrt m}\sqrt{T+\ell/m}\\
+ &\le \log2+\frac12+
+                    \left(\frac45+\sqrt{\frac{48}{5}}\right)\sqrt T\\
+ &< 1.2+3.9\sqrt T <1+4\sqrt T.
+\end{align*}
+If $\ell\le m\log20$, the size condition follows from
+$\log20<3<(4/5)\sqrt T$. This finishes the proof of Theorem~\ref{main}.
+\hfill$\square$
+
+\paragraph{Why irreducibility matters.}
+For $x=2^m$ and $y=2$ the polynomial $X^m-x$ has $y$ as a root, but
+its $m$ complex roots need not all be counted by the height of that
+one rational root. Similarly, a prime dividing $1-x$ can be absent
+from $1-y$. For an irreducible binomial the latter problem is resolved
+directly by $N_{F/E}(1-y)=1-x$. The proof above handles both
+issues for a wider class of polynomials.
+
+\begin{corollary}\label{epscor}
+Under the hypotheses of Theorem~\ref{main}, suppose $\ell\le 3m$ and
+for some integer $n\ge0$ and real $0\le C\le m$ we know at $x$ only
+\begin{equation}\label{eps}
+       h(x)\le\left(1+\frac{1}{n+1}\right)s(x)+C.
+\end{equation}
+Then \eqref{vf} holds at $y$ whenever $h(y)\le 9(n+2)^2$.
+\end{corollary}
+\begin{proof}
+We have $\delta(x)\le h(x)/(n+2)+C$, so
+\[
+     \delta(y)\le\log2+4+\frac{T+3}{n+2}.
+\]
+It suffices to take $T\ge16$. If $T\ge36$, use
+$T/(n+2)\le3\sqrt T$ and $\log2+4+3/2<1+6$. For $16\le T\le36$,
+use $n+2\ge2$. The quadratic $\log2+4+(u^2+3)/2-1-4u$
+is negative at both ends of $4\le u\le6$, hence throughout.
+\end{proof}
+
+\paragraph{An unconditional range.}
+The same calculation with $\delta(x)\le h(x)$ alone gives no
+improvement for large $T$. A useful variant when the factors of $x$
+are known is immediate from~\eqref{defect}. If
+$\delta(x)\le m(1+4\sqrt T-\log2)-\ell+(m-1)d_E$, then \eqref{vf}
+holds at $y$. In particular the error allowed at $x$ grows linearly
+with $m$ for fixed $T$.
+
+\newpage
+\section*{What the announced estimates would imply}
+
+The following uses only proposed inequalities as conditional inputs.
+See \href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}
+{M. Rubinstein's transcription of L. Alp\"oge's announcement, items 4--6}.
+Neither the descent nor the
+\href{falsifiable-abc.pdf}{reduction of strong Rudin to \eqref{vf}}
+assumes any of the announced results.
+
+\paragraph{Rational images.}
+Assume the proposed inequality for coprime positive integers $a+b=c$,
+for every integer $n\ge0$,
+\[
+  \log c\le \left(1+\frac1{n+1}\right)\log\operatorname{rad}(abc)
+                   +C_n,\qquad C_n=(\log2)\,2^{\,2^{12n+90}} .
+\]
+It gives~\eqref{eps} for $x\in\QQ$ by clearing denominators and
+permuting the three terms. Corollary~\ref{epscor} then gives
+\eqref{vf} on every irreducible inverse image in Theorem~\ref{main}
+with
+\[
+      x\in\QQ,\qquad m\ge C_n,\qquad
+      \|U\|_1+\|V\|_1\le20^m,\qquad h(y)\le9(n+2)^2 .
+\]
+This covers growing heights as $m$ tends to infinity. The required
+degree grows extremely quickly.
+
+\paragraph{Number-field images.}
+The same implication holds under the proposed fixed-degree estimate,
+if $x$ has degree $d$ and $C_n$ above is replaced by
+\[
+     3+ 2^{\,2^{\,((d+3)!)^{160}(n+2)^2}}.
+\]
+The extra three allows both a change from the ordinary two-coordinate
+height to the triple height and an archimedean one in the radical.
+It is enough to assume~\eqref{eps} with exactly this constant in the
+normalizations on page one.
+
+\paragraph{A limitation of direct numerical optimization.}
+Put $s=z^2$, $h=z^2+5z$ for a real $z\ge 11$. Then
+$5z>1+4\sqrt{z^2+5z}$, by squaring and using
+$9z^2-90z+1>0$. Nevertheless, the two real numbers $s,h$ satisfy
+every one of the proposed rational inequalities above. Indeed
+$s/(n+1)\ge5z$ for $n+1\le z/5$, while for $n+1>z/5$ one has
+$C_n>25(n+1)>5z$. The number-field constants are larger still.
+Thus optimizing the displayed bounds in $n$ alone cannot supply
+\eqref{vf}, even above an arbitrary height threshold. These real
+numbers only test the inequalities. Realizing them with algebraic
+numbers would require a separate construction.
+
+The descent requires restrictions on the field degree and the map.
+It does not settle \eqref{vf} for a general algebraic number, or even
+for every rational number. In particular no construction of the
+required inverse images for all the five-hit triples is assumed here.
+\end{document}

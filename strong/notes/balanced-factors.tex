@@ -1,0 +1,629 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{accent}{HTML}{085F66}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={The two factors of a gap and cycles of arbitrary even length}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}\textsc{Squares in arithmetic progressions}}
+\fancyhead[R]{\small\color{ink}Research draft\quad / \quad Two factors of a gap}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\tr}{\operatorname{tr}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\newcommand{\sfk}{\operatorname{sf}}
+\noindent{\color{accent}\small\bfseries NUMBER THEORY \quad / \quad SQUARES IN A PROGRESSION}\par
+\vspace{5pt}
+\noindent{\color{ink}\LARGE\bfseries The two factors of a gap and cycles of\\[3pt]
+arbitrary even length\par}
+\vspace{8pt}
+Suppose $K$ integers $0\le n_1<\cdots<n_K\le K^2$ satisfy
+\begin{equation}\label{hits}
+           x_i^2=a+qn_i,\qquad x_i\in\ZZ_{>0},\quad
+            (a,q)=1,\quad 8\mid q,\quad q>0 .
+\end{equation}
+This note concerns the sparse side of the
+\href{prime-dichotomy.pdf}{prime dichotomy}, meaning
+\begin{equation}\label{sparse}
+  D(\sqrt K)<K^{1/2-1/2000},\qquad
+                  D(Y)=\#\{Y/2<p\le Y:p\mid q\}.
+\end{equation}
+Write $Q=q/4$ and, for $i\ne j$, put
+\[
+  D_{ij}=\gcd((x_i+x_j)/2,Q),\quad u_{ij}=\frac{x_i+x_j}{2D_{ij}},
+   \qquad v_{ij}=\frac{D_{ij}(x_j-x_i)}{2Q}.
+\]
+These integers give an ordered factorization
+$u_{ij}v_{ij}=n_j-n_i$. Let $\sfk(w)$ denote the signed squarefree
+representative of $[w]\in\QQ^\times/\QQ^{\times 2}$.
+Write $\omega(w)$ for the number of distinct rational primes dividing
+a nonzero integer $w$, and $\mu=\log\log K$. All logarithms are natural.
+
+\begin{theorem}\label{main}
+Assume~\eqref{hits} and~\eqref{sparse}. As $K\to\infty$ almost every
+ordered pair $i\ne j$ satisfies, for \emph{both} $w=u_{ij},v_{ij}$,
+\[
+   \boxed{\quad \log|\sfk(w)|=\log K+O(\mu^2),\qquad
+              \omega(w)=(1+o(1))\mu .\quad}
+\]
+Moreover for almost every such pair, for each of the two choices
+$b=|\sfk(w)|$ one has
+\[
+                \#\{k:n_k\equiv n_i\bmod b\}=K^{o(1)}.
+\]
+For every fixed $A,\epsilon>0$, uniformly for $3\le Y\le K^A$,
+\begin{equation}\label{step}
+        \boxed{\quad D(Y)\ll_{A,\epsilon}
+                  Y^\epsilon(1+\log K/\log Y) .\quad}
+\end{equation}
+\end{theorem}
+
+The assertions are uniform in $a,q$. There is no assumption of
+minimality, and the benchmark $1+24n$ is allowed.
+The bound on residue classes concerns the modulus chosen by the pair.
+It says that given the first vertex and \emph{one} of the two classes,
+there are very few possibilities for the second vertex on typical pairs.
+
+\newpage
+\section{Consequences and outline}
+We use $o(1)$ in an almost-everywhere bound to mean that for every
+fixed tolerance the exceptional proportion tends to zero.
+The upper and lower bounds on the squarefree parts of the factors
+also hold for the absolute values of the factors themselves, by
+$|u_{ij}v_{ij}|\le K^2$. The results are unchanged by signing the
+roots arbitrarily. Changing the sign of one root interchanges
+the two factors in absolute value, as shown below.
+
+\paragraph{Prime divisors of the step.}
+The estimate~\eqref{step} gives only $K^{o(1)}$ different prime
+divisors up to $K^A$ for each fixed $A$. At the lower end it gives
+\[
+     \#\{p\le(\log K)^A:p\mid q\}\le(\log K)^{1+o(1)} .
+\]
+For each fixed $\delta>0$ the step occupies a vanishing fraction
+of the primes in every interval $(Y/2,Y]$ for
+$(\log K)^{1+\delta}\le Y\le K^A$. This follows by taking
+$\epsilon<\delta/(1+\delta)$ in~\eqref{step}.
+
+\paragraph{Repeated gaps.}
+In particular some nonzero gap occurs at least
+\[
+             \exp\left((\log 2-o(1))\frac{\log K}{\mu}\right)
+\]
+times. Indeed let $Y=(\log K)^{1+\delta}$ and let $m$ be the
+product of $\lfloor\log K/\log Y\rfloor=h$ primes in $(Y/2,Y]$
+not dividing $q$. There are enough by~\eqref{step}.
+At each such prime the positions occupy at most $(p+1)/2$
+residues. Modulo $m$ they occupy at most $m/\lambda$ residues
+where $\lambda=\prod_{p\mid m}2p/(p+1)=(1-o(1))2^h$.
+By Cauchy--Schwarz at least $(\lambda K^2/m-K)/2$ positive
+differences with multiplicity are divisible by $m$. There are
+at most $K^2/m$ possible values. Use $m\le K$ and let $\delta$
+decrease to zero.
+
+\paragraph{Method.}
+The \href{division-fields.pdf#page=4}{previous estimate} bounds
+the frequency of a fixed square class by $K^{-1/2+o(1)}$.
+We count the classes on the pairs where they can actually occur.
+The same spectral estimate inside each residue class gives both
+the size of a typical factor and the bound on the number of choices
+for the next vertex.
+
+On a simple cycle of fixed length $l\ge4$, knowing the class of
+the product of the $u$'s then leaves at most $K^{1+o(1)}$ choices
+of a typical ordered cycle. At a prime dividing the step the
+matrix of symbols of the $u$'s has a large eigenvalue in absolute
+value. Taking the trace of an even power and applying the quadratic
+large sieve to the cycle products proves~\eqref{step}.
+We finish by estimating the number of prime factors in each
+half of the factorization.
+
+\newpage
+\section{An estimate using the divisor of the gap}
+At $p^e\parallel Q$, all the roots agree up to signs modulo
+$p^e$ at odd $p$, or modulo $2^{e+1}$ at two.
+Indeed the two integers $(x_i+x_j)/2,(x_j-x_i)/2$ multiply
+to $Q(n_j-n_i)$ and exactly one of them is a unit at $p$.
+Thus $D_{ij}$ is the product of the full prime powers separating
+the two vertices by signs. This proves integrality, and changing
+one sign interchanges $D_{ij}$ and $Q/D_{ij}$.
+There are positive divisors $d_i$ of $Q$ such that
+$[D_{ij}]=[d_i d_j]$. One takes each prime power on just one side
+of its partition. For an odd prime $p\nmid Q$ this gives
+\begin{align}
+  \chi_p(u_{ij}) &= \chi_p(2)\chi_p(d_i d_j)\chi_p(x_j+x_i),\label{u}\\
+  \chi_p(v_{ij}) &= \chi_p(2Q)\chi_p(d_i d_j)\chi_p(x_j-x_i),\label{v}
+\end{align}
+where $\chi_p$ is the Legendre symbol, zero on multiples of $p$.
+
+Take a subset $I$ of $H$ indices and a set $\mathcal B$ of $R$
+nonzero signed integers. Suppose each nonzero difference of
+positions is divisible by at most $B$ members of $\mathcal B$.
+Choose $T$ different odd primes $p\nmid Q$ in $(Y/2,Y]$ for $Y>4$.
+Set $J=2\log K/\log(Y/2)$ and assume $T\ge 2J$. For
+$w_{ij}=u_{ij}$ or $v_{ij}$ let $E$ count ordered pairs $i\ne j$
+in $I$ with $\sfk(w_{ij})\in\mathcal B$.
+
+\begin{lemma}\label{spec}
+With these conventions
+\[
+        E\le4\left(\frac{BH^2}T+(Y+1)RH+
+                          YBH^2\frac{J^2}{T^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+If $b=\sfk(w_{ij})$ then $b\mid n_j-n_i$ and
+$\EE_p\chi_p(b w_{ij})\ge 1-J/T$, since $|w_{ij}|\le K^2$.
+Consequently
+\[
+ \frac E4\le\sum_{b\in\mathcal B}
+         \sum_{\substack{i,j\in I,\ i\ne j\\ b\mid n_j-n_i}}
+                 \left|\EE_p\chi_p(bw_{ij})\right|^2.
+\]
+The equal primes in the expansion contribute at most $BH^2/T$.
+
+\newpage
+For distinct primes $p,p'$ put $m=pp'$. In the sum for $b$,
+first separate the indices by the residue $c$ of $n_i$ modulo
+$|b|$. Let $r_{ct}$ count the indices in this part with
+$x_i\equiv t\bmod m$. By~\eqref{u} and~\eqref{v}, after adding
+the terms with $i=j$ using the right sides of those equations,
+the sum for $c$ is bounded in absolute value by the absolute
+value of a form
+\[
+       \sum_{s,t\bmod m} A_s B_t\,\chi_p(t\pm s)\chi_{p'}(t\pm s),
+                \qquad |A_s|\le r_{cs},\quad |B_t|\le r_{ct}.
+\]
+The matrix has operator norm $\sqrt m$. At a single prime the
+Gram matrix is $p$ times the identity minus the all-ones matrix,
+by the quadratic character sum for two linear factors.
+Use the Chinese remainder theorem at the two primes.
+Thus the contribution before averaging, summed over $c$ for this
+$b$, is at most
+\[
+                         H+Y\sum_{c,t}r_{ct}^2
+\]
+in absolute value. The first term covers removal of the diagonal.
+
+In the sum of squares, any coincidence between different indices
+requires both $b\mid n_j-n_i$ and $pp'\mid n_j-n_i$.
+No coprimality between $b$ and $pp'$ is needed. Thus after
+summing over $b,p,p'$ and dividing by $T^2$, the diagonal of
+the sum of squares contributes at most $RH$, and the rest at
+most $BH^2 J^2/T^2$. This proves the estimate.
+\end{proof}
+
+\paragraph{Choice of primes.}
+For all $(\log K)^{64}\le Y\le K$ there are $T\gg Y/\log Y$
+suitable primes by the
+\href{typical-pairs.pdf#page=3}{earlier dyadic estimate}
+and the prime number theorem. That estimate follows from
+\eqref{hits} and~\eqref{sparse} without using the present
+theorem. In particular $T\ge2J$ for large $K$.
+
+\paragraph{A first consequence.}
+If $\mathcal B$ has at most $K^{1-\delta}$ entries for fixed
+$0<\delta<1$, use $H=K$, $B=K^{o(1)}$ by the divisor bound
+and $Y=K^{\delta/2}$. Then
+\[
+                         E\le K^{2-\delta/2+o(1)}.
+\]
+This holds regardless of the sizes of the representatives on
+the list. In particular neither factor can usually come from
+a list of $K^{1-\delta}$ classes.
+
+\newpage
+\section{The choice of the next vertex}\label{choice}
+Fix $0<\delta<1$. For each positive squarefree integer $b\le K^2$
+partition the positions by their residue modulo $b$. On any part
+of size $H\ge K^\delta$ apply Lemma~\ref{spec} with
+$\mathcal B=\{b,-b\}$ and $Y=\sqrt H$. The number of pairs there
+with $|\sfk(w_{ij})|=b$ is at most $H^{3/2} K^{o(1)}$.
+Summed over all such parts and all $b$, the sum of $H(H-1)$
+is at most $K^{2+o(1)}$, by counting divisors of each nonzero gap.
+Thus the number of ordered pairs whose own modulus gives a
+part of size at least $K^\delta$ is bounded by
+\[
+                          K^{2-\delta/2+o(1)}.
+\]
+This proves the assertion about the next vertex in
+Theorem~\ref{main}. It also gives a convenient way of discarding
+exceptional pairs. We can retain a set of $K^2-o(K^2)$
+ordered pairs such that each row has at most $K^{o(1)}$
+occurrences of any specified absolute class, for either factor.
+To see this take a sequence of positive tolerances decreasing to
+zero sufficiently slowly. One can retain or discard a pair and
+its reverse together.
+
+\paragraph{Common prime factors of different gaps.}
+For $1\le r\le K^2$ we have
+\begin{equation}\label{residue}
+       \max_c \#\{i:n_i\equiv c\bmod r\}
+                  \le (K/\sqrt r)(\log K)^{O(1)}.
+\end{equation}
+Indeed consider a nonempty part of size $H$, subtract $c$ and
+divide by $r$. For $p\nmid 2qr$ at most $(p+1)/2$ residues are
+occupied. Sum the log weights of coincidences on unequal ordered
+pairs at primes up to $H$ and divide by $H^2$. This gives
+\[
+  \log(K^2/r)\ \ge\
+   \sum_{\substack{p\le H\\p\nmid2qr}}
+           (\log p)\left(\frac{2}{p+1}-\frac1H\right)
+                      \ \ge\ 2\log H-O(\mu).
+\]
+Use Mertens' estimate, $\sum_{p\le H}\log p\ll H$, and
+$\sum_{p\mid q,\,p\le K}(\log p)/p\ll\mu$ from the earlier
+dyadic estimate. The primes of $r$ cost $O(\mu)$ by splitting
+at $(\log K)^2$ and using $\log r\le2\log K$ above this point.
+
+For two distinct unoriented edges of a fixed simple cycle, fix
+one gap and one endpoint of the other gap, leaving the other
+endpoint free. By~\eqref{residue}, for each divisor $r\ge K^\delta$
+of the fixed gap the proportion of choices divisible in difference
+by $r$ is $\le K^{-\delta/2+o(1)}$. There are at most $K^{o(1)}$
+divisors to consider. Thus on almost all cycles of fixed length,
+every two different gaps have gcd $K^{o(1)}$.
+
+\newpage
+\section{Trace and multiplicity of the cycle products}
+Fix an even integer $l\ge4$. For an ordered tuple of $l$ distinct
+indices, viewed as a cycle $F$, write
+\[
+           U_F=\prod_{ij\in F}u_{ij},\qquad b_F=\sfk(U_F).
+\]
+Here and below the product is over the consecutive edges including
+the last edge back to the first.
+
+\begin{lemma}\label{list}
+After omitting $o(K^l)$ ordered cycles we have
+\[
+           b_F\le K^{l+o(1)},\qquad
+           \max_b \#\{F:b_F=b\}\le K^{1+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+On almost all pairs $|u_{ij}|,|v_{ij}|\le K^{1+o(1)}$, by the
+first consequence of Lemma~\ref{spec} applied to the other factor
+and $|n_j-n_i|\le K^2$. Impose this on every edge, the next-vertex
+condition and the gcd conditions of Section~\ref{choice}.
+This proves the size bound.
+
+Fix $b_F=b$. For each edge $e$ the primes of $\sfk(u_e)$ missing
+from $b$ must occur on some other edge. Their product divides
+the product of the gcd's of its gap with all the other gaps.
+It is at most $K^{o(1)}$. Thus $\sfk(u_e)$ is a divisor of $b$
+times some positive integer at most $K^{o(1)}$. There are at most
+$K^{o(1)}$ possibilities, by the divisor bound for $b$.
+Choose the first vertex in $K$ ways, then choose the successive
+vertices using Section~\ref{choice}. At each step each possible
+class allows at most $K^{o(1)}$ choices. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{trace}
+For every odd prime $p\mid q$ one has
+\[
+               \sum_F \chi_p(U_F)\ge
+                     (K/2-1)^l-O_l(K^{l-1})
+\]
+with the sum over all ordered cycles on distinct vertices.
+\end{lemma}
+\begin{proof}
+Let $B_p$ be the real symmetric matrix with entries
+$\chi_p(u_{ij})$ for $i\ne j$ and diagonal zero. There is a set
+of $m\ge K/2$ vertices with the same root modulo $p$, say $z\ne0$.
+There $p\nmid D_{ij}$ and $p\nmid u_{ij}$. Removing the $p$-part
+from $d_i$ gives $d_i'$ and
+\[
+      (B_p)_{ij}=\chi_p(z)\chi_p(d_i')\chi_p(d_j')
+\]
+for distinct vertices in this set. This holds even when $p$
+divides their gap.
+
+\newpage
+Take the test vector with entries $\chi_p(d_i')$ on the set and
+zero elsewhere. Its Rayleigh quotient has absolute value $m-1$.
+Thus $\tr(B_p^l)\ge(m-1)^l$ for even $l$.
+Terms with repeated vertices have combined absolute value at
+most $\binom l2 K^{l-1}$. On the rest the trace expansion gives
+exactly the sum in the lemma.
+\end{proof}
+
+\section{Bounding the prime divisors of the step}
+Fix $A,\epsilon>0$. We prove~\eqref{step} by contradiction.
+Along any sequence violating the estimate we can assume
+$Y\to\infty$ and
+\[
+         T=D(Y)\ge Y^\epsilon(1+\log K/\log Y),\qquad
+                                  Y\le K^A .
+\]
+Average over the $T$ step primes in $(Y/2,Y]$.
+For any fixed even $l\ge4$ replacing $U_F$ by $b_F$ in this
+average changes it by $o(1)$ uniformly, since the nonzero
+integer $U_F$ has size at most $K^{2l}$ and hence at most
+$O_l(\log K/\log Y)$ of the primes can divide it.
+
+By Lemma~\ref{trace}, even after discarding the exceptions in
+Lemma~\ref{list}, at least $c_l K^l$ cycles satisfy
+\[
+           \EE_p\chi_p(b_F)\ge c_l,\qquad c_l=2^{-l-2}.
+\]
+Indeed the total of these means is at least
+$(2^{-l}-o(1))K^l$, and each is at most one.
+By Lemma~\ref{list} there must be at least $K^{l-1-o(1)}$
+distinct positive squarefree integers $b\le K^{l+o(1)}$ with
+$\EE_p\chi_p(b)\ge c_l$.
+
+\paragraph{Counting such integers.}
+Take $h=\lceil l\log K/\log Y\rceil$, so $h=o(T)$ and
+$K^l\le Y^h\le K^l Y$. Let $a_n$ count the ordered lists of $h$
+different primes from the collection having product $n$.
+These coefficients have support on odd squarefree $n\le Y^h$
+and $\sum_n a_n^2\le h!\,T^h$.
+For each of our integers $b$ the Jacobi symbol sum satisfies
+\[
+            \sum_n a_n\left(\frac bn\right)\ge(c_l T/2)^h.
+\]
+
+\newpage
+Indeed put $z_p=\chi_p(b)$ and let $S_j$ be the sum of products of
+$j$ entries over ordered lists of different primes.
+With $T_0$ the number of nonzero entries,
+\[
+   S_0=1,\quad S_1\ge c_l T,\qquad
+   S_{j+1}=S_1 S_j-j(T_0-j+1)S_{j-1}.
+\]
+The second term removes repeated choices, using $z_p^2=1$ for
+nonzero entries. Since $h=o(T)$ induction gives
+$S_{j+1}\ge (c_l T/2) S_j$ through $j=h-1$.
+
+We use the
+\href{https://ems.press/content/serial-article-files/31734?nt=1\#page=5}{Heath-Brown
+quadratic large sieve as stated by Soundararajan and Young,
+Theorem 2.4}. For positive odd squarefree variables $m\le M,n\le N$
+the squared operator norm of the matrix of Jacobi symbols
+$(m/n)$ is $\ll_\eta(MN)^\eta(M+N)$ for every fixed $\eta>0$.
+Transposition or reciprocity gives the needed order of the
+variables. Split the $b$'s according to their factor of two
+and absorb $(2/n)$ into the coefficients when needed.
+The squared norm here is at most $Y^h K^{o(1)}$, since $l,A$
+are fixed and $Y^h\ge K^l$. Consequently
+\begin{align*}
+ K^{l-1-o(1)}
+       &\le K^{o(1)}Y^h h! T^h (c_l T/2)^{-2h},\\
+ (T/h)^h &\le (4/c_l^2)^h K^{1+o(1)}Y .
+\end{align*}
+The hypothesis gives $T/h\ge Y^\epsilon/l$ and $h=o(\log K)$.
+It follows that
+\[
+                  K^{l\epsilon}\le K^{1+A+o(1)}.
+\]
+Choose an even $l>(1+A)/\epsilon$ to get the contradiction.
+This proves~\eqref{step}.\hfill$\square$
+
+\paragraph{Role of long cycles.}
+For a length $l$ cycle, reconstruction of the vertices from the
+product costs a factor of $K^{1+o(1)}$ to choose the first vertex.
+In the last display the left exponent grows with $l$ while this
+loss stays fixed. The proof does not need an estimate uniform in
+growing $l$.
+
+The remaining sections prove the more precise size and factor-count
+estimates in Theorem~\ref{main}. They do not use~\eqref{step}.
+
+\newpage
+\section{A smaller interval for the two factors}\label{log}
+Let $I$ be an arbitrary subset of size $H\ge1$.
+For unequal indices write $d_{ij}=n_j-n_i$.
+Use a uniform sample of $i,j\in I$ with replacement, and set
+all expressions involving $\omega(d_{ij})$ or
+$\log|\sfk(w_{ij})|$ equal to zero on the diagonal.
+As before $w$ can denote $u$ or $v$.
+
+\begin{lemma}\label{logavg}
+Except for a proportion $O((\log K)^{-40})$ of the ordered
+pairs in $I^2$, all unequal pairs satisfy
+\begin{equation}\label{deficit}
+ \log|\sfk(w_{ij})|\ge \log H-200(1+\omega(d_{ij}))\mu .
+\end{equation}
+Moreover
+\begin{align}
+  \EE_{I^2}\omega(d_{ij}) &\ll \mu+\log(K/H),\label{omeavg}\\
+  \EE_{I^2}\log|\sfk(w_{ij})|
+          &\ge\log H-O\big(\mu^2+\mu\log(K/H)\big).\label{height}
+\end{align}
+\end{lemma}
+\begin{proof}
+For each possible $f=\omega(d_{ij})$ take
+\[
+  Y=(\log K)^{80(f+1)},\qquad
+  \mathcal B=\{b\ne0: |b|\le H(\log K)^{-200(f+1)},\
+                                             \omega(b)\le f\}.
+\]
+If this list is nonempty then $Y\le K$.
+Use Lemma~\ref{spec}. Every gap has at most $3\log K$
+prime factors with multiplicity for large $K$, since its size is
+at most $K^2$. The number of signed divisors with at most $f$
+\emph{distinct} prime factors could include prime powers.
+We therefore restrict $\mathcal B$ to squarefree representatives,
+which loses no matches. Then one may take
+$B=2(1+3\log K)^f\le(\log K)^{2(f+1)}$.
+Also $R\le2H(\log K)^{-200(f+1)}$, $T\gg Y/\log Y$ and
+$J/T\ll(\log K)/Y$. Hence $E/H^2\ll(\log K)^{-60(f+1)}$.
+Summing gives~\eqref{deficit}.
+
+For~\eqref{omeavg} each nonzero gap has log size at most
+$2\log K$. The mean contribution from distinct primes $p\le H$
+outside $2q$ is at least
+\[
+          \sum_{\substack{p\le H\\p\nmid 2q}}\log p
+               \left(\frac2{p+1}-\frac1H\right)\ge2\log H-O(\mu)
+\]
+by the coincidence bound of Section~\ref{choice}.
+
+\newpage
+Thus all log weight in excess of these lower bounds, including
+the other primes and all repeated factors, is
+$O(\mu+\log(K/H))$ in mean. Divide each prime's excess
+by $\log p\ge\log2$ to estimate the unweighted count. The sum
+of $2/(p+1)$ for primes up to $K$ is $O(\mu)$.
+This proves~\eqref{omeavg}. Averaging~\eqref{deficit} now
+proves~\eqref{height}, since the diagonal costs at most
+$(\log H)/H$.
+\end{proof}
+
+From the \href{typical-pairs.pdf}{typical gap theorem},
+$\omega(d_{ij})=(2+o(1))\mu$ for almost every pair in the full
+set. Thus~\eqref{deficit} with $H=K$ proves the desired lower
+bound $\log K-O(\mu^2)$, and
+$|u_{ij}v_{ij}|\le K^2$ supplies the upper bound.
+
+\section{Distribution of the roots}
+At primes $p\nmid 2q$, let $\rho_{I,p}(x)$ be the proportion
+of indices in $I$ with $x_i\equiv x\bmod p$. Define
+\[
+    \Delta_p(I)=\sum_{x\bmod p}(\rho_{I,p}(x)-1/p)^2
+            =\Pr_{I^2}(x_i\equiv x_j\bmod p)-1/p .
+\]
+For $2\le V\le K$ we have
+\begin{equation}\label{rootdist}
+       \sum_{\substack{p\le V\\p\nmid 2q}}\log p\,\Delta_p(I)
+         \ll\mu^2+\mu\log(K/H)+V/H .
+\end{equation}
+Indeed, for unequal indices and those primes coincidence is
+equivalent to $p\mid v_{ij}$. By~\eqref{height} for $u_{ij}$
+the mean log weight of the prime divisors of $v_{ij}$ on
+unequal pairs, normalized by $H^2$, is at most
+\[
+           2\log K-\log H+O\big(\mu^2+\mu\log(K/H)\big).
+\]
+The diagonal through $H$ costs $O(1)$. Subtract
+$\sum_{p\le H,p\nmid 2q}\log p/p=\log H+O(\mu)$.
+When $V<H$ restrict the resulting nonnegative sum. When $V>H$
+use the log bound through $V$ and allow the diagonal to cost
+$O(V/H)$. This proves~\eqref{rootdist}.
+
+This argument also works with any fixed signing of the roots.
+The estimate controls their actual residues across many primes.
+The fact that their squares are in a short progression by
+itself only specifies two possible residues for each nonzero
+square at one prime.
+
+\newpage
+\section{The number of prime factors in each factor}
+We include the conditioning details to account for the term
+$\mu\log(K/H)$ in~\eqref{rootdist}. In this section sample
+$i,j$ independently from all $K$ indices.
+Let
+\[
+   Z=\exp(\mu^2),\quad V=K^{1/\mu^2},\qquad
+   \cP=\{Z\le p\le V:p\nmid 2q\}.
+\]
+Then $\sum_{p\in\cP}1/p=\mu+O(\log\mu)$ by Mertens' estimate
+and the earlier dyadic estimate. For either fixed sign $\tau$
+put
+\[
+    X_p=\ind_{\{x_j\equiv \tau x_i\bmod p\}},\qquad
+    S_p=\EE X_p,\qquad A_\tau=\sum_{p\in\cP}X_p .
+\]
+On sampling from two nonempty subsets $I,J$ the permutation
+$x\mapsto\tau x$ of the residues gives
+\[
+    \left|\Pr_{I\times J}(X_p=1)-\frac1p\right|
+       \le \sqrt{\Delta_p(I)\Delta_p(J)}
+       \le(\Delta_p(I)+\Delta_p(J))/2
+\]
+by subtracting uniform measure. Thus~\eqref{rootdist} yields
+$\sum_{p\in\cP}|S_p-1/p|\ll1$ and
+$\EE A_\tau=\mu+O(\log\mu)$. We claim
+\begin{equation}\label{var}
+                     \operatorname{Var} A_\tau\ll\mu\log\mu.
+\end{equation}
+
+\paragraph{Widely separated primes.}
+For each $p$ restrict the sum over $\ell\in\cP$ to $\ell>p^\mu$.
+Condition on $x_i\equiv b$, $x_j\equiv\tau b$ modulo $p$.
+Write $m_b,n_b$ for the sizes of these two parts, and
+$w_b=m_b n_b/K^2$, omitting zero weights. Their sum is $S_p$.
+On each rectangle apply the last probability bound
+and~\eqref{rootdist}, dividing by $\log\ell>\mu\log p$.
+This gives
+\begin{align*}
+ \sum_{\ell>p^\mu}\left|\EE X_pX_\ell-S_p/\ell\right|
+ &\ll \frac1{\log p}\sum_b w_b\bigg(
+     \mu+\log\frac K{m_b}+\log\frac K{n_b}
+                     +\frac V{m_b}+\frac V{n_b}\bigg)
+       \\ &\ll S_p+p^{-2}+V/K .
+\end{align*}
+Here $\log(K/m_b)\le2\log p$ for $m_b\ge K/p^2$.
+For the remaining parts apply
+$(m_b/K)\log(K/m_b)\le2\log p/p^2$ and $\sum_b n_b\le K$.
+The same reasoning applies to $n_b$ and
+$\sum_b w_b/m_b$ and $\sum_b w_b/n_b$ are at most $1/K$.
+Summing over $p$ costs $O(\mu)$, as does replacing $1/\ell$ by
+$S_\ell$.
+
+\newpage
+\paragraph{Nearby primes.}
+Put $Y_p=\ind_{\{n_i\equiv n_j\bmod p\}}$. We have
+$X_p\le Y_p$. The \href{typical-pairs.pdf#page=6}{conditioning
+calculation for differences} proves
+\[
+    \sum_{p<\ell\text{ in }\cP}
+       \left|\EE Y_p Y_\ell-\EE Y_p\frac2{\ell+1}\right|\ll\mu,
+                         \qquad \sum_p\EE Y_p\ll\mu .
+\]
+In that calculation the discrepancy for \emph{positions} has
+a term $\log(K/H)$ without the factor $\mu$, so the bound
+is available already for $\ell>p$. Mertens' estimate gives
+$\sum_{p<\ell\le p^\mu}1/\ell\ll1+\log\mu$.
+Consequently
+\[
+     \sum_{p<\ell\le p^\mu}\EE X_p X_\ell\ll\mu\log\mu
+\]
+with both primes in $\cP$. The same bound holds for
+$\sum S_p S_\ell$ in this range since $\sum|S_p-1/p|\ll1$.
+Adding the single-prime variances proves~\eqref{var}.
+
+\paragraph{Conclusion.}
+For almost every ordered pair of distinct indices,
+$A_+=(1+o(1))\mu$ and $A_-=(1+o(1))\mu$ by Chebyshev's
+inequality. These are counts of the prime divisors in $\cP$
+of $v_{ij}$ and $u_{ij}$ respectively. Moreover the mean of
+\[
+            \sum_p\max(0,\ord_p d_{ij}-1)\log p
+\]
+on unequal pairs is $O(\mu)$ by the excess estimate in
+Lemma~\ref{logavg} for $H=K$. Thus the mean number of primes
+dividing both factors is $o(\mu)$, by allowing all primes
+through $\sqrt\mu$ and dividing the remaining bound by
+$(\log\mu)/2$. The total number of distinct primes in the
+gap is $(2+o(1))\mu$ for almost every pair. These lower bounds
+on both factors and the bound on their overlap prove
+$\omega(u_{ij}),\omega(v_{ij})=(1+o(1))\mu$ for almost every
+pair. This completes Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Checks and scope.}
+The companion script \texttt{tests/check\_balanced\_factors.py}
+checks the local matrix formulas, the estimate with divisor lists,
+the reconstruction of the possible classes on a cycle and the
+trace calculation. The results constrain the typical edges of
+a putative counterexample. They do not prove that the ranks on
+any of the selected subsets are small enough to exclude one.
+\end{document}
