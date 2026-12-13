@@ -22,6 +22,8 @@ The [preprint](../preprint/README.md) and [Lean proof](../lean/README.md) on the
 
 ## Exact equality for all sufficiently large lengths
 
+**Stronger conclusion.** [The computation-free argument from Theorem B](notes/eventual-classification.md) classifies every sufficiently large maximizer. At each sufficiently large length where the benchmark gains a square, the maximizer is unique up to reversal and common square scaling, as in the super-strong conjecture. The cutoff is still not numerical. The earlier determinant-based proof of eventual equality is retained below.
+
 **Consequence of OpenAI's moving binary forms theorem (13 December 2026).** Assuming Theorem B of [*The abc conjecture*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex) as stated, there is an $N_0$ such that the maximum is exactly $Q_{24}(N)$ for every $N\ge N_0$, with no restriction on the common difference. The cutoff is not explicit. This is a deduction from the preprint and the computer-assisted results cited below, not a Lean verification or a proof for every $N\ge6$.
 
 **Proof.** In an arbitrary counterexample with $K$ square hits we have $N\le t_K<3K^2/8$, where $t_K$ is the zero-based index of the $K$-th benchmark hit. Sections 1–2 of the [primitive-list argument](notes/primitive-window.md) give a primitive progression $a+qn$ with $a,q>0$, preserving the $K$ hits at positions $0=n_0<n_1<\cdots<n_{K-1}<3K^2/8$. The same argument gives $\log q>6296+(23/2)(K-500)$ for $K\ge500$. It suffices to bound $K$ in this range.
