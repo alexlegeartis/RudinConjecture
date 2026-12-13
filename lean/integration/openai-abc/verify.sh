@@ -5,6 +5,7 @@ src="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 cp -R "$src/RudinABC" "$scratch/RudinABC"
+patch -d "$scratch" -p1 < "$src/integration/openai-abc/compat.patch"
 cp "$src/integration/Unconditional.lean" "$scratch/Unconditional.lean"
 cat > "$scratch/lean-toolchain" <<'PIN'
 leanprover/lean4:v4.34.1
