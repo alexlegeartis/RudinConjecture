@@ -2,7 +2,7 @@ PYTHON ?= python3
 THREADS ?= 8
 NOTES = strong-rudin rudin-determinant rudin-local-rank rudin-parity strong-reductions profile-window conditional-rudin prime-profile collatz falsifiable-abc vf-descent cm-vf real-parameters fourth-roots quartic weighted-signs three-gaps rational-baker rank-points sparse-gaps rank-selection selmer-direction
 NOTES += joint-descent second-descent small-primes prime-dichotomy
-NOTES += division-fields complete-cycles typical-pairs independent-points affine-copies three-classes shifted-residues balanced-factors
+NOTES += division-fields complete-cycles typical-pairs independent-points affine-copies three-classes shifted-residues balanced-factors selmer-moments
 SCANS = $(wildcard experiments/*/*.cpp)
 .PHONY: check check-core pdf check-cpp check-early check-window check-large check-wide check-verifier check-profile check-conditional check-length check-length-small check-factor
 
@@ -31,6 +31,7 @@ check-core:
 	$(PYTHON) tests/check_three_classes.py
 	$(PYTHON) tests/check_shifted_residues.py
 	$(PYTHON) tests/check_balanced_factors.py
+	$(PYTHON) tests/check_selmer_moments.py
 
 check: check-core
 	$(PYTHON) tests/check_structure.py
