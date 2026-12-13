@@ -20,6 +20,18 @@ where $Q_{24}(N)$ counts the squares in $1+24n$ on the same interval. Equality c
 
 The [preprint](../preprint/README.md) and [Lean proof](../lean/README.md) on the original conjecture establish an $O(\sqrt N)$ bound conditional on abc. That conclusion alone does not determine the maximum. The Strong Rudin material here consists of research drafts developed with AI assistance, with selected exact checks. It has no Lean verification.
 
+## Exact equality for all sufficiently large lengths
+
+**Consequence of OpenAI's moving binary forms theorem (13 December 2026).** Assuming Theorem B of [*The abc conjecture*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex) as stated, there is an $N_0$ such that the maximum is exactly $Q_{24}(N)$ for every $N\ge N_0$, with no restriction on the common difference. The cutoff is not explicit. This is a deduction from the preprint and the computer-assisted results cited below, not a Lean verification or a proof for every $N\ge6$.
+
+**Proof.** In an arbitrary counterexample with $K$ square hits we have $N\le t_K<3K^2/8$, where $t_K$ is the zero-based index of the $K$-th benchmark hit. Sections 1–2 of the [primitive-list argument](notes/primitive-window.md) give a primitive progression $a+qn$ with $a,q>0$, preserving the $K$ hits at positions $0=n_0<n_1<\cdots<n_{K-1}<3K^2/8$. The same argument gives $\log q>6296+(23/2)(K-500)$ for $K\ge500$. It suffices to bound $K$ in this range.
+
+Set $L=n_7$, $H=\log\max(a,q)$ and $F(X,Y)=\prod_{i=0}^7(X+n_iY)$. This is a primitive squarefree binary form of degree eight with coefficient height at most $7\log(1+L)$. At the primitive point $(a:q)$ each factor is a positive square at most $e^H(1+L)$. Thus the truncated prime count is $\log\operatorname{rad} F(a,q)\le4H+4\log(1+L)$. Theorem B with $d=1$, $r=8$ and $\eta=1/5$ therefore gives
+$
+\frac95 H \ \le\ C+(4+7C)\log(1+L),\qquad C=C_{1,8,1/5}.
+$
+The left side grows at least linearly in $K$ because $H\ge\log q$. The right side is $O_C(\log K)$ since $L<3K^2/8$. Hence $K$ is bounded, so the possible failing lengths $N$ are bounded too. The benchmark progression itself attains $Q_{24}(N)$.
+
 ## Where to resume on rank selection
 
 The [Selmer moments draft](notes/selmer-moments.pdf) gives an upper bound on the average size of the 2-Selmer group for six positions under a bound on the number of congruent pairs. For $K$ positions in $[0,K^2]$, bounded multiplicity of each positive difference suffices. The draft has [finite checks](tests/check_selmer_moments.py) and still needs independent mathematical review.
