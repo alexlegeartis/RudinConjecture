@@ -1,7 +1,8 @@
 name: Replay unconditional Rudin
 on:
   push:
-    branches: [lean-unconditional]
+    branches: [main, lean-unconditional]
+    paths: ['lean/**', '.github/workflows/unconditional-rudin.yml']
   workflow_dispatch:
 
 permissions:

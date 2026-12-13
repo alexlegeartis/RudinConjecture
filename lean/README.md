@@ -1,4 +1,23 @@
-# Rudin's conjecture on squares in arithmetic progressions, conditional on abc
+# Lean verification of Rudin's conjecture
+
+## Unconditional replay
+
+[`integration/Unconditional.lean`](integration/Unconditional.lean) contains two theorems with no $abc$ hypothesis:
+
+- `RudinABC.uniformIntegerRudin`: one constant bounds the square count by $C\sqrt N$ for all integer starting terms and nonzero integer steps.
+- `RudinABC.formalConjectures_rudin`: the exact pinned Formal Conjectures `Qmax` square-root Big-O statement.
+
+From the repository root, with elan, Python 3, curl, and patch installed:
+
+```sh
+bash lean/integration/openai-abc/verify.sh
+```
+
+The script uses Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, and the [classical $abc$ proof at OpenAI commit `0a7d702ba75d`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean). It fetches the 507 Lean source modules in that proof's dependency closure and builds them together with the Rudin reduction in a temporary project. A small compatibility patch adds the explicit finiteness arguments required by this Mathlib revision. It leaves the original conditional project unchanged.
+
+The [reference replay](https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931) checked both final declarations. The axiom audit accepts only `propext`, `Classical.choice`, and `Quot.sound`. The strong $24n+1$ maximizer conjecture is outside the result.
+
+## Original conditional project
 
 Lean 4 formalization of Alexey Kravatskiy's [preprint proof at 8dc8f1d](https://github.com/alexlegeartis/RudinConjecture/blob/8dc8f1d21c697c9f304612843091fa36e269439a/preprint/rudin-abc.tex), following its Gaussian factorization, Plücker, weighted-cut and CRT argument for any one fixed real exponent 0 < ε < 1/3. The corresponding abc bound is an explicit hypothesis. The stronger 24n+1 maximizer conjecture is not part of this formalization.
 
