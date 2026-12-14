@@ -8,6 +8,8 @@ The [calculation with primitive lists](notes/primitive-window.md) and [weighted 
 
 [Van Frankenhuijsen’s Conjecture 3.4](https://arxiv.org/pdf/2010.09493#page=10) implies the first numerical hypothesis with 30 in place of 75. See [the full reduction](notes/falsifiable-abc.pdf) for the discriminant comparison and a second proof. This settles the conditional implication. The remaining unconditional question includes proving a suitable estimate on the special triples, or finding another route to exclude a minimal counterexample.
 
+The [weighted CRT onset bound](notes/plotkin-onset.md) improves the first-term estimate to $A<q^{50/49}M$ in the unresolved normalized regime. It does not bound $q$ or compute the moving-form constant.
+
 ## Normalize once
 
 Let $q_0$ be the original common difference. Reverse if necessary, remove the common square factor, restrict to the residue class imposed by the remaining squarefree gcd, and divide out the resulting square. This preserves all square hits. Minimality forbids genuine shortening, since the benchmark is nondecreasing. In arguments that start with an arbitrary counterexample instead, the normalization in the [determinant note](notes/rudin-determinant.pdf) allows a new step $q\le4|q_0|$ with no new prime factors.
