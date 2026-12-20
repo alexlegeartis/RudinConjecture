@@ -51,9 +51,11 @@ example : check (fun _ _ => 127) 2 3 = false := by decide"""]
     extra = {12: [], 101: []}
     for stride in extra:
         for seed in range(12):
-            for last in (3,4,5,6):
-                extra[stride].append(str(brute(cuts,last,stride,seed)).lower())
-                src.append(f'#eval walk (row {seed} 96) {stride} {last} [0] {bits}')
+            for last in (3,4,5,6,7,8):
+                # Record masks impose only the span. Here that span is 96.
+                cap = 96 if stride == 12 and last < 8 else stride
+                extra[stride].append(str(brute(cuts,last,cap,seed)).lower())
+                src.append(f'#eval walk (row {seed} 96) {cap} {last} [0] {bits}')
     with TemporaryDirectory() as folder:
         path = Path(folder)/'Exhaustion.lean'
         path.write_text('\n'.join(src)+'\n')
@@ -75,7 +77,7 @@ int main() {
         if(b+c>d) x=d-c, y=d-b;
         if((x/g+3*(y/g)+5*(d/g)+s)%11<s) allow[at(b,c)].insert(d);
       }
-    for(int r=3;r<=6;++r) {
+    for(int r=3;r<=8;++r) {
       Search search;
       search.s[0]=0;
       search.target=r+1;

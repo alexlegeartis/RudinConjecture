@@ -1,6 +1,6 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amssymb,microtype}
-\usepackage[a4paper,hmargin=20mm,vmargin=18mm]{geometry}
+\usepackage[a4paper,hmargin=19mm,vmargin=17mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The Strong and Super-Strong Rudin Conjectures from OpenAI's Spectral Height Inequality},pdfauthor={Alexey Kravatskiy}}
 \newtheorem{theorem}{Theorem}
@@ -10,6 +10,7 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\bench}{Q_{24}}
 \setlength{\emergencystretch}{1.5em}
+\linespread{0.98}
 \allowdisplaybreaks[2]
 \raggedbottom
 \title[The strong and super-strong Rudin conjectures]
@@ -25,12 +26,13 @@ Moscow, Russia}
 
 \begin{document}
 \begin{abstract}
-Assuming OpenAI's absolute spectral height inequality, we prove that
-$1+24n$ maximizes the number of squares among nonconstant integer
-arithmetic progressions of every length $N\ge6$. When its count increases at $N\ge8$, the maximizer
-is unique up to reversal and common square scaling. Five squares give an
-upper bound on the common difference. A determinant of modular signs
-gives a lower bound, leaving two finite searches.
+Assuming OpenAI's spectral height inequality, we prove that $1+24n$
+maximizes the number of squares in an integer arithmetic progression of
+length $N\ge6$ with nonzero step. Whenever the count increases at $N\ge8$,
+the maximizer is unique up to reversal and scaling by a positive square.
+Five hits bound the step from above. A determinant of modular signs
+gives the opposite bound from $249$ hits onwards. Two finite searches
+settle the remaining cases.
 \end{abstract}
 \maketitle
 
@@ -51,55 +53,60 @@ $q>0$ with $\gcd(a,q)$ squarefree, only $(q,a)=(24,1)$ attains $Q(N)$.
 \end{theorem}
 
 \subsection*{Related work}
-Rudin's bound $Q(N)\ll\sqrt N$ \cite{Rudin} follows by the reduction
-in \cite{ordinary} from classical $abc$, proved in Lean over the integers
-by OpenAI \cite{ABC}. Bombieri, Granville and Pintz \cite{BGP} proposed
-eventual equality. Gonz\'alez-Jim\'enez and Xarles \cite[Theorem~1]{GJX}
-formulated (SS) and proved both statements through $52$.
+Rudin's bound $Q(N)\ll\sqrt N$ \cite{Rudin,ordinary} follows from
+integer $abc$ \cite{ABC}. Bombieri, Granville and Pintz
+\cite{BGP} conjectured eventual equality with $\bench(N)$.
 Cheng \cite[Theorem~1]{Cheng} used sharp higher $abc$ to classify all
-maximizers for sufficiently large $N$. We obtain explicit bounds that
-also exclude every exceptional length.
+maximizers for sufficiently large $N$. Gonz\'alez-Jim\'enez and Xarles
+\cite[Theorem~1]{GJX} proved both assertions through $52$.
+Our two searches below include these lengths.
 
 \subsection*{A common minimal counterexample}
-The $k$th square in $1+24n$ occurs at
+The $k$th hit (square term) of $1+24n$ has index
 \begin{equation}\label{tk}
  t_k=\begin{cases}(3k^2-2k)/8&k\text{ even},\\
                   (3k^2-4k+1)/8&k\text{ odd},\end{cases}
 \end{equation}
 since its root is the $k$th positive integer coprime to six.
-Suppose $N$ is the least failing length and a violating progression
-has $K$ square terms, called hits. In both cases $K>\bench(N-1)$, so
-both endpoints are hits and $N-1\le t_K$. By \cite[Theorem~1(S), (SS)]{GJX}, $N>52$ and $K\ge13$.
+Take a counterexample of least length $N$, with $K$ hits. Then
+$K>\bench(N-1)\ge4$ and $N-1\le t_K$. For $N>6$ both endpoints
+must be hits. For $N=6$ trim any misses at the ends.
 
 Reverse if necessary and divide out the largest common square.
 A remaining squarefree gcd $v>1$ gives $v(A+Bn)$ with $(A,B)=1$.
-The first hit forces $v\mid A$, so all hits have $v\mid n$.
-Restricting to these indices and dividing by $v^2$ contradicts minimality.
+The initial hit forces $v\mid A$, so all hits have $v\mid n$.
+Restrict to $n=vm$ and divide by $v^2$. This contradicts minimality
+(the shorter length, if below six, cannot hold $K$ hits).
 
-If $q$ is odd, odd and even squares each occupy one residue class
-of indices modulo $8$ and $4$, respectively. By minimality and
-\eqref{tk} these contain at most $\bench(\lceil N/8\rceil)\le3K/8+3/4$
-and $\bench(\lceil N/4\rceil)\le K/2+3/4$ hits, summing to less than $K$.
+If $q$ is odd and $5\le K\le12$, the maxima modulo $64$
+over $t_K+1$ terms are $3,4,4,6,7,9,10,11$, by trying
+odd steps and square starts. For $K\ge13$ and $q$ odd, odd and even
+squares occupy one index class each modulo $8$ and $4$, respectively.
+By minimality and \eqref{tk} these contain at most
+$\bench(\lceil N/8\rceil)\le3K/8+3/4$ and
+$\bench(\lceil N/4\rceil)\le K/2+3/4$ hits, summing to less than $K$.
+
 Thus $q$ is even, the roots are odd and $8\mid q$, since otherwise
-all hits have even indices. Hence
+all hits have even indices. We have
 \begin{equation}\label{list}
- x_i^2=a+qn_i,\quad 0=n_0<\cdots<n_{K-1}=N-1\le t_K,\quad
+ x_i^2=a+qn_i,\quad 0=n_0<\cdots<n_{K-1}\le t_K,\quad
  (a,q)=1,\quad a,q,x_i>0,\quad q\ne24 .
 \end{equation}
-For the last assertion, $q=24$ would give $a=1+24t_s$. The gaps $1,1,3,2,5,3,\ldots$
-increase strictly along each parity. Since $t_{K+1}-1$ and $t_{K+2}-2$
-both exceed $t_K$, only $s=1$ fits.
+Indeed $q=24$ gives $a=1+24t_s$ and $t_{s+K-1}-t_s\le t_K$.
+The gaps $1,1,3,2,5,3,\ldots$ increase along each parity. For $s\ge2$
+the span is at least $\min(t_{K+1}-1,t_{K+2}-2)>t_K$.
+But $s=1$ gives the benchmark itself.
 
 Write $W=\log q$ and $Y=3K^2/8$. We will prove
 \begin{equation}\label{gap}
  3W<32\max(K,249).
 \end{equation}
-For $K\ge249$ the signs of the roots modulo the prime powers in $q$
-give a determinant forcing $3W\ge32K$. For smaller $K$ we use
-\eqref{gap} on the elliptic curve attached to any four hits.
+For $K\ge249$ the signs of the roots modulo prime powers force
+$3W\ge32K$. Below $249$, \eqref{gap} bounds the heights on curves
+attached to quartets of hits.
 
 \section{The spectral estimate}
-Represent $z\in\overline{\QQ}\setminus\{0,1\}$ by $C=(X,Y,Y-X)$ with $z=X/Y$.
+For $z=X/Y\in\overline{\QQ}\setminus\{0,1\}$ put $C=(X,Y,Y-X)$.
 Use the sup norm at finite places and the determinant-one metric
 $\|C\|_\infty^2=(|X|^2+|Y|^2+|Y-X|^2)/\sqrt3$ at infinity.
 By the product formula the height $h_*(z)$ is the sum, with local
@@ -121,22 +128,35 @@ Set $\lambda=b_0c$ for odd $p$ with $c>\log p$ and zero otherwise. Then
   \min(u\lambda,d,2c-u\lambda)\frac{du}{u^2}-S\lambda\right),
  \qquad \sum_{v\nmid\infty} n_v B_v\le 2h_*(z)-0.7 .
 \end{equation}
-Here $n_v=[E_v:\QQ_p]/[E:\QQ]$ in a finite Galois field containing $z$.
-Mark $z$ with order two on $[1,T)$. The targets $0,1,\infty$ have height $S$.
-For stable data $T<2$ isolates each layer, so \cite[Theorem~2.1, Lemma~2.4, (3.11)]{H}
-give \eqref{spec} with $K_+(9/5)<-0.72$.
-No conjugate of a nonrational mark carries over half the mass.
-For rational $z$ even one active prime outweighs the mark since
-$2b_0\log3>2\ell$. Otherwise $B_v\le0$ and $2h_*(z)\ge\log(6/\sqrt3)$.
-If a target carries over half, write $A,B$ for the sums of $n_v c$ over
+Here $n_v=[E_v:\QQ_p]/[E:\QQ]$ in a finite Galois field $E$ containing $z$.
+Mark $z$ with order two on $[1,T)$. The mark has mass $2\ell$ split
+equally among its conjugates. Give each target the mass $\sum n_v\lambda$
+over its places. Each has height $S$. If no line carries more than half
+the total mass, apply \cite[Theorem~2.1 and Lemma~2.4]{H}.
+Since $T<2$, every slot is isolated and the scalar contact vanishes.
+Dividing by $\ell$ gives \eqref{spec} with the smaller constant
+$K_+(9/5)<-0.72$ of \cite[(3.11)]{H} in place of $-0.7$.
+
+A nonrational mark has at least two conjugates. For rational $z$ one
+active prime already contributes at least $2b_0\log3>2\ell$.
+With none, $B_v\le0$ and primitive integral coordinates give
+$2h_*(z)\ge\log(6/\sqrt3)$.
+If a target carries over half the mass, write $A,B$ for the sums of $n_v c$ over
 active places there and elsewhere. Then $b_0(A-B)>2\ell$ and $A\le h_*(z)+S$ by
 the product formula for the vanishing coordinate $C_i$, since
 $|C_i|_\infty\le e^S\|C\|_\infty$. Thus $\sum n_v B_v\le A+B
 <2h_*(z)+2S-2\ell/b_0<2h_*(z)-0.7$.
 
-At odd primes all our fields are tame, being built by square roots.
-Thus \cite[Lemma~4.1]{Beal} gives
-$v(\partial s)\ge\max\{v(s)-1,1/e-1\}$ for ramification index $e$.
+We recall the first-order calculation of \cite[Lemma~4.1]{Beal}.
+For integral arguments satisfying $P(t)=0$ over $\ZZ_p$,
+$\sum P_i(t)\partial t_i$ is integral. Indeed $P$ on the brackets
+lies in $\ker\theta=\xi A_{\rm inf}$, so expansion modulo $\xi^2$
+gives this by comparing with the algebraic lifts.
+Thus $\partial$ is integral on unramified integers by separability.
+At odd primes our towers are tame. An Eisenstein polynomial of degree
+$e$ has derivative of valuation $1-1/e$ at its uniformizer.
+The rule gives $v(\partial t)\ge1/e-1$ for the uniformizer and hence
+all integers. Factoring off its powers gives $v(\partial s)\ge v(s)-1$.
 For reductions to $0$ and to $1$ or $\infty$, respectively, take
 $(m,\beta)=(8,0.710)$ and $(16,0.729)$. For $c\ge m\log p$,
 $d\ge(1-1/m)c$. Splitting the integral for this lower bound at
@@ -151,15 +171,15 @@ $B_v=\min(0,d)\ge c-\log p$. At ordinary reduction
 $B_v\ge-(1-1/e)\log p$.
 
 \section{Five square terms}
-Form a cross-ratio from four hits. The fifth creates contacts with
-$0,1,\infty$ amplified by two fourth-root steps. Label the hits
-randomly from $1$ to $5$ and put
+Choose five hits. Take the largest as pivot $b=x_5$ and permute the
+other four uniformly. Put $D_i=n_5-n_i$ and
 \[
- L=\max n_i-\min n_i,\quad V=\prod_{i<j}|n_i-n_j|,\quad
- X=\tfrac15\sum_i\log x_i,\quad x_*=\max_i x_i .
+ L=\max D_i,\quad V=\prod_{i<j}|n_i-n_j|,\quad
+ R=\sum_{i=1}^4\log D_i,\quad M=\log b,\quad
+ O=\log V_o,\quad V_o=V/2^{v_2(V)} .
 \]
-With pivot $b=x_5$ put $D_i=n_5-n_i$ and choose independent fair
-signs $y_i=\pm x_i$ for $i\le4$. The minors of the columns
+Take independent fair signs $y_i=\pm x_i$ for $i\le4$.
+The minors of the columns
 $(y_i,\sqrt{D_i})^t$ satisfy
 \begin{equation}\label{pair}
  A_{ij}=y_i\sqrt{D_j}-y_j\sqrt{D_i},\qquad
@@ -175,18 +195,19 @@ Choose each fourth root uniformly in
 By \eqref{pair} and $\phi(t)-1=(t-1)^2/(t+1)^2$,
 no $z_j$ is $0,1,\infty$. Use $F_0=\QQ(\sqrt{D_i}:i\le4)$ and
 $F_j=F_{j-1}(t_j)$. Apply \eqref{spec} to $z_2$.
-Conjugation permutes the choices with multiplicity, up to a common
-sign on $C$. Averaging at one embedding per prime therefore gives
-the local-degree average.
+Work in a common Galois closure. Changing $\sqrt{D_i}$ amounts to
+reversing $y_i$ and negating column $i$, hence changing $C$ by an
+overall sign after reindexing. Conjugation also permutes the four
+branches at each step. Thus averaging at any one embedding above a
+rational place gives the local-degree average, with multiplicities.
 
 \subsection*{Odd primes}
-Work in units of $\log p$. Let $w$ be the range of the three valuations
+Work in units of $\log p$. Let $w$ be the range of the valuations
 of $C$, and $e\in\{1,2\}$ the local ramification index of $F_0$.
 Given $w>0$ and $e$, permuting the first four indices makes
-$0,1,\infty$ equiprobable. Ordinary values stay ordinary. Zeros and poles
-map to $2$. Above $1$, factoring $t^4-1$ gives two zeros of order $w$
+$0,1,\infty$ equiprobable. Ordinary values stay ordinary and zeros and poles map to $2$. Above $1$, factoring $t^4-1$ gives two zeros of order $w$
 and branches at $1,\infty$ of order $2w$. Thus $z_2$ is marked only if
-$z_0,z_1$ both reduce to $1$, of probability $1/12$. The final orders
+$z_0,z_1$ both reduce to $1$, with probability $(1/3)(1/4)$. The final orders
 are then $2w,2w,4w,4w$, the last a pole. As $2H_v=2c/3$, the mean of
 $B_v-2H_v(z_2)$ before losses is at least
 \[
@@ -203,55 +224,59 @@ Above $1$ the four costs are at most $1,1/2,3/4,3/4$.
 At $w=0$ the cost is at most $1-1/e$. If $e=1$, $w>0$ and $4\mid w$, the
 extensions are unramified and marked orders reach $8,16$, so no loss occurs.
 
-Put $l=v_p(V)$, $u=v_p(b)$, $a_i=v_p(D_i)$ and $R=\sum_i a_i$.
+Put $l=v_p(V)$, $u=v_p(b)$, $a_i=v_p(D_i)$ and $r_p=\sum_i a_i$.
 If $2u>\max a_i$, then $y_i/\sqrt{D_i}$ reduce to independent signed
 square roots of $-q$. For opposite signs $v_p(A_{ij})=(a_i+a_j)/2$,
 so for equal signs \eqref{pair} gives
 $2u+v_p(D_j-D_i)-(a_i+a_j)/2$. A two-against-two split, of probability
-$3/8$, therefore gives $w\ge4u-R$. Hence
-$\EE w\ge(3/2)(u-R/2)$, trivially also when $2u\le\max a_i$.
+$3/8$, therefore gives $w\ge4u-r_p$. Hence
+$\EE w\ge(3/2)(u-r_p/2)$, trivially also when $2u\le\max a_i$.
 
-For $R\ge2$ the loss is at most $1\le R/2$. Suppose $R\le1$.
-If $R=1$ then $u=0$ since $p\mid b,D_i$ would imply $p^2\mid D_i$.
+For $r_p\ge2$ the loss is at most $1\le r_p/2$. Suppose $r_p\le1$.
+If $r_p=1$ then $u=0$ since $p\mid b,D_i$ would imply $p^2\mid D_i$.
 Minors involving that index are units and the other square roots
 are unramified. Thus all minor valuations are integers. When $u>0$
-we have $R=0$. Subtract $2u$ from each equal-sign pair in this case.
-The remainders are nonnegative and their expected sum is $(l-R)/2$
+we have $r_p=0$. Subtract $2u$ from each equal-sign pair in this case.
+The remainders are nonnegative and their expected sum is $(l-r_p)/2$
 by \eqref{pair}, since the two factors are equidistributed.
-If all remainders vanish, $w$ is $0$ or $4u$, costing at most $R/2$.
+If all remainders vanish, $w$ is $0$ or $4u$, costing at most $r_p/2$.
 Otherwise the sum is at least one. This event is invariant under permutations,
 so the mean charge is still at most $3/4$.
-Thus the loss averages at most $R/2+3(l-R)/8$.
+Thus the loss averages at most $r_p/2+3(l-r_p)/8$.
 
-Averaging over the pivot gives $\EE R=2l/5$, hence mean loss at most
-$17l/40$. Since $b$ is odd, summing $B_v-2H_v(z_2)$ over odd primes
-with local weights gives in expectation at least
+Let $G$ be the mean sum of $B_v-2H_v(z_2)$ over odd places with
+local weights. Since $b$ is odd, $\sum_{p>2}u\log p=M$ and
+$\sum_{p>2}r_p\log p\le R$. Thus
 \begin{equation}\label{odd}
- 0.021(X-\tfrac15\log V)-\tfrac{17}{40}\log(V/2^{v_2(V)}).
+ G\ge0.021(M-R/2)-3O/8-R/8 .
 \end{equation}
 
 \subsection*{Two and infinity}
-Write $V_o=V/2^{v_2(V)}$ and $J(a)=\log|a|_2+\log|a|_\infty$.
-By \eqref{pair} each coordinate of $C$ has mean $J$ equal to
-$2X+\tfrac1{10}\log V_o$. With independent uniform fourth roots
-each step takes $(a,b,b-a)$ to
+Put $J(a)=\log|a|_2+\log|a|_\infty$. The two factors in \eqref{pair}
+are equidistributed up to sign. Each nonpivot pair has probability $1/6$,
+so $\EE J(A_{ij})\ge M+(O-R)/12$.
+For the next step write
 \[
- C'=(2(r^2+s^2),(r+s)^2,-(r-s)^2),\qquad r^4=a,\quad s^4=b.
+ (a,b,b-a)\longmapsto C'=(2(r^2+s^2),(r+s)^2,-(r-s)^2),
+ \qquad r^4=a,\quad s^4=b.
 \]
-Since $J(2)=0$, factoring $b-a$ gives conditional mean
-$\tfrac12 J(b-a)$ for each new coordinate. Thus the common mean
-halves at each step. Denote the final integral triple by $C''$.
+Fix $r$ and vary $s$, so $r/s$ runs over the fourth roots of $a/b$. Factoring $a-b$ and using $J(2)=0$ gives
+conditional mean $\tfrac12 J(b-a)$ in each coordinate.
+Each coordinate of the final triple $C''$ thus has mean $J$ at least
+$(M+(O-R)/12)/2$.
 
-At two we claim that
+Put $A=\EE\log\|C''\|_\infty$ and $B=\EE(B_2-2\log\|C''\|_2)$.
+Averaging \eqref{spec} now gives
 \[
- B_2-2\log\|C''\|_2\ge-\tfrac{17}4\log2 .
+ G+B+M+(O-R)/12\le 2A-0.7 .
 \]
+We claim $B\ge-\tfrac{17}4\log2$.
 First, $v_2(\partial t)\ge-25/4$ for integral $t\in F_2$.
 Indeed $L_0=\QQ_2(\zeta_8,\sqrt5)$ contains all quadratic extensions,
 hence $F_0$ locally. The ramification index $f$ of $L_0F_2/L_0$ is at most
 $16$. On the maximal unramified part over $L_0$ the bound is $-2$
 by $\zeta_8^4=-1$
-and the polynomial rule \cite[Lemma~4.1]{Beal}. Adjoin a uniformizer
+and the polynomial rule. Adjoin a uniformizer
 and apply the same rule to its Eisenstein equation. The derivative
 has valuation at most $v_2(f)+(f-1)/(4f)$ by its leading term, since
 the terms have distinct valuations modulo $1/4$. This gives the bound
@@ -267,54 +292,42 @@ Applying the polynomial rule to $Bs=A$ gives, modulo integral error,
 Thus $v_2(\partial s)\ge-17/4-2m$. The denominator cancels in the
 claim since $\log\|C''\|_2\le-m\log2$ by homogeneity and $B_2=\min(0,d)$.
 
-At infinity $\EE_\pm |A_{ij}|^2\le x_*^2(|D_i|+|D_j|)$.
-Each gap separates at most six of the ten pairs, so $\EE |D_i|\le3L/5$.
-Using $|D_i|\le L$ in one factor of each product and independence of
-the signs gives $\EE\|C\|_\infty^2\le(12\sqrt3/5)L^2x_*^4$. Also
+At infinity $\EE_\pm |A_{ij}|^2\le b^2(D_i+D_j)\le2b^2L$.
+Independence for disjoint pairs gives $\EE\|C\|_\infty^2\le4\sqrt3 L^2b^4$.
+Also
 \[
- \EE_{r,s}\|C'\|_\infty^2=
+ \EE_s\|C'\|_\infty^2=
  \frac{6(|a|+|b|)+8\sqrt{|ab|}}{\sqrt3}
  \le10\sqrt{2/\sqrt3}\,\|C\|_\infty .
 \]
-By Jensen the initial mean log norm is at most
-$2\log x_*+\log L+0.72$ and each step halves this bound and adds $1.19$.
-Substituting these bounds and the coordinate means into \eqref{spec}
-with \eqref{odd} gives
-\[
- 0.021(X-\tfrac15\log V)\le
- \tfrac38\log V_o+\log x_*-X+\tfrac12(\log L+0.72)
- +3\cdot1.19+\tfrac{17}4\log2-0.7 .
-\]
-At least four differences are even and one is divisible by four.
-Hence $V_o\le V/32$ and
+By Jensen the initial mean log norm is at most $2M+\log L+0.976$.
+Each step halves the bound and adds $1.19$, so
+$A\le(2M+\log L+0.976)/4+\tfrac32\cdot1.19$.
+Combining with \eqref{odd} and the bound for $B$ gives
 \begin{equation}\label{five}
- 0.021X\le 0.38\log V+\tfrac12\log L+\log x_*-X+4.88 .
+ 0.021W/2\le0.021M\le\tfrac7{24}O+
+ (\tfrac5{24}+0.0105)R+\tfrac12\log L+6.304 .
 \end{equation}
 
 \subsection*{Averaging over windows}
-Omit $n_0$ and average \eqref{five} over the $K-5$ consecutive windows
-of five hits. Each $X>W/2$ and each gap enters at most four spans.
-Thus the mean span is at most $U=4Y/(K-5)$, since $N-1<Y$.
-Each log increment has total weight at most $(1+2+3+4)/5=2$
-in the sum of $\log x_*-X$, giving at most
-$2\log(x_{K-1}/x_1)\le\log Y$.
-
-For a fixed pair of positions $j$ places apart in each window, each
-gap occurs at most $j$ times, so the mean distance is at most $jU/4$.
-By Jensen,
+Average over the $K-4$ consecutive windows, including the first.
+For a fixed pair $j$ places apart, each gap occurs at most $j$ times.
+Thus the mean distance is at most $jU/4$, where $U=4Y/(K-4)$.
+At least four differences are even and one is divisible by four,
+so $V_o\le V/32$. Jensen gives
 \[
- \EE\log V\le\sum_{j=1}^4(5-j)\log(jU/4)
- =10\log U-\log(2^{15}/9)<10\log U-8.19 .
+ \EE O\le10\log U-\log(2^{20}/9),\qquad
+ \EE R\le4\log U-\log(32/3),\qquad \EE\log L\le\log U,
 \]
-Consequently
+using the factors $j/4$ with multiplicities $5-j$ and $1$, respectively.
+Put $A=\max(K,249)$. By convexity on $[5,249]$ and monotonicity of
+$U/K$ thereafter, $U\le380 A/249$. Hence
 \[
- 0.021W/2<4.3\log U+1.77+\frac{\log Y}{K-5}.
+ 0.021W/2\le4.292\log U+2.388
+ \le4.292(\log380+A/249-1)+2.388<0.112A ,
 \]
-Put $A=\max(K,249)$. Since $U$ increases for $K\ge13$, we have
-$U\le 3A^2/(2(A-5))\le384A/249$. Also
-$\log Y\le\log64+2(K/13-1)<0.52(K-5)$.
-Thus the right side is less than
-$4.3(\log384+A/249-1)+2.29<0.112A$, giving \eqref{gap}.
+giving \eqref{gap}. For $K\le12$ a single window has $L\le51$ and
+we may take $U=256$, giving $q<2^{3600}$.
 
 \section{The signs of the roots}\label{signs}
 Write $Q=q/4$, $s=\omega(Q)=\omega(q)$ and $M=\log Q$.
@@ -350,7 +363,8 @@ $2Q$. Their span is at most $\sqrt{qY}$, so
 \]
 For $s\le4$ the right side is below $15/32$, whereas $Q$ is at least
 $2,10,30,210$ respectively since it is even and different from six.
-For $5\le s\le7$ the right side is below two and $Q/4^s\ge2310/4^5>2$.
+For $5\le s\le7$ it is below two and $Q/4^s\ge2310/4^5>2$.
+Thus $s\ge8$.
 
 The last $B$ roots span at most $B\sqrt{3q/8}$ for $2\le B\le K$.
 Indeed, put $r=K-B$. For $r\ge4$ we have $n_r\ge6$ since six terms allow
@@ -359,7 +373,7 @@ for $r\le3$ gives $\sqrt{n_r}\ge\sqrt{3/8}(r-1/3)$ in all cases.
 Now $x_{K-1}-x_r\le\sqrt q(\sqrt{t_K}-\sqrt{n_r})$ and
 $\sqrt{t_K}<\sqrt{3/8}(K-1/3)$.
 
-Thus $s\ge8$. Suppose $K>8(s-1)$. Among the last $8s-7$ roots some $s$ agree
+Now suppose $K>8(s-1)$. Among the last $8s-7$ roots some $s$ agree
 in the three heaviest columns. The three columns have total weight $P$ at least
 $3M/s$. For these roots \eqref{sum} gives
 \[
@@ -405,10 +419,10 @@ $K\mu\ge(K-5)\log(K-5)>KD/2$, whence $K-r<4$.
 Removing $\mathbf1$ and $\sigma_2$ leaves odd signs of rank at least $K-5$.
 
 \section{A lower bound from one determinant}\label{det}
-Start with the six Vandermonde columns $V_j=(x_i n_i^j)_i$, $0\le j<6$.
+Start with the six weighted Vandermonde columns $V_j=(x_i n_i^j)_i$, $0\le j<6$.
 Since the $n_i$ are distinct and $x_i>0$, they are independent.
-Adjoin $K-11$ odd sign columns preserving independence and take a nonzero
-minor $\Delta$ of order $K-5$. Subtracting one sign column from the
+The odd signs span at least $K-5$ dimensions, so $K-11$ of them
+extend this family to rank $K-5$. Take a nonzero minor $\Delta$ of that order. Subtracting one sign column from the
 others gives $2^{K-12}\mid\Delta$.
 
 Split the expansion of $((b+x)+(b-x))^{11}$ in half, with $b=x_0$.
@@ -441,22 +455,29 @@ more than $33+\tfrac12\log K>A(K+1)-A(K)$,
 since $p_{K-9}\ge2K$ and $\log(1+1/K)\le1/K$. This is a contradiction.
 
 \section{The finite calculation}\label{finite}
-Now $K\le248$ and $q<2^{4000}$ by \eqref{gap}. We seek $r$ hits at
-offsets $0=m_0<\cdots<m_{r-1}$ with $m_i\le si$. Put $L=s(r-1)$ and take
+Now $K\le248$ and $q<2^{4000}$ by \eqref{gap}. Use two tables
+of span $L$ and height cap $H_0$ to exclude $r$ hits at offsets
+$0=m_0<\cdots<m_{r-1}$ in the indicated ranges.
 \[
- (r,s,H_0)=
- \begin{cases}
- (9,12,4600)&13\le K\le21,\\
- (21,101,4274)&22\le K\le248 .
- \end{cases}
+\begin{array}{c|c|c|c}
+ K &(L,H_0)&r&\text{offset bound}\\\hline
+ 5\text{--}8 &(96,4600)&K&m_i\le t_K\\
+ 9\text{--}21 &(96,4600)&9&m_i\le12i\\
+ 22\text{--}248 &(2020,4274)&21&m_i\le101i
+\end{array}
 \]
-Indeed, $n_j-j$ counts the misses before hit $j$. By convexity, checking
-the endpoints of each range gives
+For $K\le12$ take $m_i=n_i$. For $9\le K\le12$, $1\le i\le8$
+and $K-i\ge5$, the last $K-i$ hits span more than $t_{K-i}$.
+Otherwise they give a shorter violation at length $t_{K-i}+1$
+by $q\ne24$. Thus $n_i<t_K-t_{K-i}\le12i$ by \eqref{tk}.
+For $K-i<5$ use $n_i\le51<12i$.
+
+For $K\ge13$ write $s=12$ or $101$. The misses before hit $j$ satisfy
 \[
- n_j-j\le t_K-(K-1)\le (3K^2-2K)/8-(K-1)<(s-1)(K-r+1).
+ n_j-j\le t_K-(K-1)\le (3K^2-2K)/8-(K-1)<(s-1)(K-r+1)
 \]
-Thus a maximizer of $n_j-sj$ has $j\le K-r$, since the maximum is
-nonnegative. Take $m_i=n_{j+i}-n_j$.
+by convexity and the endpoints of each range. Thus a maximizer of
+$n_j-sj$ has $j\le K-r$. Take $m_i=n_{j+i}-n_j$.
 
 \subsection*{The curve of a quartet}
 Write four indices as $n_*+\eta\rho i$ for $i\in I=\{0,b,c,d\}$,
@@ -506,7 +527,7 @@ span equals its orthogonal complement. Require membership then,
 skipping the prime otherwise.
 
 Require both the global solution space and the span of the images
-of $E[2],T$ to have dimension three. Thus modulo doubles every point
+of $E[2],T$ to have dimension three. These spaces then coincide. Modulo doubles every point
 is $U$ or $T+U$ for $2U=O$, and neither $T$ nor nonzero $U$ is a double.
 At good primes among the first $36$ odd primes require the odd parts
 of $\#E(\mathbb F_p)$ to have gcd one. The reduction kernel is
@@ -532,8 +553,9 @@ Enumerate square divisors at $0,d$, solve for $C$ and require that none pass at 
 \subsection*{Integer heights}
 For reduced $x=X/Z$ put $H(x)=\max(|X|,Z)$ with $Z>0$, $H(O)=1$.
 Write $H(U)=H(x(U))$, $h(U)=\beta(H(U))-1$ for bit length $\beta$.
-By \eqref{roots}, $H(P)\le L^2 x_{\max}^2\le L^4q^{r/(r-1)}$,
-so $h(P)\le H_0$ in both cases.
+Since $x(P)=bc(a_0+\eta\rho qd)/a_0$, \eqref{roots} on the $r$ hits
+gives $H(P)\le L^2 x_{\max}^2\le L^4q^{r/(r-1)}$, hence $h(P)\le H_0$
+(use $q<2^{3600}$ for $K\le12$).
 
 Points in $2E$ or $T+2E$ have positive finite abscissae unless
 they are $O$, by their classes. For two such abscissae
@@ -562,15 +584,12 @@ Using $2^h\le H<2^{h+1}$ gives, also at infinity,
 where $C_u=4\beta(v+1)+4$, $C_d=4(2+\beta(u)+\beta(v)+\beta(v-u))+\beta(v)+2$.
 
 \subsection*{Halving}
-For $X=T+2Q$, subtract a point of order dividing two from $Q$ to put it
-in $2E$ or $T+2E$. In the first case add $T$. Either way we have
-$Y\in T+2E$ with $2Y=X\pm T$.
-Then $4h(Y)\le2h(X)+2h(T)+C_u+C_d$. Starting from $P$, the heights
-stay bounded, so a point repeats after $k>0$ steps. Modulo $\ZZ T$
-this gives $(2^k-1)P=0$. Cancel one odd prime $l$ at a time.
-If $lX=mT$, Bézout gives $l\mid m$ since $T\notin lE$.
-Absence of odd torsion gives $X=(m/l)T$.
-Thus $P=\pm mT$ for odd $m\ge3$.
+Given $X=T+2Q$, adjust $Q$ by two-torsion and, if needed, by
+$T$ to get $Y\in T+2E$ with $2Y=X\pm T$.
+Then $4h(Y)\le2h(X)+2h(T)+C_u+C_d$. Iterating from $P$ gives bounded
+heights, hence a repetition and $(2^k-1)P\in\ZZ T$ for some $k>0$.
+For odd prime $l$, $lX=mT$ implies $l\mid m$ since $T\notin lE$,
+then $X=(m/l)T$ by absence of odd torsion. Thus $P=\pm mT$ for odd $m\ge3$.
 
 \subsection*{The multiplier bound}
 Put $C=C_u+C_d$. Apply the addition bound to $(i+1)S,(i-1)S$
@@ -592,39 +611,40 @@ $R$ are $bc$ and $x_{2j+1}$. Their product gives
 \[
  x_{2j+1}=\frac{(XX'-uvZZ')^2}{bc(XZ'-X'Z)^2}.
 \]
-For a candidate $m,\rho$ put $\alpha=(x_m-bc)/(\rho bcd)$.
-If $\alpha=\eta q/a_0$, the $r$ hits $n_*+\eta w$ give $r$ squares
-$1+w\alpha$ with $|w|\le L$. Require $r$ common survivors modulo the first
-$32$ primes above $2L$, allowing zero and skipping nonunit denominators.
+For $\alpha=(x_m-bc)/(\rho bcd)=\eta q/a_0$, each hit $n_*+\eta w$
+gives a square $1+w\alpha$, $|w|\le L$. Require $5$ or $21$ common
+survivors modulo the first $32$ primes above $2L$, counting zero
+and skipping nonunit denominators.
 
 For $m\le17$ reduce $|\alpha|=q/a_0$. Require $8\mid q$, $q\ne24$.
 List hit distances on each side of $a_0$ in indices, starting at
 $L_0=R_0=0$. By \eqref{list} some pair within radius $t_{248}=23002$
-satisfies $8(L_i+R_j)\le3k^2-2k$ with $13\le k=i+j+1\le248$.
+satisfies $8(L_i+R_j)\le3k^2-2k$ with $k=i+j+1\le248$.
+Allow $k\ge13$ and, for the small table, also $5\le k\le12$
+with $L_i+R_j\le t_k$.
 
 \subsection*{Exhaustion}
-Forbid a shape if all tests succeed and no $(m,\rho)$ survives.
-Test $d\le1212$ or $b\le64$ and, in the larger window, $69$ further shapes.
-Allow all others. Starting at zero, try each permitted $m_i\le si$.
-For each new triple discard later offsets forming a forbidden quartet.
-To bound the next choice, place the later hits from right to left as
-late as allowed. Inductively each lies at least as far right as in any
-genuine continuation. Neither search reaches $r$ hits.\qed
+Test shapes with $d\le1212$ or $b\le64$, plus $69$ more in the
+large table. Forbid only those passing all tests with no surviving
+$(m,\rho)$. From zero try every allowed offset, dropping future offsets
+forming forbidden quartets. Reserve later hits greedily from the right.
+By induction each reserved position bounds the corresponding hit from
+above. The four short spans reach at most $4$ hits, the two slope
+bounds at most $7$ and $20$.\qed
 
-\medskip
+\smallskip
 \noindent\textbf{Verification.}
-Run \texttt{make -C research check-spectral-full}. For logarithms, extract powers
-of two and bound the tail of $2\operatorname{atanh}u$ geometrically after
-$20$ or more terms, $0\le u\le1/3$. Lean proves the determinant bound
-\cite{Lean} and checks the nine-hit search on supplied rows. The arithmetic
-of both tables and the larger search remain open in Lean.
+Run \texttt{make -C research check-spectral-full} in \cite{Lean}.
+Use the series for $2\operatorname{atanh}u$ with geometric tail after
+reduction to $0\le u\le1/3$. Lean checks the archimedean bound, averaging,
+determinant and small search on supplied rows. Local spectral and
+finite-place estimates, both tables' arithmetic and the larger search remain open in Lean.
 
-\medskip
+\smallskip
 \noindent\textbf{Acknowledgements.}
-The author proposed arithmetic tensor geometry for the strong Rudin
-conjecture and asked about uniqueness. OpenAI's Dot and ChatGPT Astra~6.3~Max
-developed the reduction, wrote and ran the checks, drafted the paper
-and formalized parts in Lean~4.
+The author proposed arithmetic tensor geometry and asked about uniqueness.
+OpenAI's Dot and ChatGPT Astra~6.3~Max developed the reduction,
+ran the checks, drafted the paper and formalized parts in Lean~4.
 
 \hyphenation{arXiv}
 \raggedright
