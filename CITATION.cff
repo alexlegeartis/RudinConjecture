@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite the accompanying preprint."
-title: "RudinConjecture: Lean verification of Rudin's conjecture from abc"
+message: "For the joint spectral reduction, cite the accompanying preprint and the revision of the verification files."
+title: "RudinConjecture: verification files for the strong and super-strong Rudin conjectures"
 type: software
 authors:
   - given-names: Alexey
@@ -8,11 +8,11 @@ authors:
     affiliation: "MIRIAI"
 repository-code: "https://github.com/alexlegeartis/RudinConjecture"
 preferred-citation:
-  type: article
-  title: "Rudin's Conjecture on Squares in Arithmetic Progressions from the abc Conjecture"
+  type: unpublished
+  title: "The Strong and Super-Strong Rudin Conjectures from a Spectral Height Inequality"
   authors:
     - given-names: Alexey
       family-names: Kravatskiy
       affiliation: "MIRIAI"
   year: 2026
-  url: "https://github.com/alexlegeartis/RudinConjecture/blob/main/preprint/rudin-abc.pdf"
+  url: "https://github.com/alexlegeartis/RudinConjecture/blob/strong-rudin/strong/preprint/strong-rudin.pdf"

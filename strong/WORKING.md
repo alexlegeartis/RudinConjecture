@@ -1,4 +1,13 @@
-# Working on the all-length problem
+# Current proof and formalization
+
+The [preprint](preprint/strong-rudin.pdf) treats the two conjectures together. Review its spectral specialization, the dyadic coefficient estimate and the [two finite computations](verification/spectral.md). The [Lean plan](../lean/StrongRudin/README.md) lists every remaining formal hypothesis.
+
+For a least failure of either conclusion one has $K>Q_{24}(N-1)$, so $N-1\le t_K$. Use the inclusive inequality throughout. The strict inequality in the archived material applies to a failure of the count alone.
+
+<details>
+<summary>Earlier working notes on the count problem</summary>
+
+## Working on the all-length problem
 
 The task is to exclude a **single** putative minimal counterexample. An asymptotic contradiction can rule out an infinite sequence and still leave a sporadic example. Track which quantifier an argument actually proves.
 
@@ -93,3 +102,5 @@ Indeed $s^2(t+g)^2+(t+f)^2-s(t+g)(t+f)(4t/d+2+a/(Qd))$ is a cubic with leading c
 5. **Finite catalogues.** The [weighted Behrend construction](structure/rigidity/audited_pattern_lemmas.md) shows that merely excluding any fixed finite list of affine patterns of at least three indices cannot force even a square-root bound. The constructed sets need not be realizable by squares.
 
 For the next proof attempt, record the exact input theorem and whether its constants are uniform in the chosen indices. Test any new identities on the benchmark, including the example above. A complete proof has to exclude every surviving $K$ and every normalized step, or explicitly derive that conclusion from a named, established conjecture.
+
+</details>

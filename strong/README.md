@@ -1,13 +1,17 @@
-# Strong Rudin
+# Strong and super-strong Rudin
 
-**Open research problem.** For a nonconstant progression of integers, count squares including zero. The target is
+[Preprint](preprint/strong-rudin.pdf) · [Source and build](preprint/README.md) · [Verification](verification/spectral.md) · [Partial Lean proof](../lean/StrongRudin/README.md)
 
-$$
-\max_{a,q\in\mathbb Z,\ q\ne0}\#\{0\le n<N:a+qn\text{ is a square}\}
-=Q_{24}(N)\qquad(N\ge6),
-$$
+The current draft gives one computer-assisted reduction to [OpenAI's spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). It covers the maximum for every length $N\ge6$ and normalized uniqueness at the record lengths $N\ge8$. The step is unrestricted.
 
-where $Q_{24}(N)$ counts the squares in $1+24n$ on the same interval. Equality concerns the maximum count. Several progressions may attain it.
+The new endpoint is $n_{K-1}\le t_K$. The inclusive search checks the two surviving lists at equality. The second search, the determinant and the spectral estimate all apply with this endpoint. The complete reproduction command is in the [computation record](verification/spectral.md).
+
+## Earlier notes
+
+<details>
+<summary>Historical results, research notes and their original reproduction instructions</summary>
+
+The material below records earlier stages of the project. The proof in the current preprint uses only the results it cites.
 
 **Two computer-assisted results.** Both allow an arbitrary starting integer and use no conjectural height estimate.
 
@@ -18,7 +22,6 @@ where $Q_{24}(N)$ counts the squares in $1+24n$ on the same interval. Equality c
 
 [Theorem 2 of the earlier step proof](notes/strong-reductions.pdf) gives two sufficient numerical hypotheses for the unrestricted problem. Both remain unproved. [The working notes](WORKING.md) give the common notation, a minimal counterexample, an explicit failure of the three-pair argument and other open approaches.
 
-The [preprint](../preprint/README.md) and [Lean proof](../lean/README.md) on the original conjecture establish an $O(\sqrt N)$ bound conditional on abc. That conclusion alone does not determine the maximum. The Strong Rudin material here consists of research drafts developed with AI assistance, with selected exact checks. It has no Lean verification.
 
 ## Exact equality for all sufficiently large lengths
 
@@ -134,3 +137,5 @@ From the repository root, run any of the following targets.
 | `make -C strong check-cpp` | A GNU C++17 compiler. Checks syntax of all eight historical programs without launching searches. |
 
 Use Python with assertions enabled. These commands do not replay the external finite classification, verify a conjectural height inequality or certify the written proofs. The existing Lean workflow is separate.
+
+</details>

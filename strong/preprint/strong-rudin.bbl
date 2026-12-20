@@ -1,0 +1,61 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{GJX}
+Enrique Gonz{\'a}lez-Jim{\'e}nez and Xavier Xarles, \emph{On a conjecture of
+  {Rudin} on squares in arithmetic progressions}, LMS J. Comput. Math.
+  \textbf{17} (2014), 58--76,
+  \href{https://doi.org/10.1112/S1461157013000259}{doi:10.1112/S1461157013000259}.
+
+\bibitem{rank}
+Alexey Kravatskiy, \emph{Excluding an interval of common differences using
+  elliptic curves}, 2026,
+  \href{https://github.com/alexlegeartis/RudinConjecture/blob/b9c7abe0cf099a56d608d5e65d6387a52e834277/strong/notes/rank-window.md}{Strong
+  Rudin project, b9c7abe0cf09}.
+
+\bibitem{prime}
+\bysame, \emph{A height bound and a prime-factor obstruction for strong
+  {Rudin}}, 2026,
+  \href{https://github.com/alexlegeartis/RudinConjecture/blob/b9c7abe0cf099a56d608d5e65d6387a52e834277/strong/notes/strong-rudin.pdf}{Strong
+  Rudin project, b9c7abe0cf09}.
+
+\bibitem{ordinary}
+\bysame, \emph{{Rudin}'s conjecture on squares in arithmetic progressions from
+  the {$abc$} conjecture}, 2026,
+  \href{https://arxiv.org/abs/2611.37753}{arXiv:2611.37753} and
+  \href{https://github.com/alexlegeartis/RudinConjecture/blob/dc7ea4188c1b8a3605b9d451f88418ac24a5f52c/lean/integration/Unconditional.lean}{Lean
+  proof with the integer $abc$ input discharged}.
+
+\bibitem{code}
+\bysame, \emph{Verification files for the strong and super-strong {Rudin}
+  conjectures}, 2026,
+  \href{https://github.com/alexlegeartis/RudinConjecture/blob/3736b06471b17aa185cc5eca39222a2f5799541a/strong/verification/spectral.md}{RudinConjecture,
+  3736b06471b1}.
+
+\bibitem{notes}
+\bysame, \emph{Weighted sign columns and two fourth roots}, 2026,
+  \href{https://github.com/alexlegeartis/RudinConjecture/blob/b9c7abe0cf099a56d608d5e65d6387a52e834277/strong/notes/weighted-signs.pdf}{Strong
+  Rudin project, b9c7abe0cf09}.
+
+\bibitem{H}
+{OpenAI}, \emph{Absolute spectral height inequalities on the projective line},
+  2026,
+  \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{OpenAI
+  Math Release, 14 December, revision 25d68c071b48}.
+
+\bibitem{Beal}
+\bysame, \emph{{Beal}'s conjecture and primes of order three}, 2026,
+  \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{OpenAI
+  Math Release, 14 December, revision 25d68c071b48}.
+
+\bibitem{Rudin}
+Walter Rudin, \emph{Trigonometric series with gaps}, J. Math. Mech. \textbf{9}
+  (1960), 203--227.
+
+\end{thebibliography}
