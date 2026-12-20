@@ -194,3 +194,39 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Abscissa.valid_matches
 #print axioms StrongRudin.Quartet.Abscissa.exclude
 #print axioms StrongRudin.Quartet.Abscissa.exclude_fifth
+
+#check StrongRudin.upper_of_actual_five_windows
+#check StrongRudin.strong_and_super_of_actual_five_windows
+#check StrongRudin.strong_and_super_of_records_and_five_windows
+#print axioms StrongRudin.windowProductNat_eq
+#print axioms StrongRudin.windowProductNat_pos
+#print axioms StrongRudin.Short.log_q_half_le_logRoot
+#print axioms StrongRudin.Short.five_window_to_local
+#print axioms StrongRudin.upper_of_actual_five_windows
+#print axioms StrongRudin.five_hit_vandermonde_dvd
+#print axioms StrongRudin.five_hit_product_dvd
+#print axioms StrongRudin.odd_complement_le_div32
+#print axioms StrongRudin.log_odd_complement_le
+#print axioms StrongRudin.five_hit_log_odd_complement_le
+#print axioms StrongRudin.five_hit_scalar_488
+#print axioms StrongRudin.Numeric.jensen_log_four_terms
+#print axioms StrongRudin.Numeric.jensen_log_gt_819
+#print axioms StrongRudin.Short.span_lt_y
+#print axioms StrongRudin.doubled_logroot_ratio
+#print axioms StrongRudin.Short.root_window_endpoints
+#print axioms StrongRudin.Short.window_positions
+#print axioms StrongRudin.Short.upper_from_local_windows
+#print axioms StrongRudin.offset_log_positions_le
+#print axioms StrongRudin.sum_windowLogV_upper
+#print axioms StrongRudin.log_windowV
+#print axioms StrongRudin.averaged_window_bound
+#print axioms StrongRudin.shift_sum_le_total
+#print axioms StrongRudin.total_lag_distances_le
+#print axioms StrongRudin.total_window_log_increment_le
+#print axioms StrongRudin.consecutive_differences_telescope
+#print axioms StrongRudin.total_positions_at_lag_le
+#print axioms StrongRudin.total_positions_window_increment_le
+#print axioms StrongRudin.sum_log_le_of_average_le
+#print axioms StrongRudin.log_positions_at_lag_le
+#print axioms StrongRudin.strong_and_super_of_actual_five_windows
+#print axioms StrongRudin.strong_and_super_of_records_and_five_windows

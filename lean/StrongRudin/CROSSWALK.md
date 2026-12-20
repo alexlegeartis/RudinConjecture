@@ -11,7 +11,7 @@ The numbers below refer to the displayed equations of the paper. Names are in `S
 | **External** | The paper invokes a mathematical result outside this Lean development. |
 | **Open** | A formal input or a step needed to prove it is still missing. Executable tests are listed separately. |
 
-[`strong_and_super_of_windows_and_upper`](Main.lean) proves `Claim ∧ SuperClaim` from `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101` and `Upper`. [`strong_and_super_of_records_and_upper`](Main.lean) combines the first two as `EightRecords`. The earlier six-input reduction remains available as [`strong_and_super_of_bounds`](Reduction.lean).
+The [local-input theorem `strong_and_super_of_actual_five_windows`](Main.lean) takes `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101` and `ActualFiveWindowEstimates`. [`strong_and_super_of_records_and_five_windows`](Main.lean) combines the first two as `EightRecords`. The [earlier interface accepting `Upper`](Main.lean) and the [six-input reduction](Reduction.lean) remain available.
 
 ## §1 · The two conjectures
 
@@ -34,10 +34,27 @@ The numbers below refer to the displayed equations of the paper. Names are in `S
 | (4) · actual spectral estimate | **Open** | Specialize the metric and the order-two mark on $[1,9/5)$, prove the geometric hypotheses and apply the isolated-layer estimate. [`spectral()`](../../research/tests/check_spectral.py) checks constants including 0.710 and 0.729. |
 | (5) · pivot and fourth roots | **Kernel** | [`pivot_identity`, `plucker`, `fourth_identity`](Local.lean) give the product identity after dividing by the square roots of the index differences, the relation on the three minors and the formula for $\phi(t)-1$. |
 | (6) · odd-prime contribution | **Kernel** | [`odd_surplus`, `odd_charge`, `contact_mass`](Local.lean) check the scalar gain, the loss $17/40$ and the contact inequality under a width bound. |
-| (6) and the inputs to (7) | **Open** | Prove the valuation estimates and the averages over signs, pivots, embeddings and fourth roots, including the dyadic and archimedean estimates. [`branch_audit()`](../../research/tests/check_spectral.py) tests the enumerated branch cases. |
-| (7) · five-hit bound | **Kernel** | [`five_hit`](Local.lean) combines `spec`, `odd`, `dyadic`, `even`, `hv` and `arch`. Its arguments `V`, `L` and `M` stand for $\log V$, $\log L$ and $\log x_*$. |
-| §3, averaging after (7) | **Kernel** | [`average_five`](Local.lean) combines the averaged inequalities, including the saving $\log(2^{15}/9)$, to give the constants 4.3 and 1.77. |
-| Averaging over the actual $K-5$ windows | **Open** | [`Upper`](Reduction.lean) requires $0.021\log q/2\le$ [`windowRate K`](Gap.lean). It still needs the specialization above, gap multiplicities, Jensen's inequality and the telescoping bound for the roots. |
+| (7) · exact Vandermonde product | **Kernel** | [`windowProductNat_eq`, `windowProductNat_pos`](ActualWindowUpper.lean) identify the positive integer product of all ten absolute differences with the product of the list [`windowV`](VandermondeAverage.lean). |
+| (7) · parity and the odd part | **Kernel** | [`five_hit_product_dvd`, `five_hit_log_odd_complement_le`](DyadicVandermonde.lean) prove $32\mid V$ and $\log V_o\le\log V-5\log 2$ for positive $V$. This supplies the parity input of [`five_hit`](Local.lean). The local dyadic estimate below is separate. |
+| (7) · a single window | **Kernel** | [`Short.five_window_to_local`, `Short.log_q_half_le_logRoot`](ActualWindowUpper.lean) combine the four local inequalities with positivity and parity, then use $X\ge(\log q)/2$ for positive hit positions. |
+| All $K-5$ windows | **Kernel** | [`Short.window_positions`](ShortWindowAverages.lean) uses the ordered square indices after dropping the hit at zero. The first $K-1$ remaining entries supply exactly the windows starting at $i=0,\ldots,K-6$ in this new indexing. |
+| Distances and Jensen | **Kernel** | [`shift_sum_le_total`, `sum_log_le_of_average_le`](WindowAveraging.lean) and [`offset_log_positions_le`](VandermondeAverage.lean) bound the mean log distance at lag $j$ by $\log(jU/4)$ for $1\le j\le4$, where $U=3K^2/(2(K-5))$. The logarithm bound follows by summing its tangent inequality. |
+| Mean of $\log V$ | **Kernel** | [`log_windowV`, `sum_windowLogV_upper`](VandermondeAverage.lean) use the four multiplicities $4,3,2,1$. [`Numeric.jensen_log_four_terms`, `Numeric.jensen_log_gt_819`](NumericJensen.lean) prove the saving $\log(2^{15}/9)>8.19$. |
+| Log-root increments | **Kernel** | [`consecutive_differences_telescope`, `total_positions_window_increment_le`](WindowAveraging.lean) bound the sum of $\log x_*-X$ by twice the endpoint difference of log roots. [`Short.root_window_endpoints`](ShortWindowAverages.lean) bounds this by $\log(3K^2/8)$. |
+| §3, global inequality | **Kernel** | [`averaged_window_bound`](VandermondeAverage.lean) and [`Short.upper_from_local_windows`](ShortWindowAverages.lean) yield $0.021\log q/2\le$ [`windowRate K`](Gap.lean). [`upper_of_actual_five_windows`](ActualWindowUpper.lean) proves `ActualFiveWindowEstimates → Upper`. |
+
+### The four open local inequalities
+
+[`ActualFiveWindowEstimates`](ActualWindowUpper.lean) quantifies over every `Short` progression with $8\mid q$ and every strictly increasing list of five positive hit positions in it. For each such list, [`FiveWindowEstimates`](ActualWindowUpper.lean) asks for **one common triple** of real numbers $A,B,G$ satisfying the following bounds. Write $X$ for the mean log root, $M=\log x_*$, $V$ for the integer Vandermonde product, $V_o$ for its odd part and $L$ for the span.
+
+| Input | Status | Required inequality |
+|---|---|---|
+| `spec` | **Open** | $G+B+X+\log(V_o)/20\le 2A-0.7$ |
+| `odd` | **Open** | $0.021(X-\log(V)/5)-(17/40)\log(V_o)\le G$ |
+| `dyadic` | **Open** | $-(17/4)\log 2\le B$ |
+| `arch` | **Open** | $A\le(2M+\log L+0.72)/4+(3/2)\cdot1.19$ |
+
+These estimates still require the spectral specialization and the local arguments over signs, pivots, embeddings and fourth roots. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. [`Upper`](Reduction.lean) remains conditional.
 
 ## §§4–5 · Signs and the determinant
 

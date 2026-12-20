@@ -1,4 +1,5 @@
 import StrongRudin.ThreeColumn
+import StrongRudin.ActualWindowUpper
 
 /-! The determinant argument gives the large-step inequality in §5.
 The joint statements still take the base, finite and spectral inputs. -/
@@ -21,5 +22,20 @@ theorem strong_and_super_of_records_and_upper (base : EightRecords)
     (early : Certificate 8 12) (windows : Certificate 20 101)
     (upper : Upper) : Claim ∧ SuperClaim :=
   strong_and_super_of_records base early windows determinant_verified upper
+
+/-- The remaining analytic input is local to five positive hit positions.
+The passage to the averaged step bound is part of the proof. -/
+theorem strong_and_super_of_actual_five_windows (hs : Through52) (hu : Unique52)
+    (early : Certificate 8 12) (windows : Certificate 20 101)
+    (estimates : ActualFiveWindowEstimates) : Claim ∧ SuperClaim :=
+  strong_and_super_of_windows_and_upper hs hu early windows
+    (upper_of_actual_five_windows estimates)
+
+/-- The same reduction with the two base cases grouped as EightRecords. -/
+theorem strong_and_super_of_records_and_five_windows (base : EightRecords)
+    (early : Certificate 8 12) (windows : Certificate 20 101)
+    (estimates : ActualFiveWindowEstimates) : Claim ∧ SuperClaim :=
+  strong_and_super_of_records_and_upper base early windows
+    (upper_of_actual_five_windows estimates)
 
 end StrongRudin

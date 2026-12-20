@@ -36,7 +36,10 @@ assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
         "StrongRudin.Sieve.pass", "StrongRudin.Quartet.Abscissa.exclude",
         "StrongRudin.Quartet.Abscissa.exclude_fifth",
         "StrongRudin.strong_and_super_of_windows_and_upper",
-        "StrongRudin.strong_and_super_of_records_and_upper"} <= required
+        "StrongRudin.strong_and_super_of_records_and_upper",
+        "StrongRudin.upper_of_actual_five_windows",
+        "StrongRudin.strong_and_super_of_actual_five_windows",
+        "StrongRudin.strong_and_super_of_records_and_five_windows"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for line in Path(sys.argv[1]).read_text().splitlines():

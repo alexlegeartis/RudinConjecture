@@ -2,7 +2,9 @@
 
 [Preprint](../../preprint/strong-rudin/strong-rudin.pdf) · [Proof crosswalk](CROSSWALK.md) · [Computation record](../../research/verification/spectral.md)
 
-[`StrongRudin.strong_and_super_of_windows_and_upper`](Main.lean) proves `Claim ∧ SuperClaim` from [five inputs](#remaining-inputs). The alternative `strong_and_super_of_records_and_upper` groups `Through52` and `Unique52` as `EightRecords`. Both statements retain the two finite certificates and the averaged spectral estimate `Upper`.
+[`StrongRudin.strong_and_super_of_actual_five_windows`](Main.lean) proves `Claim ∧ SuperClaim` from [five inputs](#remaining-inputs). The alternative `strong_and_super_of_records_and_five_windows` groups `Through52` and `Unique52` as `EightRecords`. The previous theorems accepting `Upper` are still available.
+
+**Averaging over all $K-5$ windows is proved in Lean.** [`upper_of_actual_five_windows`](ActualWindowUpper.lean) derives `Upper` from `ActualFiveWindowEstimates`. The [four local inequalities](CROSSWALK.md#the-four-open-local-inequalities) remain open. They concern spectral, odd-prime, dyadic and archimedean contributions for the same five hit positions.
 
 **The determinant argument in §§4–5 is complete in Lean.** [`threeColumnBound_verified` and `determinant_verified`](ThreeColumn.lean) take no extra hypotheses. For $K\ge249$, [`Short.large_step_lower`](Main.lean) proves $32K\le3\log q$ for any `Short` progression. The opposite strict inequality (3) still requires `Upper`. The finite searches cover $13\le K\le21$ and $22\le K\le248$.
 
@@ -17,7 +19,7 @@ bash lean/tools/verify-strong.sh
 
 For the 9-hit kernel check run `bash checks/replay_small.sh` from the root. It also needs a C++ compiler, GMP and OpenMP. [The exporter](../../checks/export_small.cpp) builds the local rejection table without running the C++ enumeration. [The generator](../../checks/small.py) emits the packed table as integer literals and splits the proof into 12 cases by the first positive position. The kernel checks the split by definitional equality and all branches by `decide +kernel`. The full script took 33 seconds with the Lean library built. The generated theorem `small_certificate` has one hypothesis, the validity of this particular table.
 
-The [script](../tools/verify-strong.sh) checks the source, builds with warnings treated as errors, prints the joint theorem's type and audits [175 declarations](../tools/StrongAudit.lean). The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. An axiom audit does not discharge hypotheses in a theorem's type.
+The [script](../tools/verify-strong.sh) checks the source, builds with warnings treated as errors, prints the joint theorem's type and audits [207 declarations](../tools/StrongAudit.lean). The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. An axiom audit does not discharge hypotheses in a theorem's type.
 
 ## Records, rank and the minor
 
@@ -50,7 +52,7 @@ The [script](../tools/verify-strong.sh) checks the source, builds with warnings 
 | [`Unique52`](Minimum.lean) | Normalized uniqueness at records through 52 | Theorem 1(SS) of the same paper |
 | [`Certificate 8 12`](Reduction.lean) | Exclude nine hits starting at 0 with $m_i\le12i$. The kernel has checked the enumeration for the exported table. | Section 6, first window |
 | [`Certificate 20 101`](Reduction.lean) | Exclude 21 hits starting at 0 with $m_i\le101i$. | Section 6, second window |
-| [`Upper`](Reduction.lean) | $0.021\log q/2\le$ `windowRate K` | Section 3, averaging over windows |
+| [`ActualFiveWindowEstimates`](ActualWindowUpper.lean) | For every strictly increasing list of five positive hit positions, prove `spec`, `odd`, `dyadic` and `arch` with the same $A,B,G$. | Sections 2–3, through (7) |
 
 ## The finite interface
 
@@ -64,5 +66,5 @@ The [regression tests](../../checks/verify_search.py) compare the bit masks with
 ## Plan for a complete proof
 
 1. **Certify the finite cases.** Instantiate the quartet lemmas, verify the concrete descent and odd-divisibility tests, and supply the curve and slope hypotheses of `Abscissa.exclude` for the modular exclusions. Prove that every bit clear in the small table is justified, then do the same for the large table. Partition the large evaluation by initial offsets and prove each part with the kernel. Use `eightRecords_iff` to reduce the small-length inputs to eight threshold classifications, including the equality cases.
-2. **Derive `Upper`.** State OpenAI's [Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf) precisely. Specialize to the determinant-one metric, the order-two mark on $[1,9/5)$ and the three targets. Check stability including rational marks. Derive the local first-coefficient estimates, both fourth-root averages and the odd, dyadic and archimedean contributions required by `five_hit`. Sum over consecutive windows and apply `spectral_envelope`. This removes `Upper` in favor of just the stated spectral results once all auxiliary lemmas have been proved.
-3. **Keep the external interface explicit.** Until compatible formal statements are available, use Theorem 2.1 and Lemma 2.4 as named hypotheses of a future specialization. Importing those declarations still leaves the specialization and all local estimates needed for `Upper`. After the local work, plug the external proofs into that interface and recheck the theorem type and axiom audit.
+2. **Prove the four local estimates.** State OpenAI's [Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf) precisely. Specialize to the determinant-one metric, the order-two mark on $[1,9/5)$ and the three targets. Check stability including rational marks. Derive the local first-coefficient estimates, both fourth-root averages and the odd, dyadic and archimedean contributions required by `five_hit`. Supply a common triple of witnesses for `FiveWindowEstimates`. The reduction from those local bounds to `Upper` and then to (3) is already checked.
+3. **Keep the external interface explicit.** Until compatible formal statements are available, use Theorem 2.1 and Lemma 2.4 as named hypotheses of a future specialization. Importing those declarations still leaves the specialization and the local estimates needed for `ActualFiveWindowEstimates`. After the local work, plug the external proofs into that interface and recheck the theorem type and axiom audit.
