@@ -3,7 +3,7 @@
 | Library | Main statement | Proof status |
 |---|---|---|
 | [RudinABC](RudinABC/) | The number of squares is $O(\sqrt N)$ uniformly in the integer progression. | [The reduction to integer abc](RudinABC/Main.lean) and [the separate unconditional proof](integration/Unconditional.lean) |
-| [StrongRudin](StrongRudin/) | Exact maximum for $N\ge6$, with normalized uniqueness at records for $N\ge8$. | [Joint theorem](StrongRudin/Reduction.lean) with [six explicit inputs](StrongRudin/README.md#remaining-inputs) |
+| [StrongRudin](StrongRudin/) | Exact maximum for $N\ge6$, with normalized uniqueness at records for $N\ge8$. | [Joint theorem](StrongRudin/MinorEstimates.lean) with [six explicit inputs](StrongRudin/README.md#remaining-inputs) · [Proof crosswalk](StrongRudin/CROSSWALK.md) |
 
 The libraries share one [Lake workspace](lakefile.toml), one Mathlib lock file and the definition of the square count on signed integers. The strong proof reuses the counting and normalization lemmas. It does not invoke the ordinary square-root theorem.
 

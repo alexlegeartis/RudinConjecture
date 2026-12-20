@@ -84,3 +84,61 @@ import StrongRudin
 #print axioms StrongRudin.rank_from_spanning
 #print axioms StrongRudin.centered_entry
 #print axioms StrongRudin.odd_sign_rank
+
+#check StrongRudin.minorEstimates_verified
+#check StrongRudin.determinant_from_threeColumnBound
+#check StrongRudin.strong_and_super_of_three_columns
+#check StrongRudin.strong_and_super_of_records_and_columns
+#print axioms StrongRudin.odd_weight
+#print axioms StrongRudin.prime_weight
+#print axioms StrongRudin.Short.root_data
+#print axioms StrongRudin.RootData.sign_cases
+#print axioms StrongRudin.RootData.block_prod
+#print axioms StrongRudin.RootData.block_dvd
+#print axioms StrongRudin.RootData.block_pos
+#print axioms StrongRudin.RootData.prime_not_base
+#print axioms StrongRudin.RootData.signed
+#print axioms StrongRudin.RootData.lifted
+#print axioms StrongRudin.RootData.roots_ne
+#print axioms StrongRudin.RootData.combine
+#print axioms StrongRudin.RootData.two_mem
+#print axioms StrongRudin.RootData.half
+#print axioms StrongRudin.RootData.same_dvd
+#print axioms StrongRudin.RootData.opposite_dvd
+#print axioms StrongRudin.RootData.weight_sum
+#print axioms StrongRudin.RootData.gram_diag
+#print axioms StrongRudin.RootData.gram_split
+#print axioms StrongRudin.RootData.log_dvd
+#print axioms StrongRudin.RootData.pair_bounds
+#print axioms StrongRudin.RootData.step_pos
+#print axioms StrongRudin.RootData.height_nonneg
+#print axioms StrongRudin.RootData.root_range
+#print axioms StrongRudin.RootData.shift_nonneg
+#print axioms StrongRudin.RootData.centered
+#print axioms StrongRudin.RootData.odd_primes
+#print axioms StrongRudin.RootData.odd_card
+#print axioms StrongRudin.RootData.many_primes
+#print axioms StrongRudin.RootData.spanning_bound
+#print axioms StrongRudin.RootData.independent_signs
+#print axioms StrongRudin.RootData.poly_independent
+#print axioms StrongRudin.RootData.minor_columns
+#print axioms StrongRudin.nonzero_restriction
+#print axioms StrongRudin.RootData.minor_order
+#print axioms StrongRudin.RootData.entry_independent
+#print axioms StrongRudin.RootData.nonzero_minor
+#print axioms StrongRudin.determinant_of_minor_estimates
+#print axioms StrongRudin.strong_and_super_of_minors
+#print axioms StrongRudin.MinorLower.pow_card_dvd_det_of_rows
+#print axioms StrongRudin.RootData.minor_prime_power_dvd
+#print axioms StrongRudin.RootData.minor_two_power_dvd
+#print axioms StrongRudin.RootData.minor_full_factor_dvd
+#print axioms StrongRudin.RootData.minor_divisibility_lower
+#print axioms StrongRudin.MinorUpper.hadamard_sq
+#print axioms StrongRudin.RootData.rootEnvelope_pos
+#print axioms StrongRudin.RootData.root_le_envelope
+#print axioms StrongRudin.RootData.log_rootEnvelope_le
+#print axioms StrongRudin.RootData.minor_hadamard_upper
+#print axioms StrongRudin.minorEstimates_verified
+#print axioms StrongRudin.determinant_from_threeColumnBound
+#print axioms StrongRudin.strong_and_super_of_three_columns
+#print axioms StrongRudin.strong_and_super_of_records_and_columns

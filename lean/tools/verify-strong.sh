@@ -27,7 +27,10 @@ import sys
 
 required = set(re.findall(r"^#print axioms (StrongRudin\.[\w.]+)$",
                           Path("tools/StrongAudit.lean").read_text(), re.M))
-assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit"} <= required
+assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
+        "StrongRudin.minorEstimates_verified", "StrongRudin.determinant_from_threeColumnBound",
+        "StrongRudin.strong_and_super_of_three_columns",
+        "StrongRudin.strong_and_super_of_records_and_columns"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for line in Path(sys.argv[1]).read_text().splitlines():

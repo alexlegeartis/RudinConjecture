@@ -10,3 +10,4 @@ import StrongRudin.ProjectionRank
 import StrongRudin.EightRecords
 import StrongRudin.SpanningRank
 import StrongRudin.OddSignRank
+import StrongRudin.MinorEstimates

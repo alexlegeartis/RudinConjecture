@@ -9,7 +9,7 @@ Let $Q(N)$ be the largest number of squares, including zero, in a nonconstant in
 | [Ordinary Rudin](preprint/rudin-abc/) | $Q(N)=O(\sqrt N)$ | The paper reduces the bound to integer $abc$. A [separate Lean proof](lean/integration/Unconditional.lean) supplies this input from OpenAI's integer $abc$ theorem. |
 | [Strong and super-strong Rudin](preprint/strong-rudin/) | $Q(N)=Q_{24}(N)$ for $N\ge6$, with uniqueness at records for $N\ge8$. | Computer-assisted proof assuming [OpenAI, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). The [Lean formalization](lean/StrongRudin/) is partial. |
 
-The [joint Lean theorem](lean/StrongRudin/Reduction.lean) takes **six inputs**. The [list](lean/StrongRudin/README.md#remaining-inputs) includes `Through52` and `Unique52` for the small lengths, two instances of `Certificate` for the 9-hit and 21-hit searches, `Determinant` for the bounded nonzero minor and `Upper` for the averaged spectral estimate.
+The [joint Lean theorem](lean/StrongRudin/MinorEstimates.lean) takes **six inputs**. The [list](lean/StrongRudin/README.md#remaining-inputs) includes `Through52` and `Unique52` for the small lengths, two instances of `Certificate` for the 9-hit and 21-hit searches, `ThreeColumnBound` for the number of distinct prime factors of the step and `Upper` for the averaged spectral estimate. Lean constructs the nonzero minor and proves both determinant bounds once the three-column estimate is supplied.
 
 ## Verification
 

@@ -11,11 +11,13 @@ The numbers below refer to the displayed equations of the paper. Names are in `S
 | **External** | The paper invokes a mathematical result outside this Lean development. |
 | **Open** | A formal input or a step needed to prove it is still missing. Executable tests are listed separately. |
 
+[`strong_and_super_of_three_columns`](MinorEstimates.lean) proves `Claim ∧ SuperClaim` from `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101`, `ThreeColumnBound` and `Upper`. [`strong_and_super_of_records_and_columns`](MinorEstimates.lean) packages the first two as `EightRecords`.
+
 ## §1 · The two conjectures
 
 | Paper | Status | Lean statement and scope |
 |---|---|---|
-| Theorem 1, (S) and (SS) | **Kernel** | [`Claim`](Benchmark.lean) bounds the count by `bench N` for nonzero signed steps. [`SuperClaim`](Minimum.lean) characterizes equality at `Record N` for positive steps and squarefree gcd. [`strong_and_super_of_bounds`](Reduction.lean) proves their conjunction from six inputs. |
+| Theorem 1, (S) and (SS) | **Kernel** | [`Claim`](Benchmark.lean) bounds the count by `bench N` for nonzero signed steps. [`SuperClaim`](Minimum.lean) characterizes equality at `Record N` for positive steps and squarefree gcd. [`strong_and_super_of_bounds`](Reduction.lean) is the original interface with `Determinant` in place of `ThreeColumnBound`. |
 | Initial lengths through 52 | **External** | [González-Jiménez and Xarles, Theorem 1(S) and (SS)](https://arxiv.org/pdf/1301.5122) supply the two base cases in the paper. |
 | Base cases in Lean | **Open** | [`Through52`](Benchmark.lean) and [`Unique52`](Minimum.lean) remain inputs. The eight record lengths are 8, 13, 16, 23, 27, 36, 41 and 52. |
 | Reduction to those records | **Kernel** | [`eightRecords_iff`](EightRecords.lean) proves `EightRecords ↔ Through52 ∧ Unique52`. The threshold classifications themselves remain open. |
@@ -39,13 +41,24 @@ The numbers below refer to the displayed equations of the paper. Names are in `S
 
 ## §§4–5 · Signs and the determinant
 
+Write $Q=q/4$, $s=\omega(Q)$ and $Y=3K^2/8$. The determinant branch now needs **one estimate**, [`ThreeColumnBound`](MinorReduction.lean). For each `Short` progression with $K\ge249$, prove $K\le8s$. The paper proves the stronger $K\le8(s-1)$.
+
 | Paper | Status | Lean statement and scope |
 |---|---|---|
-| (8) pair bounds, (9) summation, (10) root bound and three heaviest columns | **Open** | Establish the pair bounds from signed prime powers, sum over the selected hits and prove $K\le8(s-1)$ with $s=\omega(q/4)$. [`check_step.py`](../../research/notes/check_step.py) checks the numerical comparisons. |
-| §4, rank from the trace | **Kernel** | [`rank_from_trace`](TraceRank.lean), [`rank_from_projection`](ProjectionRank.lean), [`projection_for_family`, `rank_from_spanning`](SpanningRank.lean) and [`centered_entry`, `odd_sign_rank`](OddSignRank.lean) give the abstract rank argument under entry, weight and spanning hypotheses. |
-| §5, odd polynomial | **Kernel** | [`sign_lift`](SignLift.lean) proves the integral congruence for the polynomial scaled by $1/8$ relative to the paper. |
-| §5, nonzero minor and both bounds | **Open** | [`Determinant`](Reduction.lean) requires $K-11$ distinct odd primes, a nonzero integer and both logarithmic bounds. Instantiate the sign matrix, select the minor, prove divisibility and apply Hadamard's inequality. |
+| §4, extracting roots and signs | **Kernel** | [`Short.root_data`, `RootData.signed`, `RootData.same_dvd`, `RootData.opposite_dvd`](RootSigns.lean) construct signed congruences at prime powers, including the extra factor of two. |
+| (8) · pair bounds | **Kernel** | [`RootData.gram_split`, `RootData.pair_bounds`, `RootData.centered`](SignGram.lean) prove both off-diagonal bounds and the centered estimate. |
+| (9)–(10) · estimate needed in §5 | **Kernel** | For the full set of hits, [`RootData.root_le_envelope`, `RootData.log_rootEnvelope_le`](MinorUpper.lean) sum the Gram bounds and give $\log x_i\le\log Y+K\log q/(2(K-1))$. This suffices for the upper bound on the determinant. |
+| (9) and the three heaviest columns | **Open** | The selected-subset estimate and the tail argument in the paper have yet to yield `ThreeColumnBound`. The minimality argument concerns the actual ordered hits of `Short`. An arbitrary `RootData` need only have the same $Q$, fixed by `RootData.step`. [`check_step.py`](../../research/notes/check_step.py) checks numerical comparisons. |
+| §4, rank from the trace | **Kernel** | [`rank_from_trace`](TraceRank.lean), [`rank_from_projection`](ProjectionRank.lean), [`projection_for_family`, `rank_from_spanning`](SpanningRank.lean) and [`odd_sign_rank`](OddSignRank.lean) give the abstract rank argument. |
+| §4, applying the rank bound | **Kernel** | [`prime_weight`](PrimeWeight.lean) gives $s\log s\le\log Q$ for $s\ge32$. Combining this with the pair bounds and $K\le8s$, [`RootData.spanning_bound`, `RootData.independent_signs`](SignDimension.lean) give odd sign rank at least $K-5$. |
+| §5, selecting the minor | **Kernel** | [`RootData.poly_independent`, `RootData.minor_columns`](MinorColumns.lean) extend the six weighted Vandermonde columns by $K-11$ odd sign columns. [`nonzero_restriction`, `RootData.minor_order`, `RootData.nonzero_minor`](NonzeroMinor.lean) select $K-5$ distinct hits with nonzero integral determinant under the coarse bound. The stored matrix is transposed. |
+| §5, odd polynomial | **Kernel** | [`sign_lift`](SignLift.lean) and [`RootData.lifted`](RootSigns.lean) give the congruence for the polynomial scaled by $1/8$ relative to the paper. |
+| §5, lower bound | **Kernel** | [`RootData.minor_prime_power_dvd`, `RootData.minor_two_power_dvd`, `RootData.minor_full_factor_dvd`, `RootData.minor_divisibility_lower`](MinorLower.lean) combine $2^{K-12}$ with the sixth powers of the selected prime powers and take logarithms for a nonzero minor. |
+| §5, upper bound | **Kernel** | [`MinorUpper.hadamard_sq`, `RootData.minor_hadamard_upper`](MinorUpper.lean) prove the squared Hadamard inequality and use the full-set root estimate to bound the selected determinant. |
+| §5, combining the estimates | **Kernel** | [`minorEstimates_verified`](MinorEstimates.lean) proves `MinorEstimates`. By [`determinant_of_minor_estimates`](MinorReduction.lean), [`determinant_from_threeColumnBound`](MinorEstimates.lean) then proves `ThreeColumnBound → Determinant`. |
 | §5, contradiction for every $K\ge249$ | **Kernel** | [`large_product`](Primes.lean) supplies the prime product bound. [`determinant_gap`](Determinant.lean) makes `divisibilityBound` and `hadamardBound` incompatible under (3). [`determinant()`](../../research/tests/check_spectral.py) separately checks the scalar comparisons. |
+
+At $K=249$ the minor has order 244 with six polynomial columns and 238 odd sign columns. The power of two in its divisor is $2^{237}$.
 
 ## §6 · The finite calculation
 
