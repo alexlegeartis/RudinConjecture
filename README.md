@@ -1,34 +1,53 @@
-# Rudin's conjectures on squares in arithmetic progressions
+# Squares in arithmetic progressions
 
-| Question | Preprint | Lean 4 |
+[Ordinary Rudin · PDF](preprint/rudin-abc/rudin-abc.pdf) · [Strong and super-strong Rudin · PDF](preprint/strong-rudin/strong-rudin.pdf) · [How to verify](#verification) · [Six Lean inputs](lean/StrongRudin/README.md#remaining-inputs)
+
+Let $Q(N)$ be the largest number of squares, including zero, in a nonconstant integer arithmetic progression of length $N$. Let $Q_{24}(N)$ count them in $1+24n$ for $0\le n<N$.
+
+| Result | Statement | Proof status |
 |---|---|---|
-| How many squares can $N$ terms contain? | [Rudin's conjecture from the abc conjecture](preprint/rudin-abc/rudin-abc.pdf) | [RudinABC](lean/RudinABC/) · [proof with OpenAI's integer abc theorem](lean/integration/Unconditional.lean) |
-| Which progression attains the maximum? | [The Strong and Super-Strong Rudin Conjectures from OpenAI's Spectral Height Inequality](preprint/strong-rudin/strong-rudin.pdf) | [StrongRudin](lean/StrongRudin/) · [six remaining inputs](lean/StrongRudin/README.md#remaining-inputs) |
+| [Ordinary Rudin](preprint/rudin-abc/) | $Q(N)=O(\sqrt N)$ | The paper reduces the bound to integer $abc$. A [separate Lean proof](lean/integration/Unconditional.lean) supplies this input from OpenAI's integer $abc$ theorem. |
+| [Strong and super-strong Rudin](preprint/strong-rudin/) | $Q(N)=Q_{24}(N)$ for $N\ge6$, with uniqueness at records for $N\ge8$. | Computer-assisted proof assuming [OpenAI, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). The [Lean formalization](lean/StrongRudin/) is partial. |
 
-[Preprint sources](preprint/) · [Lean workspace](lean/) · [Computations and research notes](research/)
+The [joint Lean theorem](lean/StrongRudin/Reduction.lean) takes **six inputs**. The [list](lean/StrongRudin/README.md#remaining-inputs) includes `Through52` and `Unique52` for the small lengths, two instances of `Certificate` for the 13-hit and 21-hit searches, `Determinant` for the bounded nonzero minor and `Upper` for the averaged spectral estimate.
 
-## Strong and super-strong Rudin
+## Verification
 
-The second paper gives one computer-assisted reduction to [OpenAI's absolute spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). Under these hypotheses, $1+24n$ attains the maximum for every $N\ge6$. At each $N\ge8$ where its count increases, it is the unique maximizer up to reversal and common square scaling.
-
-The [paper](preprint/strong-rudin/strong-rudin.pdf) bounds the step using five consecutive square terms. For $K\ge249$ hits, agreement in the three heaviest sign columns gives $K\le8(s-1)$ with $s=\omega(q)$. The trace inequality gives at least $K-5$ independent odd sign columns for the determinant. Lean checks the projection and rank argument under explicit hypotheses on the entries and spanning family.
-
-For $13\le K\le21$ one search covers 13 hits in $[0,155]$. For $22\le K\le248$ the 21-hit search leaves [288 lists](lean/StrongRudin/Leaves.lean) for a final test involving 157 distinct quartet shapes. Lean checks these selections and proves the general search rule. The [joint theorem](lean/StrongRudin/Reduction.lean) retains [six explicit inputs](lean/StrongRudin/README.md#remaining-inputs), including both finite certificates. See the [computation record](research/verification/spectral.md) for the exact checks and their scope.
-
-## Reproduce the results
-
-From the repository root, follow the [Lean setup](lean/README.md) and the [computation requirements](research/verification/spectral.md).
+From the repository root, follow the [Lean setup](lean/README.md) and [computation requirements](research/verification/spectral.md#reproduce).
 
 ```sh
+# Build both libraries and audit their axioms
 bash lean/tools/fetch-cache.sh
-bash lean/tools/verify.sh
+bash lean/tools/verify.sh --clean
 bash lean/tools/verify-strong.sh
-make -C research check-spectral-full THREADS=7
+
+# Reproduce the scalar checks and the 13-hit search
+make -C research check-spectral check-spectral-records THREADS=2
+```
+
+[Proof CI](.github/workflows/proof.yml) runs these checks and rebuilds both papers. The [unconditional replay for ordinary Rudin](lean/RudinABC/README.md#unconditional-replay) runs in its [own workflow](.github/workflows/unconditional-rudin.yml) with a separate Lean toolchain.
+
+```sh
+# Ordinary Rudin with OpenAI's integer abc proof
+bash lean/integration/openai-abc/verify.sh
+
+# Additional checks for strong Rudin outside proof CI
+make -C research check-spectral-window THREADS=7
 python3 checks/verify_leaves.py
 bash checks/replay_small.sh
 ```
 
-The ordinary square-root theorem has a [separate unconditional replay](lean/RudinABC/README.md#unconditional-replay) on the toolchain used for the integer $abc$ proof.
+The first additional check runs the full 21-hit search. The second compares its export with all 288 recorded lists and checks their chosen quartets. The third runs the compiled Lean checker on the 13-hit window using a table generated by C++. The [computation record](research/verification/spectral.md) gives the expected counts and the command to run both searches together. Certifying either search in Lean still requires proofs of the table's arithmetic validity and of the full checker's result.
+
+## Exact maximizers
+
+A length $N\ge8$ is a record when $Q_{24}(N)>Q_{24}(N-1)$. At such lengths the super-strong statement says that among progressions $a+qn$ with $q>0$ and $\gcd(a,q)$ squarefree, only $(q,a)=(24,1)$ attains $Q(N)$.
+
+The seven-page paper assumes the absolute spectral height inequality for stable data and the isolated-layer estimate in [OpenAI, *Absolute spectral height inequalities on the projective line*](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). Sections 2–3 specialize them to five successive square hits and bound the common difference. The small-length cases use [González-Jiménez and Xarles, Theorem 1(S) and (SS)](https://arxiv.org/pdf/1301.5122) through $N=52$.
+
+For a shortest counterexample with $K$ square hits, Sections 4–5 rule out $K\ge249$ by a determinant argument. Section 6 reduces $13\le K\le21$ to 13 hits in $[0,155]$ and $22\le K\le248$ to 21 hits with offsets $m_i\le101i$. The latter search uses [157 distinct quartet shapes on 288 final lists](lean/StrongRudin/Leaves.lean).
+
+[Preprint sources](preprint/) · [Lean libraries](lean/) · [Computations](research/) · [Research archive](research/ARCHIVE.md)
 
 ## Contributions and AI use
 

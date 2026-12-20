@@ -2,9 +2,9 @@ name: Verify Rudin proofs and build papers
 on:
   push:
     branches: [main, strong-rudin]
-    paths: ['lean/**', 'preprint/**', 'research/verification/**', 'research/Makefile', 'research/tests/check_spectral.py', 'research/notes/check_step.py', '.github/workflows/proof.yml']
+    paths: ['checks/**', 'lean/**', 'preprint/**', 'research/verification/**', 'research/Makefile', 'research/tests/check_spectral.py', 'research/notes/check_step.py', '.github/workflows/proof.yml']
   pull_request:
-    paths: ['lean/**', 'preprint/**', 'research/verification/**', 'research/Makefile', 'research/tests/check_spectral.py', 'research/notes/check_step.py', '.github/workflows/proof.yml']
+    paths: ['checks/**', 'lean/**', 'preprint/**', 'research/verification/**', 'research/Makefile', 'research/tests/check_spectral.py', 'research/notes/check_step.py', '.github/workflows/proof.yml']
   workflow_dispatch:
 
 permissions:
@@ -61,7 +61,7 @@ jobs:
           git diff --exit-code -- preprint/*/*.bbl
 
   computation:
-    name: Scalar bounds and inclusive searches
+    name: Scalar bounds and the 13-hit search
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -72,5 +72,5 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libgmp-dev
-      - name: Replay the scalar checks and all nine inclusive searches
+      - name: Check the scalar bounds and run the 13-hit search
         run: make -C research check-spectral check-spectral-records THREADS=2
