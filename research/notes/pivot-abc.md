@@ -43,7 +43,7 @@ $\mathcal D_\alpha$ on the triples in these fields. For $1<\alpha<4/3$
 the existence of such a constant follows from the bounded-degree number-field
 [$abc$ conjecture](https://swc-math.github.io/aws/1998/98Vojta.pdf#page=6), with its discriminant
 term. For any minimal counterexample to strong Rudin beyond the
-[companion verification through length 157](../README.md#finite-input-and-related-work), the number $K$
+[companion verification through length 157](../ARCHIVE.md#finite-input-and-related-work), the number $K$
 of hits and the normalized step $q$ satisfy
 
 $$

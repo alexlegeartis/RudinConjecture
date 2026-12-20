@@ -1,17 +1,6 @@
-# Strong and super-strong Rudin
+# Earlier work on strong Rudin
 
-[Preprint](preprint/strong-rudin.pdf) · [Source and build](preprint/README.md) · [Verification](verification/spectral.md) · [Partial Lean proof](../lean/StrongRudin/README.md)
-
-The current draft gives one computer-assisted reduction to [OpenAI's spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). It covers the maximum for every length $N\ge6$ and normalized uniqueness at the record lengths $N\ge8$. The step is unrestricted.
-
-The new endpoint is $n_{K-1}\le t_K$. The inclusive search checks the two surviving lists at equality. The second search, the determinant and the spectral estimate all apply with this endpoint. The complete reproduction command is in the [computation record](verification/spectral.md).
-
-## Earlier notes
-
-<details>
-<summary>Historical results, research notes and their original reproduction instructions</summary>
-
-The material below records earlier stages of the project. The proof in the current preprint uses only the results it cites.
+For the current proof and reproduction instructions, see the [research index](README.md) and [computational supplement](verification/supplement.pdf). The following notes describe earlier stages of the project. In archived documents the old path `strong/` now corresponds to `research/`.
 
 **Two computer-assisted results.** Both allow an arbitrary starting integer and use no conjectural height estimate.
 
@@ -115,27 +104,25 @@ From the repository root, run any of the following targets.
 
 | Command | Requirements and coverage |
 |---|---|
-| `make -C strong check-factor THREADS=28` | Reproduces the [$10^{3135}$ bound](notes/weighted-signs.pdf) including the short run for 13 to 21 hits and the weighted determinant. Requires Python and GNU C++17 with OpenMP and GMP C++ development files. Allow 8 GB of available memory and several hours, depending on hardware. |
-| `make -C strong check-falsifiable THREADS=8` | Reproduces the second [conditional proof](notes/falsifiable-abc.pdf), including the scalar comparisons and both rank-one searches. Requires GNU C++17 with OpenMP, GMP C++ development files and Python. |
-| `make -C strong check-cm THREADS=12` | Runs the scalar checks, direct enumeration controls under the undefined behavior sanitizer and full [CM computation](notes/cm-vf.pdf). Requires Python and GNU C++17 with OpenMP. |
-| `make -C strong check-rational THREADS=16` | Runs the [rational search](notes/rational-vf.md) through $2^{80}$ with the arithmetic controls. Requires GNU C++17 with OpenMP and GMP. Use `check-rational-small` to run just the controls. |
-| `make -C strong check-core` | Python 3.10+ standard library. Runs the [scalar verifier](notes/check_step.py), benchmark checks, the mixed-parity example, five-hit identities, pivot checks, scalar height comparisons, prime-divisor sign identities and the Selmer moment checks. |
-| `make -C strong check-large THREADS=8` | Full computation for the $10^{1816}$ bound. Runs the scalar and early checks, then the rank-one and rank-two tests and the combinatorial search. Requires GNU C++17 with OpenMP, GMP C++ development files and Python. Allow 8 GB of available memory and several hours, depending on hardware. |
-| `make -C strong check-wide THREADS=8` | Reproduces the [wider step bound](notes/wide-window.md) with the same dependencies. |
-| `make -C strong check-length THREADS=8` | Verifies the [length bound through 1002](notes/profile-window.pdf) with arbitrary step. Same dependencies as the step computation. Allow 3 GB of RAM. Includes the checks below. |
-| `make -C strong check-length-small` | Runs the profile checks and tests the search against direct enumeration, exact rational multiples and translated bit sets under the undefined behavior sanitizer. |
-| `make -C strong check-profile` | Checks binary congruences on exact multiples and verifies the rank certificates of the five-position example. |
-| `make -C strong check-selection-small THREADS=8` | Checks the certificate, the recursion and the six-position experiments through span 45, including benchmark controls. Requires Python, GNU C++17 with OpenMP and GMP C++ development files. |
-| `make -C strong check-selection THREADS=8` | Adds a [comparison on longer prefixes](experiments/selection/study.cpp) in a temporary copy of the search. No change to the length verifier or its theorem. |
-| `make -C strong check-joint THREADS=8` | Rebuilds the prefix sample and runs the [localization and joint tests](notes/joint-descent.pdf#page=6) on all 2,858 remaining eight-position sets. |
-| `make -C strong check-conditional` | Checks only the arithmetic comparisons in the separate conditional draft. |
-| `make -C strong check-early` | Only the short computation for 13 to 21 hits at 7500 bits. Use `check-factor-early` for the 16000-bit version. |
-| `make -C strong check-verifier` | Cross-checks selected arithmetic and bit-set operations under the undefined behavior sanitizer. Includes known progressions, reduction of rational multiples, direct subset searches and direct enumeration of rank-two offsets. |
-| `make -C strong check-window THREADS=8` | GNU C++17 with OpenMP, GMP C++ development files and Python. Runs the smaller standalone calculation using only rank one. Allow 2 GB of RAM and several minutes depending on thread count. |
-| `make -C strong check` | Adds SymPy for the symbolic identities. Regenerates all five structural JSON certificates in a temporary directory, compares their contents and checks determinant identities. Tested with SymPy 1.14.0. |
-| `make -C strong pdf` | TeX Live with latexmk, pdfLaTeX, Latin Modern and the packages in each preamble. Rebuilds the PDFs from source. |
-| `make -C strong check-cpp` | A GNU C++17 compiler. Checks syntax of all eight historical programs without launching searches. |
+| `make -C research check-factor THREADS=28` | Reproduces the [$10^{3135}$ bound](notes/weighted-signs.pdf) including the short run for 13 to 21 hits and the weighted determinant. Requires Python and GNU C++17 with OpenMP and GMP C++ development files. Allow 8 GB of available memory and several hours, depending on hardware. |
+| `make -C research check-falsifiable THREADS=8` | Reproduces the second [conditional proof](notes/falsifiable-abc.pdf), including the scalar comparisons and both rank-one searches. Requires GNU C++17 with OpenMP, GMP C++ development files and Python. |
+| `make -C research check-cm THREADS=12` | Runs the scalar checks, direct enumeration controls under the undefined behavior sanitizer and full [CM computation](notes/cm-vf.pdf). Requires Python and GNU C++17 with OpenMP. |
+| `make -C research check-rational THREADS=16` | Runs the [rational search](notes/rational-vf.md) through $2^{80}$ with the arithmetic controls. Requires GNU C++17 with OpenMP and GMP. Use `check-rational-small` to run just the controls. |
+| `make -C research check-core` | Python 3.10+ standard library. Runs the [scalar verifier](notes/check_step.py), benchmark checks, the mixed-parity example, five-hit identities, pivot checks, scalar height comparisons, prime-divisor sign identities and the Selmer moment checks. |
+| `make -C research check-large THREADS=8` | Full computation for the $10^{1816}$ bound. Runs the scalar and early checks, then the rank-one and rank-two tests and the combinatorial search. Requires GNU C++17 with OpenMP, GMP C++ development files and Python. Allow 8 GB of available memory and several hours, depending on hardware. |
+| `make -C research check-wide THREADS=8` | Reproduces the [wider step bound](notes/wide-window.md) with the same dependencies. |
+| `make -C research check-length THREADS=8` | Verifies the [length bound through 1002](notes/profile-window.pdf) with arbitrary step. Same dependencies as the step computation. Allow 3 GB of RAM. Includes the checks below. |
+| `make -C research check-length-small` | Runs the profile checks and tests the search against direct enumeration, exact rational multiples and translated bit sets under the undefined behavior sanitizer. |
+| `make -C research check-profile` | Checks binary congruences on exact multiples and verifies the rank certificates of the five-position example. |
+| `make -C research check-selection-small THREADS=8` | Checks the certificate, the recursion and the six-position experiments through span 45, including benchmark controls. Requires Python, GNU C++17 with OpenMP and GMP C++ development files. |
+| `make -C research check-selection THREADS=8` | Adds a [comparison on longer prefixes](experiments/selection/study.cpp) in a temporary copy of the search. No change to the length verifier or its theorem. |
+| `make -C research check-joint THREADS=8` | Rebuilds the prefix sample and runs the [localization and joint tests](notes/joint-descent.pdf#page=6) on all 2,858 remaining eight-position sets. |
+| `make -C research check-conditional` | Checks only the arithmetic comparisons in the separate conditional draft. |
+| `make -C research check-early` | Only the short computation for 13 to 21 hits at 7500 bits. Use `check-factor-early` for the 16000-bit version. |
+| `make -C research check-verifier` | Cross-checks selected arithmetic and bit-set operations under the undefined behavior sanitizer. Includes known progressions, reduction of rational multiples, direct subset searches and direct enumeration of rank-two offsets. |
+| `make -C research check-window THREADS=8` | GNU C++17 with OpenMP, GMP C++ development files and Python. Runs the smaller standalone calculation using only rank one. Allow 2 GB of RAM and several minutes depending on thread count. |
+| `make -C research check` | Adds SymPy for the symbolic identities. Regenerates all five structural JSON certificates in a temporary directory, compares their contents and checks determinant identities. Tested with SymPy 1.14.0. |
+| `make -C research pdf` | TeX Live with latexmk, pdfLaTeX, Latin Modern and the packages in each preamble. Rebuilds the PDFs from source. |
+| `make -C research check-cpp` | A GNU C++17 compiler. Checks syntax of all eight historical programs without launching searches. |
 
 Use Python with assertions enabled. These commands do not replay the external finite classification, verify a conjectural height inequality or certify the written proofs. The existing Lean workflow is separate.
-
-</details>

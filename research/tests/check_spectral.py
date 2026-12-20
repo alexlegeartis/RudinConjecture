@@ -140,8 +140,9 @@ def finite():
     assert prod(ps[:18])>10**23
     for k in range(22,220): assert t(k)<90*(k-20)
     assert 21*4000//20+6*11+8 == 4274
-    assert 4000*lo(2)>2590
-    assert 13*(F(1,2)+up_sqrt(F(1,8)))+F(3,2)<13
+    assert 4000*lo(2)>2565
+    assert t(220)>=90*(220-20)
+    assert 13*F(7,8)+F(3,2)<13
     print('Inclusive prefix inequalities and the 4000-bit step height cap passed.')
 
 def weighted_sums():
@@ -164,29 +165,34 @@ def weighted_sums():
     assert first<2303 and second<94
     print('Prime integrals bounded above by',dec(first,True),'and',dec(second,True))
 
-def improve(k,b):
-    H=b-F(7,5)
-    delta=k*hi(3*k*k,4)/H
-    mass=(k-11)*lo(2400)-2303*k/H-94*delta*up_sqrt(k/H)-delta**2*hi(2400)
-    return F(k-1,k)*(2*mass+F(2*(k-10),9)*lo(2)-F(k,9)*hi(k)-10*hi(3*k*k,8))
 def determinant():
+    # Primes >= 5 lie in two residue classes modulo 6. Check the
+    # base of the primorial induction, then p_{s+1} >= 3s-2 > e(s+1).
+    assert prod(ps[:20]) >= 20**20 and 3*20-2 > F(272,100)*21
     k=220
-    assert prod(ps[:20])>=20**20 and 3*20-2>F(272,100)*21
-    assert F(k-4,k)*lo(k-4)>F(96,100)*hi(k) and 4<5*F(96,100)**2
-    assert 3*(k-13)-5 >= F(5*k,2)
-    u=2*sum(lo(p) for p in ps[1:k-14])-F(k,9)*hi(k)-10*hi(3*k*k,8)
-    assert F(k-1,k)*u>2205
-    assert 2*lo(5*k,2)-(hi(k)+F(101,100))/9-F(20,k)>11
-    assert hi(4)<F(7,5)
-    for k in range(220,297):
-        b=F(2205+10*(k-220))
-        vals=[]
-        for i in range(4):
-            b=improve(k,b)
-            vals.append(dec(b))
-        if k==220: print('K=220, four strict lower bounds:',', '.join(vals))
-        assert b>2590+5*(k-220)
-    assert 2205+10*(297-220)==2590+5*(297-220)
+    assert (k-4)*lo(k-4)>5*k and lo(2)<1 and hi(2)<1<lo(4)
+    assert 2565 + 2*(1000-220) < 5*1000 + 1
+    assert F(2565-1,k)<F(117,10)
+
+    # Write F_K(x)=a-b/x-(c*sqrt(x)+d)/x^2. We take a lower
+    # enclosure of a and upper enclosures of b,c,d at the one endpoint.
+    A = lo(2400)
+    D = hi(3*k*k,4)
+    Y = hi(3*k*k,8)
+    # In 220 <= K <= 1000, 2(1-11/K)A-log(K)/9 increases,
+    # and (log Y)/K, D/K and D^2/K decrease.
+    assert 22*A*9>1000 and lo(3*k*k,8)>2 and lo(3*k*k,4)>10 and F(1,k-1)+F(4,10)<1
+    r = F(k-1,k)
+    a = r*(2*F(k-11,k)*A+F(2*(k-10),9*k)*lo(2)-hi(k)/9-10*Y/k)-F(1,k)
+    b = r*2*2303/k
+    c = r*2*94*D/k
+    d = r*2*hi(2400)*D**2/k
+    assert a>F(69,5) and b<21 and c<9 and d<8
+    for x in (F(5),F(117,10)):
+        # The coarser coefficients are the inputs to the Lean comparison.
+        lower = F(69,5)-21/x-(9*(x+9)/6+8)/x**2
+        assert lower > x
+    print('Normalized determinant inequality verified at both endpoints.')
 
 def final_check():
     assert 2*lo(38416)-hi(189)>F(158,10)
@@ -201,8 +207,8 @@ def final_check():
     worst=max(twice_over_a(k) for k in range(13,221))
     print('For 13 <= K <= 220, upper bound on log q:',dec(worst,True))
     assert worst<F(2564601,1000)
-    assert 2*(10*c+F(1,2))/a<410
-    assert F(410,220)<5
+    assert 2*(10*c+F(1,2))/a < 2*220
+    assert lo(3*220*220,8)>2
     print('All scalar checks passed.')
 if __name__=='__main__':
     spectral(); branch_audit(); finite(); weighted_sums(); determinant(); final_check()

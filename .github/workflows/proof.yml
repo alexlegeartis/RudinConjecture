@@ -1,10 +1,10 @@
-name: Verify Lean proof and build preprint
+name: Verify Rudin proofs and build papers
 on:
   push:
-    branches: [main]
-    paths: ['lean/**', 'preprint/**', '.github/workflows/proof.yml']
+    branches: [main, strong-rudin]
+    paths: ['lean/**', 'preprint/**', 'research/verification/**', 'research/Makefile', 'research/tests/check_spectral.py', 'research/notes/check_step.py', '.github/workflows/proof.yml']
   pull_request:
-    paths: ['lean/**', 'preprint/**', '.github/workflows/proof.yml']
+    paths: ['lean/**', 'preprint/**', 'research/verification/**', 'research/Makefile', 'research/tests/check_spectral.py', 'research/notes/check_step.py', '.github/workflows/proof.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,13 +27,15 @@ jobs:
           use-github-cache: 'false'
       - name: Fetch pinned Mathlib build artifacts
         working-directory: lean
-        run: ./tools/fetch-cache.sh
+        run: bash tools/fetch-cache.sh
       - name: Build, check source and audit axioms
         working-directory: lean
-        run: ./tools/verify.sh --clean
+        run: |
+          bash tools/verify.sh --clean
+          bash tools/verify-strong.sh
 
   preprint:
-    name: PDF from TeX and BibTeX
+    name: Rebuild both papers and the supplement
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -43,12 +45,32 @@ jobs:
       - name: Install LaTeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-latex-recommended texlive-fonts-recommended
+          sudo apt-get install -y latexmk texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra
       - name: Rebuild from source
-        working-directory: preprint
         run: |
-          rm -f rudin-abc.pdf rudin-abc.bbl
-          latexmk -pdf -interaction=nonstopmode -halt-on-error rudin-abc.tex
-          test -s rudin-abc.pdf
-          if grep -q 'There were undefined references' rudin-abc.log; then exit 1; fi
-          git diff --exit-code -- rudin-abc.bbl
+          for src in preprint/rudin-abc/rudin-abc preprint/strong-rudin/strong-rudin research/verification/supplement; do
+            (
+              cd "$(dirname "$src")"
+              name="$(basename "$src")"
+              rm -f "$name.pdf" "$name.bbl"
+              latexmk -pdf -interaction=nonstopmode -halt-on-error "$name.tex"
+              test -s "$name.pdf"
+              if grep -Eq 'There were undefined references|Citation .* undefined' "$name.log"; then exit 1; fi
+            )
+          done
+          git diff --exit-code -- preprint/*/*.bbl
+
+  computation:
+    name: Scalar bounds and inclusive searches
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install GMP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+      - name: Replay the scalar checks and all nine inclusive searches
+        run: make -C research check-spectral check-spectral-records THREADS=2

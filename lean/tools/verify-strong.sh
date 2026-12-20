@@ -25,13 +25,13 @@ from pathlib import Path
 import re
 import sys
 
-required = set(re.findall(r"^#print axioms (StrongRudin\.\w+)$",
+required = set(re.findall(r"^#print axioms (StrongRudin\.[\w.]+)$",
                           Path("tools/StrongAudit.lean").read_text(), re.M))
 assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for line in Path(sys.argv[1]).read_text().splitlines():
-    match = re.fullmatch(r"'(StrongRudin\.\w+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
+    match = re.fullmatch(r"'(StrongRudin\.[\w.]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
     if not match:
         continue
     name, entries = match.groups()

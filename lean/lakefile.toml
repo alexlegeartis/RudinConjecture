@@ -1,6 +1,6 @@
 name = "rudin_abc"
 version = "0.1.0"
-defaultTargets = ["RudinABC"]
+defaultTargets = ["RudinABC", "StrongRudin"]
 
 [leanOptions]
 autoImplicit = false

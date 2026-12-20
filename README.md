@@ -1,33 +1,31 @@
-# The strong and super-strong Rudin conjectures
+# Rudin's conjectures on squares in arithmetic progressions
 
-**A computer-assisted reduction to a spectral height inequality** · Alexey Kravatskiy · 20 December 2026
+| Question | Preprint | Lean 4 |
+|---|---|---|
+| How many squares can $N$ terms contain? | [Rudin's conjecture from the abc conjecture](preprint/rudin-abc/rudin-abc.pdf) | [RudinABC](lean/RudinABC/) · [proof with OpenAI's integer abc theorem](lean/integration/Unconditional.lean) |
+| Which progression attains the maximum? | [The Strong and Super-Strong Rudin Conjectures from OpenAI's Spectral Height Inequality](preprint/strong-rudin/strong-rudin.pdf) | [StrongRudin](lean/StrongRudin/) · [seven remaining inputs](lean/StrongRudin/README.md#remaining-inputs) |
 
-[Read the preprint](strong/preprint/strong-rudin.pdf) · [LaTeX source](strong/preprint/strong-rudin.tex) · [Computational checks](strong/verification/spectral.md) · [Lean status and plan](lean/StrongRudin/README.md)
+[Preprint sources](preprint/) · [Lean workspace](lean/) · [Computations and research notes](research/)
 
-Write $Q_{24}(N)$ for the number of squares among $1+24n$, $0\le n<N$. We take the maximum over all integer arithmetic progressions of length $N$ with nonzero common difference. Zero counts as a square.
+## Strong and super-strong Rudin
 
-Assuming [OpenAI, *Absolute spectral height inequalities on the projective line*, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf), the draft gives the two statements in one argument.
+The second paper gives one computer-assisted reduction to [OpenAI's absolute spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). Under these hypotheses, $1+24n$ attains the maximum for every $N\ge6$. At each $N\ge8$ where its count increases, it is the unique maximizer up to reversal and common square scaling.
 
-- **Strong Rudin.** The maximum equals $Q_{24}(N)$ for every $N\ge6$.
-- **Super-strong Rudin.** If $N\ge8$ and $Q_{24}(N)>Q_{24}(N-1)$, the unique maximizer up to reversal and common square scaling is $1+24n$.
+The [computational supplement](research/verification/supplement.pdf) proves the prime-factor bound, the criterion for discarding quartets in the two searches and the determinant estimate. The [computation record](research/verification/spectral.md) gives the search ranges, counts and replay instructions. The [Lean theorem](lean/StrongRudin/Reduction.lean) still assumes seven inputs, including the upper bound on the step obtained from the spectral argument.
 
-The same least-counterexample argument handles both statements by including the final benchmark position in the span bound. It uses the [published classification through length 52](https://arxiv.org/abs/1301.5122), the two finite searches and a weighted sign determinant. The spectral estimate supplies the opposite bound on the common difference.
+## Reproduce the results
 
-## Verification
-
-The [Lean theorem](lean/StrongRudin/Reduction.lean) proves the joint deduction from seven stated inputs. Its [audit](lean/tools/StrongAudit.lean) and the two searches can be replayed separately after installing the dependencies linked above.
+From the repository root, follow the [Lean setup](lean/README.md) and the [computation requirements](research/verification/spectral.md).
 
 ```sh
-make -C strong check-spectral-full THREADS=7
+bash lean/tools/fetch-cache.sh
+bash lean/tools/verify.sh
 bash lean/tools/verify-strong.sh
+make -C research check-spectral-full THREADS=7
 ```
 
-The spectral inequality and its use here await formal verification. [OpenAI's scope statement](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/385.md) describes which results accompany the release in Lean.
+The ordinary square-root theorem has a [separate unconditional replay](lean/RudinABC/README.md#unconditional-replay) on the toolchain used for the integer $abc$ proof.
 
-## Original square-root bound
+## Contributions and AI use
 
-The [November paper](https://arxiv.org/abs/2611.37753) deduces $Q(N)=O(\sqrt N)$ from integer abc. The [unconditional Lean proof](lean/integration/Unconditional.lean) uses the separate formalization of integer abc. See the [successful replay](https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931), [original source](preprint/README.md) and [chronology](https://github.com/alexlegeartis/RudinConjecture/blob/dc7ea4188c1b8a3605b9d451f88418ac24a5f52c/README.md).
-
-## Credits
-
-Alexey Kravatskiy proposed applying arithmetic tensor geometry to the strong conjecture. OpenAI's Dot and ChatGPT developed the argument, wrote the code and prepared the manuscript under his direction. See [citation metadata](CITATION.cff) and the [research archive](strong/README.md).
+Alexey Kravatskiy posed the ordinary problem and suggested applying arithmetic tensor geometry to the strong problem. He also asked about uniqueness. OpenAI's Dot developed the original reduction to $abc$ and its Lean proof. Dot and ChatGPT developed the spectral reduction, prepared the text and code, ran the computations and formalized parts of the argument. Each paper gives its own acknowledgments.

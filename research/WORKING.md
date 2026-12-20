@@ -1,6 +1,6 @@
 # Current proof and formalization
 
-The [preprint](preprint/strong-rudin.pdf) treats the two conjectures together. Review its spectral specialization, the dyadic coefficient estimate and the [two finite computations](verification/spectral.md). The [Lean plan](../lean/StrongRudin/README.md) lists every remaining formal hypothesis.
+The [preprint](../preprint/strong-rudin/strong-rudin.pdf) treats the two conjectures together. Review its spectral specialization, the dyadic coefficient estimate and the [two finite computations](verification/spectral.md). The [Lean plan](../lean/StrongRudin/README.md) lists every remaining formal hypothesis.
 
 For a least failure of either conclusion one has $K>Q_{24}(N-1)$, so $N-1\le t_K$. Use the inclusive inequality throughout. The strict inequality in the archived material applies to a failure of the count alone.
 
@@ -23,7 +23,7 @@ The [weighted CRT onset bound](notes/plotkin-onset.md) improves the first-term e
 
 Let $q_0$ be the original common difference. Reverse if necessary, remove the common square factor, restrict to the residue class imposed by the remaining squarefree gcd, and divide out the resulting square. This preserves all square hits. Minimality forbids genuine shortening, since the benchmark is nondecreasing. In arguments that start with an arbitrary counterexample instead, the normalization in the [determinant note](notes/rudin-determinant.pdf) allows a new step $q\le4|q_0|$ with no new prime factors.
 
-Assume the [existing 157 bound](README.md#finite-input-and-related-work). For a least counterexample of length $N$ with $K$ hits we have
+Assume the [existing 157 bound](ARCHIVE.md#finite-input-and-related-work). For a least counterexample of length $N$ with $K$ hits we have
 
 $$
 K=Q_{24}(N)+1\ge22,\quad 0=n_1<\cdots<n_K=M=N-1,

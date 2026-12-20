@@ -1,0 +1,54 @@
+\begin{thebibliography}{1}
+
+\bibitem{BGP}
+Enrico Bombieri, Andrew Granville, and J{\'a}nos Pintz.
+\newblock Squares in arithmetic progressions.
+\newblock {\em Duke Math. J.}, 66:369--385, 1992.
+\newblock
+  \href{https://doi.org/10.1215/S0012-7094-92-06612-9}{doi:10.1215/S0012-7094-92-06612-9}.
+
+\bibitem{Cheng}
+Letian Cheng.
+\newblock Proof of the {Bombieri--Granville--Pintz} conjecture, 2026.
+\newblock \href{https://www.alphaxiv.org/abs/2612.bcg}{alphaXiv:2612.bcg}.
+
+\bibitem{GJX}
+Enrique Gonz{\'a}lez-Jim{\'e}nez and Xavier Xarles.
+\newblock On a conjecture of {Rudin} on squares in arithmetic progressions.
+\newblock {\em LMS J. Comput. Math.}, 17:58--76, 2014.
+\newblock
+  \href{https://doi.org/10.1112/S1461157013000259}{doi:10.1112/S1461157013000259}.
+
+\bibitem{ordinary}
+Alexey Kravatskiy.
+\newblock {Rudin}'s conjecture on squares in arithmetic progressions from the
+  {$abc$} conjecture, 2026.
+\newblock \href{https://arxiv.org/abs/2611.37753}{arXiv:2611.37753}.
+
+\bibitem{ABC}
+{OpenAI}.
+\newblock The {$abc$} conjecture.
+\newblock
+  \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{Lean
+  proof over the integers}, December 2026.
+
+\bibitem{H}
+{OpenAI}.
+\newblock Absolute spectral height inequalities on the projective line.
+\newblock
+  \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Preprint},
+  December 2026.
+
+\bibitem{Beal}
+{OpenAI}.
+\newblock {Beal}'s conjecture and primes of order three.
+\newblock
+  \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Preprint},
+  December 2026.
+
+\bibitem{Rudin}
+Walter Rudin.
+\newblock Trigonometric series with gaps.
+\newblock {\em J. Math. Mech.}, 9:203--227, 1960.
+
+\end{thebibliography}

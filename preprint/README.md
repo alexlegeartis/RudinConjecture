@@ -1,13 +1,8 @@
-# Rudin's Conjecture on Squares in Arithmetic Progressions from the abc Conjecture
+# Preprints
 
-**Alexey Kravatskiy**, MIRIAI (Moscow Independent Research Institute of Artificial Intelligence), Moscow, Russia.
+| Paper | Manuscript | Source and build | Lean |
+|---|---|---|---|
+| Rudin's Conjecture on Squares in Arithmetic Progressions from the abc Conjecture | [PDF](rudin-abc/rudin-abc.pdf) | [rudin-abc](rudin-abc/) | [RudinABC](../lean/RudinABC/) |
+| The Strong and Super-Strong Rudin Conjectures from OpenAI's Spectral Height Inequality | [PDF](strong-rudin/strong-rudin.pdf) | [strong-rudin](strong-rudin/) | [StrongRudin](../lean/StrongRudin/) |
 
-This English-language preprint gives a conditional proof of the original square-root bound. It assumes the classical integer abc inequality at one fixed exponent and does not claim the stronger exact extremal conjecture. The matching [Lean formalization](../lean/) is in a separate directory. See the preprint’s Acknowledgments and the [repository README](../README.md#contributions-and-ai-use) for the author’s and Dot’s roles.
-
-## Build
-
-With a standard TeX Live installation:
-
-    latexmk -pdf rudin-abc.tex
-
-Alternatively, run pdfLaTeX, BibTeX, and then pdfLaTeX twice. The editable bibliography is in `references.bib`. The generated `rudin-abc.bbl` is included for source submission.
+The original $abc$ manuscript is preserved as released. The [computational supplement](../research/verification/supplement.pdf) accompanies the second paper.

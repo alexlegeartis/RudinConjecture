@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "For the joint spectral reduction, cite the accompanying preprint and the revision of the verification files."
+message: "For the strong and super-strong conjectures, please cite the accompanying preprint."
 title: "RudinConjecture: verification files for the strong and super-strong Rudin conjectures"
 type: software
 authors:
@@ -9,10 +9,10 @@ authors:
 repository-code: "https://github.com/alexlegeartis/RudinConjecture"
 preferred-citation:
   type: unpublished
-  title: "The Strong and Super-Strong Rudin Conjectures from a Spectral Height Inequality"
+  title: "The Strong and Super-Strong Rudin Conjectures from OpenAI's Spectral Height Inequality"
   authors:
     - given-names: Alexey
       family-names: Kravatskiy
       affiliation: "MIRIAI"
   year: 2026
-  url: "https://github.com/alexlegeartis/RudinConjecture/blob/strong-rudin/strong/preprint/strong-rudin.pdf"
+  url: "https://github.com/alexlegeartis/RudinConjecture/blob/strong-rudin/preprint/strong-rudin/strong-rudin.pdf"

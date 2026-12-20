@@ -1,0 +1,17 @@
+Title
+The Strong and Super-Strong Rudin Conjectures from OpenAI's Spectral Height Inequality
+
+Authors
+Alexey Kravatskiy
+
+Primary category
+math.NT
+
+MSC 2020
+11B25, 11D45, 11G50
+
+Abstract
+We deduce the strong and super-strong Rudin conjectures from OpenAI's absolute spectral height inequality. Under this hypothesis, $1+24n$ maximizes the number of squares among integer arithmetic progressions of every length $N\ge6$. When its count increases at $N\ge8$, it is the unique maximizer up to reversal and common square scaling. The proof combines two finite searches with a height estimate obtained by averaging two successive fourth-root correspondences over five square terms.
+
+Comments
+5 pages. Computer-assisted reduction assuming Theorem 2.1 and Lemma 2.4 of OpenAI's absolute spectral height paper. Links to an 8-page computational supplement, code and a partial Lean formalization. AI assistance is described in the manuscript.

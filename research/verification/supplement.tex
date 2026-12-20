@@ -1,0 +1,679 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,microtype}
+\usepackage[a4paper,hmargin=25mm,vmargin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Computational supplement to the strong and super-strong Rudin conjectures},pdfauthor={Alexey Kravatskiy}}
+\newtheorem{theorem}{Proposition}[section]
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\numberwithin{equation}{section}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title[Computational supplement to strong Rudin]{Computational supplement to\\
+\emph{The strong and super-strong Rudin conjectures\\
+from OpenAI's spectral height inequality}}
+\author{Alexey Kravatskiy}
+\date{December 20, 2026}
+\begin{document}
+\maketitle
+
+This supplement supplies the three inputs to the last section of the paper.
+Section~1 bounds the number of prime factors of the common difference.
+Section~2 proves the exclusion criterion used by both finite searches and
+specifies their domains. Section~3 derives the normalized inequality for
+large numbers of square terms. Each section defines its own notation.
+The spectral height inequality is used only in the main paper.
+
+\medskip\noindent
+The files are in the \texttt{strong-rudin} branch of
+\href{https://github.com/alexlegeartis/RudinConjecture/tree/strong-rudin/research/verification}{\texttt{github.com/alexlegeartis/RudinConjecture}}.
+From the repository root run
+\begin{center}
+\texttt{make -C research check-spectral-full THREADS=7}
+\end{center}
+with Python~3, a C++17 compiler with OpenMP and the GMP development
+libraries. Leave assertions enabled. The scalar checks use rational
+enclosures. The searches construct their tables from scratch.
+
+\section{Prime factors of the step}
+\begin{theorem}\label{thm:step}
+Suppose $\gcd(a,q)=1$, $q>0$, and either $q$ is odd or $8\mid q$.
+Suppose $a+qn$, $0\le n\le M$, contains $K\ge22$ squares, where
+$M\le X:=3K^2/8$. Let $p_i$ denote the $i$th prime and $\omega(q)$ the number of distinct prime divisors. Then either $q=24$ or
+\[
+ \omega(q)\ge K-4,\qquad
+ q\ge\prod_{i=1}^{K-4}p_i.
+\]
+\end{theorem}
+
+\begin{proof}
+The case $q=1$ is excluded by $K\le1+\sqrt M$. Otherwise write the positive
+roots in increasing order as $x_1,\ldots,x_K$. Put $\delta=1$ for odd $q$
+and $\delta=2$ otherwise, $Q=q/\delta^2$, $T=\delta Q$, $s=\omega(Q)=\omega(q)$.
+The prime powers exactly dividing $Q$ have logarithms
+$\ell_1\le\cdots\le\ell_s$ with $W=\sum\ell_i=\log Q$ and $\ell_i\ge\log p_i$.
+
+At each odd prime power exactly dividing $q$, each root has a sign relative
+to $x_1$, since their squares agree and both are units. At $2^e\parallel q$,
+$e\ge3$, take signs modulo $2^{e-1}$ and weight $\ell=\log(2^{e-2})$.
+Indeed one of the sum and difference of odd roots has valuation exactly
+one. A full sign word therefore fixes a residue modulo $T$.
+
+\subsection*{Small periods}
+Write $R=2^s$. The roots lie in an interval of length strictly less than
+$\sqrt{qX}$. If $R<K$, two roots have the same word. Thus $T<\sqrt{qX}$, so $Q<X$. Bounding the number of roots per word by $1+\sqrt{X/Q}<2\sqrt{X/Q}$ gives
+\[
+ K<R(1+\sqrt{X/Q}),\qquad Q<3R^2/2.
+\]
+The second inequality excludes $s\ge5$ by the primorial lower bound,
+starting with $2\cdot3\cdot5\cdot7\cdot11>3\cdot4^5/2$.
+Since $K\ge22$, we also have $8Q(22-R)^2<3(22R)^2$.
+The only possibilities are $Q=6,30,42,210,330$, all with $q=4Q$.
+The first gives $q=24$. For each remaining $Q$, list the unit roots
+$z_1<\cdots<z_R$ modulo $T$ of a fixed attainable square class modulo $q$,
+taking representatives in $[0,T)$ and extending by $z_{i+R}=z_i+T$.
+Set
+\[
+ E=\max_{1\le i\le R,\ 0\le j<R}
+ \big((1+j)T-R(z_{i+j}-z_i)\big).
+\]
+By periodicity, $K$ roots span at least $(KT-E)/R$. In all four moduli
+and all classes, direct substitution gives
+$R\sqrt{3/(8Q)}+E/(22T)<1$, a contradiction.
+The script \texttt{notes/check\_step.py} checks these small residue lists
+by integer arithmetic. Henceforth $R\ge K$.
+
+\subsection*{Centering the sign matrix}
+Let $G$ be the Gram matrix of the sign words with coordinates weighted by
+$\sqrt{\ell_i}$. If $d$ is the product of the prime powers of $Q$
+where words $i,j$ differ, then
+$\delta d\mid x_i+x_j$ and $\delta Q/d\mid x_i-x_j$.
+Consequently for $i\ne j$,
+\begin{equation}\label{eq:step-distance}
+ -2\log\frac{|x_i+x_j|}{\sqrt q}
+ \ \le\ G_{ij}=W-2\log d\ \le\
+ 2\log\frac{|x_i-x_j|}{\sqrt q}.
+\end{equation}
+This remains true on independently negating roots and their sign words.
+
+With the original positive roots, put $H=x_1^2/q$. Their rescaled span
+is at most $\sqrt{H+X}-\sqrt H\le X/\sqrt{H+X}$. Thus the off-diagonal
+entries lie between $-\log(4(H+X))$ and $\log(X^2/(H+X))$.
+For $\lambda=\log(2(H+X)/X)$ and $B=\log(2X)$, the off-diagonal
+entries of $G+\lambda\mathbf 1\mathbf 1^t$ are bounded by $B$ in absolute value.
+Its squared Frobenius norm is at most $K(W+\lambda)^2+K(K-1)B^2$.
+On writing the matrix as a sum of weighted sign outer products,
+the same norm squared is at least $K^2(\sum_i\ell_i^2+\lambda^2)$,
+since all cross terms are nonnegative. Completing the square in
+$\lambda$ yields
+\begin{equation}\label{eq:step-gram}
+ \sum_i\ell_i^2-\frac{W^2}{K-1}\le\frac{K-1}{K}B^2.
+\end{equation}
+Assume for contradiction $s\le K-5$. By Cauchy--Schwarz,
+\begin{equation}\label{eq:step-U}
+ \sum_{i=1}^s\log p_i\le W\le U:=(K-1)B\sqrt{\frac{s}{K(K-1-s)}}.
+\end{equation}
+
+\subsection*{Projection onto the largest weights}
+Let $P$ be the sum of the $h$ largest weights $\ell_i$, for $1\le h\le s$.
+Suppose $k\ge2$ roots, possibly signed, have identical signs on these
+coordinates and lie in an interval of length $\sqrt{qY}$.
+Write $r=k\bmod2$. The sum of the corresponding $k^2$ Gram entries is
+at least $k^2P+r(W-P)$, since the sum of $k$ signs has square at least $r$.
+Subtract the diagonal and use \eqref{eq:step-distance} on the remaining
+entries. Rescaling the interval to $[0,1]$ gives
+\begin{equation}\label{eq:step-proj}
+ (k^2-r)P-(k-r)W
+ \le k(k-1)\log Y+2k\log k-4(k-1)^2\log2.
+\end{equation}
+Indeed the product of all pair distances in $[0,1]$ is at most
+$k^{k/2}2^{-(k-1)^2}$ by the Vandermonde determinant and Hadamard's
+inequality. Use the polynomials $T_j(2x-1)$ for $0\le j<k$,
+where $T_j$ is the Chebyshev polynomial of the first kind.
+Their leading coefficients are $1$ for $j=0$ and $2^{2j-1}$ for $j>0$.
+
+\subsection*{The uniform range}
+Suppose $K\ge320$. Choose $h\ge5$ with $2h\,2^h\le K<4(h+1)2^h$.
+First, $s<h^2$. Indeed $\prod_{i\le s}p_i\ge s^s$ for $s\ge20$.
+Check $s=20$ directly, then use $p_i\ge3i-5$ for $i\ge3$
+by counting integers coprime to $6$, and $3s-2>\mathrm e(s+1)$.
+For $h^2\le s\le K-5$ we claim
+\[
+ \sqrt{s\big(1-(s+1)/K\big)}\log s>B,
+\]
+contradicting \eqref{eq:step-U}. The left side is log-concave in $s$,
+so it suffices to check the endpoints. At $s=h^2$ it exceeds
+$1.9h\log h>2h\log2+2\log(4(h+1))>B$,
+using $(h^2+1)/(2h\,2^h)<0.09$.
+The middle comparison holds at $5$ and increases by differentiation.
+At $s=K-5$ use $\sqrt{1-u}\ge1-u$ and $(1-u)\log(1-u)\ge-u$ with $u=5/K$ to bound it below by
+$2\log K-10(1+\log K)/K>2\log K+\log(3/4)=B$.
+
+Now $h+3\le s<h^2$ by $2^s\ge K$. Among the $2^h$ projected words,
+one occurs at least $k=2h$ times. Apply \eqref{eq:step-proj} with
+$Y=X$ and $W\le sP/h$. This gives
+\begin{align*}
+ \left(1-\frac{s}{2h^2}\right)P
+ &\le\left(1-\frac1{2h}\right)\log X+
+ \frac{\log(2h)}{h}-4\left(1-\frac1{2h}\right)^2\log2\\
+ &<2h\log2+2\log(h+1)+\log3-1.78.
+\end{align*}
+Here $2h\log2<\log X<2h\log2+2\log(h+1)+\log6$, and the last two terms
+on the first line sum to less than $-1.78$ at $h=5$ and decrease.
+The left side is at least
+\[
+ \left(1-\frac{s}{2h^2}\right)
+ \sum_{j=1}^h\log\big(3(s-h+j-2)\big).
+\]
+This function is concave in $s$ on $[h+3,h^2]$. At the endpoints
+its values are bounded below, respectively, by
+\[
+ \left(1-\frac{h+3}{2h^2}\right)\log\big(3^h(h+1)!\big),
+ \qquad \frac h2\log\big(3(h^2-h-1)\big).
+\]
+Both exceed $10$ at $h=5$ and increase by more than $2$ per unit,
+while the asserted upper bound starts below $10$ and increases by
+less than $1.73$. This contradiction proves the claim in the uniform range.
+
+\subsection*{The remaining scalar inequalities}
+For $22\le K<320$ and $\lceil\log_2 K\rceil\le s\le K-5$, the
+following tests are given in full in \texttt{check\_step.py}.
+They involve only inequalities in the two integers $K,s$.
+They require no search for square-index patterns.
+
+First discard a pair if \eqref{eq:step-U} fails. For a sharper test set
+$L_i\le\log p_i$ to the increasing lower bounds used in the verifier,
+and take $0\le n<s$ with
+$L_{n+1}\ge (\sum_{i>n}L_i)/(K-1-n)$.
+Then the left side of \eqref{eq:step-gram} is at least
+\[
+ \sum_{i>n}L_i^2-\frac{(\sum_{i>n}L_i)^2}{K-1-n}.
+\]
+To see this, minimize over the first $n$ unrestricted coordinates by
+completing squares. The remaining convex quadratic has nonnegative
+partial derivatives at $(L_i)_{i>n}$.
+
+Finally split according to $H$. For $H\ge X/8$ the positive roots have
+span at most $\sqrt{qX/2}$. For $H<X/8$ orient each root so that its
+sign at the largest coordinate is positive. The signed roots then have
+span at most $\sqrt{9qX/2}$. For each case use, respectively,
+\[
+ (k,Y)=\left(\left\lceil K/2^h\right\rceil,X/2\right)
+ \quad\text{or}\quad
+ (k,Y)=\left(\left\lceil K/2^{h-1}\right\rceil,9X/2\right).
+\]
+Pigeonholing gives a class of this size. Try $1\le h\le s$ with $k\ge2$.
+For $P_0=\sum_{i=s-h+1}^sL_i$ and $D=k^2-r$, the left side of
+\eqref{eq:step-proj} is at least
+\[
+ \max\big\{DP_0-(k-r)U,\ (D-(k-r)s/h)P_0\big\}
+\]
+when the second coefficient is positive, and at least the first
+expression otherwise. This uses $W\le sP/h$.
+The successive tests exclude $45\,133$, $347$ and $1\,851$ pairs.
+All comparisons use rational enclosures for logarithms and square roots.
+
+Thus $s\ge K-4$, as required.
+\end{proof}
+
+
+In the application $8\mid q$ and $q\ne24$, so $q\ge4\prod_{i=1}^{K-4}p_i$.
+At $K=22$ the product of the first eighteen primes exceeds $10^{23}$.
+For $K\ge220$ the primorial estimate proved above yields
+\[
+ \log q\ge\log4+(K-4)\log(K-4)>1+5K.
+\]
+The last inequality holds at $220$, and the derivative of the left-hand
+expression is greater than five.
+
+\section{The two finite searches}
+We work with a primitive progression of step $q$ divisible by eight.
+A hit is an index at which the progression is a square. We use a set
+of at least $r$ hits in span at most $L$, with
+$q_{\min}\le q\le2^B$. Both runs use $B=4000$.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Search & $r$ & $L$ & $q_{\min}$ & Height cap $H_0$ (bits)\\\hline
+Inclusive lists & 13 & 156 & 2 & 8052\\
+Prefix window & 21 & 1800 & $4\cdot 10^{23}$ & 4274\\\hline
+\end{tabular}
+\end{center}
+
+\noindent
+The first run leaves just the benchmark and its reflection at each target
+size from 13 through 21. The second run leaves no complete list subject
+to the prefix inequalities. We give the arithmetic test first and then
+the exact combinatorial checks. The implementation is in
+\texttt{verification/quartet.hpp} and \texttt{verification/rank\_window.cpp}.
+\subsection{Four indices and one elliptic curve}\label{four-indices-and-one-elliptic-curve}
+
+Take four distinct indices. After translation, dividing differences by
+their gcd and possibly reflecting, their shape is \(0,b,c,d\), with
+\(0<b<c<d\le L\) and \((b,c,d)=1\). We use either orientation by allowing
+the original index at position \(i\) to be \(j+\eta h i\), where \(\eta=\pm1\),
+\(h\ge1\) and \(hd\le L\). Write \(a_0=a+qj\), \(t=\eta hq/a_0\). All hits are
+nonzero since \((a,q)=1\) and \(q>1\). Then \(1+it\) is a nonzero rational
+square at \(i=b,c,d\).
+
+Put \(u=b(d-c)\), \(v=c(d-b)\), so \(0<u<v\), \(v-u=d(c-b)\). Use
+
+\[
+ E:\ y^2=x(x+u)(x+v),\qquad T=(bc,bcd),\qquad x(P)=bc+bcd\,t.
+\]
+
+Indeed
+
+\[
+ (x(P),x(P)+u,x(P)+v)=(bc(1+dt),bd(1+ct),cd(1+bt)).
+\]
+
+Thus \(P\) exists, and \(P-T\in 2E(\mathbb Q)\) by full 2-descent.
+We describe how to certify
+
+\[
+ P=[m]T\quad\text{for some odd }m.
+\tag{2.1}
+\]
+
+\subsubsection*{A 2-descent with local upper bounds}\label{a-2-descent-with-local-upper-bounds}
+
+The full Kummer map to two squareclasses is
+\(\delta(P)=(x,x+u)\) away from the three roots, with \(\delta(O)=(1,1)\).
+At a root replace the zero entry of the three-factor list by the product
+of the other two before dropping the third coordinate. This gives
+
+\[
+ (uv,u),\quad(-u,-u(v-u)),\quad(-v,u-v)
+\]
+
+at the points of order two. Its kernel is the subgroup of doubles, over
+the rationals and over each completion. See the discussion of complete
+2-descent in
+\href{https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf}{Silverman, \emph{The Arithmetic of Elliptic Curves}, Chapter X}.
+
+The two global classes are supported on the sign and the primes dividing
+\(2uv(v-u)\). At every other prime, a negative valuation of \(x\) is even
+and occurs in all three factors. For integral \(x\) at most one factor can
+have positive valuation, and that valuation has to be even. Thus if there
+are \(k\) generators, the global space lies in \(\mathbb F_2^{2k}\).
+The verifier requires the three torsion images and \((bc,bd)\) together
+to span a space of dimension three. It then imposes the following linear
+conditions.
+
+\begin{itemize}
+\tightlist
+\item
+  The signs of the first two factors agree. This follows from the real
+  locus \(x\ge0\) or \(-v\le x\le-u\), including the torsion convention.
+\item
+  At each listed prime \(p\), the image over \(\mathbb Q_p\) has dimension
+  two for odd \(p\) and three for \(p=2\). In fact, a sufficiently small open
+  subgroup of \(E(\mathbb Q_p)\) is isomorphic to \(\mathbb Z_p\). The exact
+  sequence with finite quotient, under multiplication by \(2\), gives
+  \(|E(\mathbb Q_p)/2E(\mathbb Q_p)|=4|2|_p^{-1}\) since all four
+  2-torsion points are rational. Each local squareclass is recorded by
+  the parity of the valuation and the quadratic character of the unit part
+  for odd \(p\), or the odd part modulo \(8\) at \(2\). In the latter case the
+  two bits above the units bit are additive under multiplication of odd
+  residues.
+\item
+  The verifier starts with the known local images and samples a finite
+  list of other \(x\) values. It includes a sample only if the product
+  \(x(x+u)(x+v)\) is nonzero and a \(p\)-adic square. Once the known dimension
+  is attained, this gives a basis of the local image. The condition on
+  a global vector is that its localization reduce to zero modulo that
+  basis. An incomplete local basis gives no constraint.
+\end{itemize}
+
+If the simultaneous nullspace has dimension three, the Mordell--Weil
+rank is one, \(T\) has odd free coefficient, and there is no rational point
+of order four. A point of order four would make a nonzero point of order
+two a double, contrary to the independence test. To exclude odd torsion
+we require the gcd of the odd parts of \(\#E(\mathbb F_p)\) to be one
+for some odd primes of good reduction. All rational torsion injects at
+these primes since the kernel of reduction is torsion-free. For example
+on this model the formal inverse is \(z\mapsto-z\) and the multiplication
+series for \([p]\) on \(p\mathbb Z_p\) is \(pz+O(z^3)\). This increases a
+nonzero parameter's valuation by exactly one. Multiplication by a unit
+preserves the valuation.
+
+\subsubsection*{A finite saturation test with no prime cutoff}\label{a-finite-saturation-test-with-no-prime-cutoff}
+
+Suppose \(T=[l]R\) for some odd prime \(l\). We show that this implies a
+second, very small configuration of four squares. Let the four positions
+be \(s_i\in\{0,b,c,d\}\) and write
+\(\Delta_i=\prod_{j\ne i}(s_j-s_i)\). Consider
+
+\[
+ Y^2=\prod_i(z+s_i).
+\]
+
+With the branch point at \(-s_i\) as origin, a cubic model is
+
+\[
+ X_i=\frac{\Delta_i}{z+s_i},\quad
+ Y_i=\frac{\Delta_i Y}{(z+s_i)^2},\qquad
+ Y_i^2=\prod_{j\ne i}\left(X_i+\frac{\Delta_i}{s_j-s_i}\right).
+\]
+
+At \(s_i=0\) the additional translation \(x=X_i+bc\) gives \(E\).
+The point \(T\) is the positive point at infinity on the quartic and
+\(X_i(T)=0\) on every cubic. A change of branch-point origin is translation
+by a point of order two, so the odd multiplication map is the same on
+all models. As \(T\) has infinite order, \(R\) is neither a branch point nor
+a point above infinity, the latter two being \(\pm T\). Each \(X_i(R)\) is
+integral. Otherwise \(R\) would reduce to the identity at a finite prime
+on that integral model, and \([l]R\) would also reduce to the identity.
+
+Write \(z(R)=A/Q\) in lowest terms with \(A>0\). Here \(z(R)\ne0\) and \(Q\ne0\).
+Since \(\delta(R)=\delta(T)\), every \(1+s_iQ/A\) is a rational square.
+The integers \(A+s_iQ\) thus have a common squarefree part which must be
+one, by \((b,c,d)=1\) and \((A,Q)=1\). Integrality of
+\(X_i(R)=\Delta_i Q/(A+s_iQ)\) yields
+
+\[
+ 0<A+s_iQ \mid |\Delta_i|,\qquad A+s_iQ\ \text{a square}.
+\tag{2.2}
+\]
+
+If the largest square divisors at two indices are both at most their
+distance, (2.2) is impossible. Otherwise one may loop over square divisors
+at \(0,d\), use their difference to find \(Q\), and check the middle two
+values. If (2.2) is impossible, \(T\) is not divisible by any odd prime.
+Because there is no odd torsion this forces its free coefficient to be
+\(\pm1\). Now \(P-T\in2E(\mathbb Q)\) and the torsion is killed by two, so
+(2.1) follows. We may choose \(m>0\) by changing the sign of \(P\), and \(m=1\)
+is impossible since \(t\ne0\).
+
+\subsection{A bound on the multiplier}\label{a-bound-on-the-multiplier}
+
+All logarithms in this subsection are base two. Let
+\(H(x)=\max(|X|,|Z|)\) for a reduced fraction \(x=X/Z\) and \(h=\log_2 H\).
+Write \(\beta(n)=1+\lfloor\log_2 n\rfloor\) for positive integers.
+Set \(L_0=\beta(L)\). The difference of any two of the \(r\) distinct
+squares in the window is at most \(qL\) in absolute value. Hence
+\(0<a_0\le(qL)^2\), by factoring the difference of two squares.
+The expression for \(x(P)\) above gives
+
+\[
+ h(x(P))\le H_0=2B+6L_0+4 .
+\]
+
+The prefix search uses a sharper bound with \(r=21\),
+\(B=4000\) and \(L=1800\). Take \(\delta=2\) and \(Q=q/4\).
+At each odd prime power exactly dividing \(Q\), all the roots have the
+same value up to sign, since they are units and their squares agree.
+When \(2^e\parallel Q\), use signs modulo \(2^{e+1}\). In this case the
+roots are odd and their squares agree modulo \(2^{e+2}\).
+
+For positive roots \(x_i<x_j\) let \(d_{ij}\) be the product of the full
+prime powers of \(Q\) where their signs differ. Then
+\(\delta d_{ij}\mid x_i+x_j\) and
+\(\delta Q/d_{ij}\mid x_j-x_i\). Thus
+\[
+ x_i+x_j\le\frac{qL}{\delta Q}d_{ij}\le 4L d_{ij}.
+\]
+Each sign coordinate separates at most \(r^2/4\) pairs, so the geometric
+mean of \(d_{ij}\) over all pairs is at most
+\(Q^{r/(2(r-1))}\). It follows that
+\(x_{\min}\le 2L q^{21/40}\) and
+\(x_{\max}^2\le x_{\min}^2+qL\le 5L^2 q^{21/20}\).
+At \(x(P)=bc+\eta h bcd q/a_0=X/Z\) we obtain
+\(\max(|X|,v|Z|)\le6L^4 q^{21/20}\). In this calculation take
+\[
+ H_0=21B/20+6L_0+8.
+\]
+This bounds \(h(x(P))\) and even
+\(\log_2\max(|X|,v|Z|)+4/3\).
+
+For brevity put \(h(R)=h(x(R))\). We use the normalized canonical height
+\(\lambda(R)=\lim_{k\to\infty}4^{-k}h([2^k]R)\), which satisfies
+\(\lambda([m]R)=m^2\lambda(R)\) by the canonical height theorem
+(\href{https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf}{Silverman, Chapter VIII}).
+On the real component \(X,Z\ge0\) the duplication formula gives
+
+\[
+ (X,Z)\longmapsto
+ ((X^2-uvZ^2)^2,\ 4XZ(X+uZ)(X+vZ)).
+\]
+
+For primitive input the gcd of the two entries divides their homogeneous
+resultant \((4uv(v-u))^4\). This follows also by factoring the second
+entry into four linear factors. Before reduction, the maximum entry is
+at most \(2^{C_u}H^4\), \(C_u=4\beta(v+1)+4\), and at least \(H^4/(4v)\).
+For the lower bound use the first entry if \(X\le Z\) (as \(uv\ge2\))
+or if \(X^2\ge 2uvZ^2\). In the remaining case use
+\(4X^3Z\ge4X^4/\sqrt{2uv}\).
+Consequently \(-C_d\le h(2R)-4h(R)\le C_u\) with
+
+\[
+ C_d=4(2+\beta(u)+\beta(v)+\beta(v-u))+\beta(v)+2.
+\]
+
+Telescoping, for any computed \(j\) with a positive lower bound we have
+
+\[
+ m^2\le
+ \frac{(3H_0+C_u)4^j}{3(\beta(H(x([2^j]T)))-1)-C_d}.
+\tag{2.3}
+\]
+
+This only uses integer arithmetic. The table covers odd multipliers
+through 255. Before using it the verifier checks that (2.3) excludes
+\(m=257\) by strict integer comparison. If not, or if the verifier
+obtains no bound, the rank-one test retains the shape.
+
+\subsection{Testing all remaining multiples and dilations}\label{testing-all-remaining-multiples-and-dilations}
+
+For fixed odd \(m\ge3\) from (2.3) and \(1\le h\le L/d\), every other hit at
+index \(j+\eta w\) satisfies \(|w|\le L\) and
+
+\[
+ 1+\frac{x([m]T)-bc}{h b c d}\,w\ \in\mathbb Q^2 .
+\tag{2.4}
+\]
+
+Here \(\mathbb Q^2\) denotes rational squares, including zero. Use only odd primes \(p\) of good reduction for the displayed model
+for which \(hbcd\) is a unit. Both runs use primes above \(2L\). The tests skip
+primes dividing \(uv(v-u)hbcd\). Reduce \([m]T\) in \(E(\mathbb F_p)\) by repeated addition
+of \([2]T\), starting at \(T\). When the result is the identity ignore the
+prime. Otherwise keep only those \(w\) for which (2.4) holds in \(\mathbb F_p\).
+If fewer than \(r\) positions survive, the pair \((m,h)\) is impossible.
+
+For remaining \(m\le17\) use the exact rational multiple. The numerator of the reduced fraction
+\((x([m]T)-bc)/(bcd)=\eta hq/a_0\) has absolute value at least \(q\) because
+\((a_0,q)=1\). A numerator below \(q_{\min}\) therefore
+eliminates this \(m\) for every \(h\). A quartet is forbidden only if \textbf{every}
+pair \((m,h)\) has been eliminated.
+\subsection{Coverage of the search}
+For each primitive shape $0,b,c,d$ with $b+c\le d\le L$, apply the
+preceding test once. Translation, reflection and dilation now give a table
+of allowed last offsets $w$ for every triple $0,u,v$ with $0<u<v<w\le L$.
+We always retain a shape when its exclusion has not been proved.
+After a prefix is chosen, a possible continuation must lie in the
+intersection of these tables, translated by the first position of each
+earlier triple. Appending a position only requires adding the constraints
+from triples containing it. This tests every quartet when its last entry is
+chosen. We visit candidates in increasing order and stop a prefix when it
+has too few continuations to reach the target.
+
+In the inclusive search, use $13\le K\le21$ in turn. Fix the first hit
+at zero and allow every positive index up to and including
+\[
+ t_K=\begin{cases}(3K^2-2K)/8&K\text{ even},\\
+                    (3K^2-4K+1)/8&K\text{ odd}.\end{cases}
+\]
+The test uses only the requirement of thirteen hits in span $156$,
+which holds throughout since $t_{21}=155$. At each completed list we
+check the entries against $t_i$ and $t_K-t_{K+1-i}$ for $1\le i\le K$,
+then continue the search. At every size exactly one list of each type
+survives, with no other complete lists.
+
+In the prefix search require $0=m_0<m_1<\cdots<m_{20}$ with
+$m_i\le90i$. Start with all $1\le m_1\le90$ and $m_1<m_2\le180$.
+At length $i$ the next entry has to be at most $90i$. The common span
+is at most $1800$. No prefix reached length $18$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+& Inclusive lists & Prefix window\\\hline
+Primitive shapes tested & $261\,390$ & $404\,069\,021$\\
+Primitive shapes excluded & $91\,577$ & $100\,570\,264$\\
+Retained triples of positive offsets & $398\,082$ & $723\,557\,860$\\
+Complete lists & $18$ & $0$\\\hline
+\end{tabular}
+\end{center}
+
+\section{The normalized determinant inequality}
+Here $220\le K<1000$, $Y=3K^2/8$ and $W=\log q$.
+Suppose that $(a,q)=1$, $8\mid q$, $q>0$ and
+\[
+ x_i^2=a+qn_i,\qquad 0=n_0<\cdots<n_{K-1}<Y,\qquad x_i>0 .
+\]
+We prove, for $x=(W-1)/K\ge5$, the estimate used in the paper,
+\begin{equation}\label{normalized}
+ x\ge13.8-\frac{21}{x}-\frac{9\sqrt x+8}{x^2}.
+\end{equation}
+
+\subsection{Sign columns}
+Put $\eta=2$ and $Q=q/4$. At each
+$p^e\parallel Q$ put $w_p=e\log p$ and take a column $\sigma_p$ of
+signs such that $x_i\equiv\sigma_{pi}x_0\bmod p^e$, using modulus
+$2^{e+1}$ at two. These exist since $x_0$ is a unit. Let
+\[
+ \Lambda=\log\frac{2(a/q+Y)}{Y},\quad H=\log Q+\Lambda,\quad
+ G=\frac1H\left(\Lambda\mathbf1\mathbf1^t+
+                   \sum_{p\mid Q} w_p\sigma_p\sigma_p^t\right).
+\]
+Then $G$ has diagonal entries one and
+\begin{equation}\label{frob}
+       \|I-G\|_{\rm F}\le\delta:=K\log(2Y)/H,\qquad
+       x_{K-1}\le Y q^{K/(2(K-1))}.
+\end{equation}
+For clarity, let $d_{ij}$ be the product of the prime powers in $Q$
+where the signs differ. For $i<j$ we have
+$\eta d_{ij}\mid x_i+x_j$, $\eta Q/d_{ij}\mid x_j-x_i$. Thus
+$HG_{ij}-\Lambda=\log Q-2\log d_{ij}$ lies between
+$-2\log((x_i+x_j)/\sqrt q)$ and $2\log((x_j-x_i)/\sqrt q)$.
+The scaled roots lie in $[\sqrt{a/q},\sqrt{a/q+Y}]$, so
+$|HG_{ij}|\le\log(2Y)$, proving the Frobenius bound. Also
+$2x_0\le x_i+x_j\le\eta Yd_{ij}$.
+Each prime separates at most $K^2/4$ pairs, so the geometric mean
+of $d_{ij}$ is at most $Q^{K/(2(K-1))}$. Use
+$x_{K-1}^2\le x_0^2+qY$ to finish~\eqref{frob}.
+
+\subsection*{The rank at a threshold}
+For $t\ge0$ let $r$ be the codimension of the space generated by
+the columns with $w_p\ge t$, the vector $\mathbf1$ and the column
+at two. Let $P$ be orthogonal projection onto the
+complement. Set $U(t)=\sum_{p\mid Q,\ w_p<t}w_p$. Then
+\[
+ r-\delta\sqrt r\le\tr(PG)\le KU(t)/H .
+\]
+Indeed $\|P\|_{\rm F}=\sqrt r$, and each omitted column has squared
+length $K$. Consequently $\sqrt r\le\sqrt{KU(t)/H}+\delta$, giving
+\begin{equation}\label{rank}
+ r\le KU(t)/H+\delta\sqrt{KU(t)/H}+\delta^2 .
+\end{equation}
+
+\subsection{The determinant}
+
+Start with the $d=9$ independent columns $V_j=(x_i n_i^j)_i$ for
+$0\le j<d$. Add odd-prime sign columns in nonincreasing order of
+$w_p$, retaining a column if it raises the rank. At each threshold
+$t$ the columns so far span the $V_j$ and every odd-prime column
+with $w_p\ge t$. Thus at least $K-r-2-d$ prime columns of that weight
+have been selected. Denote the sum of all selected weights by $B$.
+
+Put $y=2400$ and $L=\log y$. Integrating the count over $[0,L]$
+and using~\eqref{rank} gives
+\begin{equation}\label{mass}
+ B\ \ge\ (K-d-2)L - 2303 K/H -94\delta\sqrt{K/H}-\delta^2 L .
+\end{equation}
+The only numerical estimates needed here are
+\begin{align*}
+ \int_0^L U(t)\,dt
+ &\le\sum_{p\le y}\ \max_{j\ge1:\ p^j\le y}
+                \big(\log(p^j)\log(y/p^j)\big)<2303,\\
+ \int_0^L\sqrt{U(t)}\,dt
+ &\le \int_0^L\sqrt{\sum_{p^j\le \exp t,\ j\ge1}\log p}\,dt<94 .
+\end{align*}
+For the first inequality each prime contributes at most one full
+power to $U$. For the second, a counted prime power $p^e$ contributes
+through all $j\le e$. The second integrand is constant between
+successive logarithms of prime powers.
+
+Complete the columns to a basis with arbitrary sign columns, possible
+since the sign vectors span $\QQ^K$. Write $\Delta$ for the resulting
+nonzero determinant. Subtracting one sign column from each other sign
+column gives $2^{K-d-1}\mid\Delta$. At a selected odd $p^e\parallel Q$
+use
+\[
+ \sigma_{pi}\equiv\frac{x_i}{x_0}
+ \sum_{j=0}^{d-1}\binom{-1/2}{j}\left(\frac{qn_i}{a}\right)^j
+                            \pmod{p^{de}} .
+\]
+The right side is a square root of one to this precision by the
+binomial series, and agrees with the sign modulo $p$.
+Subtract this combination of the $V_j$ over $\mathbb Z_p$, giving
+$p^{de}\mid\Delta$. By Hadamard's inequality,
+\[
+ dB+(K-d-1)\log 2\ \le\ \log|\Delta|
+ \le\tfrac K2\log K+d\log x_{K-1}+\tfrac{d(d-1)}2\log Y .
+\]
+Now~\eqref{frob} gives
+\begin{equation}\label{det}
+ W\ \ge\ \frac{K-1}K
+ \left(2B+\frac{2(K-d-1)}d\log2-\frac Kd\log K-(d+1)\log Y\right).
+\end{equation}
+
+
+\subsection{A uniform comparison}
+Put $D=\log(2Y)$ and $r=1-1/K$. As $H\ge W-\log2> Kx$,
+we have $\delta\le D/x$. Substituting in \eqref{mass} and dividing
+\eqref{det} by $K$ gives
+\[
+ x\ge a_K-\frac{b_K}{x}-\frac{c_K\sqrt x+d_K}{x^2},
+\]
+where
+\begin{align*}
+ a_K&=r\left(2(1-11/K)L+\tfrac29(1-10/K)\log2
+       -\tfrac19\log K-10(\log Y)/K\right)-1/K,\\
+ b_K&=2r\cdot2303/K,\qquad c_K=2r\cdot94D/K,\qquad d_K=2rLD^2/K.
+\end{align*}
+It suffices to evaluate the coefficients at $K=220$.
+Indeed $2(1-11/K)L-(\log K)/9$ increases since $K<198L$.
+Also $(\log Y)/K$ decreases as $\log Y>2$, so the positive
+parenthesis defining $a_K$ increases. For $j=0,1,2$, the logarithmic
+derivative of $rD^j/K$ is
+\[
+ \frac1K\left(\frac1{K-1}+\frac{2j}{D}-1\right)<0
+\]
+since $D>10$. Thus the other three coefficients decrease. The bounds
+\[
+ a_{220}>13.8,\qquad b_{220}<21,\qquad c_{220}<9,\qquad d_{220}<8
+\]
+give \eqref{normalized}. At $x=5$ and $x=11.7$, the right side
+exceeds $x$, already using $\sqrt{x}\le (x+9)/6$. Its difference from $x$ is concave between them because
+$x^{-s}$ is convex for $s>0$.
+
+\subsection*{Checking constants}
+The script \texttt{tests/check\_spectral.py} verifies the two prime
+integrals, the four coefficient bounds and both endpoint comparisons.
+It also checks the local constants, the two span inequalities and the
+small range of the spectral upper bound. The numerical inequalities in
+Section~1 are checked by \texttt{notes/check\_step.py}. To enclose a
+logarithm, first extract a power of two and write the remaining
+argument as $(1+u)/(1-u)$ with $0\le u\le1/3$. Sum the positive
+odd-power series for $2\operatorname{atanh}u$ and bound the tail
+geometrically. Integer square roots give directed bounds on square roots.
+The scripts verify scalar inequalities and the searches check finite
+lists. The mathematical reductions to those checks are given above.
+
+\end{document}
