@@ -38,52 +38,46 @@ primes = [i for i in range(2, 400)
 L = [0]
 for p in primes:
     L.append(L[-1] + lo(p))
-LIMIT = 250
 
-def small_periods():
-    # The four possible values of s leave just two exceptional periods.
-    assert 2*prod(primes[:5]) > 3*4**5
-    possible = []
-    for Q in range(2,384,2):
-        if Q==6:
-            continue
-        R=2**sum(Q%p==0 for p in primes if p<=Q)
-        m=R if Q%4==0 else R//2
-        if R<=16 and 2*Q<3*R**2 and 8*Q*(22-m)**2<3*R**2*22**2:
-            possible.append(Q)
-    assert possible == [30,210]
-    assert (8*25)**2*315 < (25-8)**2*210**2 and 430**2>24**2*315
-    for square,roots in [(1,[1,11,19,29]),(49,[7,13,17,23])]:
-        assert [x for x in range(30) if x*x%120==square] == roots
-        cycle = roots + [30+x for x in roots]
-        for i in range(4):
-            for j in range(1,5):
-                assert 2*(cycle[i+j-1]-cycle[i]) >= 15*j-28
-    assert (15*22-28)**2 > 4*22**2*45
+def last_roots():
+    # For r <= 3, n_r >= r suffices. The bound at r = 0 is trivial.
+    assert all(24*r >= (3*r-1)**2 for r in (1,2,3))
+    # For s <= 4 the final 17 roots contain at least 1 + 16 / 2^s
+    # in one residue class. Q is even and different from 6.
+    assert min(Fraction(q,4**s) for s,q in enumerate([2,10,30,210],1)) == Fraction(15,32)
+    assert Fraction(3,8)*Fraction(17,16)**2 < Fraction(15,32)
+
+def C_squared(k):
+    return Fraction(3,8) * (8*k-7)**2 * Fraction(k+1,2*k)**2
 
 def sign_bounds():
-    # Use k=3 roots from the final 17 or 33. The span bound
-    # depends only on this number and the common difference.
-    tail = projection = 0
-    for a,b,h in [(22,32,3),(33,249,4)]:
-        hits = 2**(h+1)+1
-        assert hits <= a and 2**(h+1) < a
-        rhs = 3*hi((3*hits-1)**2,54)
-        for s in range(h+2,18):
-            def upper(m):
-                def at(K):
-                    d = K-1-s
-                    return isqrt(hi(3*K*K,4)**2*m*(d+m)//d)+1
-                return max(at(a),at(b))
-            if h==3 and s>=11:
-                assert L[s]-L[s-8] > upper(8)
-                tail += 1
-            else:
-                bound = L[s]-L[s-h]
-                assert 4*bound-min(upper(s),Fraction(s*bound,h)) > rhs
-                projection += 1
-    assert (tail,projection) == (7,18)
-    print('Sign bounds: 7 variance and 18 agreement comparisons passed.')
+    # Three columns, eight patterns. For s=5,6,7 use (12-s)L_3 > 18 log C_3.
+    for s in (5,6,7):
+        assert prod(primes[s-3:s])**(12-s) > C_squared(3)**9
+    # For s >= 8 take the largest odd k <= s. Then k >= 7, z=3s-9 >= 15.
+    assert (15-2)*(15+4) > 15**2 and 15*lo(15) > 40*D
+    assert 6*Fraction(57,56)**2 < Fraction(25,4)
+    assert 3*8-4 == Fraction(5,2)*8
+
+    # At each endpoint, use a lower bound for X and an upper bound for D(K).
+    # All logs are scaled by D. Concavity in 1/K handles the interval.
+    def check(s, m, x, a, b, margin):
+        assert 0 < x and 1 <= m <= s < a-1 and a <= b
+        for K in (a,b):
+            lhs = x*x*(Fraction(1,m)-Fraction(1,K-1-s+m))
+            rhs = Fraction(K-1,K)*hi(3*K*K,4)**2
+            assert lhs-rhs > margin*D**2, (K,s,m)
+
+    for s in range(8,18):
+        def A(k):
+            c = C_squared(k)
+            return (k+1)*(L[s]-L[s-3]) - k*hi(c.numerator,c.denominator)
+        if s <= 10:
+            check(s, s, A(3), 22, 32, 1)
+        else:
+            check(s, 8, L[s]-L[s-8], 22, 32, 2)
+        check(s, s, A(5), 33, 8*(s-1), 8)
+    print('Three columns: s=5,6,7 and 20 intervals passed. Margins exceed 1, 2, 8 by row.')
 
 def endpoint_checks():
     # Additional endpoint comparisons for the archived notes.
@@ -121,28 +115,8 @@ def endpoint_checks():
 
 def main():
     endpoint_checks()
-    small_periods()
+    last_roots()
     sign_bounds()
-    # Endpoint comparisons in the argument for all K >= 250.
-    assert 2*(hi(12)+2*hi(4)+10*hi(2)) < 25*D
-    assert 10*(5*4+1) <= LIMIT
-    assert 10*(6*5+1) <= 8*2**6
-    assert 72*lo(20)**2 > 625*D**2
-    # Compare the actual endpoints for h=5,6 and the slopes from h=7.
-    for h in (5,6):
-        right = hi(3*(h-1)**2,8)+2*h*hi(2)
-        for s in (h+3,h*(h-1)-1):
-            assert (2*h*h-2*h-s)*lo(s) > (2*h-3)*right
-    assert 5*(hi(3*36,8)+14*hi(2)) < 9*7*D
-    assert 5*(2*hi(2)+Fraction(2,6)*D) < 9*D
-    assert lo(8)>2*D and 5*lo(41)>18*D
-    for s in range(8,13):
-        assert prod(primes[2:s]) >= s**(s-2)
-    assert 10*(D + hi(LIMIT)) < LIMIT*lo(4, 3)
-    # p_1 ... p_s >= s^s from s = 13 on. The remaining induction
-    # through 19 is checked here, then use p_{s+1} >= 3s-2.
-    for s in range(13, 21):
-        assert prod(primes[:s]) >= s**s
     print('All scalar checks passed.')
 
 if __name__ == '__main__':

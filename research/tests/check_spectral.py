@@ -151,47 +151,52 @@ def finite():
     assert [t(k) for k in range(1,6)]==[0,1,2,5,7]
     assert all(t(k)==((3*(k-1)+(1 if k%2 else 2))**2-1)//24 for k in range(1,251))
     assert prod(ps[:18])>10**23
-    for k in range(22,250): assert t(k)<101*(k-20)
+    # Convexity of (3k^2-2k)/8 - 101(k-20) puts its maximum at an endpoint.
+    for k in (22,248): assert 3*k*k-2*k < 8*101*(k-20)
     assert 21*4000//20+6*11+8 == 4274
-    assert 3*4000*lo(2)>8000
-    assert t(250)>=101*(250-20)
+    assert 3*4000*lo(2)>32*249
     assert 13*F(7,8)+F(3,2)<13
     print('Inclusive prefix inequalities and the 4000-bit step height cap passed.')
 
 def determinant():
     # The rank estimate and the base case for the determinant.
-    k=250
-    assert prod(ps[:20]) >= 20**20 and 3*20-2 > F(272,100)*21
-    assert 4*(1+hi(k)) < F(k,8) and lo(4,3)>F(1,4)
+    k=249
+    # s >= K/8 implies s >= 32. Induct using p_(s+1) >= 3s-2.
+    assert k > 8*31 and prod(ps[:32]) > 32**32
+    assert 3*32-2 > F(11,4)*33 and lo(11,4) > 1
+    # Left endpoint of sqrt(s(K-1-s)/K) log s at s=K/8.
+    assert F(7*k-8,64) > 25 and k > 8**2
+    assert 10*(1+hi(k)) < k*lo(4,3)
     assert len(ps[1:k-10])==k-11
-    lower=6*sum(lo(p) for p in ps[1:k-10])+(k-12)*lo(2)
-    upper=F(k,2)*hi(k)+21*hi(3*k*k,8)+F(32*k*k,k-1)
-    assert lower>8977 and upper<8934
-    # The increment of the left side exceeds 33 + (log K)/2.
-    assert 3*(k-9)-5 >= 2*k
-    assert F(11,2)*lo(k)+7*lo(2)>33
-    # The increments on the right use log(1+1/K) <= 1/K.
+    assert ps[k-11]==1499 and ps[k-10]>1500
+    assert prod(ps[1:k-10]) > 2**2108
+    lower=(6*2108+k-12)*lo(2)
+    upper=(F(k,2)+42)*8*hi(2)+32*k+33
+    assert lower>upper
+    # p_(K-9) >= 2K from K=249 on, by gaps of at least two.
+    assert ps[k-10] >= 2*k and F(11,2)*lo(k)+7*lo(2)>33
+    assert 32*k**2 <= (32*k+33)*(k-1)
     assert F(k+1,2*k)+F(42,k)<1
-    print('At K=250, the determinant requires log |Delta| >',dec(lower),
+    print('At K=249, the determinant requires log |Delta| >',dec(lower),
           'and log |Delta| <',dec(upper,True))
 
 def final_check():
     # Jensen, one bound for each of the ten distances over the windows.
     assert prod(F(4,j)**(5-j) for j in range(1,5))==F(2**15,9)
-    assert lo(2**15,9)>8
+    assert lo(2**15,9)>F(819,100)
     a=F(21,1000); b=F(17,40)
     c=b+a/5-F(1,20)
     d=F(72,200)+3*F(119,100)-F(7,10)+(F(17,4)-5*(b-F(1,20)))*hi(2)
-    assert c<F(38,100) and d<F(49,10)
+    assert c<F(38,100) and d<F(488,100)
     c=F(38,100)
-    # A = max(K,250). U is increasing and U(A)/A is decreasing.
-    w,z=F(43,10),F(186,100)
-    assert 10*c+F(1,2)<=w and F(49,10)-8*c<=z
+    # A = max(K,249). U is increasing and U(A)/A is decreasing.
+    w,z=F(43,10),F(177,100)
+    assert 10*c+F(1,2)<=w and F(488,100)-F(819,100)*c<=z
     assert 3*13**2 < 8*64 and hi(64)<8*F(52,100) and F(2,13)<F(52,100)
-    assert 3*250**2 <= 384*2*245
-    assert w*hi(384)+z+F(52,100)<28 and w<28
-    assert a/2*F(32,3)==F(28,250)
-    print('The spectral estimate implies 3 log q < 32 max(K,250).')
+    assert 3*249**2 <= 384*2*244
+    assert w*hi(384)+z+F(52,100)<F(27888,1000) and w<F(27888,1000)
+    assert a/2*F(32,3)==F(27888,249000)
+    print('The spectral estimate implies 3 log q < 32 max(K,249).')
     print('All scalar checks passed.')
 if __name__=='__main__':
     spectral(); branch_audit(); finite(); determinant(); final_check()

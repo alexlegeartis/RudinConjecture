@@ -71,30 +71,28 @@ theorem span_small {N K : ℕ} (he : bench N < K) (hk : K ≤ 21) : N ≤ 156 :=
   have h := (span_bound he).trans (idx_strict.monotone (show K-1 ≤ 20 by omega))
   exact h.trans (by decide)
 
-theorem span_middle {N K : ℕ} (he : bench N < K) (lo : 22 ≤ K) (hi : K < 220) :
-    N < 90 * (K-20) := by
+theorem span_middle {N K : ℕ} (he : bench N < K) (lo : 22 ≤ K) (hi : K < 249) :
+    N < 101 * (K-20) := by
   refine lt_of_le_of_lt (span_bound he) ?_
-  by_cases h : K = 219
-  · subst K; decide
   have hr : root (K-1) ≤ 3*K-1 := by unfold root; split <;> omega
   have sq := Nat.pow_le_pow_left hr 2
-  have pos : 0 ≤ ((K:ℤ)-22) * (218-K) := mul_nonneg (by omega) (by omega)
-  have hq : (3*K-1)^2 < 24*(90*(K-20)) := by
+  have pos : 0 ≤ ((K:ℤ)-22) * (248-K) := mul_nonneg (by omega) (by omega)
+  have hq : (3*K-1)^2 < 24*(101*(K-20)) := by
     have eq₁ : ((3*K-1 : ℕ) : ℤ) = 3*(K:ℤ)-1 := by omega
     have eq₂ : ((K-20 : ℕ) : ℤ) = (K:ℤ)-20 := by omega
-    have hh : ((3*K-1 : ℕ) : ℤ)^2 < 24*(90*((K-20 : ℕ) : ℤ)) := by
+    have hh : ((3*K-1 : ℕ) : ℤ)^2 < 24*(101*((K-20 : ℕ) : ℤ)) := by
       rw [eq₁, eq₂]
       nlinarith
     exact_mod_cast hh
   unfold idx
   omega
 
-/-- Pick the largest excess over the line of slope 90. The last twenty
+/-- Pick the largest excess over the line of slope 101. The last twenty
 indices have strictly negative excess. -/
 theorem prefix_window {K : ℕ} (hK : 22 ≤ K) (n : ℕ → ℕ)
-    (ht : ∀ i < K, n i < 90 * (K-20)) :
-    ∃ j, j+20 < K ∧ ∀ i ≤ 20, n (j+i) ≤ n j + 90*i := by
-  let f := fun i => (n i : ℤ) - 90*(i:ℤ)
+    (ht : ∀ i < K, n i < 101 * (K-20)) :
+    ∃ j, j+20 < K ∧ ∀ i ≤ 20, n (j+i) ≤ n j + 101*i := by
+  let f := fun i => (n i : ℤ) - 101*(i:ℤ)
   have hz : 0 ∈ Finset.range K := Finset.mem_range.mpr (by omega)
   obtain ⟨j, hj, hm⟩ := Finset.exists_max_image (Finset.range K) f ⟨0,hz⟩
   have h0 := hm 0 hz

@@ -6,7 +6,7 @@ The [strong Rudin preprint](../preprint/strong-rudin/strong-rudin.pdf) uses the 
 |---|---|---|
 | Number of prime factors of the step | [Section 4](../preprint/strong-rudin/strong-rudin.pdf) | [Scalar checks](notes/check_step.py) |
 | Inclusive records and the 21-hit window | [Section 6](../preprint/strong-rudin/strong-rudin.pdf) | [Search](verification/rank_window.cpp) and [quartet test](verification/quartet.hpp) |
-| Determinant at $K=250$ and its growth | [Section 5](../preprint/strong-rudin/strong-rudin.pdf) | [Rational enclosures](tests/check_spectral.py) |
+| Determinant at $K=249$ and its growth | [Section 5](../preprint/strong-rudin/strong-rudin.pdf) | [Rational enclosures](tests/check_spectral.py) |
 | Constants in the spectral argument | [Preprint](../preprint/strong-rudin/strong-rudin.pdf) | [Local and scalar checks](tests/check_spectral.py) |
 
 Read the [computation record](verification/spectral.md) for the exact parameters, reference results and installation requirements. From the repository root, run

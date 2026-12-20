@@ -1,74 +1,38 @@
 import StrongRudin.Parity
 import StrongRudin.Records
-import StrongRudin.Gap
+import StrongRudin.Window
+import StrongRudin.Determinant
 
-/-! Explicit proof obligations. This module proves the deduction from the
-bounds below. Upper is the average of the five-hit estimates,
-not a formalization of the spectral height theorem itself. -/
+/-! Remaining mathematical inputs to the joint reduction. -/
 namespace StrongRudin
 open RudinABC
-
-def HasWindow (N : ℕ) (q a : ℤ) : Prop :=
-  ∃ x : ℕ → ℕ,
-    (∀ i ≤ 20, x i ∈ squareIndices N q a) ∧
-    (∀ i j, i < j → j ≤ 20 → x i < x j) ∧
-    (∀ i ≤ 20, x i ≤ x 0 + 90*i)
-
-theorem window_of_short {N K : ℕ} {q a : ℤ} (h : Short N K q a)
-    (h22 : 22 ≤ K) (hu : K < 220) : HasWindow N q a := by
-  let s := squareIndices N q a
-  have hc : s.card = K := h.count
-  let e := s.orderEmbOfFin hc
-  let x := fun i => if hi : i < K then e ⟨i,hi⟩ else 0
-  have hx (i) (hi : i < K) : x i ∈ s := by
-    dsimp [x]
-    rw [dif_pos hi]
-    exact s.orderEmbOfFin_mem hc _
-  have bound := span_middle h.excess h22 hu
-  have ht (i) (hi : i < K) : x i < 90*(K-20) := by
-    have hlt := ((mem_squareIndices ..).mp (hx i hi)).1
-    have := h.long
-    omega
-  obtain ⟨j,hj,hp⟩ := prefix_window h22 x ht
-  refine ⟨fun i => x (j+i), fun i hi => hx _ (by omega), ?_, ?_⟩
-  · intro i k hik hk
-    simp only [x, dif_pos (show j+i < K by omega), dif_pos (show j+k < K by omega)]
-    exact e.strictMono (by change j+i < j+k; omega)
-  · simpa using hp
 
 /-- The inclusive record search returns one of two lists of indices. -/
 def Early : Prop :=
   ∀ N K q a, Short N K q a → 8 ∣ q → K ≤ 21 → N-1 ≤ 156 →
     q ≤ (2:ℤ)^4000 → Survives N K q a
 
-/-- The two consequences of the prime-factor bound used in the proof. -/
+/-- Seventeen distinct odd prime divisors, with the power of two separated. -/
 def PrimeFloor : Prop :=
-  ∀ N K q a, Short N K q a → 8 ∣ q → q ≠ 24 → 22 ≤ K →
-    400000000000000000000000 ≤ q ∧ (220 ≤ K → 5*(K:ℝ)+1 ≤ Real.log q)
+  ∀ N K q a, Short N K q a → 8 ∣ q → q ≠ 24 → 22 ≤ K → K < 249 →
+    ∃ S : Finset ℕ, OddPrimes S ∧ S.card = 17 ∧ (8:ℤ)*(↑(∏ p ∈ S, p) : ℤ) ∣ q
 
 def ExcludeWindow : Prop :=
-  ∀ N K q a, Short N K q a → 8 ∣ q → 22 ≤ K → K < 220 →
+  ∀ N K q a, Short N K q a → 8 ∣ q → 22 ≤ K → K < 249 →
     400000000000000000000000 ≤ q → q ≤ (2:ℤ)^4000 → HasWindow N q a → False
 
-/-- The sign determinant after the trace estimate in Section 5. -/
+/-- Construct a nonzero minor with the two bounds of Section 5.
+The numerical contradiction is proved in StrongRudin.Determinant. -/
 def Determinant : Prop :=
-  ∀ N K q a, Short N K q a → 8 ∣ q → 220 ≤ K → K < 720 →
-    let x := (Real.log q - 1) / K
-    5 ≤ x → 14 ≤ x + 25/x
+  ∀ N K q a, Short N K q a → 8 ∣ q → 249 ≤ K →
+    ∃ (S : Finset ℕ) (D : ℤ), OddPrimes S ∧ S.card = K-11 ∧ D ≠ 0 ∧
+      divisibilityBound K S ≤ Real.log |(D:ℝ)| ∧
+      Real.log |(D:ℝ)| ≤ hadamardBound K (Real.log q)
 
 /-- The spectral estimate after averaging over windows, before the linear bound. -/
 def Upper : Prop :=
   ∀ N K q a, Short N K q a → 8 ∣ q →
     0.021 * Real.log q / 2 ≤ windowRate K
-
-theorem log_floor {q : ℤ} (h : (2:ℤ)^4000 < q) : 2590 < Real.log q := by
-  have cast_power (n : ℕ) (hn : (2:ℤ)^n < q) : (2:ℝ)^n < (q:ℝ) := by exact_mod_cast hn
-  have hr := cast_power 4000 h
-  have hlog := Real.log_lt_log (by positivity) hr
-  rw [Real.log_pow] at hlog
-  have h2 := Real.log_two_gt_d9
-  norm_num at hlog
-  linarith
 
 /-- Both conjectures share the same seven mathematical inputs. -/
 theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
@@ -78,21 +42,19 @@ theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
   intro N K q a h
   have h8 := h.eight
   have hU := spectral_envelope (K := (K:ℝ)) (by exact_mod_cast h.many) (upper N K q a h h8)
-  by_cases hk : 220 ≤ K
-  · have hk' : (220:ℝ) ≤ K := by exact_mod_cast hk
-    have hp := (primes N K q a h h8 h.ne24 (by omega)).2 hk
-    obtain ⟨hb,hl,hr⟩ := large_range hk' hp hU
-    have hb' : K < 720 := by exact_mod_cast hb
-    exact (determinant_gap hl hr).not_ge
-      (det N K q a h h8 hk hb' hl)
-  have hk' : (K:ℝ) < 220 := by exact_mod_cast (lt_of_not_ge hk)
-  have hq : q ≤ (2:ℤ)^4000 := by
-    by_contra! hb
-    linarith [log_floor hb]
+  by_cases hk : 249 ≤ K
+  · have hk' : (249:ℝ) ≤ K := by exact_mod_cast hk
+    rw [max_eq_left hk'] at hU
+    obtain ⟨S, D, hp, hc, _, hl, hr⟩ := det N K q a h h8 hk
+    exact (determinant_gap hk hU hp hc).not_ge (hl.trans hr)
+  have hk' : (K:ℝ) ≤ 249 := by exact_mod_cast (show K ≤ 249 by omega)
+  rw [max_eq_right hk'] at hU
+  have hq := step_cap hU
   by_cases he : K ≤ 21
   · exact early_impossible hs hu h (early N K q a h h8 he (span_small h.excess he) hq)
   · have h22 : 22 ≤ K := by omega
-    exact windows N K q a h h8 h22 (by omega) (primes N K q a h h8 h.ne24 h22).1 hq
+    obtain ⟨S, hp, hc, hd⟩ := primes N K q a h h8 h.ne24 h22 (by omega)
+    exact windows N K q a h h8 h22 (by omega) (prime_floor h.positive hp hc hd) hq
       (window_of_short h h22 (by omega))
 
 end StrongRudin
