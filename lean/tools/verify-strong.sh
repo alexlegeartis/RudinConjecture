@@ -32,7 +32,9 @@ assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
         "StrongRudin.strong_and_super_of_three_columns",
         "StrongRudin.strong_and_super_of_records_and_columns",
         "StrongRudin.threeColumnBound_verified", "StrongRudin.determinant_verified",
-        "StrongRudin.Short.large_step_lower",
+        "StrongRudin.Short.large_step_lower", "StrongRudin.Search.choices_ok",
+        "StrongRudin.Sieve.pass", "StrongRudin.Quartet.Abscissa.exclude",
+        "StrongRudin.Quartet.Abscissa.exclude_fifth",
         "StrongRudin.strong_and_super_of_windows_and_upper",
         "StrongRudin.strong_and_super_of_records_and_upper"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}

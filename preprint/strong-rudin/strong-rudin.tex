@@ -586,42 +586,38 @@ using the first $D_j>0$ with $D_j\ge120$ or $j\ge3$.
 Require $4^j(3H_0+C_u)<257^2D_j$, leaving only $m\le255$.
 
 \subsection*{Excluding the multiples}
-For each remaining odd $m$ and dilation $\rho$ write the hits as $n_*+\eta w$.
-For at least $r$ integers $|w|\le L$,
+Compute $x_m=x(mT)$ as unreduced fractions, starting at $x_1=bc$.
+Use $F/G$ for doubling. For $x_j=X/Z$, $x_{j+1}=X'/Z'$ the roots of
+$R$ are $bc$ and $x_{2j+1}$. Their product gives
 \[
- 1+w\alpha\ \text{is a rational square},\qquad
- \alpha=\frac{x(mT)-bc}{\rho bcd}=\eta q/a_0 .
+ x_{2j+1}=\frac{(XX'-uvZZ')^2}{bc(XZ'-X'Z)^2}.
 \]
-Test the integers in $[-L,L]$ modulo the first $32$ primes above $2L$,
-allowing zero and skipping bad reduction, nonunits $\rho bcd$ and
-multiples reducing to infinity. Require at least $r$ common survivors.
+For a candidate $m,\rho$ put $\alpha=(x_m-bc)/(\rho bcd)$.
+If $\alpha=\eta q/a_0$, the $r$ hits $n_*+\eta w$ give $r$ squares
+$1+w\alpha$ with $|w|\le L$. Require $r$ common survivors modulo the first
+$32$ primes above $2L$, allowing zero and skipping nonunit denominators.
 
-For $m\le17$ recover $q,a_0$ as the coprime numerator and denominator of
-$|\alpha|$. Require $8\mid q$ and $q\ne24$. From $a_0$ list the distances
-in indices to successive squares on either side as $L_i,R_j$, starting with
-$L_0=R_0=0$. Taking the hits before and after $n_*$ in \eqref{list} gives
-\[
- 13\le k=i+j+1\le248,\qquad 8(L_i+R_j)\le3k^2-2k .
-\]
-Require such a pair within radius $t_{248}=23002$.
+For $m\le17$ reduce $|\alpha|=q/a_0$. Require $8\mid q$, $q\ne24$.
+List hit distances on each side of $a_0$ in indices, starting at
+$L_0=R_0=0$. By \eqref{list} some pair within radius $t_{248}=23002$
+satisfies $8(L_i+R_j)\le3k^2-2k$ with $13\le k=i+j+1\le248$.
 
 \subsection*{Exhaustion}
 Forbid a shape if all tests succeed and no $(m,\rho)$ survives.
-One may leave any shape untested and hence allowed. We test $d\le1212$
-or $b\le64$ and, in the larger window, $69$ further shapes by the same rule.
-Starting at zero, try each allowed next offset $m_i\le si$. For every new
-triple ending there, discard later offsets forming a forbidden quartet.
-Stop if too few candidates remain. Every genuine tail survives by induction.
-Neither search reaches $r$ hits.\qed
+Test $d\le1212$ or $b\le64$ and, in the larger window, $69$ further shapes.
+Allow all others. Starting at zero, try each permitted $m_i\le si$.
+For each new triple discard later offsets forming a forbidden quartet.
+To bound the next choice, place the later hits from right to left as
+late as allowed. Inductively each lies at least as far right as in any
+genuine continuation. Neither search reaches $r$ hits.\qed
 
 \medskip
 \noindent\textbf{Verification.}
-Run \texttt{make -C research check-spectral-full}. Scalar checks extract
-powers of two and bound the tail of $2\operatorname{atanh}u$ geometrically
-after at least $20$ terms for $0\le u\le1/3$. Lean code extending \cite{Lean}
-proves the window and search lemmas. Its kernel checks the nine-hit
-search on a supplied table. The arithmetic of both tables and the larger
-search remain open in Lean. The joint theorem has six explicit hypotheses.
+Run \texttt{make -C research check-spectral-full}. For logarithms, extract powers
+of two and bound the tail of $2\operatorname{atanh}u$ geometrically after
+$20$ or more terms, $0\le u\le1/3$. Lean proves the determinant bound
+\cite{Lean} and checks the nine-hit search on supplied rows. The arithmetic
+of both tables and the larger search remain open in Lean.
 
 \medskip
 \noindent\textbf{Acknowledgements.}

@@ -29,6 +29,10 @@ def row (seed cap b c : Nat) : Nat :=
   (List.range (cap+1)).foldl (fun z d =>
     let (i,j,k) := key b c d
     if c < d ∧ (i+3*j+5*k+seed)%11 < seed then z ||| (2^d) else z) 0
+-- Of 1,2,3,9,10, positions 9 and 3 are needed for the last two hits.
+example : choices 3 1 2 (2+4+8+512+1024) = 6 := by decide +kernel
+-- Enough slots in total, but only one at or below the second bound.
+example : choices 3 1 2 (4+128+256+512) = 0 := by decide +kernel
 example : bits (fun _ => true) 0 1 = false := by decide
 example : bits (fun _ => false) 3 0 = true := by decide
 example : check (fun _ _ => 0) 2 3 = true := by decide

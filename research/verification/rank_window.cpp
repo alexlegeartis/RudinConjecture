@@ -17,10 +17,22 @@ struct Row {
     return W + 1;
   }
   void remove(int a) { x[a / 64] &= ~(1ULL << (a % 64)); }
-  int count() const {
-    int s = 0;
-    for (auto u : x) s += __builtin_popcountll(u);
-    return s;
+  // Reserve positions last,...,h+1 as late as their bounds permit.
+  // Any feasible next hit lies at or below the returned limit.
+  int limit(int h, int last) const {
+    int hi = W;
+    for (int i = last; i > h; --i) {
+      if (!early_window || spectral_window) hi = min(hi, i * stride);
+      if (hi < i) return -1;
+      int j = hi / 64;
+      u64 y = x[j] & (~0ULL >> (63 - hi % 64));
+      while (!y) {
+        if (j == 0) return -1;
+        y = x[--j];
+      }
+      hi = 64 * j + 62 - __builtin_clzll(y);
+    }
+    return early_window && !spectral_window ? hi : min(hi, h * stride);
   }
   // Intersect with the set represented by r translated by t.
   void adj(const Row &r, int t) {
@@ -159,14 +171,10 @@ struct Search {
     }
 #endif
     if (h == target) return true;
-    int vn = V.count(), need = target - h;
-    if (vn < need) return false;
-    int hi = early_window && !spectral_window ? W : h * stride;
-    for (int a = V.first(); a <= hi && vn >= need;
-         a = V.first(a / 64)) {
+    const int hi = V.limit(h, target - 1);
+    for (int a = V.first(); a <= hi; a = V.first(a / 64)) {
       s[h] = a;
       V.remove(a);
-      vn--;
       Row next = V;
       for (int i = 1; i < h; i++) {
         for (int j = 0; j < i; j++)

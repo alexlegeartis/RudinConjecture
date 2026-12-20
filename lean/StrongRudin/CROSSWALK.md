@@ -11,7 +11,7 @@ The numbers below refer to the displayed equations of the paper. Names are in `S
 | **External** | The paper invokes a mathematical result outside this Lean development. |
 | **Open** | A formal input or a step needed to prove it is still missing. Executable tests are listed separately. |
 
-[`strong_and_super_of_windows_and_upper`](Main.lean) proves `Claim ∧ SuperClaim` from `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101` and `Upper`. [`strong_and_super_of_records_and_upper`](Main.lean) combines the first two as `EightRecords`. The paper's six-input statement remains available as [`strong_and_super_of_bounds`](Reduction.lean).
+[`strong_and_super_of_windows_and_upper`](Main.lean) proves `Claim ∧ SuperClaim` from `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101` and `Upper`. [`strong_and_super_of_records_and_upper`](Main.lean) combines the first two as `EightRecords`. The earlier six-input reduction remains available as [`strong_and_super_of_bounds`](Reduction.lean).
 
 ## §1 · The two conjectures
 
@@ -75,9 +75,12 @@ At $K=249$ the minor has order 244 with six polynomial columns and 238 odd sign 
 | Local symbol tests | **Kernel** | [`Quartet.Symbol.orthogonal`, `Quartet.Residues.unit_bits`, `odd_table`, `dyad_table`](LocalPairs.lean) check orthogonality assuming the symbol laws and the finite residue tables. |
 | Integer heights | **Kernel** | [`Quartet.Addition.chords`, `tangent`, `cancellation`, `sum_bound`, `double_bound`](QuartetHeight.lean) prove coordinate identities and product bounds. [`Quartet.bit_add`, `bit_double`, `HeightLaw.multiplier`](Quartet.lean) turn the bounds into a multiplier inequality. |
 | Halving and odd divisibility | **Kernel** | [`Quartet.odd_multiple`, `Quartet.Chart.candidates`](Quartet.lean) reduce to odd multipliers under explicit descent, primitivity, height and chart hypotheses. |
+| Abscissae of multiples | **Kernel** | [`Quartet.Abscissa.map_value`, `represents`, `ratio`](Abscissa.lean) prove compatibility with reduction and derive the integral slope equation from `Law` and the proposed rational slope. `Law` states the initial value and the two identities for $R$ on the actual multiples. |
+| Modular sieve | **Kernel** | [`Sieve.squares_has`, `accepts_hit`, `pass`](Sieve.lean) retain all hits in either orientation for matching residues. [`Quartet.Abscissa.valid_matches`, `exclude`](Abscissa.lean) check the residue equations and rule out a multiple when too few offsets survive. |
+| Example with four moduli | **Kernel** | [`Quartet.Abscissa.exclude_fifth`](Abscissa.lean) proves $Q(97;q,a)\le8$ under the stated hypotheses for $(0,1,2,11)$, dilation one and $m=5$. The other multiples and dilations require their own checks. |
 | Testing small multiples | **Kernel** | [`Anchor.recover`, `Anchor.fits`, `Anchor.necessary`, `Anchor.check_required`](Anchor.lean) prove recovery of the primitive ratio and necessity of the two-sided test up to $t_{248}=23002$. [`verify_anchor.py`](../../checks/verify_anchor.py) compares signed and dilated examples. |
-| Arithmetic of a cleared bit | **Open** | Prove [`Arithmetic`](Reduction.lean) for each concrete table. This requires the actual curve, local symbol laws, descent and saturation, height data, modular sieve, and the link to each packed bit. The C++ tests are in [`quartet.hpp`](../../research/verification/quartet.hpp). |
-| Exhaustion for arbitrary rows | **Kernel** | [`Search.check`, `Search.walk`](Checker.lean) implement the search. [`Search.bits_ok`, `Search.complete`, `Search.check_sound`](Search.lean) prove completeness and sound exclusion under the permitted-bit hypotheses. [`Certificate.exclude`](Reduction.lean) translates an actual window to zero. [`verify_search.py`](../../checks/verify_search.py) cross-checks the implementation. |
+| Arithmetic of a cleared bit | **Open** | Prove [`Arithmetic`](Reduction.lean) for each concrete table. Instantiate the local symbol laws, descent, saturation, height data and `Abscissa.Law` on the curve. Certify the tested multiples and dilations and link their exclusions to the packed rows. The C++ tests are in [`quartet.hpp`](../../research/verification/quartet.hpp). |
+| Exhaustion for arbitrary rows | **Kernel** | [`Search.check`, `Search.walk`](Checker.lean) implement the search. [`Search.choices_ok`](Search.lean) justifies bounding the next choice by placing the remaining hits from right to left. [`Search.bits_ok`, `Search.complete`, `Search.check_sound`](Search.lean) prove completeness and sound exclusion under the permitted-bit hypotheses. [`Certificate.exclude`](Reduction.lean) translates an actual window to zero. [`verify_search.py`](../../checks/verify_search.py) cross-checks the implementation. |
 
 ### What each search proves
 
@@ -97,7 +100,7 @@ Follow the [Lean setup](../README.md) and [computation requirements](../../resea
 ```sh
 bash lean/tools/verify-strong.sh
 bash checks/replay_small.sh
-make -C research check-spectral check-spectral-records THREADS=2
+make -C research check-spectral check-spectral-records check-abscissae THREADS=2
 python3 checks/verify_search.py
 python3 checks/verify_anchor.py
 ```

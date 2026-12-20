@@ -32,16 +32,21 @@ def refineTail (row : Rows) (a : Nat) : List Nat → Nat → Nat
   | j::p, v =>
     refineTail row a p (restrict (fun i => row (j-i) (a-i) <<< i) p v)
 
-/-- Only the next choice is capped at s times the current length.
-All larger surviving candidates are kept for later positions. -/
+/-- Reserve the last r hits from right to left. At each step the highest
+available bit within the bound is at least as far as any feasible choice. -/
+def choices (s : Nat) : Nat → Nat → Nat → Nat
+  | h, 0, v => v &&& (2^(s*h+1)-1)
+  | h, r+1, v =>
+    let next := choices s (h+1) r v
+    v &&& (2^(min (s*h+1) next.log2)-1)
+
 def walk (row : Rows) (s : Nat) : Nat → List Nat → Nat → Bool
   | 0, _, _ => false
   | r+1, p, v =>
     if v == 0 then true else
     let hi := s*p.length+1
-    let choices := v &&& (2^hi-1)
     bits (fun a => walk row s r (a::p)
-      (refineTail row a p (v ^^^ (v &&& (2^(a+1)-1))))) hi choices
+      (refineTail row a p (v ^^^ (v &&& (2^(a+1)-1))))) hi (choices s p.length r v)
 
 def check (row : Rows) (s last : Nat) : Bool := walk row s last [0] (2^(s*last+1)-2)
 

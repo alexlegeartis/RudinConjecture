@@ -4,7 +4,9 @@
 #define main verifier_entry
 #include "../verification/rank_window.cpp"
 #undef main
+#include "rational_point.hpp"
 #include <array>
+#include <set>
 #include <random>
 
 static void check_multiplier_bound() {
@@ -25,7 +27,7 @@ static void check_multiplier_bound() {
 }
 
 // Direct Legendre table, character sum, and reduction of rational multiples.
-// These tests do not use the cubic rescaling or the fast step-by-two loop.
+// Compare the integer recurrence with independent addition in both coordinates.
 static void local_checks() {
   std::mt19937 gen(78147);
   for (const Prime &r : tors) {
@@ -47,9 +49,13 @@ static void local_checks() {
     }
   }
 
-  for (Quart c : {Quart(1, 2, 4), Quart(1, 2, 5), Quart(1, 3, 5)}) {
+  for (Quart c : {Quart(1, 2, 4), Quart(1, 2, 5), Quart(1, 3, 5), Quart(1, 2, 11)}) {
+    XZ<mpz_class> integer[23];
+    integer[1] = {c.b*c.c,1};
     for (int m = 1; m <= 22; m++) {
       auto a = multiple(m, c);
+      if (m > 1) integer[m] = nextX<mpz_class>(integer,m,c.b*c.c,c.u,c.v,exactZ);
+      assert(integer[m].z != 0 && integer[m].x == a.x * integer[m].z);
       assert(a.y * a.y == a.x * (a.x + c.u) * (a.x + c.v));
       for (const Prime &r : sieve) {
         const int p = r.p, u = c.u % p, v = c.v % p;
@@ -67,8 +73,27 @@ static void local_checks() {
     }
   }
 
+  int compared = 0, skipped = 0;
   for (const Prime &r : sieve) {
     int p = r.p;
+    for (Quart c : {Quart(1,2,11), Quart(3,7,12), Quart(1,2,W), Quart(W-5,W-2,W)}) {
+      i64 b = c.b*c.c % p, u = c.u % p, v = c.v % p;
+      if (!u || !v || u == v || !b || c.d % p == 0) continue;
+      Prime::Point T{int(b),int(b*c.d%p)}, P=T;
+      XZ<i64> x[MAXM+1];
+      x[1] = {b,1};
+      for (int m=2; m<=MAXM; ++m) {
+        P = r.sum(P,T,int(u),int(v));
+        x[m] = nextX<i64>(x,m,b,u,v,[p](i64 n) -> i64 { return posmod(n,p); });
+        if (!x[m].z) {
+          assert(P.x < 0 || x[m].x == 0);
+          ++skipped;
+        } else {
+          assert(P.x >= 0 && x[m].x == x[m].z*P.x % p);
+          ++compared;
+        }
+      }
+    }
     for (int j = 0; j < 1024; j++) {
       int a = gen() % p, w = int(gen() % (2 * L + 1)) - L;
       int z = (1 + a * w) % p;
@@ -79,6 +104,8 @@ static void local_checks() {
       assert(hit == bool(word >> ((L + w) % 64) & 1));
     }
   }
+  assert(compared > 10000);
+  cout << "Abscissae checked=" << compared << " zero denominators=" << skipped << endl;
 }
 
 #ifdef FACTOR_WINDOW
@@ -119,7 +146,7 @@ static void check_primitive() {
 }
 #endif
 
-#ifdef EARLY_WINDOW
+#if defined(EARLY_WINDOW) && !defined(RECORD_WINDOW)
 static bool retained(int a, int b, int c, int d) {
   const Row &r = allow[at(b - a, c - a)];
   return r.x[(d - a) / 64] >> ((d - a) % 64) & 1;
@@ -177,10 +204,10 @@ static void compare_search() {
   int successes = 0, failures = 0;
   for (int trial = 0; trial < 240; trial++) {
     Row v{};
-    while (v.count() < 12) v.insert(1 + gen() % W);
-    vector<int> x;
-    for (int a = 1; a <= W; a++)
-      if (v.x[a / 64] >> (a % 64) & 1) x.push_back(a);
+    set<int> sample;
+    while (sample.size() < 12) sample.insert(1 + gen() % W);
+    vector<int> x(sample.begin(), sample.end());
+    for (int a : x) v.insert(a);
     Search S;
     S.s[0] = 0;
     S.target = 5 + trial % 4;
@@ -204,7 +231,7 @@ static void compare_search() {
   cout << "Compared direct subsets with bit-set searches: " << successes
        << " positive, " << failures << " negative." << endl;
 }
-#else
+#elif defined(LARGE_WINDOW)
 static void two_tests() {
   // In the large-step range, these actual small-step quartets can be
   // excluded. Compare the rank-two search masks to a direct test of every
@@ -261,18 +288,44 @@ static void two_tests() {
 }
 #endif
 
+// Independent forward check of the backwards bound, including word boundaries.
+static void check_limit() {
+  mt19937 gen(2026);
+  for (int trial=0; trial<1000; ++trial) {
+    int h = 1 + gen() % (K-1);
+    Row v{};
+    for (int n=gen()%40; n>0; --n) v.insert(h + gen()%(W-h+1));
+    int hi = v.limit(h,K-1);
+    vector<int> xs;
+    for (int a=1; a<=W; ++a)
+      if (v.x[a/64] >> (a%64) & 1) xs.push_back(a);
+    for (int j=0; j<(int)xs.size(); ++j) {
+      bool fits = true;
+      for (int i=h; i<K; ++i) {
+        int k = j+i-h;
+        int cap = early_window && !spectral_window ? W : stride*i;
+        if (k >= (int)xs.size() || xs[k] > cap) { fits=false; break; }
+      }
+      assert((xs[j] <= hi) == fits);
+    }
+  }
+}
+
 int main() {
+  check_limit();
   check_multiplier_bound();
 #ifdef FACTOR_WINDOW
   check_primitive();
 #endif
-#ifdef EARLY_WINDOW
+#if defined(EARLY_WINDOW) && !defined(RECORD_WINDOW)
   precompute();
   known_progressions();
   compare_search();
 #else
   init();
+#ifdef LARGE_WINDOW
   two_tests();
+#endif
 #endif
   local_checks();
   cout << "Verifier cross-checks passed." << endl;

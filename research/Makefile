@@ -186,6 +186,16 @@ check-cpp:
 	done
 
 # The spectral preprint uses two windows and a common rule for quartets.
+.PHONY: check-abscissae
+check-abscissae:
+	@mkdir -p .build
+	@set -e; for flags in '-DEARLY_WINDOW -DRECORD_WINDOW' '-DSPECTRAL_WINDOW'; do \
+	    $(CXX) -O2 -std=c++17 -Wall -Wextra -fopenmp $$flags \
+	        -fsanitize=undefined -fno-sanitize-recover=all \
+	        tests/check_verifier.cpp -o .build/verify_abscissae -lgmpxx -lgmp; \
+	    .build/verify_abscissae; \
+	done
+
 .PHONY: check-spectral check-spectral-window check-spectral-full
 check-spectral:
 	$(PYTHON) notes/check_step.py

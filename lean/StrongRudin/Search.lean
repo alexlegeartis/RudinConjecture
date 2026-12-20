@@ -73,6 +73,24 @@ private theorem refine_ok {row : Rows} {p : List Nat} {v a d : Nat}
       exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true h.1, h.2⟩
     · exact fun i hi k hk => safe i (by simp [hi]) k (by simp [hk])
 
+/-- Reserving the latest possible tail never removes a feasible first hit. -/
+theorem choices_ok {x : Nat → Nat} {s h r v : Nat}
+    (inc : ∀ i j, i < j → j ≤ h+r → x i < x j)
+    (bd : ∀ i ≤ h+r, x i ≤ s*i)
+    (live : ∀ i, h ≤ i → i ≤ h+r → v.testBit (x i) = true) :
+    (choices s h r v).testBit (x h) = true := by
+  induction r generalizing h with
+  | zero => simp [choices, live h le_rfl (by omega), Nat.lt_succ_of_le (bd h (by omega))]
+  | succ r ih =>
+    have bit := ih (h := h+1) (fun i j lt hj => inc i j lt (by omega))
+      (fun i hi => bd i (by omega)) (fun i lo hi => live i (by omega) (by omega))
+    have nz : choices s (h+1) r v ≠ 0 := by intro e; simp [e] at bit
+    have le := (Nat.le_log2 nz).mpr (Nat.ge_two_pow_of_testBit bit)
+    have lt := Nat.lt_of_lt_of_le (inc h (h+1) (by omega) (by omega)) le
+    simp [choices, live h le_rfl (by omega)]
+    have := bd h (by omega)
+    omega
+
 /-- The bit for every unused hit survives at every depth. -/
 theorem complete {row : Rows} {x : Nat → Nat} {s last : Nat}
     (inc : ∀ i j, i < j → j ≤ last → x i < x j)
@@ -92,8 +110,11 @@ theorem complete {row : Rows} {x : Nat → Nat} {s last : Nat}
     apply Bool.eq_false_iff.mpr
     intro pass
     rw [walk, if_neg (by simpa using hv : ¬ (v == 0) = true)] at pass
-    have choice : (v &&& (2^(s*p.length+1)-1)).testBit (x p.length) = true := by
-      simp [here, Nat.lt_succ_of_le (bd p.length le)]
+    have choice : (choices s p.length r v).testBit (x p.length) = true := by
+      apply choices_ok (x := x)
+      · exact fun i j lt hj => inc i j lt (by omega)
+      · exact fun i hi => bd i (by omega)
+      · exact fun i lo hi => live i lo (by omega)
     have next := bits_ok choice pass
     have hlt (u) (hu : u ∈ p) : x p.length > u := by
       obtain ⟨i,hi,rfl⟩ := used u hu

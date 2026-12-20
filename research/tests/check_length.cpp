@@ -1,6 +1,7 @@
 // Independent comparisons for the all-step verifier.
 #define TEST_PROFILE
 #include "../verification/profile_window.cpp"
+#include "rational_point.hpp"
 #include <random>
 
 using namespace profile;

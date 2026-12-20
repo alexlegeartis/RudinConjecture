@@ -419,6 +419,31 @@ int multiplierBound(int num, int den) {
   while ((i64)m * m * num <= den) m += 2;
   return m - 2;
 }
+// Homogeneous abscissae. Keep the same polynomials over the integers
+// and modulo p. No division is performed in the recurrence.
+template<class Z> struct XZ { Z x, z; };
+
+template<class Z, class Reduce>
+XZ<Z> twiceX(const XZ<Z> &a, Z u, Z v, Reduce red) {
+  const auto &[x,z] = a;
+  Z w = red(x*x - red(u*v)*z*z);
+  return {red(w*w), red(4*x*z*red(x+u*z)*red(x+v*z))};
+}
+
+// The constant term of R divided by its leading coefficient is the
+// product x((j+1)T+jT) x(T). The known difference has x(T)=bc.
+template<class Z, class Reduce>
+XZ<Z> nextX(const XZ<Z> *a, int m, Z b, Z u, Z v, Reduce red) {
+  int j = m/2;
+  if (!(m & 1)) return twiceX(a[j], u, v, red);
+  const auto &[x,z] = a[j];
+  const auto &[y,w] = a[j+1];
+  Z t = red(x*y - red(u*v)*z*w), d = red(x*w-y*z);
+  return {red(t*t), red(b*d*d)};
+}
+
+inline mpz_class exactZ(mpz_class z) { return z; }
+
 int maxIndex(const Quart &q) {
   // h=log2 max(X,Z). Cd,Cu satisfy h([2]P) in [4h-Cd,4h+Cu].
   int cv = bits(q.v);
@@ -426,14 +451,11 @@ int maxIndex(const Quart &q) {
   int cu = 4 * bits(q.v + 1) + 4;
   mpz_class x = q.b * q.c, z = 1;
   for (int k = 1; k <= 4; k++) {
-    mpz_class w;
-    w = x * x - z * z * q.u * q.v;
-    z = 4 * x * z * (x + q.u * z) * (x + q.v * z);
-    x = w * w;
-    if (x == 0 || z == 0) return MAXM + 1;
-    mpz_class g = gcd(x, z);
-    x /= g;
-    z /= g;
+    auto t = twiceX<mpz_class>({x,z}, q.u, q.v, exactZ);
+    if (t.x == 0 || t.z == 0) return MAXM + 1;
+    mpz_class g = gcd(t.x, t.z);
+    x = t.x / g;
+    z = t.z / g;
     int num = 3 * (max(bits(x), bits(z)) - 1) - cd;
     if (num > 0 && (k >= 3 || num >= 120)) {
       int den = (3 * HEIGHT + cu) * (1 << (2 * k));
@@ -441,29 +463,6 @@ int maxIndex(const Quart &q) {
     }
   }
   return MAXM + 1;
-}
-// An exact height check on the few small multipliers left by the sieve.
-struct RPoint {
-  mpq_class x, y;
-};
-RPoint addR(const RPoint &a, const RPoint &b, const Quart &q) {
-  mpq_class f;
-  if (a.x == b.x) {
-    assert(a.y == b.y && a.y != 0);
-    f = (3 * a.x * a.x + 2 * (q.u + q.v) * a.x + mpz_class(q.u) * q.v) /
-        (2 * a.y);
-  } else
-    f = (b.y - a.y) / (b.x - a.x);
-  mpq_class x = f * f - q.u - q.v - a.x - b.x;
-  return {x, f * (a.x - x) - a.y};
-}
-RPoint multiple(int m, const Quart &q) {
-  RPoint T{q.b * q.c, mpz_class(q.b * q.c) * q.d};
-  if (m == 1) return T;
-  RPoint R = multiple(m / 2, q);
-  R = addR(R, R, q);
-  if (m & 1) R = addR(R, T, q);
-  return R;
 }
 // At a surviving small multiple the reduced slope is ±q/a₀.
 // Check directly whether this progression could contain the original list.
@@ -493,8 +492,14 @@ bool shortImpossible(const mpq_class &slope, int h) {
 }
 bool tiny(const Quart &q, int m, int h) {
   if (m > 17) return false;
-  RPoint P = multiple(m, q);
-  mpq_class slope = (P.x - q.b * q.c) / (mpz_class(q.b * q.c) * q.d);
+  XZ<mpz_class> a[18];
+  mpz_class b = q.b * q.c;
+  a[1] = {b,1};
+  for (int i = 2; i <= m; ++i)
+    a[i] = nextX<mpz_class>(a,i,b,q.u,q.v,exactZ);
+  if (a[m].z == 0) return false;
+  mpq_class slope(a[m].x - b*a[m].z, b*q.d*a[m].z);
+  slope.canonicalize();
   if (spectral_window) return shortImpossible(slope, h);
   return abs(slope.get_num()) < low;
 }
@@ -515,14 +520,19 @@ bool modular(const Quart &q, Stats &st) {
       auto &P = sieve[i];
       int p = P.p, u = q.u % p, v = q.v % p, bc = q.b * q.c % p,
           Delta = bc * q.d % p;
-      // A prime of bad reduction or dividing the denominator gives no test.
       if (!u || !v || u == v || (h * Delta) % p == 0) continue;
-      Prime::Point T{bc, Delta}, R = P.sum(T, T, u, v), U = T;
+      // All reduced factors are below p. Even 4*p^4 fits in int64.
+      assert(p < 10000);
+      auto red = [p](i64 n) -> i64 { return posmod(n, p); };
+      XZ<i64> x[MAXM+1];
+      x[1] = {bc,1};
       int coeff = P.inv[h * Delta % p];
-      for (int m = 3; m <= lim && alive; m += 2) {
-        U = P.sum(U, R, u, v);
-        if (!live[m]) continue;
-        int a = U.x < 0 ? 0 : posmod((U.x - bc) * coeff, p);
+      for (int m = 2; m <= lim && alive; ++m) {
+        x[m] = nextX<i64>(x,m,bc,u,v,red);
+        if (!(m & 1) || !live[m]) continue;
+        // A zero denominator uses the all-ones mask.
+        auto [X,Z] = x[m];
+        int a = !Z ? 0 : posmod((X * P.inv[Z] % p - bc) * coeff, p);
         const u64 *mask = &P.masks[a * SIEVEWORDS];
         // Intersect the first ten masks together before counting bits.
         if (done < 10) {

@@ -24,6 +24,7 @@ import StrongRudin
 #print axioms StrongRudin.Search.affine
 #print axioms StrongRudin.Search.reflection
 #print axioms StrongRudin.span_quadratic
+#print axioms StrongRudin.Search.choices_ok
 #print axioms StrongRudin.Search.bits_ok
 #print axioms StrongRudin.Search.complete
 #print axioms StrongRudin.Search.check_sound
@@ -183,3 +184,13 @@ import StrongRudin
 #print axioms StrongRudin.Short.large_step_lower
 #print axioms StrongRudin.strong_and_super_of_windows_and_upper
 #print axioms StrongRudin.strong_and_super_of_records_and_upper
+
+#print axioms StrongRudin.Sieve.squares_has
+#print axioms StrongRudin.Sieve.accepts_hit
+#print axioms StrongRudin.Sieve.pass
+#print axioms StrongRudin.Quartet.Abscissa.map_value
+#print axioms StrongRudin.Quartet.Abscissa.represents
+#print axioms StrongRudin.Quartet.Abscissa.ratio
+#print axioms StrongRudin.Quartet.Abscissa.valid_matches
+#print axioms StrongRudin.Quartet.Abscissa.exclude
+#print axioms StrongRudin.Quartet.Abscissa.exclude_fifth

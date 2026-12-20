@@ -10,7 +10,7 @@ Use Python 3 with assertions enabled, GNU Make, a C++17 compiler with OpenMP and
 make -C research check-spectral-full THREADS=7
 ```
 
-This runs the scalar checks and both C++ searches without an input cache. Each search must end with `excluded=1`. The two C++ targets together took **10 min 29.647 s** on seven threads with other work running. The separate scalar checks took under a second. Timing depends on the machine and its load. Each run rebuilds the tables.
+This runs the scalar checks and both C++ searches without an input cache. Each search must end with `excluded=1`. The full command took **8 min 4.453 s** on seven threads with other work running. Timing depends on the machine and its load. Each run rebuilds the tables.
 
 ## The finite lemma
 
@@ -25,7 +25,7 @@ For the proof it suffices to rule out the two windows below. In each one the fir
 | Primitive shapes checked | 60,673 | 190,143,416 |
 | Shapes excluded | 24,787 | 48,501,025 |
 | Retained positive offset triples | 80,676 of 142,880 | 1,211,184,896 of 1,371,695,140 |
-| C++ recursive calls | 4,893 | 3,041,211,529 |
+| C++ recursive calls | 4,505 | 2,061,242,830 |
 | Greatest depth reached | 7 | 20 |
 | Complete lists | 0 | 0 |
 
@@ -43,17 +43,23 @@ The halving step stays in the class of $T$. Repetition in a finite height ball g
 
 For the multiplier bound, the polynomial $R(t)$ in Section 6 has roots $x(U+V)$ and $x(U-V)$ away from the diagonal. On the diagonal it becomes the linear duplication polynomial. In both cases $R(-u)$ is a square. The resulting height inequalities have explicit constants $C_u,C_d$ and the second difference uses $C=C_d+C_u$. The integer comparison $m^2D_j\le 4^j(3H_0+C_u)$ is unchanged. The sentinel 256 retains the quartet. Only odd multipliers through 255 can enter the exclusion sieve.
 
+The same polynomial gives the coordinates used in the sieve. Write $x_j=X/Z$ and $x_{j+1}=X'/Z'$. The two roots of $R$ are $bc$ and $x_{2j+1}$, so
+
+$$x_{2j+1}=\frac{(XX'-uvZZ')^2}{bc(XZ'-X'Z)^2}.$$
+
+Start with $(bc,1)$ and use the diagonal formula for even indices. Keeping the pairs unreduced makes each step polynomial, so it commutes with reduction modulo $p$. When the slope denominator vanishes modulo $p$, keep every offset for that test. [Abscissa.lean](../../lean/StrongRudin/Abscissa.lean) and [Sieve.lean](../../lean/StrongRudin/Sieve.lean) prove the rule under explicit curve and slope hypotheses. Run `make -C research check-abscissae` to compare with point addition and check the prefix bound below.
+
 Both windows use 32 primes above $2L$. For surviving odd multiples at most 17, dividing the exact slope by the dilation recovers $q$ and the anchor value $a_0$ as the absolute numerator and positive denominator. List the nearest square distances $L_i,R_j$ on the two sides, through radius 23,002, starting both lists at 0. Require some pair with $13\le k=i+j+1\le248$ and $8(L_i+R_j)\le3k^2-2k$. In an actual shortest counterexample the hits before and after the anchor give such a pair. [Anchor.lean](../../lean/StrongRudin/Anchor.lean) proves necessity of this test.
 
 ### One search rule
 
 [The verifier](rank_window.cpp) builds rows of allowed fourth offsets for each translated triple. It tests all primitive shapes up to reflection with $d\le1212$ or $b\le64$. In the larger window it also tests 69 explicitly listed shapes. These were selected by repeatedly choosing a shape excluding the most uncovered lists among the previous 288. Every one passes the same arithmetic check before its bit can be cleared. All other shapes remain allowed. The current verifier is independent of the previous lists.
 
-Starting at zero, try each allowed next position up to the current prefix bound. For every new triple, intersect the future candidates with its translated row. No genuine continuation is lost. C++ also stops if fewer candidates remain than required. Each search ends before reaching its target depth.
+Starting at zero, intersect the allowed offsets with the translated row for each new triple. Before choosing $m_h$, place the remaining hits from right to left. For each $i>h$ take the largest allowed offset at most $si$ and strictly below its successor, if any. If there is no such offset the branch is empty. By reverse induction each reserved position is at least as far right as in every feasible continuation. Try all allowed $m_h\le sh$ below the first reservation, then recompute the bound in each branch. The reservations only bound the next choice. Each search ends before reaching its target depth.
 
 ### Lean replay
 
-After setting up the [Lean library](../../lean/StrongRudin/README.md), run `bash checks/replay_small.sh`. The [exporter](../../checks/export_small.cpp) uses the C++ arithmetic alone. [The generator](../../checks/small.py) expands the normalized table and presents the rows as integers. [The search](../../lean/StrongRudin/Checker.lean) clears selected bits and intersects translated rows. The kernel proves the 9-hit Boolean equality in 12 branches and checks their assembly. Two runs with the Lean library built took **29.980 s** and **23.664 s**, including the table construction.
+After setting up the [Lean library](../../lean/StrongRudin/README.md), run `bash checks/replay_small.sh`. The [exporter](../../checks/export_small.cpp) uses the C++ arithmetic alone. [The generator](../../checks/small.py) expands the normalized table and presents the rows as integers. [The search](../../lean/StrongRudin/Checker.lean) clears selected bits and intersects translated rows. The kernel proves the 9-hit Boolean equality in 12 branches and checks their assembly. With the library built, the replay took **33.156 s** including table construction.
 
 The arithmetic of this table is an explicit hypothesis of the generated theorem. The large table needs both the arithmetic proof and the kernel evaluation. Run `python3 checks/verify_search.py` to compare 252 small searches with direct enumeration and 96 boundary cases with C++ as well. Run `python3 checks/verify_anchor.py` for 16 signed and dilated cases.
 
