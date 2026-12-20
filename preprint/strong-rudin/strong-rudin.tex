@@ -28,9 +28,9 @@ Moscow, Russia}
 Assuming OpenAI's absolute spectral height inequality, we prove that
 $1+24n$ maximizes the number of squares in an integer arithmetic progression
 of every length $N\ge6$. When its count increases at $N\ge8$, the maximizer
-is unique up to reversal and common square scaling. We bound the common difference by applying the height inequality
-to five squares at a time. A determinant formed from the signs of the roots modulo prime
-powers reduces both claims to two finite searches.
+is unique up to reversal and common square scaling. Five squares give an
+upper bound on the common difference. A determinant of modular signs
+gives the opposing lower bound, leaving two finite searches.
 \end{abstract}
 \maketitle
 
@@ -90,23 +90,28 @@ For the last assertion, $q=24$ would give $a=1+24t_s$. The gaps $1,1,3,2,5,3,\ld
 increase strictly along each parity. The block starting at $t_2$ spans
 $t_{K+1}-1>t_K$, so only the block starting at $t_1$ fits.
 
-
 Write $W=\log q$ and $Y=3K^2/8$. We first prove
 \begin{equation}\label{gap}
- W<2150+2K .
+ 3W<32\max(K,250).
 \end{equation}
-For $K\ge220$ a determinant built from the signs of the roots gives
-a contradictory lower bound. Below $220$, \eqref{gap} gives a finite
-height bound for the elliptic curves attached to four hits.
+For $K\ge250$ a determinant built from the signs of the roots gives
+the opposite inequality. For $K<250$, \eqref{gap} bounds the height of
+a point on the elliptic curve attached to any four hits.
 
 \section{The spectral estimate}
-Use the determinant-one metric $\|(x,y)\|_*^2=(|x|^2+|y|^2+|x-y|^2)/\sqrt3$
-and write $N_*(z)=\|(z,1)\|_*$. For $z\ne0,1$ in a finite Galois
-extension $E/\QQ$, $h_*(z)$ is the mean of $\log N_*(z)$ over embeddings
-plus the finite pole heights. At $v\mid p$ put $n_v=[E_v:\QQ_p]/[E:\QQ]$,
-$v(p)=1$, $\nu=v\log p$. Use the coordinate $s=z,1-z,1/z$ at reductions
-$0,1,\infty$, respectively, and $s=z$ elsewhere. Set
-$c=\nu(s)$ and $d=\min(c,\nu(\partial s))$ with $\partial$ as in
+Represent $z\in\overline{\QQ}\setminus\{0,1\}$ by $C=(X,Y,Y-X)$ with $z=X/Y$.
+Use the sup norm at finite places and the determinant-one metric
+$\|C\|_\infty^2=(|X|^2+|Y|^2+|Y-X|^2)/\sqrt3$ at infinity.
+By the product formula the height $h_*(z)$ is the sum, with local
+degree weights, of the symmetric quantities
+\[
+ H_v(z)=\log\|C\|_v-\tfrac13\log|C_1C_2C_3|_v .
+\]
+At $v\mid p$ normalize $v(p)=1$ and put $\nu=v\log p$.
+Use $s=z,1-z,1/z$ at reductions $0,1,\infty$, respectively,
+and $s=z$ elsewhere. Then $H_v(z)=c/3$ for $c=\nu(s)$ since at most
+one coordinate is a nonunit after scaling to a unit maximum.
+Put $d=\min(c,\nu(\partial s))$ with $\partial$ as in
 \cite[Section~2.3]{H}.
 
 Take $T=9/5$, $\ell=1-1/T$, $S=\tfrac14\log(4/3)$ and $b_0=5/7$.
@@ -115,37 +120,22 @@ We use
 \begin{equation}\label{spec}
  B_v=\frac1\ell\left(\int_1^T
   \min(u\lambda,d,2c-u\lambda)\frac{du}{u^2}-S\lambda\right),
- \qquad \sum_v n_v B_v\le 2h_*(z)-0.7 .
+ \qquad \sum_{v\nmid\infty} n_v B_v\le 2h_*(z)-0.7 .
 \end{equation}
-Mark $[z:1]$ with order two on $[1,T)$. All frequencies are isolated
-and the three targets have height $S$. For stable data the calculation
-of \cite[(3.11)--(3.12)]{H} gives \eqref{spec} with error
-$K_{+}(9/5)<-0.72$.
+Here $n_v=[E_v:\QQ_p]/[E:\QQ]$ in a finite Galois field containing $z$.
+For nonrational $z$ this follows from \cite[Corollary~3.5]{H}
+by using our fixed weights, since the targets $0,1,\infty$ have height $S$ and
+$K_+(9/5)<-0.72$. The same proof works for rational $z$ if any
+weight is positive. Indeed that prime contributes at least
+$2b_0\log3>2\ell$, so the mark of mass $2\ell$ cannot have over half
+the total mass. Any line of excess mass is therefore distinct from the
+mark, exactly as required in the proof of \cite[Theorem~3.3, (3.9)]{H}.
+If all weights vanish then $B_v\le0$, and primitive integer coordinates
+give $2h_*(z)\ge\log(6/\sqrt3)$ for rational $z$.
 
-For the other cases recall that the mark mass $2\ell$ is shared equally among conjugates,
-and the target masses are $n_v\lambda_v$. If one target has over half
-the total mass, use $2c-u\lambda$ there and $u\lambda$ elsewhere.
-The product formula for the determinant of the two rows bounds the
-sum of $n_v c$ at that target by $h_*(z)+S$. Its excess mass over the
-other targets exceeds $2\ell$, giving at most $2h_*(z)+2S-2\log T$.
-Only a rational mark can itself have over half the mass. Then all weights
-vanish, since any nonzero weight contributes at least $2b_0\log3>2\ell$
-over its prime. Now $B_v\le0$ and primitive integer coordinates give
-$2h_*(z)\ge\log(6/\sqrt3)$.
-
-For integral $s\ne0$ in a local field of ramification index $e$ and
-different exponent $\delta$,
-\begin{equation}\label{diff}
- v(\partial s)\ge-\delta/e,\qquad v(\partial s/s)\ge-(\delta+1)/e .
-\end{equation}
-The polynomial rule modulo integral error \cite[Lemma~4.1]{Beal} gives
-integrality on unramified integers by separability. Apply it to a
-uniformizer's Eisenstein equation, whose derivative has valuation
-$\delta/e$, and express integers as polynomials in the uniformizer.
-Factoring out its power and using the product rule for compatible
-lifts gives the second inequality.
-
-Our fields are tame at odd primes, being built by square roots.
+At odd primes all our fields are tame, being built by square roots.
+Thus \cite[Lemma~4.1]{Beal} gives
+$v(\partial s)\ge\max\{v(s)-1,1/e-1\}$ for ramification index $e$.
 For reductions to $0$ and to $1$ or $\infty$, respectively, take
 $(m,\beta)=(8,0.710)$ and $(16,0.729)$. For $c\ge m\log p$,
 $d\ge(1-1/m)c$. Splitting the integral for this lower bound at
@@ -155,11 +145,15 @@ $(1\pm1/m)/b_0$ gives
  \big(2b_0-2/T+b_0\log((1-m^{-2})/(Tb_0^2))-b_0 S\big)/\ell>\beta .
 \]
 For smaller $c>0$ we have $B_v\ge\beta c-\log p$ by $1$-Lipschitz
-dependence on $d$ and \eqref{diff}, also when $\lambda=0$.
+dependence on $d$, also when $\lambda=0$.
 For ordinary reduction $B_v\ge-(1-1/e)\log p$.
 
 \section{Five square terms}
-Choose five hits of \eqref{list}, relabel them $1,\dots,5$ in random order and put
+We use four hits to form a cross-ratio. The fifth, the pivot,
+creates contacts with $0,1,\infty$ at primes dividing its root.
+Two fourth-root steps amplify these contacts.
+
+Label five hits of \eqref{list} randomly from $1$ to $5$ and put
 \[
  L=\max n_i-\min n_i,\quad V=\prod_{i<j}|n_i-n_j|,\quad
  X=\tfrac15\sum_i\log x_i,\quad x_*=\max_i x_i .
@@ -179,10 +173,11 @@ Choose each fourth root uniformly in
  \quad(j=1,2).
 \]
 By \eqref{pair} and $\phi(t)-1=(t-1)^2/(t+1)^2$,
-no $z_j$ is $0,1,\infty$. Use $F_0=\QQ(\sqrt{D_4/D_i}:i\le3)$,
-which contains $z_0$, and $F_j=F_{j-1}(t_j)$. Apply \eqref{spec} to $z_2$.
-Conjugation permutes all choices with multiplicity, so averaging at one
-embedding per prime already gives the local-degree average.
+no $z_j$ is $0,1,\infty$. Use $F_0=\QQ(\sqrt{D_i}:i\le4)$ and
+$F_j=F_{j-1}(t_j)$. Apply \eqref{spec} to $z_2$.
+Conjugation permutes the choices with multiplicity, up to a common
+sign on $C$. Averaging at one embedding per prime therefore gives
+the local-degree average.
 
 \subsection*{Odd primes}
 Work in units of $\log p$. Let $w$ be the range of the three valuations
@@ -194,10 +189,11 @@ one branch each at $1,\infty$ of order $2w$ and two at $0$ of order $w$.
 A final marked reduction therefore requires both $z_0$ and $z_1$ to
 reduce to $1$, an event of probability $1/12$. The four final branches
 then have orders $2w,2w,4w,4w$, the last a pole.
-Before losses the gain less twice the pole order is at least
-\begin{equation}\label{surplus}
- \frac{0.710+2\cdot0.729-2}{12}\,w=0.014w .
-\end{equation}
+Since $2H_v=2c/3$, both coefficients in Section~2 exceed the cost
+per unit order. Before losses the mean of $B_v-2H_v(z_2)$ is at least
+\[
+ \frac{(0.710-2/3)+2(0.729-2/3)}{12}\,w=0.014w .
+\]
 
 Charge one for a final marked reduction and $1-1/e'$ otherwise, where
 $e'$ is the final ramification index. When $w$ is integral the mean
@@ -229,60 +225,71 @@ Otherwise the sum is at least one and the mean charge at most $3/4$.
 Thus the loss averages at most $R/2+3(l-R)/8$.
 
 Averaging over the pivot gives $\EE R=2l/5$, hence mean loss at most
-$17l/40$. Since $b$ is odd, the total mean gain
-at odd primes less twice the corresponding pole heights is at least
+$17l/40$. Since $b$ is odd, summing $B_v-2H_v(z_2)$ over odd primes
+with local weights gives in expectation at least
 \begin{equation}\label{odd}
  0.021(X-\tfrac15\log V)-\tfrac{17}{40}\log(V/2^{v_2(V)}).
 \end{equation}
 
 \subsection*{Two and infinity}
-At two, $(\delta+1)/e\le9/4$ in $F_0$ since it embeds locally in
-$\QQ_2(\zeta_8,\sqrt5)$, of ramification index four and normalized
-different exponent two. This ratio is nondecreasing in towers and
-each fourth root adds at most two. In relative index $f$ the relative
-different exponent lies between $f-1$ and $f-1+efv_2(f)$ by the
-Eisenstein derivative. Thus \eqref{diff} costs at most $25/4$.
-
-By permutation at most one third of orderings have $z_0$ reducing to $1$.
-Otherwise invert $t_1$ if needed, preserving $\phi$, so $t_1$ is integral
-and $t_1+1$ is a unit. Then $v_2(z_1)=1$ and $v_2(t_2)=1/4$.
-For both roots, modulo integral error,
+Write $V_o=V/2^{v_2(V)}$ and $J(a)=\log|a|_2+\log|a|_\infty$.
+By \eqref{pair} each coordinate of $C$ has mean $J$ equal to
+$2X+\tfrac1{10}\log V_o$. With independent uniform fourth roots
+each step takes $(a,b,b-a)$ to
 \[
- \partial\phi(t)\equiv\frac{t-1}{(t+1)^3}\,4\partial t,\qquad
- \partial(t^4)\equiv t^3\,4\partial t .
+ C'=(2(r^2+s^2),(r+s)^2,-(r-s)^2),\qquad r^4=a,\quad s^4=b.
 \]
-By \eqref{diff} in $F_1$, $v_2(\partial z_1)\ge2-17/4=-9/4$.
-Eliminating $4\partial t_2$ now gives
-$v_2(\partial z_2)\ge-9/4-3/4=-3$.
-Averaging with the exceptional third gives
-$\EE B_2\ge-(49/12)\log2$.
+Since $J(2)=0$, factoring $b-a$ gives conditional mean
+$\tfrac12 J(b-a)$ for each new coordinate. Thus the common mean
+halves at each step. Denote the final integral triple by $C''$.
 
-The entries of $C$ are integral. Averaging \eqref{pair} over signs
-and permutations gives
+At two we claim that
 \[
- \EE v_2(C_2)=v_2(V)/10,\qquad \EE\log|C_2|=2X+\tfrac1{10}\log V .
+ B_2-2\log\|C''\|_2\ge-\tfrac{17}4\log2 .
 \]
-At both places $\EE\log|1-z_0|=0$ by permutation. Over $t^4=z$,
-the mean of $2\log|t+1|$ is $\frac12\log|1-z|$ and the mean of
-$\log|1-\phi(t)|$ is zero. Thus denominators in the two maps cost
-zero on average. At two each numerator and denominator has norm at
-most $\max(1,|z|_2)^{1/2}$, so
-$\EE\log^+|z_2|_2\le v_2(V)\log2/40$.
+First, $v_2(\partial t)\ge-25/4$ for integral $t\in F_2$.
+Indeed $L_0=\QQ_2(\zeta_8,\sqrt5)$ contains all quadratic extensions,
+hence $F_0$ locally. The ramification index $f$ of $L_0F_2/L_0$ is at most
+$16$. On the maximal unramified part over $L_0$ the bound is $-2$
+by $\zeta_8^4=-1$
+and the polynomial rule \cite[Lemma~4.1]{Beal}. Adjoin a uniformizer
+and apply the same rule to its Eisenstein equation. The derivative
+has valuation at most $v_2(f)+(f-1)/(4f)$ by its leading term, since
+the terms have distinct valuations modulo $1/4$. This gives the bound
+on the uniformizer and hence on all integers.
 
-At infinity $\EE_\pm |A_{ij}|^2\le2Lx_*^2$. Independence for disjoint
-pairs and Jensen's inequality applied to $\sum|C_i|^2/\sqrt3$ give
+Now take $t=t_2$ or $1/t_2$ integral, preserving $\phi$.
+Write the local coordinate of $z_2$ as $s=A(t)/B(t)$ using
+$2(t^2+1),(t+1)^2,-(t-1)^2$ with $B$ of minimal valuation $m$.
+Applying the polynomial rule to $Bs=A$ gives, modulo integral error,
 \[
- \EE\log N_*(z_0)\le2\log x_*-2X+\log L+0.97-\tfrac1{10}\log V .
+ B^2\partial s\equiv(BA'-AB')\partial t=\pm4(t^2-1)\partial t .
 \]
-For $r=|z|$ the mean squared norm of $(2(t^2+1),(t+1)^2)$ over $t^4=z$
-is $(6(1+r)+8\sqrt r)/\sqrt3\le10\sqrt{2/\sqrt3}\,N_*(z)$ since
-$N_*(z)\ge(1+r)/\sqrt{2\sqrt3}$. Thus each step takes the mean log
-norm to at most half its value plus $1.188$.
-Substitute these estimates and \eqref{odd} into \eqref{spec}.
+Thus $v_2(\partial s)\ge-17/4-2m$. The denominator cancels in the
+claim since $\log\|C''\|_2\le-m\log2$ by homogeneity and $B_2=\min(0,d)$.
+
+At infinity $\EE_\pm |A_{ij}|^2\le x_*^2(|D_i|+|D_j|)$.
+Each gap separates at most six of the ten pairs, so $\EE |D_i|\le3L/5$.
+Using $|D_i|\le L$ in one factor of each product and independence of
+the signs gives $\EE\|C\|_\infty^2\le(12\sqrt3/5)L^2x_*^4$. Also
+\[
+ \EE_{r,s}\|C'\|_\infty^2=
+ \frac{6(|a|+|b|)+8\sqrt{|ab|}}{\sqrt3}
+ \le10\sqrt{2/\sqrt3}\,\|C\|_\infty .
+\]
+By Jensen the initial mean log norm is at most
+$2\log x_*+\log L+0.72$ and each step halves this bound and adds $1.19$.
+Substituting these bounds and the coordinate means into \eqref{spec}
+with \eqref{odd} gives
+\[
+ 0.021(X-\tfrac15\log V)\le
+ \tfrac38\log V_o+\log x_*-X+\tfrac12(\log L+0.72)
+ +3\cdot1.19+\tfrac{17}4\log2-0.7 .
+\]
 At least four differences are even and one is divisible by four.
-Using $v_2(V)\ge5$ gives
+Hence $V_o\le V/32$ and
 \begin{equation}\label{five}
- 0.021X\le 0.3792\log V+\tfrac12\log L+\log x_*-X+4.89 .
+ 0.021X\le 0.38\log V+\tfrac12\log L+\log x_*-X+4.9 .
 \end{equation}
 
 \subsection*{Averaging over windows}
@@ -304,16 +311,17 @@ Consequently
 \[
  0.021W/2<4.3\log U+1.86+\frac{\log Y}{K-5}.
 \]
-For $K\le60$ use $U\le100$ and $Y\le1350$.
-For $K\ge60$ the tangent $\log Y\le\log1350+2(K/60-1)\le0.14(K-5)$
-leaves $4.3\log U+2$. Use $U\le3K/2+9$ and
-$\log U\le\log310+U/310-1$. Both cases give \eqref{gap}.
+Put $A=\max(K,250)$. Since $U$ increases for $K\ge13$, we have
+$U\le 3A^2/(2(A-5))\le384A/250$. Also
+$\log Y\le\log64+2(K/13-1)<0.52(K-5)$.
+Thus the right side is less than
+$4.3(\log384+A/250-1)+2.38<28A/250$, giving \eqref{gap}.
 
 \section{The signs of the roots}\label{signs}
 Write $Q=q/4$, $s=\omega(Q)=\omega(q)$ and $M=\log Q$.
 We show that
 \begin{equation}\label{omega}
- K\ge22\quad\Longrightarrow\quad s\ge K-4 .
+ s\ge18\quad(22\le K<250),\qquad s\ge K-4\quad(K\ge250).
 \end{equation}
 Each $p^e\parallel Q$ gives a column of signs $\sigma_p$ according as
 $x_i\equiv\pm x_0$ modulo $p^e$, or modulo $2^{e+1}$ for $p=2$.
@@ -334,194 +342,170 @@ $x_{\min}\le L Q^{r/(2r-2)}$. Thus
 \end{equation}
 
 \subsection*{Counting sign patterns}
-Suppose $K\ge22$. We first show $R=2^s\ge K$.
-Each word fixes a residue modulo $T=2Q$. If $R<K$, two roots
-agree modulo $T$, so $T<\sqrt{qY}$ and $Q<Y$. Then
-$K<R(1+\sqrt{Y/Q})<2R\sqrt{Y/Q}$, giving $Q<3R^2/2$.
-Thus $s\le4$ by the primorial lower bound, starting with
-$2\cdot3\cdot5\cdot7\cdot11>3\cdot4^5/2$.
-Using $K\ge22$ in the first inequality gives
-$8Q(22-R)^2<3(22R)^2$. Since $Q\ne6$, only $30,42,210,330$ remain.
+Assume $K\ge22$. We first prove $R=2^s\ge K$.
+Each pattern fixes a residue modulo $2Q$. If $R<K$, two roots
+differ by at least $2Q$, hence $Q<Y$ and
+$K<R(1+\sqrt{Y/Q})<2R\sqrt{Y/Q}$. Thus $Q<3R^2/2$, forcing $s\le4$
+by $2\cdot3\cdot5\cdot7\cdot11>3\cdot4^5/2$.
 
-For each, list the unit roots $z_1<\cdots<z_R$ in $[0,T)$ of each
-attainable square class modulo $q$ and extend by $z_{i+R}=z_i+T$.
-Direct enumeration gives
-\[
- E=\max_{1\le i\le R,\ 0\le j<R}
- ((1+j)T-R(z_{i+j}-z_i))<22T(1-R\sqrt{3/(8Q)}).
-\]
-Hence $K$ roots span at least $(KT-E)/R>\sqrt{qY}$, impossible.
+If $4\nmid Q$, adding $Q$ preserves an odd square modulo $4Q$,
+halving the period and residue count. Put $m=R$ if $4\mid Q$ and $m=R/2$
+otherwise. Now $K<m+R\sqrt{Y/Q}$, hence
+$Q<3R^2/(8(1-m/22)^2)$. For $s=1,2,3,4$ this leaves only $30,210$
+since $Q\ne6$. For $210$ the bound on $K$ gives $K\le24$, yet $22$ roots span at
+least $2\cdot210+10>24\sqrt{315}$ as there are eight per period.
+For $30$ the residues modulo $30$ are $\{\pm1,\pm11\}$ or
+$\{\pm7,\pm13\}$. Thus $K$ roots span at least $15K/2-14>K\sqrt{45}$
+by checking one to four roots and adding periods. Both contradict the
+span bound $\sqrt{qY}$.
 
-\subsection*{Two bounds for the sign matrix}
+\subsection*{A variance bound}
 Let $G=\sum_{p\mid Q}w_p\sigma_p\sigma_p^t$.
 For $i\ne j$ the same divisibilities give
 \begin{equation}\label{dist}
  -2\log\frac{|x_i+x_j|}{\sqrt q}
- \le G_{ij}=M-2\log d\le 2\log\frac{|x_i-x_j|}{\sqrt q},
+ \le G_{ij}=M-2\log d\le 2\log\frac{|x_i-x_j|}{\sqrt q}.
 \end{equation}
-also after negating any roots together with their sign rows.
-For positive roots put $H=a/q$, $D=\log(2Y)$ and
-$\lambda=\log(2(H+Y)/Y)$. Since their span divided by $\sqrt q$
-is at most $\sqrt{H+Y}-\sqrt H\le Y/\sqrt{H+Y}$,
-$G'=G+\lambda\mathbf1\mathbf1^t$ has off-diagonal entries of size at most $D$.
-All cross terms in its squared Frobenius norm are nonnegative. Thus
+Set $H=a/q$, $D=\log(2Y)$ and
+$\lambda=\log(2(H+Y)/Y)$. Since the span of the roots divided by $\sqrt q$
+is at most $\sqrt{H+Y}-\sqrt H\le Y/\sqrt{H+Y}$, the off-diagonal
+entries of $G+\lambda\mathbf1\mathbf1^t$ are at most $D$ in absolute value.
+Dividing by $K$ gives
+\begin{equation}\label{variance}
+ F=\frac{G+\lambda\mathbf1\mathbf1^t}{K},\qquad
+ \mu=\frac{M+\lambda}{K},\qquad \|F-\mu I\|_{\rm F}<D .
+\end{equation}
+
+Suppose \eqref{omega} fails, so $s\le K-5$. Put $d=K-1-s$ and let $P_m$ be the sum of the
+$m$ largest weights. Since $\tr F=K\mu$ and all cross terms in
+$\|F\|_{\rm F}^2$ are nonnegative,
 \[
- K^2(\textstyle\sum\ell_i^2+\lambda^2)\le\|G'\|_{\rm F}^2
- \le K(M+\lambda)^2+K(K-1)D^2 .
+ \sum_{i=1}^s(\ell_i-\mu)^2+(\lambda-\mu)^2+d\mu^2
+ \le\|F-\mu I\|_{\rm F}^2<D^2 .
 \]
-Assume $s\le K-5$. Completing the square in $\lambda$ and using
+Write $P_m$ as the sum of $m$ deviations plus $m\mu$.
 Cauchy--Schwarz gives
 \begin{equation}\label{gram}
- \sum\ell_i^2-\frac{M^2}{K-1}\le\frac{K-1}K D^2,\qquad
- M\le U_s=(K-1)D\sqrt{\frac{s}{K(K-1-s)}} .
+ \sum_{i=s-m+1}^s\log p_i\le P_m<U_m:=D\sqrt{m+m^2/d}
+ \quad(1\le m\le s).
 \end{equation}
 
-Let $P_h$ be the sum of the $h$ largest weights. For $k\ge2$ roots
-agreeing on these signs the sum of their $k^2$ Gram entries is at least
-$k^2P_h+r(M-P_h)$, where $r=k\bmod2$. In an interval of length
-$\sqrt q\,A$ the same sum is at most
+\subsection*{Agreeing signs}
+The last $B$ roots lie in an interval whose length depends only on $B$
+and $q$. Indeed, for $r=K-B$ we have $n_r\ge3r^2/8$ by minimality
+and \eqref{tk} when $n_r\ge5$, and by Fermat's theorem on four squares
+otherwise. Hence
 \[
- kM+2k(k-1)\log A+2k\log k-4(k-1)^2\log2 .
+ x_{K-1}-x_r\le\sqrt q(\sqrt{t_K}-\sqrt{n_r})
+ \le\sqrt{3q/8}\,(B-1/3).
 \]
-Indeed apply \eqref{dist} off the diagonal. On rescaling to $[0,1]$ the
-product of pair distances is at most $k^{k/2}2^{-(k-1)^2}$ by Hadamard
-on the Vandermonde matrix in the basis $T_j(2x-1)$, $0\le j<k$.
-These Chebyshev polynomials have leading coefficients $2^{2j-1}$ for $j>0$.
-
-Apply this twice for $1\le h<s$ and $2\le k\le\lceil K/2^h\rceil$.
-Among the positive roots some $k$ agree on the $h$ largest signs.
-Orienting each root to have positive sign at the largest weight,
-some $k$ now agree on the $h+1$ largest signs. Both selections use
-$2^h$ boxes. The respective bounds on $A$ have product
-$(\sqrt{H+Y}-\sqrt H)\,2\sqrt{H+Y}\le2Y$.
-Averaging gives, with $P=(P_h+P_{h+1})/2$,
+Take $B=(k-1)2^h+1\le K$ with $k\ge3$ odd. Among these roots some $k$
+agree in the $h$ columns of largest weight. Their $k^2$ Gram entries sum to at
+least $k^2P_h+M-P_h$, since all other columns have odd sum.
+Their mean pair distance is at most $(k+1)/(2k)$ times their span,
+as each gap separates at most $(k^2-1)/4$ pairs.
+Summing \eqref{dist} off the diagonal and using Jensen gives
 \begin{equation}\label{proj}
- (k^2-r)P-(k-r)M
- \le k(k-1)D+2k\log k-4(k-1)^2\log2.
+ (k+1)P_h-M\le k\log\left(\tfrac38(B-1/3)^2
+ \left(\frac{k+1}{2k}\right)^2\right).
 \end{equation}
 
 \subsection*{Counting prime factors}
-Suppose $K\ge9216$. Choose $h\ge9$ with $2h\,2^h\le K<4(h+1)2^h$.
-Then $s\ge h+4$ since $2^s\ge K$, and
-$D<2h\log2+2\log(h+1)+\log12<2.1(h+1/2)$.
-For $s\ge13$ we have $M\ge s\log s$. Check the primorial through
-$20$, then use $p_{s+1}\ge3s-2>\mathrm e(s+1)$ by counting residues
-coprime to six. Hence \eqref{gram} implies
+For $22\le K<250$ take $k=3$ and use
+$(a,b,h)=(22,32,3)$ or $(33,249,4)$ with $K\in[a,b]$.
+Write $L_m=\sum_{i=s-m+1}^s\log p_i$ and
+$\bar U_m=\max\{U_m(a),U_m(b)\}$, viewing $U_m$ as a function of $K$.
+This bounds $U_m$ throughout $[a,b]$, since its derivative has the
+sign of $4d(d+m)/K-mD$, an increasing function.
+
+For the $25$ pairs $h=3,4$ and $h+2\le s\le17$, direct substitution gives
 \[
- \sqrt{s(1-(s+1)/K)}\log s\le D .
+ \begin{cases}
+ L_8>\bar U_8 & h=3,\ s\ge11,\\
+ 4L_h-\min\{\bar U_s,sL_h/h\}>3\log((B-1/3)^2/6)&\text{otherwise}.
+ \end{cases}
 \]
-This fails for $h^2\le s\le K-5$ by log-concavity. At $h^2$ the
-left side exceeds $1.5h\log h>D$, and at $K-5$ it is at least
+These contradict \eqref{gram} and \eqref{proj}, respectively, since
+$P_h\ge L_h$, $M\le\min\{\bar U_s,sP_h/h\}$ and the left side
+increases with $L_h$ wherever positive.
+
+Now let $K\ge250$. Choose $h\ge5$ with
+$(2h-4)2^h<K\le4(h-1)2^h$, so $s\ge h+3$ and $D<5h/2$.
+We have $M\ge s\log s$ for $s\ge13$. Check through $20$, then use
+$p_{s+1}\ge3s-2>\mathrm e(s+1)$ by counting residues coprime to six.
+Thus \eqref{gram} with $m=s$ rules out $h(h-1)\le s\le K-5$.
+Indeed
+\[
+ \sqrt{s(1-(s+1)/K)}\log s\le D
+\]
+fails at both endpoints and the left side is log-concave. At the first
+it is at least $h\sqrt{0.8\cdot0.9}\log20>5h/2$, at the second at least
 $2\log K-10(1+\log K)/K>D$.
 
-Thus $h+4\le s<h^2$. Taking $k=2h$ in \eqref{proj} and
-using $P\ge(h+1/2)M/s$ gives
+Take $k=2h-3$. We have $P_h\ge h\log s$ by averaging, using
+$p_3\cdots p_s\ge s^{s-2}$ for $8\le s<13$.
+Since $M\le sP_h/h$ and $B<(2h-3)2^h$, \eqref{proj} gives
 \[
- (1-s/(2h^2))\log s\le D/(h+1/2)<2.1 .
+ \frac{(2h^2-2h-s)\log s}{2h-3}
+ <\log\big(\tfrac38(h-1)^2 4^h\big).
 \]
-Yet by concavity in $s$ the left side is at least
-$\min\{0.9\log13,\log9\}>2.1$.
-
-For $22\le K<9216$ check $\lceil\log_2 K\rceil\le s\le K-5$
-directly. Use lower bounds for $\log p_i$ throughout and first require
-$\sum_{i\le s}\log p_i\le U_s$.
-Writing $z=M/(K-1)$, the left side of the first inequality
-in \eqref{gram} is at least
-\[
- (K-1-s)z^2+\sum_{i=1}^s(\log p_i-z)_+^2.
-\]
-Compare its minimum with the right side. If $n$ logarithms are below
-the minimizer, then $z=\sum_{i>n}\log p_i/(K-1-n)$.
-
-Finally try $1\le h<s$ with $k=\lceil K/2^h\rceil\ge2$ in
-\eqref{proj}. On the left substitute the prime lower bound
-$P_0=\tfrac12\log p_{s-h}+\sum_{i>s-h}\log p_i$ for $P$ and
-$\min(U_s,sP_0/(h+1/2))$ for $M$. Indeed $M\le\min(U_s,sP/(h+1/2))$
-and the resulting expression is increasing in $P$ wherever positive.
-For each remaining pair $(K,s)$ some $h$ contradicts \eqref{proj}.
+By concavity in $s$ it suffices to check $h+3$ and $h(h-1)-1$.
+Both contradict the inequality directly for $h=5,6$.
+For $h\ge7$ they give at least $0.9h\log8$ and $\tfrac h2\log41$,
+respectively. Both exceed $1.8h$, while the right side is smaller at
+seven and has derivative below $1.8$.
 This proves \eqref{omega}.
 
-\section{The determinant}\label{det}
-We now exclude $K\ge220$. By \eqref{omega},
+\section{A lower bound from one determinant}\label{det}
+We show that $3W\ge32K$ for $K\ge250$, contradicting \eqref{gap}.
+By \eqref{omega},
 \[
- \log Q\ge(K-4)\log(K-4)>K(\log K-1/8)>\max(5K,KD/2)
+ M\ge(K-4)\log(K-4)>K(\log K-1/8)>KD/2
 \]
 since $4(1+\log K)<K/8$ and $\log(4/3)>1/4$.
-Together with \eqref{gap} this gives
-\[
- K<720,\qquad 5<x=(W-1)/K<11.8 .
-\]
-We use the signs to produce a determinant too large for this interval.
+Thus $\mu>D/2$. By \eqref{variance} at most three eigenvalues of $F$
+vanish. Removing $\mathbf1$ and $\sigma_2$ leaves odd sign columns
+of rank at least $K-5$.
 
-\subsection*{Selecting the columns}
-Normalize the matrix of Section~\ref{signs} by $F=G'/(M+\lambda)$.
-Its diagonal is one and $M+\lambda\ge W-\log2>Kx$, so
-\[
- \|I-F\|_{\rm F}\le KD/(M+\lambda)<\min(2,D/x).
-\]
-Thus the columns $\mathbf1,\sigma_p$ span a space of codimension at most three.
 Start with the six independent columns $V_j=(x_i n_i^j)_i$, $0\le j<6$.
-Adjoin $\mathbf1,\sigma_2$ and then the odd sign columns in decreasing
-order of weight, skipping dependent columns. Write $B$ for the sum of
-the selected odd weights. Complete the basis with at most three arbitrary
-sign vectors, which are available since sign vectors span $\QQ^K$.
-
-Apply Gram--Schmidt in this order. In the resulting orthonormal basis
-let $A$ be diagonal with entries zero through $\sigma_2$, $(L-w_p)_+$
-on selected odd columns and $L$ on completion vectors, where $L=\log2500$.
-Then $\tr A\ge(K-8)L-B$. Even a skipped column belongs to the span
-reached at its turn, on which $A\le(L-w_p)_+I$. Thus, summing over odd
-primes $p\le2500$,
-\begin{align*}
- \tr(AF)&\le\frac K{M+\lambda}\sum_p\max_{j\ge1}\log(p^j)(L-\log(p^j))_+
- <2390/x,\\
- \|A\|_{\rm F}^2&\le3L^2+\sum_p(L-\log p)^2<35^2 .
-\end{align*}
-Cauchy--Schwarz in $\tr A=\tr(AF)+\tr(A(I-F))$ gives
-\begin{equation}\label{mass}
- B\ge(K-8)L-(2390+35D)/x .
-\end{equation}
-
-\subsection*{Divisibility}
-Let $\Delta$ be the determinant before orthogonalization.
-Subtracting one sign column from the others gives $2^{K-7}\mid\Delta$.
-For each selected odd $p^e\parallel Q$,
+Adjoin $K-11$ odd sign columns preserving independence and take a nonzero
+minor $\Delta$ of order $K-5$. Subtracting one sign column from the
+others gives $2^{K-12}\mid\Delta$. For each chosen $p^e\parallel Q$,
 \[
  \sigma_{pi}\equiv\frac{x_i}{x_0}
  \sum_{j=0}^{5}\binom{-1/2}{j}(qn_i/a)^j\pmod{p^{6e}} .
 \]
-Indeed the right side squares to one to this precision by the binomial
-series and agrees with $\sigma_{pi}$ modulo $p$. Subtract this combination
-of the $V_j$ over $\ZZ_p$. Hence $p^{6e}\mid\Delta$ and Hadamard gives
+The binomial coefficients have only powers of two in their denominators.
+The right side squares to one to this precision and agrees with
+$\sigma_{pi}$ modulo $p$. Subtracting this combination of the $V_j$
+over $\ZZ_p$ gives $p^{6e}\mid\Delta$.
+
+The chosen primes are distinct. Hadamard and \eqref{roots} now give,
+if $3W<32K$,
 \[
- 6B+(K-7)\log2\le\log|\Delta|
- \le\tfrac K2\log K+6\log x_{K-1}+15\log Y .
+ 6\sum_{i=2}^{K-10}\log p_i+(K-12)\log2\le\log|\Delta|
+ <\tfrac K2\log K+21\log Y+\frac{32K^2}{K-1}.
 \]
-By \eqref{roots} and then \eqref{mass},
-\[
- x\ge\frac{K-1}K\left(\frac{2B}K+\frac{K-7}{3K}\log2
-             -\frac{\log K}6-\frac{7\log Y}K\right)-\frac1K
- >14-\frac{25}x .
-\]
-For the last inequality substitute \eqref{mass} and compare the constant
-and $1/x$ coefficients for each $220\le K<720$. This forces
-$(x-7)^2>24$, impossible.
+At $K=250$ the left side exceeds $8977$ and the right side is below
+$8934$. Each increment of $K$ adds at least $6\log(2K)+\log2$ on
+the left since $p_{K-9}\ge2K$, and less than $33+\tfrac12\log K$
+on the right. This is a contradiction.
 
 \section{The finite calculation}\label{finite}
-We are left with $13\le K<220$, hence $q<2^{4000}$ by \eqref{gap}.
-We search increasing lists of indices starting at zero, as follows.
+We are left with $13\le K<250$, hence $q<2^{4000}$ by \eqref{gap}.
+Both searches build an increasing list starting at zero.
 \begin{itemize}
 \item For $13\le K\le21$ take $K$ hits in $[0,t_K]$, including the right
 endpoint as a possibility. Here $t_K\le155$.
-\item For $22\le K<220$, \eqref{omega} gives
+\item For $22\le K<250$, \eqref{omega} gives
 $q\ge4\prod_{i=1}^{18}p_i>4\cdot10^{23}$. By \eqref{tk},
-$t_K<90(K-20)$. Choose $j$ maximizing $n_j-90j$.
-Then $j<K-20$ and $m_i=n_{j+i}-n_j\le90i$ for $0\le i\le20$.
+$t_K<101(K-20)$. Choose $j$ maximizing $n_j-101j$.
+Then $j<K-20$ and $m_i=n_{j+i}-n_j\le101i$ for $0\le i\le20$.
 We search just these $21$ positions.
 \end{itemize}
 In the two searches the minimum number of hits $r$, span bound $L$
 and lower step bound $q_0$ are respectively
-$(13,156,2)$ and $(21,1800,4\cdot10^{23})$.
+$(13,156,2)$ and $(21,2020,4\cdot10^{23})$.
 We discard a list as soon as it contains a forbidden quartet.
 Every inconclusive test retains the quartet.
 
@@ -571,46 +555,43 @@ require the odd parts of $\#E(\mathbb F_p)$ to have gcd one.
 This excludes odd torsion since the kernel of reduction is torsion-free
 for odd $p$ \cite[Chs.~IV, VII]{Silverman}.
 
-\subsection*{Saturation}
-If $T=[l]R$ for an odd prime $l$, use the quartic
-$y^2=\prod_i(z+i)$, $i\in\{0,b,c,d\}$.
-With $-i$ as origin its cubic coordinates are
-\[
- X_i=\Delta_i/(z+i),\qquad Y_i=\Delta_i y/(z+i)^2,\qquad
- Y_i^2=\prod_{j\ne i}(X_i+\Delta_i/(j-i)),\quad
- \Delta_i=\prod_{j\ne i}(j-i).
-\]
-For $i=0$, $x=X_0+bc$ gives $E$ and $T$ is a point at infinity on
-the quartic. Changing origins translates by $2$-torsion, so odd
-multiplication is unchanged. Each $X_i(R)$ is integral. Otherwise $R$
-and hence $[l]R$ reduce to the identity on that integral cubic,
-whereas $X_i(T)=0$.
+\subsection*{Saturation by translation}
+Suppose $T=[l]R$ for an odd prime $l$.
+Write $x(R)=bc+bcd\,C/A$ with $A>0$ and $(A,C)=1$.
+Since $R\equiv T$ modulo doubles, each $1+iC/A$ for
+$i\in I=\{0,b,c,d\}$ is a nonzero square. Thus the integers $A+iC$
+are positive squares, as their common squarefree part divides
+$\gcd(A,bC,cC,dC)=1$.
 
-Write $z(R)=A/C$ in lowest terms with $A>0$. This is possible since
-$R$ is neither a branch point nor one of $\pm T$.
-As $R\equiv T$ modulo doubles, all $1+iC/A$ are squares.
-The common squarefree part of $A+iC$ is one by $(A,C)=(b,c,d)=1$.
-Thus $A+iC$ is a positive square dividing $|\Delta_i|$ by integrality
-of $X_i(R)$. Enumerate square divisors at $0,d$, recover $C\ne0$
-and test $b,c$. Require no solution. This proves the assertion about $T$,
-so $P-T\in2E(\QQ)$ gives $P=[m]T$ with $m$ odd. Choose $m>0$ by
-negating $P$ if needed. Since $t\ne0$, $m\ge3$.
+For $i=0,d,c,b$ respectively let $U_i$ be $O,(0,0),(-u,0),(-v,0)$.
+The addition law gives
+\[
+ x(R+U_i)-x(T+U_i)=\frac{C}{A+iC}\prod_{j\in I\setminus\{i\}}(j-i).
+\]
+Indeed translation by $(e,0)$ sends $x$ to $e+f'(e)/(x-e)$
+for $f(x)=x(x+u)(x+v)$. The four $T+U_i$ are integral, hence so are
+the $R+U_i$, since $[l](R+U_i)=T+U_i$ and points reducing to the
+identity form a subgroup at every prime. Thus $A+iC$ divides the
+product above. Enumerate its square divisors at $0,d$, recover
+$C\ne0$ and test $b,c$. If none works, $T$ generates the free part.
+Thus $P=[m]T$ for odd $m$, positive after changing the sign of $P$
+and greater than one since $t\ne0$.
 
 \subsection*{The multiplier bound}
 Here heights are in bits. For reduced $x=X/Z$ put
 $H(x)=\max(|X|,|Z|)$, $h(P)=\log_2 H(x(P))$ and let $\beta(n)$ denote
 bit length. By \eqref{roots} and $\rho d\le L$,
 $H(x(P))\le 2L^4q^{r/(r-1)}$, so $h(P)\le H_0$ with $H_0=8052,4274$,
-respectively. Duplication on the nonnegative component sends
+respectively. For duplication put
 \[
- (X,Z)\longmapsto ((X^2-uvZ^2)^2,\,4XZ(X+uZ)(X+vZ)).
+ F=(X^2-uvZ^2)^2,\qquad G=4XZ(X+uZ)(X+vZ),\qquad x(2P)=F/G.
 \]
-The gcd divides the resultant $(4uv(v-u))^4$.
-Before reduction the maximum lies between $H^4/(4v)$ and $2^{C_u}H^4$,
-where $C_u=4\beta(v+1)+4$. For the lower bound use the first entry if
-$X\le Z$ or $X^2\ge2uvZ^2$, and $4X^3Z$ otherwise.
-Thus $-C_d\le h(2P)-4h(P)\le C_u$ with
-$C_d=4(2+\beta(u)+\beta(v)+\beta(v-u))+\beta(v)+2$.
+On the nonnegative component,
+$H^4\le F+uG=(X^2+2uXZ+uvZ^2)^2\le(1+v)^4H^4$.
+Since $\gcd(F,G)$ divides the resultant $(4uv(v-u))^4$, we may use
+$-C_d\le h(2P)-4h(P)\le C_u$ with
+$C_d=4(2+\beta(u)+\beta(v)+\beta(v-u))+\beta(v)+2$
+and $C_u=4\beta(v+1)+4$.
 Telescoping and quadraticity of $\lim 4^{-j}h([2^j]P)$
 \cite[Ch.~VIII]{Silverman} give
 \[
@@ -636,39 +617,37 @@ Its reduced numerator must have absolute value at least $q_0$ since
 $(a_0,q)=1$. Forbid the shape only if every pair is excluded.
 
 \subsection*{Exhaustion}
-Test each primitive shape once. The two runs forbid $91\,577$ of
-$261\,390$ and $100\,570\,264$ of $404\,069\,021$ shapes, respectively.
-For each prefix append every larger allowed index that respects the
+Test each primitive shape once. Extend each prefix by every larger index that respects the
 search bounds and forms no forbidden shape with any earlier triple.
 This checks each quartet when its last index is appended.
 
-The second run reaches at most $17$ hits. In the first run, at each
+No list survives the second search. In the first run, at each
 $K$ exactly two lists survive, $\{t_1,\ldots,t_K\}$ and its reflection
 about $t_K/2$. Either gives five hits in the first or last eight terms
 since $t_5=7$. By \cite[Theorem~1]{GJX}, $q=24$, contradicting
 \eqref{list}. This proves both claims.\qed
 
-\section*{Verification}
-The \href{https://github.com/alexlegeartis/RudinConjecture/tree/b6640276af8abd0ab2d3ce473b5ff83edf2dbb50/research}{verification code}
-replays the calculation with \texttt{make -C research check-spectral-full}.
-The scalar tests enclose logarithms by extracting powers of two and using
-$2\operatorname{atanh}u$ for $0\le u\le1/3$ through degree at least $39$
-with a geometric tail bound. Square roots are bounded by integer arithmetic.
-The searches use C++17, OpenMP and GMP.
+\clearpage
+\noindent\textbf{Verification.}
+The \href{https://github.com/alexlegeartis/RudinConjecture/tree/strong-rudin/research}{verification code}
+runs with \texttt{make -C research check-spectral-full}.
+It encloses square roots by integer arithmetic and logarithms by
+$2\operatorname{atanh}u$ for $0\le u\le1/3$ after extracting powers of two,
+with a geometric tail bound after at least $20$ terms. The partial Lean proof \cite{Lean} uses the earlier numerical bounds.
+Its modules \texttt{Benchmark} and
+\texttt{Positions} identify record lengths, \texttt{Minimum} and
+\texttt{Parity} normalize a least failure, and \texttt{Records} handles
+the two surviving lists. \texttt{Local} combines local estimates,
+\texttt{Gap} checks scalar comparisons and \texttt{Reduction} derives both
+claims from seven explicit hypotheses.
 
-In the Lean library \cite{Lean}, \texttt{Benchmark} and \texttt{Positions}
-identify the record lengths, \texttt{Minimum} and \texttt{Parity} normalize
-a least failure, and \texttt{Records} handles the two surviving lists.
-\texttt{Local} combines the local estimates, \texttt{Gap} proves the
-scalar comparisons and \texttt{Reduction} deduces both claims from seven
-explicit hypotheses covering the finite, prime-factor, determinant and
-spectral bounds.
-
-\subsection*{Acknowledgments}
-The author suggested applying arithmetic tensor geometry to strong Rudin
-and asked about uniqueness. OpenAI's Dot and ChatGPT developed the
-reduction, wrote and ran the verification code, prepared the manuscript
-and formalized parts of the proof in Lean~4.
+\medskip
+\noindent\textbf{Acknowledgments.}
+The author proposed applying arithmetic tensor geometry to the strong
+Rudin conjecture and asked whether the maximizer is unique.
+OpenAI's Dot and ChatGPT Astra~6.3~Max developed the reduction, wrote
+and ran the verification code, drafted the manuscript and formalized
+parts of the proof in Lean~4.
 
 \bibliographystyle{abbrv}
 \bibliography{references}

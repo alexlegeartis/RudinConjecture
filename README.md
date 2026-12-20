@@ -11,7 +11,7 @@
 
 The second paper gives one computer-assisted reduction to [OpenAI's absolute spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). Under these hypotheses, $1+24n$ attains the maximum for every $N\ge6$. At each $N\ge8$ where its count increases, it is the unique maximizer up to reversal and common square scaling.
 
-The [paper](preprint/strong-rudin/strong-rudin.pdf) bounds the step by averaging over five consecutive square terms. The same matrix of signs controls the prime factors of the step and the determinant. Section 6 proves the exclusion criterion and explains both searches. The [computation record](research/verification/spectral.md) gives the search ranges, counts and replay instructions. The [Lean theorem](lean/StrongRudin/Reduction.lean) still assumes seven inputs, including the averaged inequality from the spectral argument.
+The [paper](preprint/strong-rudin/strong-rudin.pdf) bounds the step by averaging over five consecutive square terms. A single bound on the sign matrix gives enough independent columns for a determinant when $K\ge250$, where $K$ counts square terms. Section 6 proves the exclusion criterion and explains both searches. The [computation record](research/verification/spectral.md) gives the search ranges, counts and replay instructions. The [Lean theorem](lean/StrongRudin/Reduction.lean) uses the earlier numerical bounds and assumes seven inputs, including the averaged inequality from the spectral argument.
 
 ## Reproduce the results
 
@@ -28,4 +28,4 @@ The ordinary square-root theorem has a [separate unconditional replay](lean/Rudi
 
 ## Contributions and AI use
 
-Alexey Kravatskiy posed the ordinary problem and suggested applying arithmetic tensor geometry to the strong problem. He also asked about uniqueness. OpenAI's Dot developed the original reduction to $abc$ and its Lean proof. Dot and ChatGPT developed the spectral reduction, prepared the text and code, ran the computations and formalized parts of the argument. Each paper gives its own acknowledgments.
+Alexey Kravatskiy posed the ordinary problem and suggested applying arithmetic tensor geometry to the strong problem. He also asked about uniqueness. OpenAI's Dot developed the original reduction to $abc$ and its Lean proof. Dot and ChatGPT Astra 6.3 Max developed the spectral reduction, prepared the text and code, ran the computations and formalized parts of the argument. Each paper gives its own acknowledgments.

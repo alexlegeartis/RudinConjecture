@@ -11,7 +11,7 @@ MSC 2020
 11B25, 11D45, 11G50
 
 Abstract
-Assuming OpenAI's absolute spectral height inequality, we prove that $1+24n$ maximizes the number of squares in an integer arithmetic progression of every length $N\ge6$. When its count increases at $N\ge8$, the maximizer is unique up to reversal and common square scaling. We bound the common difference by applying the height inequality to five squares at a time. A determinant formed from the signs of the roots modulo prime powers reduces both claims to two finite searches.
+Assuming OpenAI's absolute spectral height inequality, we prove that $1+24n$ maximizes the number of squares in an integer arithmetic progression of every length $N\ge6$. When its count increases at $N\ge8$, the maximizer is unique up to reversal and common square scaling. Five squares give an upper bound on the common difference. A determinant of modular signs gives the opposing lower bound, leaving two finite searches.
 
 Comments
 8 pages. Computer-assisted reduction assuming Theorem 2.1 and Lemma 2.4 of OpenAI's absolute spectral height paper. Includes the finite verification argument and links to the code and partial Lean formalization. AI assistance is described in the manuscript.

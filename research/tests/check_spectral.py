@@ -47,7 +47,6 @@ def spectral():
         print('Lower bound for m =',m,':',dec(val))
     assert (F(710,1000)+2*F(729,1000)-2)/8 == F(21,1000)
     assert b*2*lo(3)>2*ell
-    assert hi(4,3)/2 - 2*lo(9,5) < -F(7,10)
     assert lo(12)/2 > F(7,10)
     # Euler's constant > H_1000 - log(1001); pi > 3.14.
     gamma=sum(F(1,i) for i in range(1,1001))-hi(1001)
@@ -56,13 +55,20 @@ def spectral():
     refl=2*hi(2)-2*(1+q)*lo(14,9)+2*q*hi(10,9)
     const=-gamma-lo(628,100)+(ent+refl/2)/ell
     assert const<-F(72,100)
-    assert hi(2)+hi(3)/4 < F(97,100)
-    assert hi(10)/2 + hi(4,3)/8 < F(1188,1000)
+    assert hi(12,5)/2 + hi(3)/4 < F(72,100)
+    assert hi(10)/2 + hi(4,3)/8 < F(119,100)
     # Above 1 the four costs for integral width are bounded by these four terms.
     assert (1+F(1,2)+2*F(3,4))/4 == F(3,4)
     # The pivot accounts for 2/5 of all pair valuations.
     assert F(2,5)/2 + F(3,5)*F(3,8) == F(17,40)
-    assert F(2,3)*3+F(1,3)*F(25,4)==F(49,12)
+    # Every integral chart has the same Jacobian up to sign.
+    # Compare coefficients by evaluating the quadratic at three points.
+    for t in (-2,0,2):
+        X,Y=2*(t*t+1),(t+1)**2
+        dX,dY=4*t,2*(t+1)
+        for a,b,da,db,sgn in [(X,Y,dX,dY,1),(Y-X,Y,dY-dX,dY,-1),(Y,X,dY,dX,-1)]:
+            assert b*da-a*db == sgn*4*(t*t-1)
+    assert 2-F(25,4)==-F(17,4)
     print('K_+(9/5) < -'+dec(-const)+'. Local constants and branch costs passed.')
 
 def branch_audit():
@@ -80,7 +86,7 @@ def branch_audit():
         return [('ordinary',0,e*4//gcd(4,k.numerator))]*4
     @lru_cache(None)
     def run(lab,w,e):
-        cost=gain=pole=0
+        cost=gain=height=0
         outcomes=[end for mid in step(lab,w,e) for end in step(*mid)]
         for a,u,f in outcomes:
             if a=='ordinary':
@@ -89,8 +95,8 @@ def branch_audit():
                 m,beta=(8,710) if a=='zero' else (16,729)
                 cost+=int(u<m)
                 gain+=F(beta,1000)*u
-                if a=='pole': pole+=u
-        return tuple(F(x,16) for x in [cost,gain,pole])
+                height+=F(u,3)
+        return tuple(F(x,16) for x in [cost,gain,height])
     names=['zero','pole','one']
     for e in [1,2]:
         for k in range(1,33):
@@ -130,7 +136,7 @@ def branch_audit():
             assert F(errors,16)==F(extra,2)
             assert F(width,16*24)>=F(3,2)*u
             assert cost/(16*24)<=F(R,2)+F(3,8)*extra
-    print('Branch tree, pole balance, minor valuations and sign averages passed.')
+    print('Branch tree, symmetric height, minor valuations and sign averages passed.')
 
 ps=[p for p in range(2,2501) if all(p%d for d in range(2,isqrt(p)+1))]
 def t(k):
@@ -138,55 +144,36 @@ def t(k):
 
 def finite():
     # The same height bound for every quartet in each search.
-    for r,L,h in [(13,156,8052),(21,1800,4274)]:
+    for r,L,h in [(13,156,8052),(21,2020,4274)]:
         assert (r-1)*(1+4*L.bit_length()) + 4000*r <= h*(r-1)
     assert t(12)==51 and t(13)>52
     assert max(t(k) for k in range(13,22))==155
     assert [t(k) for k in range(1,6)]==[0,1,2,5,7]
-    assert all(t(k)==((3*(k-1)+(1 if k%2 else 2))**2-1)//24 for k in range(1,221))
+    assert all(t(k)==((3*(k-1)+(1 if k%2 else 2))**2-1)//24 for k in range(1,251))
     assert prod(ps[:18])>10**23
-    for k in range(22,220): assert t(k)<90*(k-20)
+    for k in range(22,250): assert t(k)<101*(k-20)
     assert 21*4000//20+6*11+8 == 4274
-    assert 4000*lo(2)>2590
-    assert t(220)>=90*(220-20)
+    assert 3*4000*lo(2)>8000
+    assert t(250)>=101*(250-20)
     assert 13*F(7,8)+F(3,2)<13
     print('Inclusive prefix inequalities and the 4000-bit step height cap passed.')
 
 def determinant():
-    # The normalized Gram matrix has nullity at most three.
-    # log Q >= (K-4) log(K-4) > K (log K - 1/8) > K log(2Y)/2.
-    k=220
+    # The rank estimate and the base case for the determinant.
+    k=250
     assert prod(ps[:20]) >= 20**20 and 3*20-2 > F(272,100)*21
     assert 4*(1+hi(k)) < F(k,8) and lo(4,3)>F(1,4)
-    assert lo(k)-F(1,8)>5 and lo(4)>1
-
-    # Two finite sums for the single trace estimate. Only odd primes occur.
-    y=2500
-    first=second=0
-    for p in ps[1:]:
-        v=p
-        worst=0
-        while v<=y:
-            worst=max(worst,hi(v)*hi(y,v))
-            v*=p
-        first+=worst
-        second+=hi(y,p)**2
-    assert first<2390 and second+3*hi(y)**2 < 35**2
-    print('Trace and squared Frobenius bounds:',dec(first,True),dec(second+3*hi(y)**2,True))
-
-    # Compare the two coefficients on the full, finite range.
-    bounds=[]
-    for n in range(220,720):
-        r=F(n-1,n)
-        a=r*(2*F(n-8,n)*lo(y)+F(n-7,3*n)*lo(2)-hi(n)/6-7*hi(3*n*n,8)/n)-F(1,n)
-        b=2*r*(2390+35*hi(3*n*n,4))/n
-        assert a>14 and b<25
-        bounds.append((a,b))
-    print('For 220 <= K < 720, a >',dec(min(a for a,b in bounds)),
-          'and b <',dec(max(b for a,b in bounds),True))
-    assert 2150+2*720 < 5*720+1 and F(2150+2*k-1,k)<F(59,5)
-    assert max((5-7)**2,(F(59,5)-7)**2)<24
-    print('Squared distance from 7 is less than 24.')
+    assert len(ps[1:k-10])==k-11
+    lower=6*sum(lo(p) for p in ps[1:k-10])+(k-12)*lo(2)
+    upper=F(k,2)*hi(k)+21*hi(3*k*k,8)+F(32*k*k,k-1)
+    assert lower>8977 and upper<8934
+    # The increment of the left side exceeds 33 + (log K)/2.
+    assert 3*(k-9)-5 >= 2*k
+    assert F(11,2)*lo(k)+7*lo(2)>33
+    # The increments on the right use log(1+1/K) <= 1/K.
+    assert F(k+1,2*k)+F(42,k)<1
+    print('At K=250, the determinant requires log |Delta| >',dec(lower),
+          'and log |Delta| <',dec(upper,True))
 
 def final_check():
     # Jensen, one bound for each of the ten distances over the windows.
@@ -194,19 +181,17 @@ def final_check():
     assert lo(2**15,9)>8
     a=F(21,1000); b=F(17,40)
     c=b+a/5-F(1,20)
-    d=F(97,200)+3*F(1188,1000)-F(7,10)+(F(49,12)-5*(b-F(1,20)))*hi(2)
-    assert c==F(3792,10000)
-    assert d<F(489,100)
-    # For K <= 60 use U <= 100, Y <= 1350, K-5 >= 8.
-    # For K >= 60 majorize log U and log Y by tangents.
+    d=F(72,200)+3*F(119,100)-F(7,10)+(F(17,4)-5*(b-F(1,20)))*hi(2)
+    assert c<F(38,100) and d<F(49,10)
+    c=F(38,100)
+    # A = max(K,250). U is increasing and U(A)/A is decreasing.
     w,z=F(43,10),F(186,100)
-    assert 10*c+F(1,2)<=w and F(489,100)-8*c<=z
-    assert hi(1350)<F(73,10) and hi(310)<F(5738,1000)
-    assert w*hi(100)+hi(1350)/8+z < a/2*(2150+2*13)
-    assert F(73,10)<F(14,100)*55 and F(1,30)<F(14,100)
-    assert w*(hi(310)-1+F(9,310))+F(14,100)+z < a/2*2150
-    assert w*F(3,620)<a
-    print('The spectral estimate implies log q < 2150 + 2K.')
+    assert 10*c+F(1,2)<=w and F(49,10)-8*c<=z
+    assert 3*13**2 < 8*64 and hi(64)<8*F(52,100) and F(2,13)<F(52,100)
+    assert 3*250**2 <= 384*2*245
+    assert w*hi(384)+z+F(52,100)<28 and w<28
+    assert a/2*F(32,3)==F(28,250)
+    print('The spectral estimate implies 3 log q < 32 max(K,250).')
     print('All scalar checks passed.')
 if __name__=='__main__':
     spectral(); branch_audit(); finite(); determinant(); final_check()

@@ -42,6 +42,8 @@ constexpr bool large_window = false;
 #ifdef FACTOR_WINDOW
 static_assert(large_window);
 constexpr int stride = 195;
+#elif defined(SPECTRAL_WINDOW)
+constexpr int stride = 101;
 #elif defined(WIDE_WINDOW)
 static_assert(large_window);
 constexpr int stride = 169;
@@ -50,9 +52,9 @@ constexpr int stride = large_window ? 144 : 90;
 #endif
 constexpr int W = early_window ? 156 : stride * (K - 1);
 constexpr int L = large_window ? 6000 : W;
-// The spectral test has the ordinary stride-90 search with r=21.
+// The spectral test has the stride-101 search with r=21.
 #ifdef SPECTRAL_WINDOW
-static_assert(!large_window && !early_window && K == 21 && W == 1800 && L == W);
+static_assert(!large_window && !early_window && K == 21 && W == 2020 && L == W);
 constexpr bool spectral_window = true;
 #else
 constexpr bool spectral_window = false;
