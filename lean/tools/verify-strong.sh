@@ -30,7 +30,11 @@ required = set(re.findall(r"^#print axioms (StrongRudin\.[\w.]+)$",
 assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
         "StrongRudin.minorEstimates_verified", "StrongRudin.determinant_from_threeColumnBound",
         "StrongRudin.strong_and_super_of_three_columns",
-        "StrongRudin.strong_and_super_of_records_and_columns"} <= required
+        "StrongRudin.strong_and_super_of_records_and_columns",
+        "StrongRudin.threeColumnBound_verified", "StrongRudin.determinant_verified",
+        "StrongRudin.Short.large_step_lower",
+        "StrongRudin.strong_and_super_of_windows_and_upper",
+        "StrongRudin.strong_and_super_of_records_and_upper"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
 for line in Path(sys.argv[1]).read_text().splitlines():

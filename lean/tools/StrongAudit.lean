@@ -142,3 +142,44 @@ import StrongRudin
 #print axioms StrongRudin.determinant_from_threeColumnBound
 #print axioms StrongRudin.strong_and_super_of_three_columns
 #print axioms StrongRudin.strong_and_super_of_records_and_columns
+
+#check StrongRudin.threeColumnBound_verified
+#check StrongRudin.determinant_verified
+#check StrongRudin.Short.large_step_lower
+#check StrongRudin.strong_and_super_of_windows_and_upper
+#check StrongRudin.strong_and_super_of_records_and_upper
+#print axioms StrongRudin.RootData.aligned_subset
+#print axioms StrongRudin.RootData.last_three_aligned
+#print axioms StrongRudin.RootData.x_strictMono
+#print axioms StrongRudin.RootData.all_agree_dvd
+#print axioms StrongRudin.RootData.aligned_root_span
+#print axioms StrongRudin.RootData.root_span_square
+#print axioms StrongRudin.RootData.all_sign_packing
+#print axioms StrongRudin.RootData.all_sign_scalar
+#print axioms StrongRudin.RootData.all_sign_cap
+#print axioms StrongRudin.RootData.min_odd_product
+#print axioms StrongRudin.RootData.eight_le_primeFactors
+#print axioms StrongRudin.RootData.gram_sq_sum
+#print axioms StrongRudin.RootData.aligned_weight_lower
+#print axioms StrongRudin.RootData.aligned_pair_log_budget
+#print axioms StrongRudin.ordered_pair_span
+#print axioms StrongRudin.log_budget_of_span
+#print axioms StrongRudin.RootData.three_aligned_span_budget
+#print axioms StrongRudin.Numeric.ordered_prime_floor
+#print axioms StrongRudin.Numeric.three_prime_power_product
+#print axioms StrongRudin.Numeric.three_largest_weight_lower
+#print axioms StrongRudin.Numeric.three_weight_to_gap
+#print axioms StrongRudin.Numeric.three_column_large_end
+#print axioms StrongRudin.exists_weight_maximal
+#print axioms StrongRudin.RootData.heaviest_three
+#print axioms StrongRudin.RootData.three_column_of_tail
+#print axioms StrongRudin.Short.actual_root_data
+#print axioms StrongRudin.RootData.actual_index_lower
+#print axioms StrongRudin.RootData.actual_tail_pair_bound
+#print axioms StrongRudin.RootData.actual_tail_interval
+#print axioms StrongRudin.RootData.actual_three_tail_budget
+#print axioms StrongRudin.threeColumnBound_verified
+#print axioms StrongRudin.determinant_verified
+#print axioms StrongRudin.Short.large_step_lower
+#print axioms StrongRudin.strong_and_super_of_windows_and_upper
+#print axioms StrongRudin.strong_and_super_of_records_and_upper

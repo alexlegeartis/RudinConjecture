@@ -2,7 +2,9 @@
 
 [Preprint](../../preprint/strong-rudin/strong-rudin.pdf) · [Proof crosswalk](CROSSWALK.md) · [Computation record](../../research/verification/spectral.md)
 
-[`StrongRudin.strong_and_super_of_three_columns`](MinorEstimates.lean) proves `Claim ∧ SuperClaim` from **six explicit hypotheses**. Its hypothesis `Upper` is the inequality averaged over five-hit windows. Lean then proves the linear upper bound on the step. The finite searches cover $13\le K\le21$ and $22\le K\le248$. The determinant applies from $K=249$. Its only remaining input is `ThreeColumnBound`. The [original theorem](Reduction.lean) with `Determinant` and both `Certificate` interfaces are unchanged.
+[`StrongRudin.strong_and_super_of_windows_and_upper`](Main.lean) proves `Claim ∧ SuperClaim` from [five inputs](#remaining-inputs). The alternative `strong_and_super_of_records_and_upper` groups `Through52` and `Unique52` as `EightRecords`. Both statements retain the two finite certificates and the averaged spectral estimate `Upper`.
+
+**The determinant argument in §§4–5 is complete in Lean.** [`threeColumnBound_verified` and `determinant_verified`](ThreeColumn.lean) take no extra hypotheses. For $K\ge249$, [`Short.large_step_lower`](Main.lean) proves $32K\le3\log q$ for any `Short` progression. The opposite strict inequality (3) still requires `Upper`. The finite searches cover $13\le K\le21$ and $22\le K\le248$.
 
 ## Replay
 
@@ -15,7 +17,7 @@ bash lean/tools/verify-strong.sh
 
 For the 9-hit kernel check run `bash checks/replay_small.sh` from the root. It also needs a C++ compiler, GMP and OpenMP. [The exporter](../../checks/export_small.cpp) builds the local rejection table without running the C++ enumeration. [The generator](../../checks/small.py) emits the packed table as integer literals and splits the proof into 12 cases by the first positive position. The kernel checks the split by definitional equality and all branches by `decide +kernel`. The full script took about 30 seconds with the Lean library built. The generated theorem `small_certificate` has one hypothesis, the validity of this particular table.
 
-The [script](../tools/verify-strong.sh) checks the source, builds with warnings treated as errors, prints the joint theorem's type and audits [130 declarations](../tools/StrongAudit.lean). The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. An axiom audit does not discharge hypotheses in a theorem's type.
+The [script](../tools/verify-strong.sh) checks the source, builds with warnings treated as errors, prints the joint theorem's type and audits [165 declarations](../tools/StrongAudit.lean). The only allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. An axiom audit does not discharge hypotheses in a theorem's type.
 
 ## Records, rank and the minor
 
@@ -23,7 +25,7 @@ The [script](../tools/verify-strong.sh) checks the source, builds with warnings 
 - [FlagBalance](FlagBalance.lean) proves `heavy_flag`, `rational_mark_balance` and `rational_mark_zero`. The contact and height estimates are explicit hypotheses.
 - [TraceRank](TraceRank.lean) proves `rank_from_trace`, including the three bounds on the dimension deficit. [ProjectionRank](ProjectionRank.lean) proves the Frobenius estimate by Cauchy–Schwarz. [SpanningRank](SpanningRank.lean) constructs a symmetric projection by adjoining one vector at a time and proves `rank_from_spanning`. [OddSignRank](OddSignRank.lean) centers the pair bounds and proves `odd_sign_rank`. Its hypotheses include the centered entry bounds, the prime weight bound, the generator count and the column decompositions. [RootSigns](RootSigns.lean) and [SignGram](SignGram.lean) supply the signed congruences and centered bounds for actual square hits. [PrimeWeight](PrimeWeight.lean) and [SignDimension](SignDimension.lean) give the required rank under $K\le8\omega(q/4)$.
 - [MinorColumns](MinorColumns.lean) and [NonzeroMinor](NonzeroMinor.lean) construct the nonzero integral minor of order $K-5$. [MinorLower](MinorLower.lean) proves its divisibility bound. [MinorUpper](MinorUpper.lean) proves the required root bound and Hadamard estimate. [`minorEstimates_verified`](MinorEstimates.lean) combines them.
-- [`determinant_from_threeColumnBound`](MinorEstimates.lean) supplies `Determinant` from [`ThreeColumnBound`](MinorReduction.lean). The theorem `strong_and_super_of_records_and_columns` accepts `EightRecords` in place of `Through52` and `Unique52`.
+- [ThreeColumn](ThreeColumn.lean) bounds the span of the last $8s-7$ roots of an actual shortest counterexample, where $s=\omega(q/4)$. If $K>8(s-1)$, at least $s$ of these roots agree in the three heaviest sign columns. The weighted Gram estimate contradicts the span bound. This proves $K\le8(s-1)$ and supplies the weaker `ThreeColumnBound` required by [`determinant_from_threeColumnBound`](MinorEstimates.lean).
 
 ## The reduction
 
@@ -47,7 +49,6 @@ The [script](../tools/verify-strong.sh) checks the source, builds with warnings 
 | [`Unique52`](Minimum.lean) | Normalized uniqueness at records through 52 | Theorem 1(SS) of the same paper |
 | [`Certificate 8 12`](Reduction.lean) | Exclude nine hits starting at 0 with $m_i\le12i$. The kernel has checked the enumeration for the exported table. | Section 6, first window |
 | [`Certificate 20 101`](Reduction.lean) | Exclude 21 hits starting at 0 with $m_i\le101i$. | Section 6, second window |
-| [`ThreeColumnBound`](MinorReduction.lean) | For $K\ge249$ prove $K\le8\omega(q/4)$ for a `Short` progression. The paper gives $K\le8(\omega(q/4)-1)$. | Section 4, three columns |
 | [`Upper`](Reduction.lean) | $0.021\log q/2\le$ `windowRate K` | Section 3, averaging over windows |
 
 ## The finite interface
@@ -61,7 +62,6 @@ The [regression tests](../../checks/verify_search.py) compare the bit masks with
 
 ## Plan for a complete proof
 
-1. **Prove the three-column bound.** Use minimality for the actual ordered hits of `Short`, bound the span of the final roots, and combine sign agreement with (9) on a selected subset. Transfer the bound on the number of prime factors to any `RootData` by the identity $q=4Q$. This would discharge `ThreeColumnBound`.
-2. **Certify the finite cases.** Instantiate the quartet lemmas, verify the concrete descent and odd-divisibility tests, and prove the modular sieve sound. Prove that every bit clear in the small table is justified, then do the same for the large table. Partition the large evaluation by initial offsets and prove each part with the kernel. Use `eightRecords_iff` to reduce the small-length inputs to eight threshold classifications, including the equality cases.
-3. **Derive `Upper`.** State OpenAI's [Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf) precisely. Specialize to the determinant-one metric, the order-two mark on $[1,9/5)$ and the three targets. Check stability including rational marks. Derive the local first-coefficient estimates, both fourth-root averages and the odd, dyadic and archimedean contributions required by `five_hit`. Sum over consecutive windows and apply `spectral_envelope`. This removes `Upper` in favor of just the stated spectral results once all auxiliary lemmas have been proved.
-4. **Keep the external interface explicit.** Until compatible formal statements are available, use Theorem 2.1 and Lemma 2.4 as named hypotheses of a future specialization. Importing those declarations still leaves the specialization and all local estimates needed for `Upper`. After the local work, plug the external proofs into that interface and recheck the theorem type and axiom audit.
+1. **Certify the finite cases.** Instantiate the quartet lemmas, verify the concrete descent and odd-divisibility tests, and prove the modular sieve sound. Prove that every bit clear in the small table is justified, then do the same for the large table. Partition the large evaluation by initial offsets and prove each part with the kernel. Use `eightRecords_iff` to reduce the small-length inputs to eight threshold classifications, including the equality cases.
+2. **Derive `Upper`.** State OpenAI's [Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf) precisely. Specialize to the determinant-one metric, the order-two mark on $[1,9/5)$ and the three targets. Check stability including rational marks. Derive the local first-coefficient estimates, both fourth-root averages and the odd, dyadic and archimedean contributions required by `five_hit`. Sum over consecutive windows and apply `spectral_envelope`. This removes `Upper` in favor of just the stated spectral results once all auxiliary lemmas have been proved.
+3. **Keep the external interface explicit.** Until compatible formal statements are available, use Theorem 2.1 and Lemma 2.4 as named hypotheses of a future specialization. Importing those declarations still leaves the specialization and all local estimates needed for `Upper`. After the local work, plug the external proofs into that interface and recheck the theorem type and axiom audit.
