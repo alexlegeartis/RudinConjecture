@@ -1,6 +1,6 @@
 # Strong and super-strong Rudin in Lean 4
 
-[Preprint](../../preprint/strong-rudin/strong-rudin.pdf) · [Computation record](../../research/verification/spectral.md)
+[Preprint](../../preprint/strong-rudin/strong-rudin.pdf) · [Proof crosswalk](CROSSWALK.md) · [Computation record](../../research/verification/spectral.md)
 
 [`StrongRudin.strong_and_super_of_bounds`](Reduction.lean) proves `Claim ∧ SuperClaim` from **six explicit hypotheses**. Its hypothesis `Upper` is the inequality averaged over five-hit windows. Lean then proves the linear upper bound on the step. The finite searches cover $13\le K\le21$ and $22\le K\le248$. The determinant applies from $K=249$.
 

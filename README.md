@@ -1,6 +1,6 @@
 # Squares in arithmetic progressions
 
-[Ordinary Rudin · PDF](preprint/rudin-abc/rudin-abc.pdf) · [Strong and super-strong Rudin · PDF](preprint/strong-rudin/strong-rudin.pdf) · [How to verify](#verification) · [Six Lean inputs](lean/StrongRudin/README.md#remaining-inputs)
+[Ordinary Rudin · PDF](preprint/rudin-abc/rudin-abc.pdf) · [Strong and super-strong Rudin · PDF](preprint/strong-rudin/strong-rudin.pdf) · [How to verify](#verification) · [Proof crosswalk](lean/StrongRudin/CROSSWALK.md) · [Six Lean inputs](lean/StrongRudin/README.md#remaining-inputs)
 
 Let $Q(N)$ be the largest number of squares, including zero, in a nonconstant integer arithmetic progression of length $N$. Let $Q_{24}(N)$ count them in $1+24n$ for $0\le n<N$.
 
