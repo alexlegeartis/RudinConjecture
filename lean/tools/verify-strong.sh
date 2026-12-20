@@ -42,14 +42,21 @@ assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
         "StrongRudin.Archimedean.actual_five_archimedean",
         "StrongRudin.Archimedean.canonical_arch_mean",
         "StrongRudin.Short.five_window_archimedean",
+        "StrongRudin.Archimedean.Lifts.atEmbedding_eq",
+        "StrongRudin.Archimedean.Lifts.weightedMean_eq_window",
+        "StrongRudin.localBounds_of_places",
+        "StrongRudin.upper_of_three_local_estimates",
+        "StrongRudin.strong_and_super_of_three_local_estimates",
+        "StrongRudin.strong_and_super_of_records_and_three_local_estimates",
         "StrongRudin.strong_and_super_of_actual_five_windows",
         "StrongRudin.strong_and_super_of_records_and_five_windows"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 seen = set()
-for line in Path(sys.argv[1]).read_text().splitlines():
-    match = re.fullmatch(r"'(StrongRudin\.[\w.]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
-    if not match:
-        continue
+# Lean can wrap a long axiom list onto continuation lines.
+report = Path(sys.argv[1]).read_text()
+pattern = (r"^'(StrongRudin\.[\w.]+)' (?:depends on axioms: \[([^\]]*)\]"
+           r"|does not depend on any axioms)$")
+for match in re.finditer(pattern, report, re.M):
     name, entries = match.groups()
     seen.add(name)
     bad = {s.strip() for s in (entries or "").split(",") if s.strip()} - allowed

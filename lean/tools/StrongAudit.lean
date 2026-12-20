@@ -259,3 +259,25 @@ import StrongRudin
 #print axioms StrongRudin.Archimedean.actual_five_archimedean
 #print axioms StrongRudin.Archimedean.canonical_arch_mean
 #print axioms StrongRudin.Short.five_window_archimedean
+
+#check StrongRudin.Archimedean.Lifts.weightedMean_eq_window
+#check StrongRudin.upper_of_three_local_estimates
+#check StrongRudin.strong_and_super_of_three_local_estimates
+#check StrongRudin.strong_and_super_of_records_and_three_local_estimates
+#print axioms StrongRudin.Archimedean.referenceRoot_pow
+#print axioms StrongRudin.Archimedean.logNorm_phase
+#print axioms StrongRudin.Archimedean.fourMean_eq_of_pow
+#print axioms StrongRudin.Archimedean.rotate_phase
+#print axioms StrongRudin.Archimedean.liftMean_eq
+#print axioms StrongRudin.Archimedean.liftMean_phase
+#print axioms StrongRudin.Archimedean.twoLifts_phase
+#print axioms StrongRudin.Archimedean.signedMean_eq
+#print axioms StrongRudin.Archimedean.signedMean_canonical
+#print axioms StrongRudin.Archimedean.Lifts.atEmbedding_eq
+#print axioms StrongRudin.Archimedean.Lifts.weightedMean_eq
+#print axioms StrongRudin.Archimedean.Lifts.weightedMean_eq_window
+#print axioms StrongRudin.localBounds_of_places
+#print axioms StrongRudin.actual_five_windows_of_three
+#print axioms StrongRudin.upper_of_three_local_estimates
+#print axioms StrongRudin.strong_and_super_of_three_local_estimates
+#print axioms StrongRudin.strong_and_super_of_records_and_three_local_estimates

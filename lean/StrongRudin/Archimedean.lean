@@ -739,9 +739,9 @@ end StrongRudin.Archimedean
 namespace StrongRudin.Archimedean
 open Real
 
-private noncomputable def referenceRoot (k : ℕ) (z : ℂ) : ℂ := z^((1:ℂ)/k)
+noncomputable def referenceRoot (k : ℕ) (z : ℂ) : ℂ := z^((1:ℂ)/k)
 
-private theorem referenceRoot_pow {k : ℕ} (hk : k ≠ 0) (z : ℂ) :
+theorem referenceRoot_pow {k : ℕ} (hk : k ≠ 0) (z : ℂ) :
     (referenceRoot k z)^k=z := by
   unfold referenceRoot
   rw [← Complex.cpow_nat_mul]

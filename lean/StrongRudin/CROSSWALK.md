@@ -11,7 +11,7 @@ The numbers below refer to the displayed equations of the paper. Names are in `S
 | **External** | The paper invokes a mathematical result outside this Lean development. |
 | **Open** | A formal input or a step needed to prove it is still missing. Executable tests are listed separately. |
 
-The [local-input theorem `strong_and_super_of_actual_five_windows`](Main.lean) takes `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101` and `ActualFiveWindowEstimates`. [`strong_and_super_of_records_and_five_windows`](Main.lean) combines the first two as `EightRecords`. The [earlier interface accepting `Upper`](Main.lean) and the [six-input reduction](Reduction.lean) remain available.
+The [local-input theorem `strong_and_super_of_three_local_estimates`](Main.lean) takes `Through52`, `Unique52`, `Certificate 8 12`, `Certificate 20 101` and `ThreeLocalEstimates`. [`strong_and_super_of_records_and_three_local_estimates`](Main.lean) combines the first two as `EightRecords`. The [earlier interfaces accepting `ActualFiveWindowEstimates` or `Upper`](Main.lean) and the [six-input reduction](Reduction.lean) remain available.
 
 ## §1 · The two conjectures
 
@@ -36,6 +36,8 @@ The [local-input theorem `strong_and_super_of_actual_five_windows`](Main.lean) t
 | (6) · odd-prime contribution | **Kernel** | [`odd_surplus`, `odd_charge`, `contact_mass`](Local.lean) check the scalar gain, the loss $17/40$ and the contact inequality under a width bound. |
 | §3, initial second moment at infinity | **Kernel** | [`Archimedean.initialPhase_exact_expectation`, `Archimedean.actual_initial_pivot_moment_bound`, `Archimedean.signed_initial_moment_bound`](Archimedean.lean) average over all $5!$ labelings and $16$ sign choices. They prove $\mathbb E\lVert C\rVert_\infty^2\le(12\sqrt 3/5)L^2 x_*^4$. |
 | §3, finite complex mean | **Kernel** | [`Archimedean.log_two_step_mean`, `Archimedean.actual_five_archimedean`, `Archimedean.canonical_arch_mean`, `Short.five_window_archimedean`](Archimedean.lean) give the bound in `arch` for `fiveWindowArchimedeanMean q a n` after both fourth-root steps. The last theorem applies to any five strictly increasing positive positions in a `Short` progression, in particular to five hits. |
+| §3, choices of roots | **Kernel** | [`Archimedean.liftMean_eq`, `Archimedean.twoLifts_phase`, `Archimedean.signedMean_eq`](WeightedArchimedean.lean) remove the choice of fourth roots and absorb changes of square roots into a permutation of the signs. The norm is invariant under a common phase. |
+| §3, averaging at infinity | **Kernel** | [`Archimedean.Lifts.atEmbedding_eq`, `Archimedean.Lifts.weightedMean_eq_window`](WeightedArchimedean.lean) identify the two-step average at each complex embedding, and hence its weighted mean, with the canonical value $A$. The field, roots satisfying their power equations, embeddings and natural weights of positive total are parameters. |
 | (7) · exact Vandermonde product | **Kernel** | [`windowProductNat_eq`, `windowProductNat_pos`](ActualWindowUpper.lean) identify the positive integer product of all ten absolute differences with the product of the list [`windowV`](VandermondeAverage.lean). |
 | (7) · parity and the odd part | **Kernel** | [`five_hit_product_dvd`, `five_hit_log_odd_complement_le`](DyadicVandermonde.lean) prove $32\mid V$ and $\log V_o\le\log V-5\log 2$ for positive $V$. This supplies the parity input of [`five_hit`](Local.lean). The local dyadic estimate below is separate. |
 | (7) · a single window | **Kernel** | [`Short.five_window_to_local`, `Short.log_q_half_le_logRoot`](ActualWindowUpper.lean) combine the four local inequalities with positivity and parity, then use $X\ge(\log q)/2$ for positive hit positions. |
@@ -43,20 +45,22 @@ The [local-input theorem `strong_and_super_of_actual_five_windows`](Main.lean) t
 | Distances and Jensen | **Kernel** | [`shift_sum_le_total`, `sum_log_le_of_average_le`](WindowAveraging.lean) and [`offset_log_positions_le`](VandermondeAverage.lean) bound the mean log distance at lag $j$ by $\log(jU/4)$ for $1\le j\le4$, where $U=3K^2/(2(K-5))$. The logarithm bound follows by summing its tangent inequality. |
 | Mean of $\log V$ | **Kernel** | [`log_windowV`, `sum_windowLogV_upper`](VandermondeAverage.lean) use the four multiplicities $4,3,2,1$. [`Numeric.jensen_log_four_terms`, `Numeric.jensen_log_gt_819`](NumericJensen.lean) prove the saving $\log(2^{15}/9)>8.19$. |
 | Log-root increments | **Kernel** | [`consecutive_differences_telescope`, `total_positions_window_increment_le`](WindowAveraging.lean) bound the sum of $\log x_*-X$ by twice the endpoint difference of log roots. [`Short.root_window_endpoints`](ShortWindowAverages.lean) bounds this by $\log(3K^2/8)$. |
-| §3, global inequality | **Kernel** | [`averaged_window_bound`](VandermondeAverage.lean) and [`Short.upper_from_local_windows`](ShortWindowAverages.lean) yield $0.021\log q/2\le$ [`windowRate K`](Gap.lean). [`upper_of_actual_five_windows`](ActualWindowUpper.lean) proves `ActualFiveWindowEstimates → Upper`. |
+| §3, global inequality | **Kernel** | [`averaged_window_bound`](VandermondeAverage.lean) and [`Short.upper_from_local_windows`](ShortWindowAverages.lean) yield $0.021\log q/2\le$ [`windowRate K`](Gap.lean). [`upper_of_actual_five_windows`](ActualWindowUpper.lean) proves `ActualFiveWindowEstimates → Upper`. [`actual_five_windows_of_three`, `upper_of_three_local_estimates`](WeightedArchimedean.lean) supply `arch` and prove `ThreeLocalEstimates → Upper`. |
 
-### The four open local inequalities
+<a id="the-four-open-local-inequalities"></a>
 
-[`ActualFiveWindowEstimates`](ActualWindowUpper.lean) quantifies over every `Short` progression with $8\mid q$ and every strictly increasing list of five positive hit positions in it. For each such list, [`FiveWindowEstimates`](ActualWindowUpper.lean) asks for **one common triple** of real numbers $A,B,G$ satisfying the following bounds. Write $X$ for the mean log root, $M=\log x_*$, $V$ for the integer Vandermonde product, $V_o$ for its odd part and $L$ for the span.
+### The three open local inequalities
 
-| Input | Status | Required inequality |
+[`ThreeLocalEstimates`](WeightedArchimedean.lean) quantifies over every `Short` progression with $8\mid q$ and every strictly increasing list of five positive hit positions in it. For each such list, [`LocalBounds`](WeightedArchimedean.lean) asks for **one common pair** $B,G$. The value of $A$ is fixed to [`fiveWindowArchimedeanMean q a n`](Archimedean.lean). Write $X$ for the mean log root, $M=\log x_*$, $V$ for the integer Vandermonde product, $V_o$ for its odd part and $L$ for the span.
+
+| Term | Status | Inequality |
 |---|---|---|
 | `spec` | **Open** | $G+B+X+\log(V_o)/20\le 2A-0.7$ |
 | `odd` | **Open** | $0.021(X-\log(V)/5)-(17/40)\log(V_o)\le G$ |
 | `dyadic` | **Open** | $-(17/4)\log 2\le B$ |
-| `arch` | **Open** for the common $A$ | $A\le(2M+\log L+0.72)/4+(3/2)\cdot1.19$ |
+| `arch` | [**Kernel**](Archimedean.lean) | $A\le(2M+\log L+0.72)/4+(3/2)\cdot1.19$ |
 
-For `arch`, [the bound on the finite complex mean](Archimedean.lean) is proved. The missing step is to identify this mean with the archimedean contribution $A$ in `spec`, weighted by local degrees. This requires tracking how conjugation permutes the choices with their multiplicities. The spectral specialization and the odd-prime and dyadic estimates also remain open. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. [`Upper`](Reduction.lean) remains conditional.
+[`localBounds_of_places`](WeightedArchimedean.lean) transfers a proof using the weighted term to the canonical one. The spectral specialization still has to construct the number field and its places and prove the inequality for these data. The coordinate-product means at two and infinity and the finite-place estimates also remain to be formalized. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. [`Upper`](Reduction.lean) remains conditional.
 
 ## §§4–5 · Signs and the determinant
 
