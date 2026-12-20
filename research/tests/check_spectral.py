@@ -46,6 +46,7 @@ def spectral():
         assert val>beta
         print('Lower bound for m =',m,':',dec(val))
     assert (F(710,1000)+2*F(729,1000)-2)/8 == F(21,1000)
+    assert hi(4,3)/2-2*ell/b < -F(7,10)
     assert b*2*lo(3)>2*ell
     assert lo(12)/2 > F(7,10)
     # Euler's constant > H_1000 - log(1001); pi > 3.14.
@@ -165,8 +166,10 @@ def determinant():
     # s >= K/8 implies s >= 32. Induct using p_(s+1) >= 3s-2.
     assert k > 8*31 and prod(ps[:32]) > 32**32
     assert 3*32-2 > F(11,4)*33 and lo(11,4) > 1
-    # Left endpoint of sqrt(s(K-1-s)/K) log s at s=K/8.
-    assert F(7*k-8,64) > 25 and k > 8**2
+    # Three applications of the trace estimate, including the integer roundings.
+    for a,b,n in [(8,F(16,5),85),(2,F(12,5),12),(F(10,9),2,5)]:
+        assert F(33,32)*a*b**2 < n
+    assert 2*(k-85)>k and 10*(k-12)>9*k and 3*100<4*81
     assert 10*(1+hi(k)) < k*lo(4,3)
     assert len(ps[1:k-10])==k-11
     assert ps[k-11]==1499 and ps[k-10]>1500

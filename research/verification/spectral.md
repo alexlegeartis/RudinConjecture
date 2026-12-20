@@ -10,7 +10,7 @@ Use Python 3 with assertions enabled, GNU Make, a C++17 compiler with OpenMP and
 make -C research check-spectral-full THREADS=7
 ```
 
-This runs the scalar checks and both C++ searches without an input cache. Each search must end with `excluded=1`. The current run took **8 min 51.320 s** in total with seven threads. Timing is machine dependent. The verifier rebuilds its tables on each run.
+This runs the scalar checks and both C++ searches without an input cache. Each search must end with `excluded=1`. The run recorded at the base commit took **8 min 51.320 s** in total with seven threads. Timing is machine dependent. The verifier rebuilds its tables on each run.
 
 ## The finite lemma
 
@@ -68,13 +68,13 @@ After building the Lean library, run `python3 checks/verify_search.py` for indep
 
 ## Numerical bounds
 
-[check_step.py](../notes/check_step.py) checks the sign constants in Section 4. For $K\ge249$ the full residue count rules out $s\le7$. If $K>8(s-1)$, among the last $8s-7$ roots some $s$ agree in the three heaviest columns. The two estimates for the geometric mean contradict each other. Hence $K\le8(s-1)$. The separate variance estimate then gives $s\ge K-4$ and the required rank for the determinant. These arguments are used only in the determinant range. The previous twenty intervals are no longer needed.
+[check_step.py](../notes/check_step.py) checks the sign constants in Section 4. For $K\ge249$ the full residue count rules out $s\le7$. If $K>8(s-1)$, among the last $8s-7$ roots some $s$ agree in the three heaviest columns. The two estimates for the geometric mean contradict each other. Hence $K\le8(s-1)$. The trace estimate then gives $s\ge K-4$ and the required rank for the determinant. These arguments are used only in the determinant range. The previous twenty intervals are no longer needed.
 
 [check_spectral.py](../tests/check_spectral.py) checks the local constants, the branch and sign cases, the height caps and the scalar inequalities in Sections 2, 3 and 5. Both scripts enclose logarithms by extracting powers of two and using the positive series for $2\operatorname{atanh}((x-1)/(x+1))$ on $1\le x<2$ with a geometric tail bound. All comparisons use integers or rational numbers.
 
 In each window of five hits the ten distances are grouped by the number of intervening gaps. Jensen's inequality saves $\log(2^{15}/9)>8.19$ in the mean of $\log V$. The constant in the five-hit estimate is at most $4.88$, so the constant after averaging is at most $4.88-0.38\cdot8.19<1.77$. This gives $3\log q<32\max(K,249)$.
 
-For $K\ge249$ the variance bound gives at least $K-5$ independent odd sign columns. With $b=x_0$, split the binomial expansion of $((b+x)+(b-x))^{11}$ into two halves at exponent six. Their difference is an odd polynomial of degree at most eleven. At a hit it is a combination of the six columns $x_i n_i^j$ and is congruent to the sign times $(2b)^{11}$ modulo the sixth power of the chosen prime power. This proves the odd divisibility of the determinant. At $K=249$ the first 238 odd primes have product greater than $2^{2108}$. The logarithm of the determinant would exceed $8931$ but be less than $8925$. The lower bound grows faster thereafter.
+For $K\ge249$ the trace inequality and three successive estimates give at least $K-5$ independent odd sign columns. With $b=x_0$, split the binomial expansion of $((b+x)+(b-x))^{11}$ into two halves at exponent six. Their difference is an odd polynomial of degree at most eleven. At a hit it is a combination of the six columns $x_i n_i^j$ and is congruent to the sign times $(2b)^{11}$ modulo the sixth power of the chosen prime power. This proves the odd divisibility of the determinant. At $K=249$ the first 238 odd primes have product greater than $2^{2108}$. The logarithm of the determinant would exceed $8931$ but be less than $8925$. The lower bound grows faster thereafter.
 
 ## Verification boundary
 

@@ -11,7 +11,7 @@
 
 The second paper gives one computer-assisted reduction to [OpenAI's absolute spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). Under these hypotheses, $1+24n$ attains the maximum for every $N\ge6$. At each $N\ge8$ where its count increases, it is the unique maximizer up to reversal and common square scaling.
 
-The [paper](preprint/strong-rudin/strong-rudin.pdf) bounds the step using five consecutive square terms. For $K\ge249$ hits, agreement in the three heaviest sign columns gives $K\le8(s-1)$ with $s=\omega(q)$. A separate variance estimate gives $s\ge K-4$ and enough independent sign columns for the determinant.
+The [paper](preprint/strong-rudin/strong-rudin.pdf) bounds the step using five consecutive square terms. For $K\ge249$ hits, agreement in the three heaviest sign columns gives $K\le8(s-1)$ with $s=\omega(q)$. The trace inequality gives at least $K-5$ independent odd sign columns for the determinant. Lean checks the projection and rank argument under explicit hypotheses on the entries and spanning family.
 
 For $13\le K\le21$ one search covers 13 hits in $[0,155]$. For $22\le K\le248$ the 21-hit search leaves [288 lists](lean/StrongRudin/Leaves.lean) for a final test involving 157 distinct quartet shapes. Lean checks these selections and proves the general search rule. The [joint theorem](lean/StrongRudin/Reduction.lean) retains [six explicit inputs](lean/StrongRudin/README.md#remaining-inputs), including both finite certificates. See the [computation record](research/verification/spectral.md) for the exact checks and their scope.
 

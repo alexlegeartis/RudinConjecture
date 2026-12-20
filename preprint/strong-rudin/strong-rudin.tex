@@ -26,8 +26,8 @@ Moscow, Russia}
 \begin{document}
 \begin{abstract}
 Assuming OpenAI's absolute spectral height inequality, we prove that
-$1+24n$ maximizes the number of squares in an integer arithmetic progression
-of every length $N\ge6$. When its count increases at $N\ge8$, the maximizer
+$1+24n$ maximizes the number of squares among nonconstant integer
+arithmetic progressions of every length $N\ge6$. When its count increases at $N\ge8$, the maximizer
 is unique up to reversal and common square scaling. Five squares give an
 upper bound on the common difference. A determinant of modular signs
 gives a lower bound, leaving two finite searches.
@@ -69,7 +69,7 @@ The $k$th square in $1+24n$ occurs at
 since its root is the $k$th positive integer coprime to six.
 Suppose $N$ is the least failing length and a violating progression
 has $K$ square terms, called hits. In both cases $K>\bench(N-1)$, so
-both endpoints are hits and $N-1\le t_K$. By \cite{GJX}, $N>52$ and $K\ge13$.
+both endpoints are hits and $N-1\le t_K$. By \cite[Theorem~1(S), (SS)]{GJX}, $N>52$ and $K\ge13$.
 
 Reverse if necessary and divide out the largest common square.
 A remaining squarefree gcd $v>1$ gives $v(A+Bn)$ with $(A,B)=1$.
@@ -87,8 +87,8 @@ all hits have even indices. Hence
  (a,q)=1,\quad a,q,x_i>0,\quad q\ne24 .
 \end{equation}
 For the last assertion, $q=24$ would give $a=1+24t_s$. The gaps $1,1,3,2,5,3,\ldots$
-increase strictly along each parity. The block starting at $t_2$ spans
-$t_{K+1}-1>t_K$, so only the block starting at $t_1$ fits.
+increase strictly along each parity. Since $t_{K+1}-1$ and $t_{K+2}-2$
+both exceed $t_K$, only $s=1$ fits.
 
 Write $W=\log q$ and $Y=3K^2/8$. We will prove
 \begin{equation}\label{gap}
@@ -122,15 +122,17 @@ Set $\lambda=b_0c$ for odd $p$ with $c>\log p$ and zero otherwise. Then
  \qquad \sum_{v\nmid\infty} n_v B_v\le 2h_*(z)-0.7 .
 \end{equation}
 Here $n_v=[E_v:\QQ_p]/[E:\QQ]$ in a finite Galois field containing $z$.
-For nonrational $z$ this follows from \cite[Corollary~3.5]{H}
-by using our fixed weights, since the targets $0,1,\infty$ have height $S$ and
-$K_+(9/5)<-0.72$. The same proof works for rational $z$ if any
-weight is positive. Indeed that prime contributes at least
-$2b_0\log3>2\ell$, so the mark of mass $2\ell$ cannot have over half
-the total mass. Any line of excess mass is therefore distinct from the
-mark, exactly as required in the proof of \cite[Theorem~3.3, (3.9)]{H}.
-If all weights vanish then $B_v\le0$, and primitive integer coordinates
-give $2h_*(z)\ge\log(6/\sqrt3)$ for rational $z$.
+Mark $z$ with order two on $[1,T)$. The targets $0,1,\infty$ have height $S$.
+For stable data $T<2$ isolates each layer, so \cite[Theorem~2.1, Lemma~2.4, (3.11)]{H}
+give \eqref{spec} with $K_+(9/5)<-0.72$.
+No conjugate of a nonrational mark carries over half the mass.
+For rational $z$ even one active prime outweighs the mark since
+$2b_0\log3>2\ell$. Otherwise $B_v\le0$ and $2h_*(z)\ge\log(6/\sqrt3)$.
+If a target carries over half, write $A,B$ for the sums of $n_v c$ over
+active places there and elsewhere. Then $b_0(A-B)>2\ell$ and $A\le h_*(z)+S$ by
+the product formula for the vanishing coordinate $C_i$, since
+$|C_i|_\infty\le e^S\|C\|_\infty$. Thus $\sum n_v B_v\le A+B
+<2h_*(z)+2S-2\ell/b_0<2h_*(z)-0.7$.
 
 At odd primes all our fields are tame, being built by square roots.
 Thus \cite[Lemma~4.1]{Beal} gives
@@ -180,15 +182,13 @@ the local-degree average.
 \subsection*{Odd primes}
 Work in units of $\log p$. Let $w$ be the range of the three valuations
 of $C$, and $e\in\{1,2\}$ the local ramification index of $F_0$.
-For $w>0$ the labels $0,1,\infty$ are equiprobable conditional on $w,e$
-by permutations of the first four indices. Ordinary values stay ordinary.
-Zeros and poles map to $2$. Above $1$, factoring $t^4-1$ gives
-one branch each at $1,\infty$ of order $2w$ and two at $0$ of order $w$.
-A final marked reduction therefore requires both $z_0$ and $z_1$ to
-reduce to $1$, an event of probability $1/12$. The four final branches
-then have orders $2w,2w,4w,4w$, the last a pole.
-Since $2H_v=2c/3$, both coefficients in Section~2 exceed the cost
-per unit order. Before losses the mean of $B_v-2H_v(z_2)$ is at least
+Given $w>0$ and $e$, permuting the first four indices makes
+$0,1,\infty$ equiprobable. Ordinary values stay ordinary. Zeros and poles
+map to $2$. Above $1$, factoring $t^4-1$ gives two zeros of order $w$
+and branches at $1,\infty$ of order $2w$. Thus $z_2$ is marked only if
+$z_0,z_1$ both reduce to $1$, of probability $1/12$. The final orders
+are then $2w,2w,4w,4w$, the last a pole. As $2H_v=2c/3$, the mean of
+$B_v-2H_v(z_2)$ before losses is at least
 \[
  \frac{(0.710-2/3)+2(0.729-2/3)}{12}\,w=0.014w .
 \]
@@ -200,8 +200,8 @@ For an element of integral order the resulting absolute index is at
 most four, and at most two for even order, since $e\le2$.
 Thus above $0,\infty$ the charge is at most $3/4$.
 Above $1$ the four costs are at most $1,1/2,3/4,3/4$.
-For $e=1$ and $4\mid w$ there is no loss, since all extensions are
-unramified and the final marked orders reach $8,16$.
+At $w=0$ the cost is at most $1-1/e$. If $e=1$, $w>0$ and $4\mid w$, the
+extensions are unramified and marked orders reach $8,16$, so no loss occurs.
 
 Put $l=v_p(V)$, $u=v_p(b)$, $a_i=v_p(D_i)$ and $R=\sum_i a_i$.
 If $2u>\max a_i$, then $y_i/\sqrt{D_i}$ reduce to independent signed
@@ -219,7 +219,8 @@ we have $R=0$. Subtract $2u$ from each equal-sign pair in this case.
 The remainders are nonnegative and their expected sum is $(l-R)/2$
 by \eqref{pair}, since the two factors are equidistributed.
 If all remainders vanish, $w$ is $0$ or $4u$, costing at most $R/2$.
-Otherwise the sum is at least one and the mean charge is at most $3/4$.
+Otherwise the sum is at least one. This event is invariant under permutations,
+so the mean charge is still at most $3/4$.
 Thus the loss averages at most $R/2+3(l-R)/8$.
 
 Averaging over the pivot gives $\EE R=2l/5$, hence mean loss at most
@@ -379,37 +380,29 @@ Since $(15/8)\log15>5$, we have the contradiction
 
 This proves $K\le8(s-1)$.
 
-\subsection*{A variance bound}
-Set $H=a/q$, $D=\log(2Y)$ and
-$\lambda=\log(2(H+Y)/Y)$. Since the span of the roots divided by $\sqrt q$
-is at most $\sqrt{H+Y}-\sqrt H\le Y/\sqrt{H+Y}$, the off-diagonal
-entries of $G+\lambda\mathbf1\mathbf1^t$ are at most $D$ in absolute value.
-Put
-\begin{equation}\label{variance}
- F=\frac{G+\lambda\mathbf1\mathbf1^t}{K},\quad
- \mu=\frac{M+\lambda}{K},\quad
- \|F-\mu I\|_{\rm F}^2\le(1-1/K)D^2 .
-\end{equation}
-The mixed terms in $\|F\|_{\rm F}^2$ are nonnegative.
-By Cauchy--Schwarz twice,
-\begin{equation}\label{gram}
- (1-1/K)D^2\ge\|F\|_{\rm F}^2-K\mu^2
- \ge\frac{M^2}s+\lambda^2-\frac{(M+\lambda)^2}K
- \ge M^2\left(\frac1s-\frac1{K-1}\right).
-\end{equation}
-Since $s\ge K/8>31$, $M\ge s\log s$ by
-$p_1\cdots p_{32}>32^{32}$ and $p_{s+1}\ge3s-2>\mathrm e(s+1)$.
-Also $(K-5)\log(K-5)>KD/2$ since $10(1+\log K)<K\log(4/3)$.
-If $s\le K-5$, \eqref{gram} would give
-$\sqrt{s(K-1-s)/K}\log s<D$.
-The left side is log-concave in $s$. At $K/8$ it exceeds
-$5\log(K/8)>D$ and at $K-5$ it exceeds $D$ by the preceding estimate.
-Thus $s\ge K-4$ and $M>KD/2$.
-
-Each zero eigenvalue of $F$ contributes
-$\mu^2>D^2/4$ to the squared norm in \eqref{variance}, so at most three vanish.
-Removing $\mathbf1$ and $\sigma_2$ leaves odd sign columns
-of rank at least $K-5$.
+\subsection*{Rank from the trace}
+Set $H=a/q$, $D=\log(2Y)$ and $\lambda=\log(2(H+Y)/Y)$.
+The normalized sums and distances in \eqref{dist} are at most
+$2\sqrt{H+Y}$ and $Y/\sqrt{H+Y}$, respectively. Thus
+$|G_{ij}+\lambda|\le D$ off the diagonal. Put
+\[
+ F=(G+\lambda\mathbf1\mathbf1^t)/K,\quad
+ \mu=(M+\lambda)/K,\quad r=\operatorname{rank} F\le s+1 .
+\]
+Pairing $F$ with the orthogonal projection onto its image gives
+$(K\mu)^2=(\tr F)^2\le r\|F\|_{\rm F}^2\le r(K\mu^2+D^2)$
+by Cauchy--Schwarz. Since $s\ge K/8>31$, we have $K\mu\ge M\ge s\log s$
+by $p_1\cdots p_{32}>32^{32}$ and $p_{s+1}\ge3s-2>\mathrm e(s+1)$. Hence
+\[
+ K-r\le\frac{rD^2}{K\mu^2}
+ \le\frac{33}{32}\frac Ks\left(\frac D{\log s}\right)^2 .
+\]
+Bound $(K/s,D/\log s)$ successively by $(8,16/5),(2,12/5),(10/9,2)$.
+These give $K-r<85$, then $<12$, then $<5$. At each step $s\ge r-1$
+improves the bound on $K/s$. Use $D<2\log K$ twice, then $3K^2/4<s^2$.
+Thus $s\ge K-5$. Since $10(1+\log K)<K\log(4/3)$, we get
+$K\mu\ge(K-5)\log(K-5)>KD/2$, whence $K-r<4$.
+Removing $\mathbf1$ and $\sigma_2$ leaves odd signs of rank at least $K-5$.
 
 \section{A lower bound from one determinant}\label{det}
 Start with the six Vandermonde columns $V_j=(x_i n_i^j)_i$, $0\le j<6$.
@@ -494,7 +487,8 @@ with $a=1,2$ or $a\ge3$.
 For label triples $A,B$ at $x,y$ with trivial product classes,
 $\sum_i[A_i,B_i]=0$. Indeed, for $d'=x-y\ne0$ the corresponding
 factors divided by $d',-d'$ sum to one, giving
-$[A_i,B_i]=[A_i,-d']+[d',B_i]$ even at a replaced zero.
+$[A_i,B_i]=[A_i,-d']+[d',B_i]$ also at a replaced zero,
+since the other factor is then $-d'$ or $d'$, respectively.
 Sum by bilinearity. For $x=y$ use $[r,r]=[r,-1]$.
 
 Thus the pairs are mutually orthogonal for $[A_1,B_2]+[A_2,B_1]$.
@@ -523,8 +517,9 @@ $f(x)=x(x+u)(x+v)$, giving
 \[
  x(R+U_i)-x(T+U_i)=\frac C{A+iC}\prod_{j\in I\setminus\{i\}}(j-i).
 \]
-Since $l(R+U_i)=T+U_i$ is integral, so is $R+U_i$ by the subgroup
-of points reducing to infinity. So $A+iC$ divides the product.
+The four $x(T+U_i)$ are $bc,(d-b)(d-c),-c(d-c),-b(d-b)$.
+As $l(R+U_i)=T+U_i$ is integral, so is $R+U_i$ since points reducing
+to infinity form a subgroup. Hence $A+iC$ divides the product.
 Enumerate square divisors at $0,d$, solve for $C$ and require that none pass at $b,c$.
 
 \subsection*{Integer heights}
@@ -604,20 +599,21 @@ $L_0=R_0=0$. Taking the hits before and after $n_*$ in \eqref{list} gives
 Require such a pair within radius $t_{248}=23002$.
 
 \subsection*{Exhaustion}
-Forbid a certified shape if no $(m,\rho)$ survives. Starting at zero,
-try each larger allowed offset $x$. For each new triple ending in $x$
-discard future $y>x$ forming a forbidden quartet. Stop if too few candidates
-remain. Defer shapes with $d>1212$ and $b>64$ to complete lists.
-Every genuine list survives by induction. The first search reaches at most nine hits.
-Each of the $288$ complete lists in the second contains a deferred forbidden quartet.\qed
+Forbid a shape if all tests succeed and no $(m,\rho)$ survives.
+Starting at zero, try each allowed next offset $x$. For every new triple
+ending in $x$, discard later $y$ forming a forbidden quartet. Stop if too
+few candidates remain. Inductively every genuine tail survives.
+Test shapes with $d>1212$ and $b>64$ only on complete lists.
+The first search reaches only nine hits. Each of the $288$ complete lists
+in the second contains a deferred forbidden quartet.\qed
 
 \medskip
 \noindent\textbf{Verification.}
 Run \texttt{make -C research check-spectral-full}. Scalar checks extract
 powers of two and bound the tail of $2\operatorname{atanh}u$ geometrically
 after at least $20$ terms for $0\le u\le1/3$. Lean code extending \cite{Lean}
-proves the search rule and checks all $288$ quartet selections. Six hypotheses
-remain, including both finite certificates.
+proves the search rule and checks all $288$ quartet selections.
+The two complete search certificates are among six open inputs.
 
 \medskip
 \noindent\textbf{Acknowledgements.}

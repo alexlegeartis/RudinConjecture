@@ -73,3 +73,18 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Addition.cancellation
 #print axioms StrongRudin.Quartet.Addition.sum_bound
 #print axioms StrongRudin.Quartet.Addition.double_bound
+#check StrongRudin.strong_and_super_of_records
+#check StrongRudin.eightRecords_iff
+#print axioms StrongRudin.heavy_flag
+#print axioms StrongRudin.rational_mark_balance
+#print axioms StrongRudin.rational_mark_zero
+#print axioms StrongRudin.rank_from_trace
+#print axioms StrongRudin.rank_from_projection
+#print axioms StrongRudin.EightRecords.through
+#print axioms StrongRudin.EightRecords.unique
+#print axioms StrongRudin.eightRecords_iff
+#print axioms StrongRudin.strong_and_super_of_records
+#print axioms StrongRudin.projection_for_family
+#print axioms StrongRudin.rank_from_spanning
+#print axioms StrongRudin.centered_entry
+#print axioms StrongRudin.odd_sign_rank
