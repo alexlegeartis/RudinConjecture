@@ -184,3 +184,25 @@ check-cpp:
 		echo "Checking $$src"; \
 		$(CXX) -std=gnu++17 -fsyntax-only "$$src"; \
 	done
+
+# The spectral preprint uses only the two rank-one runs below.
+.PHONY: check-spectral check-spectral-window check-spectral-full
+check-spectral:
+	$(PYTHON) notes/check_step.py
+	$(PYTHON) tests/check_spectral.py
+
+check-spectral-window:
+	@mkdir -p .build
+	$(CXX) -O3 -march=native -std=c++17 -Wall -Wextra -fopenmp -DSPECTRAL_WINDOW \
+	    verification/rank_window.cpp -o .build/spectral_window -lgmpxx -lgmp
+	OMP_NUM_THREADS=$(THREADS) .build/spectral_window
+
+.PHONY: check-spectral-records
+check-spectral-records:
+	@mkdir -p .build
+	$(CXX) -O3 -march=native -std=c++17 -Wall -Wextra -fopenmp -DEARLY_WINDOW \
+	    -DRECORD_WINDOW verification/rank_window.cpp \
+	    -o .build/spectral_records -lgmpxx -lgmp
+	OMP_NUM_THREADS=$(THREADS) .build/spectral_records
+
+check-spectral-full: check-spectral check-spectral-records check-spectral-window

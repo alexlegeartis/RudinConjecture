@@ -50,11 +50,20 @@ constexpr int stride = large_window ? 144 : 90;
 #endif
 constexpr int W = early_window ? 156 : stride * (K - 1);
 constexpr int L = large_window ? 6000 : W;
+// The spectral test has the ordinary stride-90 search with r=21.
+#ifdef SPECTRAL_WINDOW
+static_assert(!large_window && !early_window && K == 21 && W == 1800 && L == W);
+constexpr bool spectral_window = true;
+#else
+constexpr bool spectral_window = false;
+#endif
 #if defined(FACTOR_WINDOW) || defined(EARLY_FACTOR)
 #ifdef EARLY_FACTOR
 static_assert(early_window);
 #endif
 constexpr int HEIGHT_BITS = 16000;
+#elif defined(SPECTRAL_WINDOW) || defined(RECORD_WINDOW)
+constexpr int HEIGHT_BITS = 4000;
 #else
 constexpr int HEIGHT_BITS = large_window || early_window ? 7500 : 3200;
 #endif
@@ -72,8 +81,8 @@ int posmod(i64 a, int p) {
 }
 const int B = bits(L);
 // Height bound for x(S), in bits. See the two span estimates in the note.
-const int HEIGHT = large_window ? HEIGHT_BITS + HEIGHT_BITS / 20 + 6 * B + 8
-                                : 2 * HEIGHT_BITS + 6 * B + 4;
+const int HEIGHT = (large_window || spectral_window) ? HEIGHT_BITS + HEIGHT_BITS / 20 + 6 * B + 8
+                                                      : 2 * HEIGHT_BITS + 6 * B + 4;
 constexpr int RP = early_window ? 1000 : 3 * L;
 vector<int> ps;
 vector<int> factors[L + 1];

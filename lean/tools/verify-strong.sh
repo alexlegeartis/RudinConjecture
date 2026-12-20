@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+python3 -B - <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, "tools")
+from check_sources import forbidden, uncomment
+
+files = [Path("StrongRudin.lean"), Path("tools/StrongAudit.lean"),
+         *sorted(Path("StrongRudin").glob("*.lean"))]
+for path in files:
+    for n, line in enumerate(uncomment(path.read_text()).splitlines(), 1):
+        if bad := forbidden.search(line):
+            raise SystemExit(f"{path}:{n}: forbidden token {bad.group(0)}")
+print(f"Checked {len(files)} additional sources for StrongRudin")
+PY
+lake --wfail build StrongRudin
+audit="$(mktemp)"
+trap 'rm -f "$audit"' EXIT
+lake env lean tools/StrongAudit.lean | tee "$audit"
+python3 - "$audit" <<'PY'
+from pathlib import Path
+import re
+import sys
+
+required = set(re.findall(r"^#print axioms (StrongRudin\.\w+)$",
+                          Path("tools/StrongAudit.lean").read_text(), re.M))
+assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit"} <= required
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+seen = set()
+for line in Path(sys.argv[1]).read_text().splitlines():
+    match = re.fullmatch(r"'(StrongRudin\.\w+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
+    if not match:
+        continue
+    name, entries = match.groups()
+    seen.add(name)
+    bad = {s.strip() for s in (entries or "").split(",") if s.strip()} - allowed
+    if bad:
+        raise SystemExit(f"{name}: unexpected axioms {sorted(bad)}")
+if required - seen:
+    raise SystemExit(f"Missing audits: {sorted(required - seen)}")
+print(f"Checked {len(seen)} declarations. Only standard Lean axioms. Hypotheses remain explicit.")
+PY

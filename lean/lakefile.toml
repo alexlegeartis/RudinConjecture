@@ -12,3 +12,6 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "RudinABC"
+
+[[lean_lib]]
+name = "StrongRudin"

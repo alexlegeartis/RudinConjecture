@@ -1,5 +1,9 @@
 # Lean verification of Rudin's conjecture
 
+## Strong and super-strong conjectures
+
+[The separate StrongRudin project](StrongRudin/README.md) proves both conclusions from seven explicit inputs. Its [main theorem](StrongRudin/Reduction.lean) is a partial formalization. Run `bash lean/tools/verify-strong.sh` after installing the dependencies listed there.
+
 ## Unconditional replay
 
 [`integration/Unconditional.lean`](integration/Unconditional.lean) contains two theorems with no $abc$ hypothesis:

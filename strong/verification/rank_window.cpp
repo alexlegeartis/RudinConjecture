@@ -97,7 +97,17 @@ void precompute() {
 }
 // Having selected s[0],...,s[h-1], every possible next position
 // lies in V. The two longer searches also impose a prefix bound.
+#ifdef RECORD_WINDOW
+static_assert(early_window && HEIGHT_BITS == 4000);
+// At the record boundary every survivor must be a benchmark or its reflection.
+int benchmark(int k) {
+  return (k % 2 ? 3*k*k - 4*k + 1 : 3*k*k - 2*k) / 8;
+}
+#endif
 struct Search {
+#ifdef RECORD_WINDOW
+  int direct = 0, reflected = 0;
+#endif
   int s[21], target = K;
   i64 nodes = 0;
   int depth = 0;
@@ -120,7 +130,25 @@ struct Search {
       return false;
     }
 #endif
+#ifdef RECORD_WINDOW
+    if (h == target) {
+      bool forward = true, backward = true;
+      for (int i = 0; i < h; i++) {
+        forward &= s[i] == benchmark(i+1);
+        backward &= s[i] == benchmark(h) - benchmark(h-i);
+      }
+      if (forward == backward) {
+        cerr << "Unexpected record survivor for k=" << h << endl;
+        return true;
+      }
+      direct += forward;
+      reflected += backward;
+      // Continue past both known lists. No assumption about the step is used here.
+      return false;
+    }
+#else
     if (h == target) return true;
+#endif
     int vn = V.count(), need = target - h;
     if (vn < need) return false;
     int hi = early_window ? W : h * stride;
@@ -156,8 +184,17 @@ bool exclude() {
     S.s[0] = 0;
     S.target = k;
     Row V{};
+#ifdef RECORD_WINDOW
+    assert(t == benchmark(k) && t <= W);
+    for (int i = 1; i <= t; i++) V.insert(i);
+#else
     for (int i = 1; i < t; i++) V.insert(i);
+#endif
     if (S.rec(V, 1)) return false;
+#ifdef RECORD_WINDOW
+    if (S.direct != 1 || S.reflected != 1) return false;
+    cout << "direct=" << S.direct << " reflected=" << S.reflected << " ";
+#endif
     cout << "k=" << k << " nodes=" << S.nodes << " depth=" << S.depth << endl;
   }
   return true;
@@ -208,6 +245,9 @@ int main() {
   if (!exclude()) return EXIT_FAILURE;
 #ifdef FACTOR_WINDOW
   cout << "Primitive packets only. ";
+#endif
+#ifdef RECORD_WINDOW
+  cout << "Only benchmark lists and their reflections, inclusive boundary. ";
 #endif
   cout << "Verified step range from " << low << " to 2^" << HEIGHT_BITS << endl;
   return EXIT_SUCCESS;
