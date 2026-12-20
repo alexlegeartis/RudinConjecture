@@ -50,11 +50,19 @@ constexpr int stride = 169;
 #else
 constexpr int stride = large_window ? 144 : 90;
 #endif
+#ifdef RECORD_WINDOW
+static_assert(early_window);
+constexpr int W = 155;
+#else
 constexpr int W = early_window ? 156 : stride * (K - 1);
+#endif
 constexpr int L = large_window ? 6000 : W;
-// The spectral test has the stride-101 search with r=21.
+// Both spectral targets apply the same necessary test to a recovered slope.
 #ifdef SPECTRAL_WINDOW
 static_assert(!large_window && !early_window && K == 21 && W == 2020 && L == W);
+constexpr bool spectral_window = true;
+#elif defined(RECORD_WINDOW)
+static_assert(early_window && K == 13 && W == 155 && L == W);
 constexpr bool spectral_window = true;
 #else
 constexpr bool spectral_window = false;
@@ -70,7 +78,7 @@ constexpr int HEIGHT_BITS = 4000;
 constexpr int HEIGHT_BITS = large_window || early_window ? 7500 : 3200;
 #endif
 static const mpz_class low(early_window ? "2" : "400000000000000000000000");
-constexpr int MAXT = 32, MWPRIMES = early_window ? 48 : (large_window ? 40 : 32),
+constexpr int MAXT = 32, MWPRIMES = early_window && !spectral_window ? 48 : (large_window ? 40 : 32),
               TORSIONP = large_window ? 110 : 36, MAXM = 255;
 constexpr int SIEVEWORDS = (2 * L + 64) / 64;
 static_assert(W <= L && L <= 6000 && (!large_window || K == 21));
@@ -83,7 +91,7 @@ int posmod(i64 a, int p) {
 }
 const int B = bits(L);
 // Height bound for x(S), in bits. See the two span estimates in the note.
-const int HEIGHT = (large_window || spectral_window) ? HEIGHT_BITS + HEIGHT_BITS / 20 + 6 * B + 8
+const int HEIGHT = (early_window && spectral_window) ? 4400 : (large_window || spectral_window) ? HEIGHT_BITS + HEIGHT_BITS / 20 + 6 * B + 8
                                                       : 2 * HEIGHT_BITS + 6 * B + 4;
 constexpr int RP = early_window ? 1000 : 3 * L;
 vector<int> ps;
@@ -451,14 +459,39 @@ RPoint multiple(int m, const Quart &q) {
   if (m & 1) R = addR(R, T, q);
   return R;
 }
-bool tiny(int m, const Quart &q) {
+// At a surviving small multiple the reduced slope is ±q/a₀.
+// Check directly whether this progression could contain the original list.
+bool shortImpossible(const mpq_class &slope, int h) {
+  mpq_class step = slope / h;
+  mpz_class q = abs(step.get_num()), a = step.get_den();
+  if (q == 24 || q % 8 != 0 || q == 0) return true;
+  constexpr int last = 248, length = (3 * last * last - 2 * last) / 8;
+  vector<int> left{0}, right{0};
+  for (int e : {-1, 1}) {
+    auto &side = e < 0 ? left : right;
+    mpz_class value = a, diff = e * q;
+    for (int i = 1; i <= length && side.size() < last; i++) {
+      value += diff;
+      if (value < 0) break;
+      if (mpz_perfect_square_p(value.get_mpz_t())) side.push_back(i);
+    }
+  }
+  // Use the closest i hits on the left and the closest j on the right.
+  for (int i = 0; i < (int)left.size(); i++)
+    for (int j = 0; j < (int)right.size(); j++) {
+      int k = i + j + 1;
+      if (13 <= k && k <= last && 8 * (left[i] + right[j]) <= 3*k*k - 2*k)
+        return false;
+    }
+  return true;
+}
+bool tiny(const Quart &q, int m, int h) {
   if (m > 17) return false;
   RPoint P = multiple(m, q);
   mpq_class slope = (P.x - q.b * q.c) / (mpz_class(q.b * q.c) * q.d);
-
+  if (spectral_window) return shortImpossible(slope, h);
   return abs(slope.get_num()) < low;
 }
-
 bool modular(const Quart &q, Stats &st) {
   int lim = maxIndex(q);
   st.large = max(st.large, lim);
@@ -513,7 +546,7 @@ bool modular(const Quart &q, Stats &st) {
     }
     if (alive)
       for (int m = 3; m <= lim; m += 2)
-        if (live[m] && !tiny(m, q)) return false;
+        if (live[m] && !tiny(q, m, h)) return false;
   }
   return true;
 }

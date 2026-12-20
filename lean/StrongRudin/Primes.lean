@@ -3,12 +3,10 @@ import Mathlib.Data.Nat.Prime.Basic
 namespace StrongRudin
 open Finset
 
-/-- A superset of the odd primes below k. For the lower bounds we only
+/-- A superset of the odd primes below k. For the determinant bound we only
 need the inclusion, the cardinality and the product. -/
 def sieve (k : ℕ) := (List.range k).filter fun p =>
   if p ≤ 37 then decide (2 < p ∧ Nat.Prime p) else decide (Nat.gcd p (Nat.factorial 37) = 1)
-
-theorem small_sieve : (sieve 62).length = 17 ∧ 4*10^23 ≤ 8*(sieve 62).prod := by decide +kernel
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 3000000 in
@@ -59,14 +57,6 @@ theorem sieve_product {k : ℕ} {S : Finset ℕ} (hp : OddPrimes S)
     ← prod_sdiff (inter_subset_right (s₁ := A) (s₂ := S)),
     sdiff_inter_self_left, sdiff_inter_self_right]
   exact Nat.mul_le_mul_right _ (le₁.trans le₂)
-
-theorem prime_floor {q : ℤ} (hq : 0 < q) {S : Finset ℕ} (hp : OddPrimes S)
-    (hc : S.card = 17) (hd : (8:ℤ)*(↑(∏ p ∈ S, p) : ℤ) ∣ q) :
-    400000000000000000000000 ≤ q := by
-  have hl := small_sieve.2.trans (Nat.mul_le_mul_left 8 (sieve_product hp
-    (hc.trans small_sieve.1.symm)))
-  apply le_trans _ (Int.le_of_dvd hq hd)
-  exact_mod_cast hl
 
 theorem large_product {S : Finset ℕ} (hp : OddPrimes S) (hc : S.card = 238) :
     2^2108 ≤ ∏ p ∈ S, p :=

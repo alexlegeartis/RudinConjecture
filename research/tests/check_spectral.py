@@ -144,13 +144,14 @@ def t(k):
 
 def finite():
     # The same height bound for every quartet in each search.
-    for r,L,h in [(13,156,8052),(21,2020,4274)]:
+    for r,L,h in [(13,155,4400),(21,2020,4274)]:
         assert (r-1)*(1+4*L.bit_length()) + 4000*r <= h*(r-1)
     assert t(12)==51 and t(13)>52
     assert max(t(k) for k in range(13,22))==155
     assert [t(k) for k in range(1,6)]==[0,1,2,5,7]
     assert all(t(k)==((3*(k-1)+(1 if k%2 else 2))**2-1)//24 for k in range(1,251))
-    assert prod(ps[:18])>10**23
+    assert t(248) == (3*248**2-2*248)//8 == 23002
+    for k in range(13,249): assert 8*t(k)<=3*k*k-2*k<=8*t(248)
     # Convexity of (3k^2-2k)/8 - 101(k-20) puts its maximum at an endpoint.
     for k in (22,248): assert 3*k*k-2*k < 8*101*(k-20)
     assert 21*4000//20+6*11+8 == 4274

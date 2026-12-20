@@ -185,7 +185,7 @@ check-cpp:
 		$(CXX) -std=gnu++17 -fsyntax-only "$$src"; \
 	done
 
-# The spectral preprint uses only the two rank-one runs below.
+# The spectral preprint uses two windows and a common rule for quartets.
 .PHONY: check-spectral check-spectral-window check-spectral-full
 check-spectral:
 	$(PYTHON) notes/check_step.py
@@ -195,7 +195,7 @@ check-spectral-window:
 	@mkdir -p .build
 	$(CXX) -O3 -march=native -std=c++17 -Wall -Wextra -fopenmp -DSPECTRAL_WINDOW \
 	    verification/rank_window.cpp -o .build/spectral_window -lgmpxx -lgmp
-	OMP_NUM_THREADS=$(THREADS) .build/spectral_window
+	OMP_NUM_THREADS=$(THREADS) RUDIN_WITNESSES=.build/spectral-witnesses.txt .build/spectral_window
 
 .PHONY: check-spectral-records
 check-spectral-records:

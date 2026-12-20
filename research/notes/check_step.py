@@ -40,44 +40,20 @@ for p in primes:
     L.append(L[-1] + lo(p))
 
 def last_roots():
-    # For r <= 3, n_r >= r suffices. The bound at r = 0 is trivial.
+    # Minimality gives the bound for r >= 4. At r = 0 it is trivial.
     assert all(24*r >= (3*r-1)**2 for r in (1,2,3))
-    # For s <= 4 the final 17 roots contain at least 1 + 16 / 2^s
-    # in one residue class. Q is even and different from 6.
-    assert min(Fraction(q,4**s) for s,q in enumerate([2,10,30,210],1)) == Fraction(15,32)
-    assert Fraction(3,8)*Fraction(17,16)**2 < Fraction(15,32)
-
-def C_squared(k):
-    return Fraction(3,8) * (8*k-7)**2 * Fraction(k+1,2*k)**2
 
 def sign_bounds():
-    # Three columns, eight patterns. For s=5,6,7 use (12-s)L_3 > 18 log C_3.
-    for s in (5,6,7):
-        assert prod(primes[s-3:s])**(12-s) > C_squared(3)**9
-    # For s >= 8 take the largest odd k <= s. Then k >= 7, z=3s-9 >= 15.
-    assert (15-2)*(15+4) > 15**2 and 15*lo(15) > 40*D
+    # Here K >= 249. The upper bound decreases in K and increases in s.
+    for s in range(1,8):
+        qmin = 10 if s == 2 else prod(primes[:s])
+        cutoff = Fraction(15,32) if s <= 4 else 2
+        assert Fraction(3,8)*Fraction(249,249-2**s)**2 < cutoff <= Fraction(qmin,4**s)
+    # For s >= 8, (8s-7)/8(s-1) <= 57/56 and z=3s-9 >= 15.
     assert 6*Fraction(57,56)**2 < Fraction(25,4)
+    assert (15-2)*(15+4) > 15**2 and 15*lo(15) > 40*D
     assert 3*8-4 == Fraction(5,2)*8
-
-    # At each endpoint, use a lower bound for X and an upper bound for D(K).
-    # All logs are scaled by D. Concavity in 1/K handles the interval.
-    def check(s, m, x, a, b, margin):
-        assert 0 < x and 1 <= m <= s < a-1 and a <= b
-        for K in (a,b):
-            lhs = x*x*(Fraction(1,m)-Fraction(1,K-1-s+m))
-            rhs = Fraction(K-1,K)*hi(3*K*K,4)**2
-            assert lhs-rhs > margin*D**2, (K,s,m)
-
-    for s in range(8,18):
-        def A(k):
-            c = C_squared(k)
-            return (k+1)*(L[s]-L[s-3]) - k*hi(c.numerator,c.denominator)
-        if s <= 10:
-            check(s, s, A(3), 22, 32, 1)
-        else:
-            check(s, 8, L[s]-L[s-8], 22, 32, 2)
-        check(s, s, A(5), 33, 8*(s-1), 8)
-    print('Three columns: s=5,6,7 and 20 intervals passed. Margins exceed 1, 2, 8 by row.')
+    print('Large-K signs: full residues through seven factors and three-column bounds passed.')
 
 def endpoint_checks():
     # Additional endpoint comparisons for the archived notes.

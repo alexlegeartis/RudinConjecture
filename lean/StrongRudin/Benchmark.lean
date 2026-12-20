@@ -67,7 +67,7 @@ theorem span_bound {N K : ℕ} (h : bench N < K) : N ≤ idx (K-1) := by
   have := bench_lower bad
   omega
 
-theorem span_small {N K : ℕ} (he : bench N < K) (hk : K ≤ 21) : N ≤ 156 := by
+theorem span_small {N K : ℕ} (he : bench N < K) (hk : K ≤ 21) : N ≤ 155 := by
   have h := (span_bound he).trans (idx_strict.monotone (show K-1 ≤ 20 by omega))
   exact h.trans (by decide)
 

@@ -2,7 +2,7 @@
 
 **Alexey Kravatskiy** · MIRIAI · December 20, 2026
 
-[Preprint, 8 pages](strong-rudin.pdf) · [TeX](strong-rudin.tex) · [Bibliography](references.bib) · [Metadata](arxiv-metadata.txt)
+[Preprint, 7 pages](strong-rudin.pdf) · [TeX](strong-rudin.tex) · [Bibliography](references.bib) · [Metadata](arxiv-metadata.txt)
 
 The reduction assumes Theorem 2.1 and Lemma 2.4 of OpenAI's *Absolute spectral height inequalities on the projective line*. It covers the exact maximum for every $N\ge6$ and uniqueness at the record lengths $N\ge8$ after normalization.
 
@@ -11,4 +11,4 @@ The reduction assumes Theorem 2.1 and Lemma 2.4 of OpenAI's *Absolute spectral h
 
 ## Build
 
-In this directory, run `latexmk -pdf strong-rudin.tex` or use pdfLaTeX, BibTeX and two more passes of pdfLaTeX. The generated `strong-rudin.bbl` is tracked. The main paper builds from `strong-rudin.tex` and `strong-rudin.bbl` alone. Sections 4–6 give the sign matrix argument, the determinant and the two finite searches. Links to the verification code and Lean library point to a fixed revision.
+In this directory, run `latexmk -pdf strong-rudin.tex` or use pdfLaTeX, BibTeX and two more passes of pdfLaTeX. The generated `strong-rudin.bbl` is tracked. The main paper builds from `strong-rudin.tex` and `strong-rudin.bbl` alone. Sections 4–6 give the sign matrix argument, the determinant and the two finite searches. The Lean reference points to the previous public revision. The accompanying files include the two-stage Lean search and the small-window replay.
