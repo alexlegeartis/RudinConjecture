@@ -11,4 +11,4 @@ The reduction assumes Theorem 2.1 and Lemma 2.4 of OpenAI's *Absolute spectral h
 
 ## Build
 
-In this directory, run `latexmk -pdf strong-rudin.tex` or use pdfLaTeX, BibTeX and two more passes of pdfLaTeX. The generated `strong-rudin.bbl` is tracked. The main paper builds from `strong-rudin.tex` and `strong-rudin.bbl` alone. Sections 4–6 give the sign matrix argument, the determinant and the two finite searches. The Lean reference points to the previous public revision. The accompanying files include the two-stage Lean search and the small-window replay.
+In this directory, run `latexmk -pdf strong-rudin.tex` or use pdfLaTeX, BibTeX and two more passes of pdfLaTeX. The generated `strong-rudin.bbl` is tracked. The main paper builds from `strong-rudin.tex` and `strong-rudin.bbl` alone. Sections 4–6 give the sign matrix argument, the determinant and the two finite searches. The Lean reference points to the previous public revision. Both finite windows use one search rule. The kernel replay of the smaller window checks the search conditional on an external arithmetic table.

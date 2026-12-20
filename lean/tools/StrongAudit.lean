@@ -23,12 +23,8 @@ import StrongRudin
 #check StrongRudin.Certificate
 #print axioms StrongRudin.Search.affine
 #print axioms StrongRudin.Search.reflection
-#print axioms StrongRudin.Search.witness_sound
-#print axioms StrongRudin.Search.select_sound
-#print axioms StrongRudin.Search.leaves_count
-#print axioms StrongRudin.Search.leaves_valid
-#print axioms StrongRudin.Search.deferred_count
-#print axioms StrongRudin.Search.leaves_closed
+#print axioms StrongRudin.span_quadratic
+#print axioms StrongRudin.Search.bits_ok
 #print axioms StrongRudin.Search.complete
 #print axioms StrongRudin.Search.check_sound
 #print axioms StrongRudin.Certificate.exclude

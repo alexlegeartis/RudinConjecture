@@ -195,7 +195,7 @@ check-spectral-window:
 	@mkdir -p .build
 	$(CXX) -O3 -march=native -std=c++17 -Wall -Wextra -fopenmp -DSPECTRAL_WINDOW \
 	    verification/rank_window.cpp -o .build/spectral_window -lgmpxx -lgmp
-	OMP_NUM_THREADS=$(THREADS) RUDIN_WITNESSES=.build/spectral-witnesses.txt .build/spectral_window
+	OMP_NUM_THREADS=$(THREADS) .build/spectral_window
 
 .PHONY: check-spectral-records
 check-spectral-records:

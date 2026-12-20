@@ -33,7 +33,11 @@ constexpr bool early_window = true;
 #else
 constexpr bool early_window = false;
 #endif
+#ifdef RECORD_WINDOW
+constexpr int K = 9;
+#else
 constexpr int K = early_window ? 13 : 21;
+#endif
 #ifdef LARGE_WINDOW
 constexpr bool large_window = true;
 #else
@@ -42,6 +46,8 @@ constexpr bool large_window = false;
 #ifdef FACTOR_WINDOW
 static_assert(large_window);
 constexpr int stride = 195;
+#elif defined(RECORD_WINDOW)
+constexpr int stride = 12;
 #elif defined(SPECTRAL_WINDOW)
 constexpr int stride = 101;
 #elif defined(WIDE_WINDOW)
@@ -52,7 +58,7 @@ constexpr int stride = large_window ? 144 : 90;
 #endif
 #ifdef RECORD_WINDOW
 static_assert(early_window);
-constexpr int W = 155;
+constexpr int W = stride * (K - 1);
 #else
 constexpr int W = early_window ? 156 : stride * (K - 1);
 #endif
@@ -62,7 +68,7 @@ constexpr int L = large_window ? 6000 : W;
 static_assert(!large_window && !early_window && K == 21 && W == 2020 && L == W);
 constexpr bool spectral_window = true;
 #elif defined(RECORD_WINDOW)
-static_assert(early_window && K == 13 && W == 155 && L == W);
+static_assert(early_window && K == 9 && W == 96 && L == W);
 constexpr bool spectral_window = true;
 #else
 constexpr bool spectral_window = false;
@@ -91,7 +97,7 @@ int posmod(i64 a, int p) {
 }
 const int B = bits(L);
 // Height bound for x(S), in bits. See the two span estimates in the note.
-const int HEIGHT = (early_window && spectral_window) ? 4400 : (large_window || spectral_window) ? HEIGHT_BITS + HEIGHT_BITS / 20 + 6 * B + 8
+const int HEIGHT = (early_window && spectral_window) ? 4600 : (large_window || spectral_window) ? HEIGHT_BITS + HEIGHT_BITS / 20 + 6 * B + 8
                                                       : 2 * HEIGHT_BITS + 6 * B + 4;
 constexpr int RP = early_window ? 1000 : 3 * L;
 vector<int> ps;

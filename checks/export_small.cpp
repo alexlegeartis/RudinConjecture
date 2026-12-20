@@ -3,7 +3,7 @@
 #include <fstream>
 
 int main(int argc, char** argv) {
-  static_assert(W == 155 && K == 13 && spectral_window);
+  static_assert(W == 96 && K == 9 && spectral_window);
   assert(argc == 2);
   init();
   Stats stats;

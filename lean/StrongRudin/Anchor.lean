@@ -60,13 +60,8 @@ theorem quadratic_span {N K : ℕ} (h : bench N < K) (hu : K < 249) :
   have le := span_bound h
   have hk : 0 < K := Nat.zero_lt_of_lt h
   have rad := le.trans (idx_strict.monotone (show K-1 ≤ 247 by omega))
-  have p : root (K-1)+1 ≤ 3*K := by unfold root; split <;> omega
-  refine ⟨rad.trans (by decide), ?_⟩
-  obtain ⟨m,hm⟩ := Nat.exists_eq_succ_of_ne_zero (show 3*K ≠ 0 by omega)
-  have sq := Nat.pow_le_pow_left (show root (K-1) ≤ m by omega) 2
-  have eq : (3*K)^2+1 = m^2+2*(3*K) := by rw [hm,Nat.succ_eq_add_one]; ring
-  have : 2*K+8*N ≤ 3*K*K := by nlinarith [root_identity (K-1)]
-  omega
+  have := span_quadratic h
+  exact ⟨rad.trans (by decide), by omega⟩
 
 /-- Every hit of the original progression passes the two-sided test.
 Both the step and the origin are kept in the statement. -/

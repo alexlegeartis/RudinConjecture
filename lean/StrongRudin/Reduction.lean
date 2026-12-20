@@ -1,6 +1,5 @@
 import StrongRudin.Parity
 import StrongRudin.Search
-import StrongRudin.Leaves
 import StrongRudin.Anchor
 import StrongRudin.Determinant
 
@@ -8,26 +7,25 @@ import StrongRudin.Determinant
 namespace StrongRudin
 open RudinABC
 
-/-- Two distinct obligations. Each rejected quartet needs a local
-arithmetic justification. The resulting Boolean search has to return true.
-The selector supplies one witness for each surviving list. -/
-def Certificate (last : ℕ) (bound : ℕ → ℕ)
-    (pick : Search.Pick := fun _ => (0,0,0,0)) : Prop :=
-  ∃ keep : Search.Shape → Bool,
-    Search.check (Search.lookup keep) bound last pick = true ∧
+/-- Each zero bit must be justified on progressions meeting the arithmetic hypotheses. -/
+def Arithmetic (last stride : ℕ) (row : Search.Rows) : Prop :=
     ∀ (q b : ℤ), 0 < q → IsCoprime b q → 8 ∣ q → q ≠ 24 → q ≤ (2:ℤ)^4000 →
-    last < QZ (bound last+1) q b →
-    ∀ u v w t : ℕ, u < v → v < w → w < t → t ≤ bound last →
+    last < QZ (stride*last+1) q b →
+    ∀ u v w t : ℕ, u < v → v < w → w < t → t ≤ stride*last →
     IsSquare (b+q*u) → IsSquare (b+q*v) → IsSquare (b+q*w) → IsSquare (b+q*t) →
     Anchor.check q (b+q*u) = true → Anchor.check q (b+q*t) = true →
-    Search.lookup keep u v w t = true
+    Search.ok row u v w t = true
+
+/-- The search and its arithmetic table are separate obligations. -/
+def Certificate (last stride : ℕ) : Prop :=
+  ∃ row : Search.Rows, Search.check row stride last = true ∧ Arithmetic last stride row
 
 /-- Translate to the first hit. The local test only needs the anchor
 condition at the two possible origins of the quartet. -/
-theorem Certificate.exclude {last : ℕ} {bound : ℕ → ℕ} {N K : ℕ} {q a : ℤ}
-    {pick : Search.Pick} (cert : Certificate last bound pick) (h : Short N K q a) (hu : K < 249)
-    (hq : q ≤ (2:ℤ)^4000) (win : HasWindow last bound N q a) : False := by
-  obtain ⟨keep,pass,valid⟩ := cert
+theorem Certificate.exclude {last stride : ℕ} {N K : ℕ} {q a : ℤ}
+    (cert : Certificate last stride) (h : Short N K q a) (hu : K < 249)
+    (hq : q ≤ (2:ℤ)^4000) (win : HasWindow last (fun i => stride*i) N q a) : False := by
+  obtain ⟨row,pass,valid⟩ := cert
   obtain ⟨x,hits,inc,span⟩ := win
   let m := fun i => x i - x 0
   let b := a + q*x 0
@@ -40,8 +38,8 @@ theorem Certificate.exclude {last : ℕ} {bound : ℕ → ℕ} {N K : ℕ} {q a 
     have := start i (by omega)
     have := inc i j lt hj
     dsimp [m]; omega
-  have bd (i) (hi : i ≤ last) : m i ≤ bound i := Nat.sub_le_iff_le_add'.mpr (span i hi)
-  have upper (i) (hi : i ≤ last) : m i ≤ bound last := by
+  have bd (i) (hi : i ≤ last) : m i ≤ stride*i := Nat.sub_le_iff_le_add'.mpr (span i hi)
+  have upper (i) (hi : i ≤ last) : m i ≤ stride*last := by
     rcases hi.eq_or_lt with rfl|lt
     · exact bd i le_rfl
     · exact (mono i last lt le_rfl).le.trans (bd last le_rfl)
@@ -54,8 +52,8 @@ theorem Certificate.exclude {last : ℕ} {bound : ℕ → ℕ} {N K : ℕ} {q a 
     rw [val i hi]
     exact Anchor.check_required h h.eight hu (hits i hi) h.positive
       (h.primitive.add_mul_left_left (x i)) rfl
-  have count : last < QZ (bound last+1) q b := by
-    have into : Set.MapsTo m (Finset.range (last+1)) (squareIndices (bound last+1) q b) := by
+  have count : last < QZ (stride*last+1) q b := by
+    have into : Set.MapsTo m (Finset.range (last+1)) (squareIndices (stride*last+1) q b) := by
       intro i hi
       have il := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
       exact (mem_squareIndices ..).mpr ⟨Nat.lt_succ_of_le (upper i il),by rw [add_comm]; exact sq i il⟩
@@ -89,8 +87,8 @@ def Upper : Prop :=
 
 /-- Both conjectures share the same six mathematical inputs. -/
 theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
-    (early : Certificate 12 (fun _ => 155))
-    (windows : Certificate 20 (fun i => 101*i) (Search.select Search.leaves))
+    (early : Certificate 8 12)
+    (windows : Certificate 20 101)
     (det : Determinant) (upper : Upper) : Claim ∧ SuperClaim := by
   apply from_short hs hu
   intro N K q a h

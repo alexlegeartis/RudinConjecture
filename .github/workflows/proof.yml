@@ -61,7 +61,7 @@ jobs:
           git diff --exit-code -- preprint/*/*.bbl
 
   computation:
-    name: Scalar bounds and the 13-hit search
+    name: Scalar bounds and the small-window search
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -72,5 +72,5 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libgmp-dev
-      - name: Check the scalar bounds and run the 13-hit search
+      - name: Check the scalar bounds and run the small-window search
         run: make -C research check-spectral check-spectral-records THREADS=2

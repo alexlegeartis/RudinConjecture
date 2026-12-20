@@ -83,8 +83,8 @@ theorem eightRecords_iff : EightRecords ↔ Through52 ∧ Unique52 := by
     idx_strict (Nat.lt_succ_self j))).trans count
 
 theorem strong_and_super_of_records (base : EightRecords)
-    (early : Certificate 12 (fun _ => 155))
-    (windows : Certificate 20 (fun i => 101*i) (Search.select Search.leaves))
+    (early : Certificate 8 12)
+    (windows : Certificate 20 101)
     (det : Determinant) (upper : Upper) :
     Claim ∧ SuperClaim :=
   strong_and_super_of_bounds base.through base.unique early windows det upper

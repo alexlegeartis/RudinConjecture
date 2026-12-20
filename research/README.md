@@ -5,7 +5,7 @@ The [strong Rudin preprint](../preprint/strong-rudin/strong-rudin.pdf) uses the 
 | Input | Proof | Implementation |
 |---|---|---|
 | Number of prime factors of the step | [Section 4](../preprint/strong-rudin/strong-rudin.pdf) | [Scalar checks](notes/check_step.py) |
-| The 13-hit and 21-hit windows | [Section 6](../preprint/strong-rudin/strong-rudin.pdf) | [Search](verification/rank_window.cpp) and [quartet test](verification/quartet.hpp) |
+| The 9-hit and 21-hit windows | [Section 6](../preprint/strong-rudin/strong-rudin.pdf) | [Search](verification/rank_window.cpp) and [quartet test](verification/quartet.hpp) |
 | Determinant at $K=249$ and its growth | [Section 5](../preprint/strong-rudin/strong-rudin.pdf) | [Rational enclosures](tests/check_spectral.py) |
 | Constants in the spectral argument | [Preprint](../preprint/strong-rudin/strong-rudin.pdf) | [Local and scalar checks](tests/check_spectral.py) |
 

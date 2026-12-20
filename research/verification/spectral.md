@@ -10,7 +10,7 @@ Use Python 3 with assertions enabled, GNU Make, a C++17 compiler with OpenMP and
 make -C research check-spectral-full THREADS=7
 ```
 
-This runs the scalar checks and both C++ searches without an input cache. Each search must end with `excluded=1`. The run recorded at the base commit took **8 min 51.320 s** in total with seven threads. Timing is machine dependent. The verifier rebuilds its tables on each run.
+This runs the scalar checks and both C++ searches without an input cache. Each search must end with `excluded=1`. The two C++ targets together took **10 min 29.647 s** on seven threads with other work running. The separate scalar checks took under a second. Timing depends on the machine and its load. Each run rebuilds the tables.
 
 ## The finite lemma
 
@@ -18,19 +18,18 @@ For the proof it suffices to rule out the two windows below. In each one the fir
 
 | Requirement | $13\le K\le21$ | $22\le K\le248$ |
 |---|---:|---:|
-| Hits required | 13 | 21 |
-| Bound on the $i$th offset, starting at 0 | 155 | $101i$ |
-| Maximum span $L$ | 155 | 2020 |
-| Height cap in bits | 4400 | 4274 |
-| Primitive shapes checked initially | 257,382 | 190,143,347 |
-| Shapes excluded initially | 93,292 | 48,500,956 |
-| Retained positive offset triples | 375,103 of 608,685 | 1,211,185,034 of 1,371,695,140 |
-| Recursive calls | 811,564 | 3,061,585,550 |
-| Complete lists before deferred tests | 0 | 288 |
-| Additional arithmetic tests, including repeats | 0 | 76,637 |
-| Complete lists after all tests | 0 | 0 |
+| Hits required $r$ | 9 | 21 |
+| Bound on offset $m_i$ | $12i$ | $101i$ |
+| Maximum span $L$ | 96 | 2020 |
+| Height cap in bits | 4600 | 4274 |
+| Primitive shapes checked | 60,673 | 190,143,416 |
+| Shapes excluded | 24,787 | 48,501,025 |
+| Retained positive offset triples | 80,676 of 142,880 | 1,211,184,896 of 1,371,695,140 |
+| C++ recursive calls | 4,893 | 3,041,211,529 |
+| Greatest depth reached | 7 | 20 |
+| Complete lists | 0 | 0 |
 
-For $K\le21$, the first thirteen hits fit in $[0,t_{21}]$ and $t_{21}=155$. This uses the inclusive bound, so records are covered. There is no need to classify or reflect whole surviving lists. For larger $K$, maximize $n_j-101j$. The inequality $t_K<101(K-20)$ on $[22,248]$ ensures $j+20<K$ and the next twenty offsets are at most $101i$.
+Both windows follow from the same estimate. Before hit $j$ there are $n_j-j$ misses. This is at most $t_K-(K-1)$, strictly less than $(s-1)(K-r+1)$ for the respective slopes $s=12,101$. The quadratic upper bound for $t_K$ is convex, so testing the two endpoints in each range suffices. The maximizer of $n_j-sj$ has $j\le K-r$ and gives $m_i=n_{j+i}-n_j\le si$. Counting misses matters at $K=20$, where $t_{20}=145>12(20-8)$ but $145-19<11(20-8)$.
 
 ### Shape tests
 
@@ -46,25 +45,17 @@ For the multiplier bound, the polynomial $R(t)$ in Section 6 has roots $x(U+V)$ 
 
 Both windows use 32 primes above $2L$. For surviving odd multiples at most 17, dividing the exact slope by the dilation recovers $q$ and the anchor value $a_0$ as the absolute numerator and positive denominator. List the nearest square distances $L_i,R_j$ on the two sides, through radius 23,002, starting both lists at 0. Require some pair with $13\le k=i+j+1\le248$ and $8(L_i+R_j)\le3k^2-2k$. In an actual shortest counterexample the hits before and after the anchor give such a pair. [Anchor.lean](../../lean/StrongRudin/Anchor.lean) proves necessity of this test.
 
-### Two stages
+### One search rule
 
-[rank_window.cpp](rank_window.cpp) precomputes a rejection bit only if $d\le1212$ or $b\le64$ in the normalized shape. Otherwise the bit stays zero. A row stores the allowed fourth offsets for a translated triple. Each appended position creates new triples. Their shifted rows restrict all future candidates. A prefix with fewer remaining candidates than missing positions can be dropped. Every real list would pass this procedure, since each of its quartets passes the arithmetic conditions.
+[The verifier](rank_window.cpp) builds rows of allowed fourth offsets for each translated triple. It tests all primitive shapes up to reflection with $d\le1212$ or $b\le64$. In the larger window it also tests 69 explicitly listed shapes. These were selected by repeatedly choosing a shape excluding the most uncovered lists among the previous 288. Every one passes the same arithmetic check before its bit can be cleared. All other shapes remain allowed. The current verifier is independent of the previous lists.
 
-A complete list in the larger window is checked for the deferred shapes until the first forbidden one. A deferred shape cannot occur with dilation at least two because $2\cdot1212>2020$. The program checks that the number of successful deferred exclusions equals the number of complete lists. The preliminary table alone is insufficient. One example that reaches the second stage is
-
-```text
-0 1 13 59 136 260 357 430 552 596 651 738 1140 1190 1267 1387 1541 1673 1688 1905 1921
-```
-
-The regression test rejects this list with the quartet $0,430,651,1921$ on its 39th arithmetic call. For the larger window, 190,219,984 calls suffice, compared with 571,136,508 in the previous full table. Initial shape counts are distinct. Deferred counts may repeat a shape. The previous table visited 1,830,225,475 prefixes. Deferring arithmetic reduces the number of shape tests but increases the number of recursive calls.
-
-The Make target writes `research/.build/spectral-witnesses.txt` in lexicographic order. Each line has 21 offsets and four entries from that list witnessing a deferred exclusion. The [Lean data](../../lean/StrongRudin/Leaves.lean) store the same records and the normalized shapes. Run `python3 checks/verify_leaves.py` to compare every row with the full export if available, check the data and conditional closing lemma in Lean core, then replay just the chosen exclusions in C++. These 288 records use 157 distinct deferred shapes. This is a short check of the leaves only. It does not verify the completeness of the earlier search or its table.
+Starting at zero, try each allowed next position up to the current prefix bound. For every new triple, intersect the future candidates with its translated row. No genuine continuation is lost. C++ also stops if fewer candidates remain than required. Each search ends before reaching its target depth.
 
 ### Lean replay
 
-The [executable](../../lean/StrongRudin/Checker.lean) and [completeness proof](../../lean/StrongRudin/Search.lean) use ordinary lists. The search includes a membership and order check for a witness on each surviving leaf. Run `bash checks/replay_small.sh` to compile the same Lean functions with the pinned compiler and replay the **entire 13-hit window**. The [exporter](../../checks/export_small.cpp) independently rebuilds the local rejection table using the C++ arithmetic routines. No C++ enumeration of lists is used by this replay. The script took 32.811 seconds including compilation and table generation, of which 25.507 seconds were spent evaluating the Lean checker.
+After setting up the [Lean library](../../lean/StrongRudin/README.md), run `bash checks/replay_small.sh`. The [exporter](../../checks/export_small.cpp) uses the C++ arithmetic alone. [The generator](../../checks/small.py) expands the normalized table and presents the rows as integers. [The search](../../lean/StrongRudin/Checker.lean) clears selected bits and intersects translated rows. The kernel proves the 9-hit Boolean equality in 12 branches and checks their assembly. Two runs with the Lean library built took **29.980 s** and **23.664 s**, including the table construction.
 
-After building the Lean library, run `python3 checks/verify_search.py` for independent direct enumeration, cross-checks of packed rows and invalid witness tests. Run `python3 checks/verify_anchor.py` to compare the two-sided checks on 16 signed and dilated examples.
+The arithmetic of this table is an explicit hypothesis of the generated theorem. The large table needs both the arithmetic proof and the kernel evaluation. Run `python3 checks/verify_search.py` to compare 252 small searches with direct enumeration and 96 boundary cases with C++ as well. Run `python3 checks/verify_anchor.py` for 16 signed and dilated cases.
 
 ## Numerical bounds
 
@@ -78,4 +69,4 @@ For $K\ge249$ the trace inequality and three successive estimates give at least 
 
 ## Verification boundary
 
-The Lean kernel checks the general search argument. The compiled small replay is a consistency check using an external table. The large search runs in C++. The actual tables, the arithmetic justifications of their rejection bits and the equalities for the two full searches are still required in Lean. The computations also do not prove the spectral input, its specialization, the determinant construction or the small-length classification. See the [remaining inputs](../../lean/StrongRudin/README.md#remaining-inputs).
+The Lean kernel checks the general search argument and the equality `check table 12 8 = true` for the exported small table. To obtain `Certificate 8 12`, one must still prove `Arithmetic 8 12 table`. For `Certificate 20 101`, both the arithmetic proof and the search equality are outstanding. The computations also do not prove the spectral input, its specialization, the determinant construction or the small-length classification. See the [remaining inputs](../../lean/StrongRudin/README.md#remaining-inputs).

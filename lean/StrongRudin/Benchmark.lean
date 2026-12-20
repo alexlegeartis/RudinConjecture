@@ -67,42 +67,28 @@ theorem span_bound {N K : ℕ} (h : bench N < K) : N ≤ idx (K-1) := by
   have := bench_lower bad
   omega
 
-theorem span_small {N K : ℕ} (he : bench N < K) (hk : K ≤ 21) : N ≤ 155 := by
-  have h := (span_bound he).trans (idx_strict.monotone (show K-1 ≤ 20 by omega))
-  exact h.trans (by decide)
+theorem span_quadratic {N K : ℕ} (h : bench N < K) :
+    2*K + 8*N ≤ 3*K*K := by
+  have le := span_bound h
+  have hk : 0 < K := Nat.zero_lt_of_lt h
+  have p : root (K-1)+1 ≤ 3*K := by unfold root; split <;> omega
+  obtain ⟨m,hm⟩ := Nat.exists_eq_succ_of_ne_zero (show 3*K ≠ 0 by omega)
+  have sq := Nat.pow_le_pow_left (show root (K-1) ≤ m by omega) 2
+  have eq : (3*K)^2+1 = m^2+2*(3*K) := by rw [hm,Nat.succ_eq_add_one]; ring
+  nlinarith [root_identity (K-1)]
 
-theorem span_middle {N K : ℕ} (he : bench N < K) (lo : 22 ≤ K) (hi : K < 249) :
-    N < 101 * (K-20) := by
-  refine lt_of_le_of_lt (span_bound he) ?_
-  have hr : root (K-1) ≤ 3*K-1 := by unfold root; split <;> omega
-  have sq := Nat.pow_le_pow_left hr 2
-  have pos : 0 ≤ ((K:ℤ)-22) * (248-K) := mul_nonneg (by omega) (by omega)
-  have hq : (3*K-1)^2 < 24*(101*(K-20)) := by
-    have eq₁ : ((3*K-1 : ℕ) : ℤ) = 3*(K:ℤ)-1 := by omega
-    have eq₂ : ((K-20 : ℕ) : ℤ) = (K:ℤ)-20 := by omega
-    have hh : ((3*K-1 : ℕ) : ℤ)^2 < 24*(101*((K-20 : ℕ) : ℤ)) := by
-      rw [eq₁, eq₂]
-      nlinarith
-    exact_mod_cast hh
-  unfold idx
+theorem span_small {N K : ℕ} (he : bench N < K) (lo : 13 ≤ K) (hi : K ≤ 21) :
+    N+1 < K + 11*(K-8) := by
+  have pos : 0 ≤ ((K:ℤ)-13) * (21-K) := mul_nonneg (by omega) (by omega)
+  have h : (2:ℤ)*K + 8*N ≤ 3*K*K := by exact_mod_cast span_quadratic he
+  have h' : (N:ℤ)+1 < K + 11*((K:ℤ)-8) := by nlinarith
   omega
 
-/-- Pick the largest excess over the line of slope 101. The last twenty
-indices have strictly negative excess. -/
-theorem prefix_window {K : ℕ} (hK : 22 ≤ K) (n : ℕ → ℕ)
-    (ht : ∀ i < K, n i < 101 * (K-20)) :
-    ∃ j, j+20 < K ∧ ∀ i ≤ 20, n (j+i) ≤ n j + 101*i := by
-  let f := fun i => (n i : ℤ) - 101*(i:ℤ)
-  have hz : 0 ∈ Finset.range K := Finset.mem_range.mpr (by omega)
-  obtain ⟨j, hj, hm⟩ := Finset.exists_max_image (Finset.range K) f ⟨0,hz⟩
-  have h0 := hm 0 hz
-  have h1 := ht j (Finset.mem_range.mp hj)
-  dsimp [f] at h0
-  have hl : j+20 < K := by omega
-  refine ⟨j,hl,?_⟩
-  intro i hi
-  have h2 := hm (j+i) (Finset.mem_range.mpr (by omega))
-  dsimp [f] at h2
+theorem span_middle {N K : ℕ} (he : bench N < K) (lo : 22 ≤ K) (hi : K < 249) :
+    N+1 < K + 100*(K-20) := by
+  have pos : 0 ≤ ((K:ℤ)-22) * (248-K) := mul_nonneg (by omega) (by omega)
+  have h : (2:ℤ)*K + 8*N ≤ 3*K*K := by exact_mod_cast span_quadratic he
+  have h' : (N:ℤ)+1 < K + 100*((K:ℤ)-20) := by nlinarith
   omega
 
 end StrongRudin

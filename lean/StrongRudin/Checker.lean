@@ -1,4 +1,4 @@
-/-! Executable two-stage search, using only Lean's core library.
+/-! Executable prefix search, using only Lean's core library.
 The proofs are in StrongRudin.Search. -/
 namespace StrongRudin.Search
 
@@ -11,37 +11,38 @@ def key (b c d : Nat) : Shape :=
 
 def lookup (keep : Shape → Bool) (i j k l : Nat) := keep (key (j-i) (k-i) (l-i))
 
-abbrev Test := Nat → Nat → Nat → Nat → Bool
+/-- Bit d of row b c permits the quartet 0,b,c,d. -/
+abbrev Rows := Nat → Nat → Nat
 
-/-- The selected prefix can be stored in reverse order. Only pairs in
-increasing order contribute a test for the two new entries. -/
-def extend (ok : Test) (p candidates : List Nat) (a : Nat) : List Nat :=
-  candidates.filter fun b => decide (a < b) && p.all fun i =>
-    p.all fun j => decide (j ≤ i) || ok i j a b
+/-- Try a set bit and erase it. Running out of fuel fails closed. -/
+def bits (f : Nat → Bool) : Nat → Nat → Bool
+  | 0, v => v == 0
+  | r+1, v =>
+    if v == 0 then true else
+    let i := v.log2
+    f i && bits f r (v ^^^ (2^i))
 
-/-- The untrusted selector points to just one forbidden quartet per
-complete list. An invalid suggestion can never reject the list. -/
-abbrev Pick := List Nat → Nat × Nat × Nat × Nat
+def restrict (f : Nat → Nat) : List Nat → Nat → Nat
+  | [], v => v
+  | i::p, v => restrict f p (v &&& f i)
 
-def finish (ok : Test) (pick : Pick) (p : List Nat) : Bool :=
-  let (a,b,c,d) := pick p
-  decide (a ∈ p ∧ b ∈ p ∧ c ∈ p ∧ d ∈ p ∧ a < b ∧ b < c ∧ c < d) && !ok a b c d
+/-- For each pair i < j in the reversed prefix, intersect with the translated row. -/
+def refineTail (row : Rows) (a : Nat) : List Nat → Nat → Nat
+  | [], v => v
+  | j::p, v =>
+    refineTail row a p (restrict (fun i => row (j-i) (a-i) <<< i) p v)
 
-/-- Postponement can only enlarge the set of candidates. -/
-def early (ok : Test) (i j k l : Nat) : Bool :=
-  let (b,_,d) := key (j-i) (k-i) (l-i)
-  decide (1212 < d ∧ 64 < b) || ok i j k l
-
-/-- The budget is the number of missing entries. The test of the next
-bound does not remove larger candidates from the tail. -/
-def empty (ok : Test) (pick : Pick) (limit : Nat → Nat) : Nat → List Nat → List Nat → Bool
-  | 0, p, _ => finish ok pick p
+/-- Only the next choice is capped at s times the current length.
+All larger surviving candidates are kept for later positions. -/
+def walk (row : Rows) (s : Nat) : Nat → List Nat → Nat → Bool
+  | 0, _, _ => false
   | r+1, p, v =>
-      decide (v.length < r+1) || v.all fun a =>
-        decide (limit p.length < a) || empty ok pick limit r (a::p) (extend (early ok) p v a)
+    if v == 0 then true else
+    let hi := s*p.length+1
+    let choices := v &&& (2^hi-1)
+    bits (fun a => walk row s r (a::p)
+      (refineTail row a p (v ^^^ (v &&& (2^(a+1)-1))))) hi choices
 
-/-- No list with first entry zero and `last` further entries. -/
-def check (ok : Test) (limit : Nat → Nat) (last : Nat) (pick : Pick := fun _ => (0,0,0,0)) : Bool :=
-  empty ok pick limit last [0] ((List.range (limit last)).map (·+1))
+def check (row : Rows) (s last : Nat) : Bool := walk row s last [0] (2^(s*last+1)-2)
 
 end StrongRudin.Search
