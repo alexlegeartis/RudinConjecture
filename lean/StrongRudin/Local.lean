@@ -27,6 +27,14 @@ theorem odd_surplus (w : ℝ) :
     (1/12:ℝ) * ((1/2)*0.710*(2*w) + (1/2)*0.729*(4*w)) -
       2*((1/12)*(1/4)*(4*w)) = 0.014*w := by ring
 
+/-- When the initial width is integral, the first two labels cost at
+most 3/4. Above 1 the two zeros, pole and remaining marked branch cost
+at most 3/4, 3/4, 1/2 and 1. The second equality averages one collision. -/
+theorem odd_charge :
+    (2/3:ℝ)*(3/4) + (1/3)*(2*(3/4) + 1/2 + 1)/4 = 3/4 ∧
+    (2/5:ℝ)*(1/2) + (3/5)*(1/2)*(3/4) = 17/40 := by
+  norm_num
+
 theorem contact_mass (u R w : ℝ) (hw : 0 ≤ w)
     (hs : 2*u > R → 3/8*(4*u-R) ≤ w) (hR : 0 ≤ R) :
     1.5*(u-R/2) ≤ w := by

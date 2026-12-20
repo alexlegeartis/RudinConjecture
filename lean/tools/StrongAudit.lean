@@ -19,10 +19,12 @@ import StrongRudin
 #print axioms StrongRudin.survives_block
 #print axioms StrongRudin.large_range
 #print axioms StrongRudin.determinant_gap
+#print axioms StrongRudin.spectral_envelope
 #print axioms StrongRudin.strong_and_super_of_bounds
 #print axioms StrongRudin.pivot_identity
 #print axioms StrongRudin.plucker
 #print axioms StrongRudin.fourth_identity
 #print axioms StrongRudin.odd_surplus
+#print axioms StrongRudin.odd_charge
 #print axioms StrongRudin.contact_mass
 #print axioms StrongRudin.five_hit

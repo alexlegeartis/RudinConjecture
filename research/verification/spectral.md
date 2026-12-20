@@ -1,6 +1,6 @@
 # Computation record for the strong and super-strong Rudin conjectures
 
-[Preprint](../../preprint/strong-rudin/strong-rudin.pdf) · [Computational supplement](supplement.pdf) · [TeX](supplement.tex)
+[Preprint](../../preprint/strong-rudin/strong-rudin.pdf) · [TeX](../../preprint/strong-rudin/strong-rudin.tex)
 
 These checks are part of a single computer-assisted reduction. All logarithms in the mathematical statements are natural. Heights passed to the elliptic-curve code are in bits.
 
@@ -30,9 +30,9 @@ Consider a primitive progression of positive step $q$ divisible by eight. A hit 
 | Offset triples retained | 398,082 of 620,620 | 723,557,860 of 970,380,600 |
 | Maximum bound on the multiplier | 256 | 256 |
 
-Here $h_2(X/Z)=\log_2\max(|X|,|Z|)$ in lowest terms. The [elliptic-curve argument in Section 2](supplement.pdf) applies with these parameters. For a translated, rescaled and possibly reflected quartet $0,b,c,d$ it tests the curve with roots $0,-b(d-c),-c(d-b)$. An arithmetic exclusion requires a proof that the point must be an odd multiple of $(bc,bcd)$, a height bound on the multiplier and the elimination of each candidate. An inconclusive test keeps the quartet. The arithmetic code is in [quartet.hpp](quartet.hpp).
+Here $h_2(X/Z)=\log_2\max(|X|,|Z|)$ in lowest terms. The [elliptic-curve argument in Section 6](../../preprint/strong-rudin/strong-rudin.pdf) applies with these parameters. For a translated, rescaled and possibly reflected quartet $0,b,c,d$ it tests the curve with roots $0,-b(d-c),-c(d-b)$. An arithmetic exclusion requires a proof that the point must be an odd multiple of $(bc,bcd)$, a height bound on the multiplier and the elimination of each candidate. An inconclusive test keeps the quartet. The arithmetic code is in [quartet.hpp](quartet.hpp).
 
-For the first column the elementary height bound is $2B+6\beta(L)+4$ with $B=4000$, $L=156$ and $\beta(L)$ the bit length. For the second, the sign argument of Section 2 uses 21 hits of span at most $L$. Each sign separates at most $21^2/4$ pairs, giving $x_{\max}^2\le5L^2 q^{21/20}$. The resulting bound is $21B/20+6\beta(L)+8$ with $L=1800$. The code uses this sharper estimate only when its hit requirement holds.
+Both columns use the same estimate. For $r$ hits of span at most $L$, each sign separates at most $r^2/4$ pairs. Section 4 gives $x_{\max}^2\le L^2 q^{r/(r-1)}$. Hence the height in bits is at most $1+4\log_2 L+4000r/(r-1)$, within both caps.
 
 [rank_window.cpp](rank_window.cpp) stores the retained final offsets of each translated triple in a bit set. Appending a position intersects the possible continuations with the row for every newly formed triple. Thus an extension can be lost only if it contains an excluded quartet, exceeds the prefix bounds or cannot reach the target size.
 
@@ -56,7 +56,7 @@ The first five benchmark positions are $0,1,2,5,7$. The reflected list places th
 
 ### Common 21-hit window
 
-For $22\le K<220$, the [prime-factor bound in Section 1](supplement.pdf) gives $\omega(q)\ge K-4$ for $q\ne24$. Since $8\mid q$, this implies $q\ge4\prod_{i=1}^{18}p_i>4\cdot10^{23}$. The span bound in that result includes the record boundary.
+For $22\le K<220$, the [prime-factor bound in Section 4](../../preprint/strong-rudin/strong-rudin.pdf) gives $\omega(q)\ge K-4$ for $q\ne24$. Since $8\mid q$, this implies $q\ge4\prod_{i=1}^{18}p_i>4\cdot10^{23}$. The span bound in that result includes the record boundary.
 
 Choose $j$ maximizing $n_j-90j$. The inequality $t_K<90(K-20)$ gives $j<K-20$. The translated offsets satisfy $0=m_0<m_1<\cdots<m_{20}$ and $m_i\le90i$. The search starts with all $1\le m_1\le90$ and $m_1<m_2\le180$. No complete list survived. The reference run ended with
 
@@ -67,19 +67,13 @@ Verified step range from 400000000000000000000000 to 2^4000
 
 ## Numerical bounds
 
-[check_step.py](../notes/check_step.py) replays the numerical part of the prime-factor theorem. [check_spectral.py](../tests/check_spectral.py) uses rational enclosures for logarithms and square roots. The logarithm is reduced to $[1,2)$, expanded as $2\operatorname{atanh}((x-1)/(x+1))$ through degree 43 and enclosed with a geometric tail estimate. Integer square roots are rounded up. Decimal printing occurs only after the inequalities have been checked.
+[check_step.py](../notes/check_step.py) verifies the small periods and the sign matrix estimates in Section 4. For $22\le K<9216$ the primorial, the minimum of a convex function of one variable and the averaged projection inequality exclude 42,201,363, 12,463 and 99,334 pairs $(K,s)$ respectively. Both projections use the same number of classes. Their span bounds have product at most $2qY$, independent of the starting term.
 
-The common weight $5c/7$ gives lower coefficients exceeding 0.710250 and 0.729269. The scalar checks also test the branch costs and sign configurations. The uniform statements about valuations come from the paper argument.
+[check_spectral.py](../tests/check_spectral.py) checks the local constants, the branch and sign cases, the height caps and the scalar inequalities in Sections 2, 3 and 5. Both scripts enclose logarithms by extracting powers of two and using the positive series for $2\operatorname{atanh}((x-1)/(x+1))$ on $1\le x<2$ with a geometric tail bound. All comparisons use integers or rational numbers.
 
-The transition at $K=220$ comes from the search. This is the first $K\ge22$ with $t_K\ge90(K-20)$. The upper estimate for $13\le K\le220$ is below $2565$, and thereafter its derivative is below two. Thus $W=\log q<2565+2\max(0,K-220)$.
+In each window of five hits the ten distances are grouped by the number of intervening gaps. Jensen's inequality saves $\log(2^{15}/9)>8$ in the mean of $\log V$. This gives $\log q<2150+2K$. The first $K\ge22$ with $t_K\ge90(K-20)$ is $220$. The prefix search therefore applies up to $K=219$.
 
-For $K\ge220$, the primorial lower bound gives $W>1+5K$. Combining the two inequalities shows that $K<1000$ and $5<x=(W-1)/K<11.7$. [Section 3 of the supplement](supplement.pdf) uses nine initial columns and the cutoff $2400$. The prime integrals are below $2303$ and $94$. Monotonicity reduces all four coefficient checks to $K=220$, giving
-
-$$
-x\ge 13.8-\frac{21}{x}-\frac{9\sqrt{x}+8}{x^2}.
-$$
-
-Subtracting $x$ from the right side gives a concave function. The script checks positivity at both endpoints with $\sqrt{x}\le(x+9)/6$. Lean [checks the same contradiction](../../lean/StrongRudin/Gap.lean) from the normalized bound.
+For $K\ge220$ the primorial gives $\log q>1+5K$, so $K<720$ and $5<x=(\log q-1)/K<11.8$. One trace estimate uses two sums over odd primes through 2500. The first sum is below $2390$ and the squared Frobenius bound is below $35^2$. For every integer $220\le K<720$, direct substitution gives $a_K>14$ and $b_K<25$. The determinant would require $(x-7)^2\ge24$, which is impossible on this interval.
 
 ## Verification boundary
 

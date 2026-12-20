@@ -1,6 +1,6 @@
 # Earlier work on strong Rudin
 
-For the current proof and reproduction instructions, see the [research index](README.md) and [computational supplement](verification/supplement.pdf). The following notes describe earlier stages of the project. In archived documents the old path `strong/` now corresponds to `research/`.
+For the current proof and reproduction instructions, see the [research index](README.md) and [preprint](../preprint/strong-rudin/strong-rudin.pdf). The following notes describe earlier stages of the project. In archived documents the old path `strong/` now corresponds to `research/`.
 
 **Two computer-assisted results.** Both allow an arbitrary starting integer and use no conjectural height estimate.
 

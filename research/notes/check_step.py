@@ -34,13 +34,15 @@ def hi(a, b=1):
     # Total series error <= 33 * 3 / 3**41 < 1 / D.
     return lo(a, b) + 2
 
-primes = [i for i in range(2, 2400)
+primes = [i for i in range(2, 100000)
           if all(i % j for j in range(2, isqrt(i) + 1))]
 L, S = [0], [0]
 for p in primes:
     L.append(L[-1] + lo(p))
     S.append(S[-1] + lo(p)**2)
-assert len(primes) >= 315
+LIMIT = 2 * 9 * 2**9
+assert len(primes) >= LIMIT
+lower_sq = [value**2 for value in L]
 
 def small_periods():
     # If 2**s<K, the two necessary inequalities for Q leave only these Q.
@@ -71,31 +73,32 @@ def test(K, s):
     U = isqrt(((K-1)*B)**2 * s // (K*(K-1-s))) + 1
     if L[s] > U:
         return 'primorial'
-    # Minimize the quadratic form over relaxed coordinate bounds.
+    # Minimize (K-1-s)z^2 + sum_i (L_i-z)_+^2 in scaled units.
+    # With n inactive terms, (K-1-n)z = sum_{i>n} L_i.
     for n in range(s):
         t = K-1-n
         if t * lo(primes[n]) >= L[s] - L[n]:
             if K*(t*(S[s]-S[n]) - (L[s]-L[n])**2) > t*(K-1)*B**2:
                 return 'Gram'
             break
-    # Two covering arguments for the two possible initial root ranges.
-    for flip, A in [(0, hi(3*K*K, 16)), (1, hi(27*K*K, 16))]:
-        for h in range(1, s+1):
-            boxes = 2**(h-flip)
-            if boxes >= K:
-                break
-            k = (K+boxes-1)//boxes
-            P = L[s] - L[s-h]
-            d = k*k - k%2
-            v = 2*k*hi(k) - 4*(k-1)**2*lo(2)
-            rhs = k*(k-1)*A + v
-            if (d*P - (k-k%2)*U > rhs or
-                (h*d - (k-k%2)*s)*P > h*rhs and h*d > (k-k%2)*s):
-                break
-        else:
-            raise AssertionError((K,s,flip))
-        assert boxes < K, (K,s,flip)
-    return 'projection'
+    # Average the projections agreeing on h and h+1 coordinates.
+    # Both have the same number of boxes. P2 bounds twice the mean weight.
+    for h in range(1, s):
+        boxes = 2**h
+        if boxes >= K:
+            break
+        k = (K+boxes-1)//boxes
+        P2 = 2*L[s] - L[s-h] - L[s-h-1]
+        d, m = k*k - k%2, k - k%2
+        rhs = k*(k-1)*B + 2*k*hi(k) - 4*(k-1)**2*lo(2)
+        # M <= U and M <= 2sP/(2h+1). Ignore the second bound
+        # when it gives a nonpositive coefficient on P.
+        if d*P2 - 2*m*U > 2*rhs:
+            return 'projection'
+        f = (2*h+1)*d - 2*m*s
+        if f > 0 and f*P2 > 2*(2*h+1)*rhs:
+            return 'projection'
+    raise AssertionError((K,s))
 
 def endpoint_checks():
     # Initial comparisons and growth factors for the two theorems.
@@ -135,10 +138,28 @@ def main():
     endpoint_checks()
     small_periods()
     counts = Counter()
-    for K in range(22, 320):
+    # log(3(4(h+1)2^h)^2/4)/(h+1/2) is decreasing from h=9.
+    assert 20*(18*hi(2)+2*hi(10)+hi(12)) < 21*19*D
+    assert 10*3*9*lo(9) > 21*19*D
+    assert 9*lo(13) > 21*D and 10*lo(9) > 21*D
+    assert 10*(D + hi(LIMIT)) < LIMIT*lo(4, 3)
+    # p_1 ... p_s >= s^s from s = 13 on. The remaining induction
+    # through 19 is checked here, then use p_{s+1} >= 3s-2.
+    for s in range(13, 21):
+        assert prod(primes[:s]) >= s**s
+    for K in range(22, LIMIT):
+        B = hi(3*K*K, 4)
+        rhs = ((K-1)*B)**2
+        passed = 0
         for s in range((K-1).bit_length(), K-4):
-            counts[test(K,s)] += 1
-    assert counts == {'projection': 1851, 'Gram': 347, 'primorial': 45133}
+            # Test the primorial inequality without a square root.
+            if lower_sq[s] * K * (K-1-s) > rhs*s:
+                passed += 1
+            else:
+                counts[test(K,s)] += 1
+        counts["primorial"] += passed
+    assert sum(counts.values()) == sum(K-4-(K-1).bit_length() for K in range(22, LIMIT))
+    assert counts == {'projection': 99334, 'Gram': 12463, 'primorial': 42201363}
     print('All scalar checks passed.', dict(counts))
 
 if __name__ == '__main__':

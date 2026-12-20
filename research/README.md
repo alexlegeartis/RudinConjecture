@@ -4,9 +4,9 @@ The [strong Rudin preprint](../preprint/strong-rudin/strong-rudin.pdf) uses the 
 
 | Input | Proof | Implementation |
 |---|---|---|
-| Number of prime factors of the step | [Supplement, Section 1](verification/supplement.pdf) | [Scalar checks](notes/check_step.py) |
-| Inclusive records and the 21-hit window | [Supplement, Section 2](verification/supplement.pdf) | [Search](verification/rank_window.cpp) and [quartet test](verification/quartet.hpp) |
-| Normalized determinant inequality | [Supplement, Section 3](verification/supplement.pdf) | [Rational enclosures](tests/check_spectral.py) |
+| Number of prime factors of the step | [Section 4](../preprint/strong-rudin/strong-rudin.pdf) | [Scalar checks](notes/check_step.py) |
+| Inclusive records and the 21-hit window | [Section 6](../preprint/strong-rudin/strong-rudin.pdf) | [Search](verification/rank_window.cpp) and [quartet test](verification/quartet.hpp) |
+| Trace and determinant inequalities | [Section 5](../preprint/strong-rudin/strong-rudin.pdf) | [Rational enclosures](tests/check_spectral.py) |
 | Constants in the spectral argument | [Preprint](../preprint/strong-rudin/strong-rudin.pdf) | [Local and scalar checks](tests/check_spectral.py) |
 
 Read the [computation record](verification/spectral.md) for the exact parameters, reference results and installation requirements. From the repository root, run
@@ -15,7 +15,7 @@ Read the [computation record](verification/spectral.md) for the exact parameters
 make -C research check-spectral-full THREADS=7
 ```
 
-[Supplement source](verification/supplement.tex) · [Lean status](../lean/StrongRudin/README.md)
+[Preprint source](../preprint/strong-rudin/strong-rudin.tex) · [Lean status](../lean/StrongRudin/README.md)
 
 ## Archive
 

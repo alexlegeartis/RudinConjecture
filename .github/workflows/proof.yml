@@ -35,7 +35,7 @@ jobs:
           bash tools/verify-strong.sh
 
   preprint:
-    name: Rebuild both papers and the supplement
+    name: Rebuild both papers
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -48,7 +48,7 @@ jobs:
           sudo apt-get install -y latexmk texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra
       - name: Rebuild from source
         run: |
-          for src in preprint/rudin-abc/rudin-abc preprint/strong-rudin/strong-rudin research/verification/supplement; do
+          for src in preprint/rudin-abc/rudin-abc preprint/strong-rudin/strong-rudin; do
             (
               cd "$(dirname "$src")"
               name="$(basename "$src")"

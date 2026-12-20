@@ -11,7 +11,7 @@
 
 The second paper gives one computer-assisted reduction to [OpenAI's absolute spectral height inequality, Theorem 2.1 and Lemma 2.4](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf). Under these hypotheses, $1+24n$ attains the maximum for every $N\ge6$. At each $N\ge8$ where its count increases, it is the unique maximizer up to reversal and common square scaling.
 
-The [computational supplement](research/verification/supplement.pdf) proves the prime-factor bound, the criterion for discarding quartets in the two searches and the determinant estimate. The [computation record](research/verification/spectral.md) gives the search ranges, counts and replay instructions. The [Lean theorem](lean/StrongRudin/Reduction.lean) still assumes seven inputs, including the upper bound on the step obtained from the spectral argument.
+The [paper](preprint/strong-rudin/strong-rudin.pdf) bounds the step by averaging over five consecutive square terms. The same matrix of signs controls the prime factors of the step and the determinant. Section 6 proves the exclusion criterion and explains both searches. The [computation record](research/verification/spectral.md) gives the search ranges, counts and replay instructions. The [Lean theorem](lean/StrongRudin/Reduction.lean) still assumes seven inputs, including the averaged inequality from the spectral argument.
 
 ## Reproduce the results
 

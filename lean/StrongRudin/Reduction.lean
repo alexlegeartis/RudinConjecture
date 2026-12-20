@@ -3,7 +3,7 @@ import StrongRudin.Records
 import StrongRudin.Gap
 
 /-! Explicit proof obligations. This module proves the deduction from the
-bounds below. In particular, Upper is the end of the spectral argument,
+bounds below. Upper is the average of the five-hit estimates,
 not a formalization of the spectral height theorem itself. -/
 namespace StrongRudin
 open RudinABC
@@ -50,18 +50,18 @@ def ExcludeWindow : Prop :=
   ∀ N K q a, Short N K q a → 8 ∣ q → 22 ≤ K → K < 220 →
     400000000000000000000000 ≤ q → q ≤ (2:ℤ)^4000 → HasWindow N q a → False
 
-/-- The normalized estimate from the sign determinant and the prime integrals.
-We use the rounded coefficients proved in section 3 of the supplement. -/
+/-- The sign determinant after the trace estimate in Section 5. -/
 def Determinant : Prop :=
-  ∀ N K q a, Short N K q a → 8 ∣ q → 220 ≤ K → K < 1000 →
+  ∀ N K q a, Short N K q a → 8 ∣ q → 220 ≤ K → K < 720 →
     let x := (Real.log q - 1) / K
-    5 ≤ x → 13.8 - 21/x - (9*Real.sqrt x + 8)/x^2 ≤ x
+    5 ≤ x → 14 ≤ x + 25/x
 
+/-- The spectral estimate after averaging over windows, before the linear bound. -/
 def Upper : Prop :=
   ∀ N K q a, Short N K q a → 8 ∣ q →
-    Real.log q < 2565 + 2*max 0 ((K:ℝ)-220)
+    0.021 * Real.log q / 2 ≤ windowRate K
 
-theorem log_floor {q : ℤ} (h : (2:ℤ)^4000 < q) : 2565 < Real.log q := by
+theorem log_floor {q : ℤ} (h : (2:ℤ)^4000 < q) : 2590 < Real.log q := by
   have cast_power (n : ℕ) (hn : (2:ℤ)^n < q) : (2:ℝ)^n < (q:ℝ) := by exact_mod_cast hn
   have hr := cast_power 4000 h
   have hlog := Real.log_lt_log (by positivity) hr
@@ -77,16 +77,15 @@ theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
   apply from_short hs hu
   intro N K q a h
   have h8 := h.eight
-  have hU := upper N K q a h h8
+  have hU := spectral_envelope (K := (K:ℝ)) (by exact_mod_cast h.many) (upper N K q a h h8)
   by_cases hk : 220 ≤ K
   · have hk' : (220:ℝ) ≤ K := by exact_mod_cast hk
     have hp := (primes N K q a h h8 h.ne24 (by omega)).2 hk
     obtain ⟨hb,hl,hr⟩ := large_range hk' hp hU
-    have hb' : K < 1000 := by exact_mod_cast hb
-    exact (determinant_gap hl hr le_rfl le_rfl le_rfl le_rfl).not_ge
+    have hb' : K < 720 := by exact_mod_cast hb
+    exact (determinant_gap hl hr).not_ge
       (det N K q a h h8 hk hb' hl)
   have hk' : (K:ℝ) < 220 := by exact_mod_cast (lt_of_not_ge hk)
-  rw [max_eq_left (by linarith : (K:ℝ)-220 ≤ 0)] at hU
   have hq : q ≤ (2:ℤ)^4000 := by
     by_contra! hb
     linarith [log_floor hb]

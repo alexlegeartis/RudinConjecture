@@ -1,29 +1,36 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{BGP}
-Enrico Bombieri, Andrew Granville, and J{\'a}nos Pintz.
+E.~Bombieri, A.~Granville, and J.~Pintz.
 \newblock Squares in arithmetic progressions.
 \newblock {\em Duke Math. J.}, 66:369--385, 1992.
 \newblock
   \href{https://doi.org/10.1215/S0012-7094-92-06612-9}{doi:10.1215/S0012-7094-92-06612-9}.
 
 \bibitem{Cheng}
-Letian Cheng.
+L.~Cheng.
 \newblock Proof of the {Bombieri--Granville--Pintz} conjecture, 2026.
 \newblock \href{https://www.alphaxiv.org/abs/2612.bcg}{alphaXiv:2612.bcg}.
 
 \bibitem{GJX}
-Enrique Gonz{\'a}lez-Jim{\'e}nez and Xavier Xarles.
+E.~Gonz{\'a}lez-Jim{\'e}nez and X.~Xarles.
 \newblock On a conjecture of {Rudin} on squares in arithmetic progressions.
 \newblock {\em LMS J. Comput. Math.}, 17:58--76, 2014.
 \newblock
   \href{https://doi.org/10.1112/S1461157013000259}{doi:10.1112/S1461157013000259}.
 
 \bibitem{ordinary}
-Alexey Kravatskiy.
+A.~Kravatskiy.
 \newblock {Rudin}'s conjecture on squares in arithmetic progressions from the
   {$abc$} conjecture, 2026.
 \newblock \href{https://arxiv.org/abs/2611.37753}{arXiv:2611.37753}.
+
+\bibitem{Lean}
+A.~Kravatskiy.
+\newblock {StrongRudin}: a partial {Lean} formalization.
+\newblock
+  \href{https://github.com/alexlegeartis/RudinConjecture/tree/strong-rudin/lean/StrongRudin}{GitHub},
+  2026.
 
 \bibitem{ABC}
 {OpenAI}.
@@ -47,8 +54,14 @@ Alexey Kravatskiy.
   December 2026.
 
 \bibitem{Rudin}
-Walter Rudin.
+W.~Rudin.
 \newblock Trigonometric series with gaps.
 \newblock {\em J. Math. Mech.}, 9:203--227, 1960.
+
+\bibitem{Silverman}
+J.~H. Silverman.
+\newblock {\em The Arithmetic of Elliptic Curves}, volume 106 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, second edition, 2009.
 
 \end{thebibliography}
