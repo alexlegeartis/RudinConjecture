@@ -14,3 +14,13 @@ import StrongRudin.MinorEstimates
 import StrongRudin.Main
 import StrongRudin.WeightedArchimedean
 import StrongRudin.Abscissa
+import StrongRudin.CanonicalRadicalField
+import StrongRudin.FixedPivotPlaceWindow
+import StrongRudin.FixedPivotNumberFieldPlaces
+import StrongRudin.FixedPivotFinitePrime
+import StrongRudin.OddUnitRadicalRamification
+import StrongRudin.DyadicSelectedTower
+import StrongRudin.FixedPivotOddHandoff
+
+import StrongRudin.CanonicalRadicalNumberField
+import StrongRudin.FixedPivotNumberFieldHeight

@@ -309,3 +309,14 @@ import StrongRudin
 #print axioms StrongRudin.SmallCertificate.early
 #print axioms StrongRudin.SmallCertificate.records
 #print axioms StrongRudin.strong_and_super_of_fixed_pivot
+
+#print axioms StrongRudin.Archimedean.CanonicalRadicalField.lifts
+#print axioms StrongRudin.FixedPivot.GlobalFinitePlaces.ofNumberField
+#print axioms StrongRudin.FixedPivot.GlobalFinitePlaces.product_formula_finite_window
+#print axioms StrongRudin.FixedPivot.chartA_at_finitePrime
+#print axioms StrongRudin.oddUnitRadicalRamification
+#print axioms StrongRudin.Numeric.two_selected_ratio_roots_degree
+#print axioms StrongRudin.Numeric.ramification_le_sixteen_for_selected_ratio_roots
+#print axioms StrongRudin.FixedPivot.OddHandoff.odd_at_common_places
+
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.commonHeight_eq

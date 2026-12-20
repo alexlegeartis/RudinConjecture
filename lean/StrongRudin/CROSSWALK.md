@@ -56,11 +56,20 @@ The [joint theorem `strong_and_super_of_fixed_pivot`](Main.lean) takes [three in
 | `dyadic` | **Open** | $-(17/4)\log 2\le B$ |
 | `arch` | [**Kernel**](FixedPivot.lean) | $A\le(2M+\log L+0.976)/4+(3/2)\cdot1.19$ |
 
-The spectral specialization must construct the field, the actual local data and the common weighted averages. This includes the first-coefficient bounds, the coordinate-product means at two and infinity, and both finite-place estimates. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. The separate [five-pivot interface](WeightedArchimedean.lean) and its $K-5$ window argument remain available for compatibility.
+The common place construction and the three inequalities are separate steps.
+
+| Paper step | Checked Lean statement | What remains |
+|---|---|---|
+| Common finite Galois field | [`CanonicalRadicalField.lifts`, `field_le_iff`](CanonicalRadicalField.lean) realize the radical choices in the least such field. | The local ramification arguments use the smaller field of a selected branch, not this common field. |
+| Place weights and product formula | [`GlobalFinitePlaces.ofNumberField`, `product_formula_finite_window`](FixedPivotNumberFieldPlaces.lean) derive the normalized weights and product identity from actual number-field places. [`NumberFieldWindow.commonHeight_eq`](FixedPivotNumberFieldHeight.lean) identifies the common height with the actual global log-sup height. [`FixedPivotSpectral`](FixedPivotSpectral.lean) checks the coordinate-product averaging and the spectral conclusion under its pointwise hypotheses. | Identify the relative completion degrees and differential data used in the OpenAI bounds, discharge their pointwise applicability and account for payoffs outside the retained support. |
+| Odd places | [`chartA_at_finitePrime`](FixedPivotFinitePrime.lean) evaluates the two sign cases at an actual place above an odd prime. [`oddUnitRadicalRamification`](OddUnitRadicalRamification.lean) proves the unramified unit-radical lemma for an invertible exponent. [`odd_at_common_places`](FixedPivotOddHandoff.lean) sums the odd bound using the same `G` as the spectral estimate. | Instantiate the local branch/charge tables and bound their actual payoffs. These theorems do not establish the odd inequality without those data. |
+| Place above two | [`two_selected_ratio_roots_degree`, `ramification_le_sixteen_for_selected_ratio_roots`](DyadicSelectedTower.lean) bound the branch degree by 16 and give the ramification bound from normalized uniformizer data. | Establish the concrete normalization and derivative bounds and apply them to the same `B`. |
+
+The three inputs to `strong_and_super_of_fixed_pivot` are unchanged. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. The separate [five-pivot interface](WeightedArchimedean.lean) and its $K-5$ window argument remain available for compatibility.
 
 ## §§4–5 · Signs and the determinant
 
-Write $Q=q/4$, $s=\omega(Q)$ and $Y=3K^2/8$. **Lean checks the entire determinant argument.** [`threeColumnBound_verified` and `determinant_verified`](ThreeColumn.lean) prove the corresponding propositions without further inputs. [`Short.large_step_lower`](Main.lean) gives $32K\le3\log q$ for every `Short` progression with $K\ge249$. Contradicting this bound still requires the spectral estimate `Upper` from §3.
+Write $Q=q/4$, $s=\omega(Q)$ and $Y=3K^2/8$. **Lean checks the entire determinant argument.** [`threeColumnBound_verified` and `determinant_verified`](ThreeColumn.lean) prove the corresponding propositions without further inputs. [`Short.large_step_lower`](Main.lean) gives $32K\le3\log q$ for every `Short` progression with $K\ge249$. The current route contradicts this bound through `FixedPivot.gap` from `FixedPivot.Estimates` in §3; `Upper` names the older rolling-pivot interface.
 
 | Paper | Status | Lean statement and scope |
 |---|---|---|
