@@ -34,6 +34,8 @@ The [local-input theorem `strong_and_super_of_actual_five_windows`](Main.lean) t
 | (4) · actual spectral estimate | **Open** | Specialize the metric and the order-two mark on $[1,9/5)$, prove the geometric hypotheses and apply the isolated-layer estimate. [`spectral()`](../../research/tests/check_spectral.py) checks constants including 0.710 and 0.729. |
 | (5) · pivot and fourth roots | **Kernel** | [`pivot_identity`, `plucker`, `fourth_identity`](Local.lean) give the product identity after dividing by the square roots of the index differences, the relation on the three minors and the formula for $\phi(t)-1$. |
 | (6) · odd-prime contribution | **Kernel** | [`odd_surplus`, `odd_charge`, `contact_mass`](Local.lean) check the scalar gain, the loss $17/40$ and the contact inequality under a width bound. |
+| §3, initial second moment at infinity | **Kernel** | [`Archimedean.initialPhase_exact_expectation`, `Archimedean.actual_initial_pivot_moment_bound`, `Archimedean.signed_initial_moment_bound`](Archimedean.lean) average over all $5!$ labelings and $16$ sign choices. They prove $\mathbb E\lVert C\rVert_\infty^2\le(12\sqrt 3/5)L^2 x_*^4$. |
+| §3, finite complex mean | **Kernel** | [`Archimedean.log_two_step_mean`, `Archimedean.actual_five_archimedean`, `Archimedean.canonical_arch_mean`, `Short.five_window_archimedean`](Archimedean.lean) give the bound in `arch` for `fiveWindowArchimedeanMean q a n` after both fourth-root steps. The last theorem applies to any five strictly increasing positive positions in a `Short` progression, in particular to five hits. |
 | (7) · exact Vandermonde product | **Kernel** | [`windowProductNat_eq`, `windowProductNat_pos`](ActualWindowUpper.lean) identify the positive integer product of all ten absolute differences with the product of the list [`windowV`](VandermondeAverage.lean). |
 | (7) · parity and the odd part | **Kernel** | [`five_hit_product_dvd`, `five_hit_log_odd_complement_le`](DyadicVandermonde.lean) prove $32\mid V$ and $\log V_o\le\log V-5\log 2$ for positive $V$. This supplies the parity input of [`five_hit`](Local.lean). The local dyadic estimate below is separate. |
 | (7) · a single window | **Kernel** | [`Short.five_window_to_local`, `Short.log_q_half_le_logRoot`](ActualWindowUpper.lean) combine the four local inequalities with positivity and parity, then use $X\ge(\log q)/2$ for positive hit positions. |
@@ -52,9 +54,9 @@ The [local-input theorem `strong_and_super_of_actual_five_windows`](Main.lean) t
 | `spec` | **Open** | $G+B+X+\log(V_o)/20\le 2A-0.7$ |
 | `odd` | **Open** | $0.021(X-\log(V)/5)-(17/40)\log(V_o)\le G$ |
 | `dyadic` | **Open** | $-(17/4)\log 2\le B$ |
-| `arch` | **Open** | $A\le(2M+\log L+0.72)/4+(3/2)\cdot1.19$ |
+| `arch` | **Open** for the common $A$ | $A\le(2M+\log L+0.72)/4+(3/2)\cdot1.19$ |
 
-These estimates still require the spectral specialization and the local arguments over signs, pivots, embeddings and fourth roots. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. [`Upper`](Reduction.lean) remains conditional.
+For `arch`, [the bound on the finite complex mean](Archimedean.lean) is proved. The missing step is to identify this mean with the archimedean contribution $A$ in `spec`, weighted by local degrees. This requires tracking how conjugation permutes the choices with their multiplicities. The spectral specialization and the odd-prime and dyadic estimates also remain open. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. [`Upper`](Reduction.lean) remains conditional.
 
 ## §§4–5 · Signs and the determinant
 

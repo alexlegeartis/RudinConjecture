@@ -230,3 +230,32 @@ import StrongRudin
 #print axioms StrongRudin.log_positions_at_lag_le
 #print axioms StrongRudin.strong_and_super_of_actual_five_windows
 #print axioms StrongRudin.strong_and_super_of_records_and_five_windows
+
+#check StrongRudin.Short.five_window_archimedean
+#print axioms StrongRudin.Archimedean.mark_third
+#print axioms StrongRudin.Archimedean.four_mean_step_sq
+#print axioms StrongRudin.Archimedean.normSquared_pos
+#print axioms StrongRudin.Archimedean.tripNorm_pos
+#print axioms StrongRudin.Archimedean.stepASquared_pos
+#print axioms StrongRudin.Archimedean.four_mean_step_sq_of_pow
+#print axioms StrongRudin.Archimedean.four_mean_step_sq_le
+#print axioms StrongRudin.Archimedean.four_mean_log_le
+#print axioms StrongRudin.Archimedean.log_step_mean
+#print axioms StrongRudin.Archimedean.fourth_root_options
+#print axioms StrongRudin.Archimedean.lifted_admissible
+#print axioms StrongRudin.Archimedean.log_two_step_mean
+#print axioms StrongRudin.Archimedean.pair_sign_mean_product
+#print axioms StrongRudin.Archimedean.det_sign_mean_le
+#print axioms StrongRudin.Archimedean.five_pivot_distance_sum
+#print axioms StrongRudin.Archimedean.fmean_log_le_of_mean_le
+#print axioms StrongRudin.Archimedean.final_arch_mean_of_initial_squared
+#print axioms StrongRudin.Archimedean.perm_pair_mean
+#print axioms StrongRudin.Archimedean.initialPivotMoment_le
+#print axioms StrongRudin.Archimedean.actual_initial_pivot_moment_bound
+#print axioms StrongRudin.Archimedean.initialPair_third
+#print axioms StrongRudin.Archimedean.initialPhase_exact_expectation
+#print axioms StrongRudin.Archimedean.signed_initial_moment_bound
+#print axioms StrongRudin.Archimedean.actual_initialPair_admissible
+#print axioms StrongRudin.Archimedean.actual_five_archimedean
+#print axioms StrongRudin.Archimedean.canonical_arch_mean
+#print axioms StrongRudin.Short.five_window_archimedean

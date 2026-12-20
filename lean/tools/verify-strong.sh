@@ -38,6 +38,10 @@ assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
         "StrongRudin.strong_and_super_of_windows_and_upper",
         "StrongRudin.strong_and_super_of_records_and_upper",
         "StrongRudin.upper_of_actual_five_windows",
+        "StrongRudin.Archimedean.signed_initial_moment_bound",
+        "StrongRudin.Archimedean.actual_five_archimedean",
+        "StrongRudin.Archimedean.canonical_arch_mean",
+        "StrongRudin.Short.five_window_archimedean",
         "StrongRudin.strong_and_super_of_actual_five_windows",
         "StrongRudin.strong_and_super_of_records_and_five_windows"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}
