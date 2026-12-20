@@ -101,30 +101,36 @@ theorem Short.even {N K : ℕ} {q a : ℤ} (h : Short N K q a) : q % 2 = 0 := by
   dsimp [j,l] at *
   omega
 
-theorem Short.eight {N K : ℕ} {q a : ℤ} (h : Short N K q a) : 8 ∣ q := by
-  obtain ⟨v,hv⟩ := Int.dvd_of_emod_eq_zero h.even
+/-- With a primitive, square initial term, an even step which is not
+divisible by eight confines every hit to an even index. -/
+theorem even_hit_index {q a : ℤ} (hp : 0 < q) (sq : IsSquare a)
+    (cp : IsCoprime a q) (ev : q % 2 = 0) (hq : ¬ 8 ∣ q)
+    {i : ℕ} (hit : IsSquare (q*i+a)) : i % 2 = 0 := by
+  obtain ⟨v,hv⟩ := Int.dvd_of_emod_eq_zero ev
   have ha : a % 8 = 1 := by
-    rcases square_residues h.start with hbad|hgood
+    rcases square_residues sq with hbad|hgood
     · obtain ⟨w,hw⟩ := Int.dvd_of_emod_eq_zero hbad
-      obtain ⟨u,z,hz⟩ := h.primitive
+      obtain ⟨u,z,hz⟩ := cp
       have hx : (2:ℤ) ∣ 1 := ⟨u*2*w+z*v, by rw [← hz,hw,hv]; ring⟩
       norm_num at hx
     · exact hgood
+  have hi' := square_residues hit
+  have hh : q*i % 2 = 0 := by rw [hv,mul_assoc]; omega
+  have he : q*i % 8 = 0 := by omega
+  by_contra hn
+  have hi2 : (i:ℤ) % 2 ≠ 0 := by omega
+  obtain ⟨r,hr⟩ := one_class 8 (.inr rfl) hi2 0 0
+  have h₁ : q.toNat % 8 = r := hr q.toNat (by
+    rw [Int.toNat_of_nonneg hp.le,add_zero,mul_comm]; exact he)
+  have h₂ : 0 % 8 = r := hr 0 (by norm_num)
+  exact hq (Int.dvd_of_emod_eq_zero (by omega))
+
+theorem Short.eight {N K : ℕ} {q a : ℤ} (h : Short N K q a) : 8 ∣ q := by
   by_contra hq
   have sub : squareIndices N q a ⊆ inClass N q a 2 0 := by
     intro i hi
-    have hi' := square_residues ((mem_squareIndices ..).mp hi).2
-    have hh : q*i % 2 = 0 := by rw [hv,mul_assoc]; omega
-    have he : q*i % 8 = 0 := by omega
-    refine Finset.mem_filter.mpr ⟨hi,?_⟩
-    by_contra hn
-    have hi2 : (i:ℤ) % 2 ≠ 0 := by omega
-    obtain ⟨r,hr⟩ := one_class 8 (.inr rfl) hi2 0 0
-    have h₁ : q.toNat % 8 = r := hr q.toNat (by
-      rw [Int.toNat_of_nonneg h.positive.le,add_zero,mul_comm]; exact he)
-    have h₂ : 0 % 8 = r := hr 0 (by norm_num)
-    have hp := h.positive
-    exact hq (Int.dvd_of_emod_eq_zero (by omega))
+    exact Finset.mem_filter.mpr ⟨hi,even_hit_index h.positive h.start h.primitive h.even hq
+      ((mem_squareIndices ..).mp hi).2⟩
   have le := (Finset.card_le_card sub).trans (class_bound h 2 0 (by decide))
   have hc : (squareIndices N q a).card = K := h.count
   have ex := h.excess

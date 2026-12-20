@@ -485,7 +485,11 @@ bool shortImpossible(const mpq_class &slope, int h) {
   for (int i = 0; i < (int)left.size(); i++)
     for (int j = 0; j < (int)right.size(); j++) {
       int k = i + j + 1;
-      if (13 <= k && k <= last && 8 * (left[i] + right[j]) <= 3*k*k - 2*k)
+      // The same small table must also be valid for the eight records.
+      if (k < (early_window ? 5 : 13) || k > last) continue;
+      int bound = 3*k*k - 2*k;
+      if (k < 13 && (k & 1)) bound -= 2*k - 1; // exact 8*t_k
+      if (8 * (left[i] + right[j]) <= bound)
         return false;
     }
   return true;
@@ -553,7 +557,9 @@ bool modular(const Quart &q, Stats &st) {
         }
         for (int w = 0; w < SIEVEWORDS; w++)
           count += __builtin_popcountll(rem[w]);
-        if (count < K) {
+        // The shortest record has only five hits in this window.
+        constexpr int required = (early_window && spectral_window) ? 5 : K;
+        if (count < required) {
           live[m] = false;
           alive--;
         }

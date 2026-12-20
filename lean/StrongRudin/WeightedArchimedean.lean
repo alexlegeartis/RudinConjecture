@@ -129,27 +129,35 @@ private theorem twist_pair (x : Fin 4 → ℝ) (z : Fin 4 → ℂ) (d e : Signs)
 
 /-- Rechoosing the four square roots for any labeling reindexes the signs.
 Both initial coordinates acquire the same factor of absolute value one. -/
-theorem signedMean_eq (x : Fin 5 → ℝ) {z w : Label → Fin 4 → ℂ}
+theorem signedMean_eq_on {ι : Type*} [Fintype ι] (label : ι → Label) (x : Fin 5 → ℝ) {z w : Label → Fin 4 → ℂ}
     (h : ∀ σ i, (z σ i)^2 = (w σ i)^2) :
-    signedMean x z = signedMean x w := by
+    (fmean fun u : ι × Signs =>
+      let p := firstCoords x z (label u.1,u.2)
+      twoLifts p.1 p.2) =
+    (fmean fun u : ι × Signs =>
+      let p := firstCoords x w (label u.1,u.2)
+      twoLifts p.1 p.2) := by
   have ex (σ : Label) (i : Fin 4) : ∃ b : Bool, z σ i = phase b*w σ i := by
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp (h σ i) with u|u
     · exact ⟨false,by simp [phase,u]⟩
     · exact ⟨true,by simp [phase,u]⟩
   choose d hd using ex
-  let flip : InitialChoice → InitialChoice := fun u => (u.1,twist (d u.1) u.2)
+  let flip : ι × Signs → ι × Signs := fun u => (u.1,twist (d (label u.1)) u.2)
   have inv : Function.Involutive flip := by
     rintro ⟨σ,e⟩
     simp only [flip,twist_twice]
-  unfold signedMean fmean
-  apply congrArg (fun a : ℝ => a / (Fintype.card InitialChoice:ℝ))
+  unfold fmean
+  apply congrArg (fun a : ℝ => a / (Fintype.card (ι × Signs):ℝ))
   apply Fintype.sum_equiv (Function.Involutive.toPerm flip inv)
   rintro ⟨σ,e⟩
-  have zσ : z σ = fun k => phase (d σ k)*w σ k := funext (hd σ)
-  change twoLifts (firstCoords x z (σ,e)).1 (firstCoords x z (σ,e)).2 =
-    twoLifts (firstCoords x w (flip (σ,e))).1 (firstCoords x w (flip (σ,e))).2
+  have zσ : z (label σ) = fun k => phase (d (label σ) k)*w (label σ) k := funext (hd (label σ))
   simp only [flip,firstCoords,zσ]
   exact twist_pair _ _ _ _
+
+theorem signedMean_eq (x : Fin 5 → ℝ) {z w : Label → Fin 4 → ℂ}
+    (h : ∀ σ i, (z σ i)^2 = (w σ i)^2) :
+    signedMean x z = signedMean x w :=
+  signedMean_eq_on id x h
 
 /-- Evaluate the common value with the reference roots used for the
 finite complex estimate. -/
@@ -240,24 +248,35 @@ def complex (n : Fin 5 → ℕ) (x : Fin 5 → ℤ) : Lifts ℂ n x :=
     r'_pow := fun _ _ _ => referenceRoot_pow (by decide) _
     s'_pow := fun _ _ _ => referenceRoot_pow (by decide) _ }
 
-def atEmbedding (φ : F →+* ℂ) : ℝ :=
-  fmean fun u : InitialChoice =>
+def meanOn {ι : Type*} [Fintype ι] (label : ι → Label) (φ : F →+* ℂ) : ℝ :=
+  fmean fun v : ι × Signs =>
+    let u : InitialChoice := (label v.1,v.2)
     phases D.j (fun t => phases D.j (fun v =>
       let p := stepPair (D.r' u t) v
       logNorm (φ p.1) (φ p.2)) (D.s' u t)) (D.s u)
 
 /-- All field operations are performed before applying the embedding.
 The resulting mean is independent of both the embedding and the roots. -/
-theorem atEmbedding_eq (φ : F →+* ℂ) :
-    D.atEmbedding φ = canonicalFinalMean (fun i => n i) (fun i => x i) := by
+theorem meanOn_eq {ι : Type*} [Fintype ι] (label : ι → Label) (φ : F →+* ℂ) :
+    D.meanOn label φ = fmean (fun v : ι × Signs =>
+      let z (σ : Label) (i : Fin 4) :=
+        referenceRoot 2 (((n (σ 4):ℝ) - n (σ (labelSlot i)):ℝ):ℂ)
+      let p := firstCoords (fun i => x i) z (label v.1,v.2)
+      twoLifts p.1 p.2) := by
   let z (σ : Label) (i : Fin 4) := φ (D.z σ i)
   have hz (σ : Label) (i : Fin 4) :
       (z σ i)^2 = (((n (σ 4):ℝ) - n (σ (labelSlot i)):ℝ):ℂ) := by
     simp only [z,← map_pow,D.z_sq,map_sub,map_natCast,Complex.ofReal_sub,Complex.ofReal_natCast]
-  rw [← signedMean_canonical _ _ z hz]
-  unfold signedMean atEmbedding
+  let w (σ : Label) (i : Fin 4) :=
+    referenceRoot 2 (((n (σ 4):ℝ) - n (σ (labelSlot i)):ℝ):ℂ)
+  have hw (σ : Label) (i : Fin 4) : (z σ i)^2 = (w σ i)^2 :=
+    (hz σ i).trans (referenceRoot_pow (by decide) _).symm
+  refine Eq.trans ?_ (signedMean_eq_on label (fun i => (x i:ℝ)) hw)
+  unfold meanOn
   apply congrArg fmean
-  funext u
+  funext v
+  let u : InitialChoice := (label v.1,v.2)
+  dsimp only
   have eq : (φ (fieldPair x D.z u).1,φ (fieldPair x D.z u).2) =
       firstCoords (fun i => x i) z u := by
     simp only [firstCoords,fieldPair,initialPair,signedMinor,z,map_mul,map_sub,
@@ -267,6 +286,12 @@ theorem atEmbedding_eq (φ : F →+* ℂ) :
   intro t ht
   exact step_mean_map φ D.j_sq logNorm_phase (D.r'_pow u t ht) (D.s'_pow u t ht)
     (fun _ _ => rfl)
+
+def atEmbedding (φ : F →+* ℂ) : ℝ := D.meanOn id φ
+
+theorem atEmbedding_eq (φ : F →+* ℂ) :
+    D.atEmbedding φ = canonicalFinalMean (fun i => n i) (fun i => x i) :=
+  D.meanOn_eq id φ
 
 /-- Use one embedding per infinite place with its local degree, or list
 all embeddings with multiplicity one. -/

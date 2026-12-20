@@ -281,3 +281,31 @@ import StrongRudin
 #print axioms StrongRudin.upper_of_three_local_estimates
 #print axioms StrongRudin.strong_and_super_of_three_local_estimates
 #print axioms StrongRudin.strong_and_super_of_records_and_three_local_estimates
+
+#check StrongRudin.strong_and_super_of_fixed_pivot
+#check StrongRudin.SmallCertificate.records
+#print axioms StrongRudin.shifted_gap_four
+#print axioms StrongRudin.step24_unique
+#print axioms StrongRudin.even_hit_index
+#print axioms StrongRudin.strong_and_super_of_gap
+#print axioms StrongRudin.RecordBlock.even
+#print axioms StrongRudin.RecordBlock.eightRecords_iff_exclusion
+#print axioms StrongRudin.RecordBlock.Candidate.le_span
+#print axioms StrongRudin.RecordBlock.Candidate.nine_prefix
+#print axioms StrongRudin.RecordBlock.Candidate.exclude
+#print axioms StrongRudin.Archimedean.fmean_product
+#print axioms StrongRudin.Archimedean.signedMean_eq_on
+#print axioms StrongRudin.Archimedean.Lifts.meanOn_eq
+#print axioms StrongRudin.FixedPivot.weighted_mean_eq
+#print axioms StrongRudin.FixedPivot.mean_le
+#print axioms StrongRudin.FixedPivot.value_le
+#print axioms StrongRudin.FixedPivot.one_window
+#print axioms StrongRudin.FixedPivot.sum_pivot_log
+#print axioms StrongRudin.FixedPivot.average
+#print axioms StrongRudin.FixedPivot.envelope
+#print axioms StrongRudin.FixedPivot.start_positive
+#print axioms StrongRudin.FixedPivot.gap
+#print axioms StrongRudin.FixedPivot.record_cap
+#print axioms StrongRudin.SmallCertificate.early
+#print axioms StrongRudin.SmallCertificate.records
+#print axioms StrongRudin.strong_and_super_of_fixed_pivot

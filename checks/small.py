@@ -38,7 +38,7 @@ def emit(data):
     # Only the first choice is split into lemmas, to limit kernel memory.
     # Definitional equality checks that these are exactly all branches.
     cases = range(1, 13)
-    print("import StrongRudin.Reduction\nnamespace StrongRudin.Search")
+    print("import StrongRudin.PivotAverages\nnamespace StrongRudin.Search")
     print("set_option maxRecDepth 100000\nset_option maxHeartbeats 50000000")
     print("def cols (c : Nat) : Nat :=\n  " + tree(0, 96))
     print("def table (b c : Nat) : Nat := (cols c >>> (97*b)) &&& (2^97-1)")
@@ -56,6 +56,17 @@ def emit(data):
           *(f"pass{i}" for i in cases))
     print("""theorem small_certificate (h : Arithmetic 8 12 table) :
     Certificate 8 12 := ⟨table, small_pass, h⟩
+theorem record_pass : RecordBlock.Small table := by
+  have h : ∀ k : Fin 4, RecordBlock.pass table (k.val+4) = true := by decide +kernel
+  intro j lo hi
+  have ok := h ⟨j-4,by omega⟩
+  simpa only [Nat.sub_add_cancel lo] using ok
+theorem joint_certificate (h : Arithmetic 8 12 table)
+    (g : RecordBlock.Arithmetic table) : SmallCertificate :=
+  ⟨table, small_pass, record_pass, h, g⟩
+#print axioms joint_certificate
+#check joint_certificate
+#print axioms record_pass
 #print axioms small_pass
 #print axioms small_certificate
 #check small_certificate

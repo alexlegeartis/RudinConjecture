@@ -20,9 +20,11 @@ struct Row {
   // Reserve positions last,...,h+1 as late as their bounds permit.
   // Any feasible next hit lies at or below the returned limit.
   int limit(int h, int last) const {
+    // The four shortest records use only their span, with no prefix cap.
+    const bool prefix = !early_window || (spectral_window && last + 1 >= K);
     int hi = W;
     for (int i = last; i > h; --i) {
-      if (!early_window || spectral_window) hi = min(hi, i * stride);
+      if (prefix) hi = min(hi, i * stride);
       if (hi < i) return -1;
       int j = hi / 64;
       u64 y = x[j] & (~0ULL >> (63 - hi % 64));
@@ -32,7 +34,7 @@ struct Row {
       }
       hi = 64 * j + 62 - __builtin_clzll(y);
     }
-    return early_window && !spectral_window ? hi : min(hi, h * stride);
+    return prefix ? min(hi, h * stride) : hi;
   }
   // Intersect with the set represented by r translated by t.
   void adj(const Row &r, int t) {
@@ -196,9 +198,9 @@ struct Search {
 #ifdef EARLY_WINDOW
 bool exclude() {
   const int last = spectral_window ? K : 21;
-  for (int k = K; k <= last; k++) {
+  for (int k = spectral_window ? 5 : K; k <= last; k++) {
     const int t = (k % 2 ? 3*k*k - 4*k + 1 : 3*k*k - 2*k) / 8;
-    const int span = spectral_window ? W : t - 1;
+    const int span = spectral_window ? (k < K ? t : W) : t - 1;
     assert(span <= W);
     Search S;
     S.s[0] = 0;
@@ -259,8 +261,9 @@ int main() {
   cout << "Primitive packets only. ";
 #endif
 #if defined(SPECTRAL_WINDOW) || defined(RECORD_WINDOW)
-  cout << "Verified the anchored exclusion for K=" << (early_window ? "13..21" : "22..248")
-       << " with 8 | q, q != 24, q <= 2^4000" << endl;
+  if (early_window) cout << "Checked record spans and the common 9-hit window" << endl;
+  else cout << "Verified the anchored exclusion for K=22..248"
+            << " with 8 | q, q != 24, q <= 2^4000" << endl;
 #else
   cout << "Verified step range from " << low << " to 2^" << HEIGHT_BITS << endl;
 #endif

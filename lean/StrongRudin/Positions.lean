@@ -53,9 +53,9 @@ theorem record_iff (N : ℕ) : Record N ↔ 8 ≤ N ∧ ∃ j, N = idx j + 1 := 
     exact ⟨hn,lt_of_le_of_lt (bench_le (j:=j) (by omega))
       (bench_lower (j:=j) (by omega))⟩
 
-/-- Any noninitial block of at least thirteen hits spans strictly more
+/-- Any noninitial block of at least five hits spans strictly more
 positions than the initial block. -/
-theorem shifted_gap {s m : ℕ} (hs : 1 ≤ s) (hm : 12 ≤ m) :
+theorem shifted_gap_four {s m : ℕ} (hs : 1 ≤ s) (hm : 4 ≤ m) :
     idx s + idx m < idx (s+m) := by
   have e₁ : root s ≤ 3*s+2 := by unfold root; split <;> omega
   have e₂ : root m ≤ 3*m+2 := by unfold root; split <;> omega
@@ -63,11 +63,14 @@ theorem shifted_gap {s m : ℕ} (hs : 1 ≤ s) (hm : 12 ≤ m) :
   have h₁ := Nat.pow_le_pow_left e₁ 2
   have h₂ := Nat.pow_le_pow_left e₂ 2
   have h₃ := Nat.pow_le_pow_left e₃ 2
-  have hsm : 12*s + m ≤ s*m + 12 := by
-    have h : 0 ≤ ((s:ℤ)-1)*((m:ℤ)-12) := mul_nonneg (by omega) (by omega)
-    have he : (12:ℤ)*s+m ≤ (s:ℤ)*m+12 := by linarith
+  have hsm : 4*s + m ≤ s*m + 4 := by
+    have h : 0 ≤ ((s:ℤ)-1)*((m:ℤ)-4) := mul_nonneg (by omega) (by omega)
+    have he : (4:ℤ)*s+m ≤ (s:ℤ)*m+4 := by linarith
     exact_mod_cast he
   nlinarith [root_identity s, root_identity m, root_identity (s+m)]
+
+theorem shifted_gap {s m : ℕ} (hs : 1 ≤ s) (hm : 12 ≤ m) :
+    idx s + idx m < idx (s+m) := shifted_gap_four hs (by omega)
 
 theorem first_index {a : ℤ} (ha : IsSquare a) (hc : IsCoprime a 24) :
     ∃ s, a = 24*(idx s:ℤ)+1 := by
@@ -97,32 +100,37 @@ theorem first_index {a : ℤ} (ha : IsSquare a) (hc : IsCoprime a 24) :
   obtain ⟨s,hs⟩ := (index_iff n).mp (by rw [← hn]; exact ⟨r,hr⟩)
   exact ⟨s,by rw [← hs]; exact hn⟩
 
+open Finset in
+theorem step24_unique {j : ℕ} (lo : 4 ≤ j) {a : ℤ}
+    (sq : IsSquare a) (hc : IsCoprime a 24)
+    (many : j+1 ≤ QZ (idx j+1) 24 a) : a = 1 := by
+  obtain ⟨s,hs⟩ := first_index sq hc
+  by_cases hz : s = 0
+  · rw [hs,hz]; decide
+  have gap := shifted_gap_four (show 1 ≤ s by omega) lo
+  have sub : squareIndices (idx j+1) 24 a ⊆ (range j).image (fun i => idx (s+i)-idx s) := by
+    intro i hi
+    obtain ⟨lt,is⟩ := (mem_squareIndices ..).mp hi
+    obtain ⟨k,hk⟩ := (index_iff (idx s+i)).mp (by
+      rw [show 24*((idx s+i:ℕ):ℤ)+1 = 24*(i:ℤ)+a by push_cast; rw [hs]; ring]
+      exact is)
+    have lower := idx_strict.le_iff_le.mp (show idx s ≤ idx k by omega)
+    have upper := idx_strict.lt_iff_lt.mp (show idx k < idx (s+j) by omega)
+    exact mem_image.mpr ⟨k-s,mem_range.mpr (by omega),by rw [Nat.add_sub_of_le lower]; omega⟩
+  have bound := (card_le_card sub).trans (card_image_le.trans (card_range j).le)
+  unfold QZ at many
+  omega
+
 theorem Short.ne24 {N K : ℕ} {q a : ℤ} (h : Short N K q a) : q ≠ 24 := by
   rintro rfl
-  obtain ⟨s,hs⟩ := first_index h.start h.primitive
-  have hs' : 1 ≤ s := by
-    by_contra! hz
-    have he : s = 0 := by omega
-    exact h.different ⟨rfl,by rw [hs,he]; decide⟩
-  have hg := shifted_gap hs' (show 12 ≤ K-1 by have := h.many; omega)
+  have hk := h.many
   have hspan := span_bound h.excess
-  let S := (Finset.range (K-1)).image (fun j => idx (s+j))
-  have sub : (squareIndices N 24 a).image (fun i => idx s + i) ⊆ S := by
-    intro n hn
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hn
-    obtain ⟨hi,his⟩ := (mem_squareIndices ..).mp hi
-    obtain ⟨j,hj⟩ := (index_iff (idx s+i)).mp (by
-      rw [show 24*((idx s+i:ℕ):ℤ)+1 = 24*(i:ℤ)+a by push_cast; rw [hs]; ring]
-      exact his)
-    have lo : s ≤ j := idx_strict.le_iff_le.mp (by omega)
-    have up : j < s+(K-1) := idx_strict.lt_iff_lt.mp (by omega)
-    exact Finset.mem_image.mpr ⟨j-s,Finset.mem_range.mpr (by omega),
-      by rw [Nat.add_sub_of_le lo,← hj]⟩
-  have hh := (Finset.card_le_card sub).trans
-    (Finset.card_image_le.trans (Finset.card_range (K-1)).le)
-  rw [Finset.card_image_of_injective _ (fun _ _ he => Nat.add_left_cancel he)] at hh
-  have hc : (squareIndices N 24 a).card = K := h.count
-  have := h.many
-  omega
+  have sub : squareIndices N 24 a ⊆ squareIndices (idx (K-1)+1) 24 a := by
+    intro i hi
+    rw [mem_squareIndices] at hi ⊢
+    exact ⟨by omega,hi.2⟩
+  have cnt : QZ N 24 a ≤ QZ (idx (K-1)+1) 24 a := Finset.card_le_card sub
+  have := h.count
+  exact h.different ⟨rfl,step24_unique (show 4 ≤ K-1 by omega) h.start h.primitive (by omega)⟩
 
 end StrongRudin

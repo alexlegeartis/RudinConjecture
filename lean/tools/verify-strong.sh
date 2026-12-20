@@ -48,6 +48,13 @@ assert {"StrongRudin.strong_and_super_of_bounds", "StrongRudin.five_hit",
         "StrongRudin.upper_of_three_local_estimates",
         "StrongRudin.strong_and_super_of_three_local_estimates",
         "StrongRudin.strong_and_super_of_records_and_three_local_estimates",
+        "StrongRudin.RecordBlock.eightRecords_iff_exclusion",
+        "StrongRudin.RecordBlock.Candidate.nine_prefix",
+        "StrongRudin.RecordBlock.Candidate.exclude",
+        "StrongRudin.FixedPivot.weighted_mean_eq",
+        "StrongRudin.FixedPivot.gap", "StrongRudin.FixedPivot.record_cap",
+        "StrongRudin.SmallCertificate.records",
+        "StrongRudin.strong_and_super_of_fixed_pivot",
         "StrongRudin.strong_and_super_of_actual_five_windows",
         "StrongRudin.strong_and_super_of_records_and_five_windows"} <= required
 allowed = {"propext", "Classical.choice", "Quot.sound"}

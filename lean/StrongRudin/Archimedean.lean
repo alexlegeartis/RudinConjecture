@@ -616,7 +616,7 @@ end StrongRudin.Archimedean
 namespace StrongRudin.Archimedean
 open Finset Real
 
-private theorem fmean_product {α β : Type*} [Fintype α] [Fintype β] (f : α × β → ℝ) :
+theorem fmean_product {α β : Type*} [Fintype α] [Fintype β] (f : α × β → ℝ) :
     fmean f = fmean (fun a => fmean (fun b => f (a,b))) := by
   simp only [fmean,Fintype.sum_prod_type,Fintype.card_prod,Nat.cast_mul,
     div_eq_mul_inv,← sum_mul]

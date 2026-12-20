@@ -56,12 +56,12 @@ def spectral():
     refl=2*hi(2)-2*(1+q)*lo(14,9)+2*q*hi(10,9)
     const=-gamma-lo(628,100)+(ent+refl/2)/ell
     assert const<-F(72,100)
-    assert hi(12,5)/2 + hi(3)/4 < F(72,100)
+    assert hi(4)/2 + hi(3)/4 < F(976,1000)
     assert hi(10)/2 + hi(4,3)/8 < F(119,100)
     # Above 1 the four costs for integral width are bounded by these four terms.
     assert (1+F(1,2)+2*F(3,4))/4 == F(3,4)
-    # The pivot accounts for 2/5 of all pair valuations.
-    assert F(2,5)/2 + F(3,5)*F(3,8) == F(17,40)
+    # Keep the four distances to the fixed pivot separate.
+    assert F(1,2)-F(3,8)==F(1,8)
     # Every integral chart has the same Jacobian up to sign.
     # Compare coefficients by evaluating the quadratic at three points.
     for t in (-2,0,2):
@@ -147,7 +147,19 @@ def finite():
     # The same height bound for every quartet in each search.
     for r,L,h in [(9,96,4600),(21,2020,4274)]:
         assert (r-1)*(1+4*L.bit_length()) + 4000*r <= h*(r-1)
+    assert 4*(96).bit_length() + 3600*5//4 <= 4600
     assert t(12)==51 and t(13)>52
+    # Each entry is the exact maximum over odd steps and square starts.
+    squares = {i*i%64 for i in range(64)}
+    caps = [max(sum((a+q*i)%64 in squares for i in range(t(k)+1))
+                for q in range(1,64,2) for a in squares) for k in range(5,13)]
+    assert caps == [3,4,4,6,7,9,10,11]
+    for k in range(5,13):
+        assert t(k)//2<=t(k-1)
+        assert 8*t(k)==3*k*k-2*k-((2*k-1) if k%2 else 0)
+    for k in range(9,13):
+        assert all(t(k)-t(k-i) <= 12*i for i in range(1,k-4))
+    print('The eight record thresholds and the odd-step residue bounds passed.')
     assert [t(k) for k in range(1,6)]==[0,1,2,5,7]
     assert all(t(k)==((3*(k-1)+(1 if k%2 else 2))**2-1)//24 for k in range(1,251))
     assert t(248) == (3*248**2-2*248)//8 == 23002
@@ -191,17 +203,23 @@ def final_check():
     # Jensen, one bound for each of the ten distances over the windows.
     assert prod(F(4,j)**(5-j) for j in range(1,5))==F(2**15,9)
     assert lo(2**15,9)>F(819,100)
-    a=F(21,1000); b=F(17,40)
-    c=b+a/5-F(1,20)
-    d=F(72,200)+3*F(119,100)-F(7,10)+(F(17,4)-5*(b-F(1,20)))*hi(2)
-    assert c<F(38,100) and d<F(488,100)
-    c=F(38,100)
-    # A = max(K,249). U is increasing and U(A)/A is decreasing.
-    w,z=F(43,10),F(177,100)
-    assert 10*c+F(1,2)<=w and F(488,100)-F(819,100)*c<=z
-    assert 3*13**2 < 8*64 and hi(64)<8*F(52,100) and F(2,13)<F(52,100)
-    assert 3*249**2 <= 384*2*244
-    assert w*hi(384)+z+F(52,100)<F(27888,1000) and w<F(27888,1000)
+    assert prod(F(4,j) for j in range(1,5))==F(32,3)
+    assert lo(32,3)>F(2367,1000)
+    a=F(21,1000)
+    c=F(3,8)-F(1,12)
+    d=F(1,8)+a/2+F(1,12)
+    z=F(976,2000)+3*F(119,100)-F(7,10)+F(17,4)*hi(2)
+    assert c==F(7,24) and d==F(5,24)+a/2 and z<F(6304,1000)
+    w=10*c+4*d+F(1,2)
+    assert w==F(4292,1000)
+    u=F(6304,1000)-c*(F(819,100)+5*lo(2))-d*F(2367,1000)
+    assert u<F(2388,1000)
+    # One window of span at most 51 can take U=256.
+    assert 4*51<=256
+    assert w*hi(256)+F(2388,1000)<a*3600*lo(2)/2
+    # Convex on [5,249]. Thereafter U/K is decreasing.
+    assert all(3*k*k <= 380*2*(k-4) for k in (5,249))
+    assert w*hi(380)+F(2388,1000)<F(27888,1000) and w<F(27888,1000)
     assert a/2*F(32,3)==F(27888,249000)
     print('The spectral estimate implies 3 log q < 32 max(K,249).')
     print('All scalar checks passed.')

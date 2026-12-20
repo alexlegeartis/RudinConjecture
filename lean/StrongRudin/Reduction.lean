@@ -85,15 +85,17 @@ def Upper : Prop :=
   ∀ N K q a, Short N K q a → 8 ∣ q →
     0.021 * Real.log q / 2 ≤ windowRate K
 
-/-- Both conjectures share the same six mathematical inputs. -/
-theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
-    (early : Certificate 8 12)
-    (windows : Certificate 20 101)
-    (det : Determinant) (upper : Upper) : Claim ∧ SuperClaim := by
+/-- Only the final strict step bound is needed by the two searches
+and the determinant comparison. -/
+theorem strong_and_super_of_gap (hs : Through52) (hu : Unique52)
+    (early : Certificate 8 12) (windows : Certificate 20 101)
+    (det : Determinant)
+    (gap : ∀ {N K : ℕ} {q a : ℤ}, Short N K q a → 3*Real.log (q:ℝ) < 32*max (K:ℝ) 249) :
+    Claim ∧ SuperClaim := by
   apply from_short hs hu
   intro N K q a h
   have h8 := h.eight
-  have hU := spectral_envelope (K := (K:ℝ)) (by exact_mod_cast h.many) (upper N K q a h h8)
+  have hU := gap h
   by_cases hk : 249 ≤ K
   · have hk' : (249:ℝ) ≤ K := by exact_mod_cast hk
     rw [max_eq_left hk'] at hU
@@ -105,5 +107,14 @@ theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
   by_cases he : K ≤ 21
   · exact early.exclude h (by omega) hq (small_window h he)
   · exact windows.exclude h (by omega) hq (window_of_short h (by omega) (by omega))
+
+/-- Both conjectures share the same six mathematical inputs. -/
+theorem strong_and_super_of_bounds (hs : Through52) (hu : Unique52)
+    (early : Certificate 8 12)
+    (windows : Certificate 20 101)
+    (det : Determinant) (upper : Upper) : Claim ∧ SuperClaim := by
+  apply strong_and_super_of_gap hs hu early windows det
+  intro N K q a h
+  exact spectral_envelope (by exact_mod_cast h.many) (upper N K q a h h.eight)
 
 end StrongRudin

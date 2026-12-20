@@ -1,5 +1,5 @@
 import StrongRudin.ThreeColumn
-import StrongRudin.WeightedArchimedean
+import StrongRudin.PivotAverages
 
 /-! The determinant argument gives the large-step inequality in §5.
 The joint statements still take the base, finite and spectral inputs. -/
@@ -51,5 +51,13 @@ theorem strong_and_super_of_records_and_three_local_estimates (base : EightRecor
     (estimates : ThreeLocalEstimates) : Claim ∧ SuperClaim :=
   strong_and_super_of_records_and_upper base early windows
     (upper_of_three_local_estimates estimates)
+
+/-- No separate base-case hypothesis. Both the small masks and the
+nine-hit search use the same table, whose arithmetic must be justified. -/
+theorem strong_and_super_of_fixed_pivot (early : SmallCertificate)
+    (windows : Certificate 20 101) (est : FixedPivot.Estimates) : Claim ∧ SuperClaim :=
+  let base := early.records est
+  strong_and_super_of_gap base.through base.unique early.early windows determinant_verified
+    (FixedPivot.gap est)
 
 end StrongRudin
