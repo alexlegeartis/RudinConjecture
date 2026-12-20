@@ -1,28 +1,33 @@
 # Rudin's conjecture on squares in arithmetic progressions
 
-A preprint by **Alexey Kravatskiy** (MIRIAI, Moscow) on the implication from [abc](https://en.wikipedia.org/wiki/Abc_conjecture) to [Rudin’s original conjecture](https://en.wikipedia.org/wiki/Rudin%27s_conjecture). The proof and its Lean 4 formalization were developed with OpenAI’s Dot.
+**Rudin's original conjecture is now proved unconditionally in Lean.** There is an absolute constant $C$ such that every integer arithmetic progression of length $N$ and nonzero common difference contains at most $C\sqrt{N}$ squares.
 
-[Read the preprint (PDF)](preprint/rudin-abc.pdf) · [LaTeX source and bibliography](./preprint/README.md) · [Lean verification](lean/README.md) · [Exact Lean theorem](lean/RudinABC/FixedExponent.lean)
+[Lean proof](lean/integration/Unconditional.lean) · [Replay instructions](lean/README.md#unconditional-replay) · [Build and axiom audit](https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931) · [Original preprint](https://arxiv.org/abs/2611.37753)
 
-## Result
+## From a conditional proof to an unconditional one
 
-Assume the classical integer [**abc conjecture**](https://en.wikipedia.org/wiki/Abc_conjecture) at one fixed exponent $1+\varepsilon$, with $0<\varepsilon<1/3$. Then every arithmetic progression of length $N$ and nonzero common difference contains $O(\sqrt N)$ squares, with a constant independent of its initial term and common difference. This proves the original square-root bound under the stated hypothesis. It does not prove the stronger claim that the progression $1,25,49,\ldots$ always attains the maximum for $N\ge6$.
+**27 November 2026.** We proved the square-root bound assuming the classical abc conjecture and [published the proof](https://github.com/alexlegeartis/RudinConjecture/commit/0b9ea71b22ce178ce0cc22741ac3720caa3991cd). The argument uses Gaussian factorization to turn five representations of an integer as a sum of two squares into quartic equations. The abc bound controls the common difference, and a count of square roots modulo that difference gives the result. Later that day we [formalized the implication in Lean 4](https://github.com/alexlegeartis/RudinConjecture/commit/3fd777450db94362b38a173a2b0652daca43a6e7), with abc as an explicit hypothesis.
 
-The proof uses five representations of the same integer as a sum of two squares. Gaussian factorization and the Plücker relation give quartic equations to which abc applies. A weighted cut argument bounds the common difference polynomially, and a count of roots modulo that difference gives the square-root bound. The [introduction](preprint/rudin-abc.pdf#page=1) explains the difference from the earlier circle and $abc$ approaches.
+**7 December 2026.** Levent Alpöge [announced a proof of abc](https://x.com/__alpoge__/status/2130080183470411888) with an unnamed collaborator. The [archive released with the announcement](https://alpo.ge/statements_only.tar.gz) contained Lean statements but no proofs, so it did not supply the missing input for our formalization.
 
-## Contributions and AI use
+**11 December 2026.** OpenAI released [its abc preprint](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf) and [the Lean proof of classical abc over the integers](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean). Andrew Sutherland [independently checked the formalization](https://math.mit.edu/~drew/abc/#classicalabc).
 
-Alexey Kravatskiy posed the problem and asked whether the Riemann hypothesis could be used to prove Rudin’s conjecture. OpenAI’s Dot, using GPT-6.2 Astra with Ultra reasoning effort, proposed the route through the classical abc conjecture and developed the conditional proof. At Kravatskiy’s request, Dot also formalized the same argument in Lean 4.
+**13 December 2026.** We plugged OpenAI's Lean proof of abc into our November implication. The [combined build](https://github.com/alexlegeartis/RudinConjecture/actions/runs/49099745931) checks both the uniform bound for integer progressions and the exact `Qmax` statement from Formal Conjectures. Both depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Build and status
+The [strong form of Rudin's conjecture](https://github.com/alexlegeartis/RudinConjecture/tree/strong-rudin/strong), which asks whether $1,25,49,\ldots$ always attains the exact maximum for $N\ge6$, remains open.
 
-With TeX Live and `latexmk` installed, run:
+## Reproduce the proof
 
-    cd preprint
-    latexmk -pdf rudin-abc.tex
+From the repository root, run:
 
-The [Lean 4 project](lean/README.md) verifies the full range $0<\varepsilon<1/3$ under the abc bound at any one fixed exponent. The endpoint is [`RudinABC.formalConjectures_fixed_exponent_abc_implies_rudin`](lean/RudinABC/FixedExponent.lean), using the pinned DeepMind `Qmax` and radical definitions. The [previous check](lean/RudinABC/PinnedDeepMind.lean) specializes the arithmetic argument to $\varepsilon=1/4$ and derives the implication from classical abc at all exponents.
+```sh
+bash lean/integration/openai-abc/verify.sh
+```
 
-## Cite
+The [original conditional Lean project](lean/README.md#original-conditional-project) and [preprint source](preprint/README.md) are preserved.
 
-Alexey Kravatskiy, *Rudin's Conjecture on Squares in Arithmetic Progressions from the abc Conjecture*, preprint, November 2026. For a reproducible citation, use a GitHub permalink to the version you read. Citation metadata is in [`CITATION.cff`](CITATION.cff).
+## Credits and citation
+
+Alexey Kravatskiy posed the problem. OpenAI's Dot proposed the route through abc and helped develop and formalize the conditional proof. OpenAI supplied the separate proof of abc.
+
+Alexey Kravatskiy, [*Rudin's Conjecture on Squares in Arithmetic Progressions from the abc Conjecture*](https://arxiv.org/abs/2611.37753), arXiv:2611.37753, 27 November 2026. For the unconditional conclusion, cite OpenAI's abc proof as well. See [citation metadata](CITATION.cff).

@@ -1,0 +1,29 @@
+--- a/RudinABC/PrimeCases.lean
++++ b/RudinABC/PrimeCases.lean
+@@ -35,7 +35,7 @@
+     by_contra! hn0
+     exact split_not_dvd_star hp hpodd hn (dvd_of_multiplicity_pos (Nat.pos_of_ne_zero hn0))
+   rw [hh,multiplicity_mul hπ (FiniteMultiplicity.of_prime_left hπ (hh ▸ hp0)),
+-    multiplicity_self,hstar0,Nat.add_zero]
++    multiplicity_self (FiniteMultiplicity.of_prime_left hπ hπ.ne_zero),hstar0,Nat.add_zero]
+ 
+ /-- At an odd split prime the two conjugate exponents add to the rational
+ norm exponent. This equality is used independently at every one of the five labels. -/
+@@ -73,7 +73,7 @@
+   have hpnorm : p ∣ normN (p:GaussianInt) := by rw [normN_natCast]; exact dvd_pow_self p (by decide)
+   have hprobe (u : GaussianInt) (hu : u≠0) :
+       (normN u).factorization p = 2*multiplicity (p:GaussianInt) u := by
+-    simpa [multiplicity_self,two_mul] using gauss_multiplicity_norm hπ hp hpnorm hu
++    simpa [multiplicity_self (FiniteMultiplicity.of_prime_left hπ hπ.ne_zero),two_mul] using gauss_multiplicity_norm hπ hp hpnorm hu
+   have heq : multiplicity (p:GaussianInt) z = multiplicity (p:GaussianInt) w := by
+     have h₁ := hprobe z hz
+     have h₂ := hprobe w hw
+@@ -104,7 +104,7 @@
+   rw [hp,multiplicity_mul ramifiedProbe_prime (FiniteMultiplicity.of_prime_left ramifiedProbe_prime
+       (hp ▸ (by decide : (2:GaussianInt) ≠ 0))),
+     ← multiplicity_eq_of_associated_right (a := ramifiedProbe) ramifiedProbe_assoc,
+-    multiplicity_self]
++    multiplicity_self (FiniteMultiplicity.of_prime_left ramifiedProbe_prime ramifiedProbe_prime.ne_zero)]
+ 
+ private theorem ramified_norm_value {z : GaussianInt} (hz : z≠0) :
+     (normN z).factorization 2 = multiplicity ramifiedProbe z := by
