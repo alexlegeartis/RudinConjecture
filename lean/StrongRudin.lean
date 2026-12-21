@@ -252,5 +252,7 @@ import StrongRudin.Pilot01211DyadicContent
 import StrongRudin.Pilot01211PositiveHeight
 import StrongRudin.Pilot01211DyadicAperiodic
 import StrongRudin.Pilot01211HeightBits
+import StrongRudin.Pilot01211Height64
+import StrongRudin.Pilot0124Height64
 import StrongRudin.Pilot01211RecurrenceCoordinates
 import StrongRudin.Pilot0236PhysicalFifth

@@ -784,3 +784,7 @@ import StrongRudin
 #print axioms StrongRudin.ThirdShortModel.ThirdOnlyRows.sound
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.bit_step
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.normalized_seed32
+#print axioms StrongRudin.Quartet.Pilot01211.Height64.height64
+#print axioms StrongRudin.Quartet.Pilot01211.Height64.odd_caps_of_heightTraces
+#print axioms StrongRudin.Quartet.Pilot0124.Height64.seed_height
+#print axioms StrongRudin.Quartet.Pilot0124.Height64.odd_caps_of_exact_doubling
