@@ -213,3 +213,6 @@ import StrongRudin.TameEisensteinOrder
 import StrongRudin.ThirdEarlyIngress
 import StrongRudin.ThreeAdicOrder
 import StrongRudin.Pilot01211ThreeParity
+import StrongRudin.Pilot01211LocalFiveEleven
+import StrongRudin.Pilot01211Pure31
+import StrongRudin.ThirdProjective

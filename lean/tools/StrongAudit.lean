@@ -713,3 +713,10 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeEvenOrders
 #print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeStripSquares
 #print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeZeroEndpointMasksCore
+
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotFiveCollision
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotElevenCollision
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotFiveOriginalUnitPair
+#print axioms StrongRudin.Quartet.Pilot01211.Pure31.point31_finite_on_curve
+#print axioms StrongRudin.ThirdShortModel.IntSource.projectiveThirdFlag_false_in_window
+#print axioms StrongRudin.ThirdShortModel.IntSource.primitiveRootFlags_of_projective
