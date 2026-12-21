@@ -708,3 +708,8 @@ import StrongRudin
 #print axioms StrongRudin.ThirdEarlyRecords.RootWitnesses.length_le_survey
 #print axioms StrongRudin.ThirdEarlyRecords.normalizedAt_of_four
 #print axioms StrongRudin.ThirdEarlyRecords.not_third_at_normalized_hits
+#print axioms StrongRudin.ThreeAdicOrder.exists_order
+#print axioms StrongRudin.ThreeAdicOrder.square_product_even
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeEvenOrders
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeStripSquares
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeZeroEndpointMasksCore

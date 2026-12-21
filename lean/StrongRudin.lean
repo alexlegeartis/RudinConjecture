@@ -211,3 +211,5 @@ import StrongRudin.Pivot24QuotientReductionCore
 import StrongRudin.Pivot24KernelCore
 import StrongRudin.TameEisensteinOrder
 import StrongRudin.ThirdEarlyIngress
+import StrongRudin.ThreeAdicOrder
+import StrongRudin.Pilot01211ThreeParity
