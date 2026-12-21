@@ -720,3 +720,9 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.Pure31.point31_finite_on_curve
 #print axioms StrongRudin.ThirdShortModel.IntSource.projectiveThirdFlag_false_in_window
 #print axioms StrongRudin.ThirdShortModel.IntSource.primitiveRootFlags_of_projective
+
+#print axioms StrongRudin.Quartet.Pilot01211.ElevenUnit.originalUnitPair
+#print axioms StrongRudin.Quartet.Pilot01211.ReductionWitness.count7
+#print axioms StrongRudin.Quartet.Pilot01211.ReductionWitness.no_positive_rational_order
+#print axioms StrongRudin.Quartet.ThirdChord.rational_projective
+#print axioms StrongRudin.ThirdShortModel.IntSource.flag_of_rational_identity

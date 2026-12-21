@@ -72,3 +72,41 @@ base64 -w0 "$proof/p302-packed.json.xz" | python3 "$proof/emit_302.py" |
   sed 's/^import StrongRudin.ForwardFan$/import ForwardFan/' > "$tmp/Sibling302.lean"
 LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}" lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/Sibling302.lean"
 ```
+
+The recorded C++ comparison for 302 can also be replayed. The bundle
+contains the 662 queried rows extracted from the frozen oracle transcript
+(compressed transcript SHA-256
+`a139af4342b468894b8125355b556883704b182d9f4fedeb49f6b3031be4ddb8`).
+This is a comparison against recorded outputs, not a proof of the
+arithmetic that produced them. Continue from the same directory and
+generated `Sibling302.lean` above:
+
+```sh
+python3 "$proof/emit_archive_302.py" "$proof/p302-archive-rows.json.xz" \
+  "$proof/p302-packed.json.xz" > "$tmp/Archive302.lean"
+export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
+lake env lean -j1 -s 32768 -M 2800 --root="$tmp" -o "$tmp/Sibling302.olean" "$tmp/Sibling302.lean"
+lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/Archive302.lean"
+```
+
+`Sibling302.archived302_checked` supplies the finite transfer premise for
+the archived rows and no other table.
+
+## Neighboring live prefix ending in 300
+
+The independent certificate for `[0,101,102,300]` rules out the first
+eight positions under the stride-101 deadlines. It uses one compact
+four-further-hit walk instead of the nine-position fan. Its finite
+row premise `Sibling300.verifyRaw r = true` covers 644 addresses
+through offset 707. A seven-hit continuation was observed in the
+source data; the result certifies absence of eight, not absence of seven.
+Arithmetic soundness of the recorded cuts is not supplied here.
+
+From `lean/`, after building the library:
+
+```sh
+proof=../research/verification/adaptive_twentyone_fan
+tmp=$(mktemp -d)
+base64 -w0 "$proof/p300-packed.json.xz" | python3 "$proof/emit_300.py" > "$tmp/Sibling300.lean"
+lake env lean -j1 -s 32768 -M 3200 --root="$tmp" "$tmp/Sibling300.lean"
+```

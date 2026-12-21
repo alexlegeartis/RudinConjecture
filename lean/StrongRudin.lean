@@ -216,3 +216,7 @@ import StrongRudin.Pilot01211ThreeParity
 import StrongRudin.Pilot01211LocalFiveEleven
 import StrongRudin.Pilot01211Pure31
 import StrongRudin.ThirdProjective
+import StrongRudin.Pilot01211ElevenUnit
+import StrongRudin.Pilot01211Order32Obstruction
+import StrongRudin.ThirdChord
+import StrongRudin.ThirdPhysicalRoots

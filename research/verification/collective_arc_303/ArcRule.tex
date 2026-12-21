@@ -1,0 +1,12 @@
+% Optional pruning rule for the finite calculation.
+% This local rule does not assert that a prescribed schedule exhausts the search.
+\paragraph{Deleting unsupported positions.}
+Fix a prefix $P$ of hits. For each remaining slot $i$ let $D_i$ contain
+the offsets still allowed by $P$ and the bound $m_i\le si$.
+Join $y<z$ if no pair of $P$ forms a forbidden quartet with $y,z$.
+For $i<j$ one may delete $S\subset D_i$ if no edge goes from $S$ to $D_j$,
+or $S\subset D_j$ if none goes from $D_i$ to $S$.
+Indeed every solution gives the edge $m_i m_j$.
+Thus an empty domain excludes the prefix. Each deletion can be checked
+by a single inclusion of sets of ordered pairs.
+
