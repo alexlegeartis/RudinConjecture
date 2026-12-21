@@ -1,0 +1,229 @@
+import StrongRudin.SparseRowReplay
+
+namespace StrongRudin.Search.Compact.AdaptiveTwentyoneNeighbors
+set_option Elab.async false
+set_option exponentiation.threshold 4096
+
+def cutData : List (Nat × Nat × Nat) := [
+  (1, 202, 0x3000000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000050000000000000000000000000280000000000000000000000010000000000000000000000000020800100010008100000010001080000010100022000000400000000000000000000000000010400000200000002000180400041000a000000000000000004000082000040000000000000000000000000000048000020010200008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (1, 303, 0x80000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040400000000001000000000200800000001000000480000c0000000001000800000000002000040000000000000000000608000040000000000004008081000000001080000100008000000000200000400000000100000111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (1, 390, 0x600000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020020000000000000000000000000000000000000400000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000020800000000000000000000000000000020000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (101, 102, 0x21281a141a000124807af8088019023080a1809860871241a00304100170000260800000000100259241839212045100081c034c290620a0834159c444821200014a81c0c80801e00000535840d1a0904b4262880be818804090080870800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (101, 188, 0x104000000000000000000000000200000000000000000000000000000000001400000000000400000041080800004000000000110c04000220200000000000000000000001088051029080080000000000200290012200800000500a0602400802000090000000088020008020840200000000000000000000000000000000000000000000000000000000),
+  (101, 303, 0x8000000000000000000000000400000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000010800000000000000000000040a00000000000000000000000000000100000000000000000002a0100004000000010200000010200000000000000000000000c00020000000200000000000040000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (101, 404, 0x10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000400000000000000000000000000000010000000000000000010000000000000000000000000000000100406000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (101, 491, 0x200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (102, 303, 0x1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008040040000000000000000000020041200009008040000200040008041000000001200008008000040200049008000000000009002008000000000049200000000488000040000000201000200000000200009208248208020008000000000040000200049c08000208000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (102, 404, 0x4000000000000000000000000100000000000000000000000010140000000000000000000000500000000000000000000000004000400005454001500010001e0c0000404040010000004000040000404000001000000000004004100300021400000000000024010001004000010010004100400000004040001421000001404000014100000040044100000049001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (201, 302, 0x400c2200000000000000000001401000021000200800001104000010040000600a00409248009002080003211200000000000003081201009202c000000004800440002c304000108200802000804000000000000020000206ac880420808440000006002000840400190000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (201, 389, 0x220040000000000000000000000000000000000000014028140000000042000100020000140000803022800a0000000000000000000000104000000000180000000000000000000000000000000000000004000100000108000000080000000400000808400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (202, 303, 0x100000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000010000000000000000000000000010024804000000000000000000000000800000000000000201000040000000000000000000800001900000000101000000040001020201040000001004002600200000000000000000000000000020000000000000000000008004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (202, 390, 0x1000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000010400000000000000000000000000110000000000000000000000001000300000040000000000000004010000000000401002000000000000000000000000000000000000000400000000410000000000010005110100000000040004000001000000000000000005000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (302, 389, 0x40000000000000000000000000000004000000000000400000010000008000200000000c000420400400001800000000000000000000000020020840000000000000002080000000010000000080040000b00000a00000000000020000100d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (303, 390, 0x240000000000000000000000001240000000000000000000000000600000000000000000000000000000001001008040000000001000300000208000000000000000000000000000000000000000000000000000000000000000000000000000000000241000000001040000000040201000000008010040041000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (303, 404, 0x800000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000041000000000000000000000000000000000000100000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (303, 491, 0x4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+  (404, 491, 0x400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+]
+
+def rawBad : List (Nat × Nat × Nat) → Nat → Nat → Nat
+  | [], _, _ => 0
+  | (x,y,m)::t, b, c =>
+    if x=b ∧ y=c then m ||| rawBad t b c else rawBad t b c
+
+def over : Rows := fun b c => (2^2021-1) ^^^ rawBad cutData b c
+
+/-- Import just the finite grouped zero-bit checks from the production table. -/
+def verifyRaw (prod : Rows) : Bool :=
+  cutData.all (fun (b,c,m) => (prod b c &&& m) == 0)
+
+private theorem rawBad_attached {xs : List (Nat × Nat × Nat)} {b c d : Nat}
+    (h : (rawBad xs b c).testBit d = true) :
+    ∃ m, (b,c,m) ∈ xs ∧ m.testBit d = true := by
+  induction xs with
+  | nil => simp [rawBad] at h
+  | cons x xs ih =>
+    rcases x with ⟨i,j,m⟩
+    by_cases hh : i=b ∧ j=c
+    · obtain ⟨rfl,rfl⟩ := hh
+      simp only [rawBad, and_self, ↓reduceIte, Nat.testBit_or, Bool.or_eq_true] at h
+      rcases h with hm | ht
+      · exact ⟨m,by simp,hm⟩
+      · obtain ⟨n,hn,hb⟩ := ih ht
+        exact ⟨n,by simp [hn],hb⟩
+    · rw [rawBad,if_neg hh] at h
+      obtain ⟨n,hn,hb⟩ := ih h
+      exact ⟨n,by simp [hn],hb⟩
+
+theorem rowSub_of_verified {prod : Rows} (h : verifyRaw prod = true) :
+    WindowRowSub 2020 prod over := by
+  intro b c d _ _ _ dl hb
+  unfold over
+  rw [Nat.testBit_xor,Nat.testBit_two_pow_sub_one,decide_eq_true (by omega : d < 2021)]
+  cases q : (rawBad cutData b c).testBit d
+  · rfl
+  · obtain ⟨m,hm,hbit⟩ := rawBad_attached q
+    have eq : (prod b c &&& m) = 0 := by
+      have z := List.all_eq_true.mp h (b,c,m) hm
+      exact beq_iff_eq.mp z
+    have read : (prod b c &&& m).testBit d = true := by
+      simp only [Nat.testBit_and,hb,hbit,Bool.and_self]
+    rw [eq,Nat.zero_testBit] at read
+    contradiction
+
+def start : Nat := 2^2021-2^102
+def v1 (r : Rows) := advance r 102 [101,0] start
+def v2 (r : Rows) := advance r 303 [102,101,0] (v1 r)
+def v3 (r : Rows) := advance r 404 [303,102,101,0] (v2 r)
+def v4 (r : Rows) := advance r 491 [404,303,102,101,0] (v3 r)
+def terminal : Nat := 0x3ffffffffffffffffffffffff07fffffffffffffffffffffff9ffffffffffffffffffffffffc7fffffffffffffffffffffffe1ffffffffffffffffffffffff07fffffffffffffffffffffff8003fffffffffffffffffffffc000003ffffffffffffffffffe0000000000000000000000000000000000000100000000000000100000000000007ffffffffc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+def pref : List Nat := [491,404,303,102,101,0]
+
+theorem exact_projected_mask : v4 over = terminal := by decide +kernel
+theorem no_next : choices 101 6 14 terminal = 0 := by decide +kernel
+
+private theorem root_bounds {a : Nat} (h : start.testBit a = true) : 102 ≤ a ∧ a ≤ 2020 := by
+  unfold start at h
+  have eq : 2^102 = (2^102-1)+1 := by decide +kernel
+  rw [eq, Nat.testBit_two_pow_sub_succ (x := 2^102-1) (by decide +kernel),
+    Bool.and_eq_true,Nat.testBit_two_pow_sub_one,decide_eq_true_eq] at h
+  by_cases t : a < 102
+  · simp [t] at h
+  · exact ⟨by omega,by omega⟩
+
+private theorem at_root : StateWindow 0 2020 [101,0] start := by
+  refine ⟨by simp,fun _ h => ⟨Nat.zero_le _, (root_bounds h).2⟩⟩
+
+private theorem root_ahead : Ahead [101,0] start := by
+  intro i hi d hd
+  have z := (root_bounds hd).1
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hi
+  omega
+
+private theorem extend_win {row : Rows} {a v : Nat} {p : List Nat}
+    (h : StateWindow 0 2020 p v) (bound : a≤2020) :
+    StateWindow 0 2020 (a::p) (advance row a p v) := by
+  exact ⟨fun i hi => (List.mem_cons.mp hi).elim
+    (fun eq => by subst i; exact ⟨Nat.zero_le _,bound⟩) (h.1 i),
+    fun _ hb => h.2 _ (advance_live_from_old hb).1⟩
+
+private theorem extend_ahead {row : Rows} {a v : Nat} {p : List Nat}
+    (h : ∀ i ∈ p, i≤a) : Ahead (a::p) (advance row a p v) := by
+  intro i hi b hb
+  have ab := (advance_live_from_old hb).2
+  rcases List.mem_cons.mp hi with rfl | hi
+  · exact ab
+  · exact Nat.lt_of_le_of_lt (h i hi) ab
+
+private theorem win1 (row : Rows) : StateWindow 0 2020 [102,101,0] (v1 row) :=
+  extend_win at_root (by decide)
+private theorem win2 (row : Rows) : StateWindow 0 2020 [303,102,101,0] (v2 row) :=
+  extend_win (win1 row) (by decide)
+private theorem win3 (row : Rows) : StateWindow 0 2020 [404,303,102,101,0] (v3 row) :=
+  extend_win (win2 row) (by decide)
+private theorem win4 (row : Rows) : StateWindow 0 2020 pref (v4 row) :=
+  extend_win (win3 row) (by decide)
+
+private theorem ahead1 (row : Rows) : Ahead [102,101,0] (v1 row) :=
+  extend_ahead (by decide)
+private theorem ahead2 (row : Rows) : Ahead [303,102,101,0] (v2 row) :=
+  extend_ahead (by decide)
+private theorem ahead3 (row : Rows) : Ahead [404,303,102,101,0] (v3 row) :=
+  extend_ahead (by decide)
+private theorem ahead4 (row : Rows) : Ahead pref (v4 row) :=
+  extend_ahead (by decide)
+
+theorem projected_compact :
+    pass over 101 (fun _ : Unit => .split (fun _ => ())) 1 () 15 pref terminal = true := by
+  decide +kernel
+
+theorem projected_closed : walk over 101 15 pref (v4 over) = true := by
+  have h : pass over 101 (fun _ : Unit => .split (fun _ => ())) 1 () 15 pref (v4 over) = true :=
+    exact_projected_mask.symm ▸ projected_compact
+  exact walk_of_pass h (by decide) (ahead4 over)
+
+/-- No 21-hit continuation exists at this specific actual production
+node, conditional on the finite packed zeros and the visited-pref
+live bits. We do not assume the full first-offset branch closes. -/
+theorem actual_491_of_verified (prod : Rows) (checked : verifyRaw prod = true)
+    (a303 : (v1 prod).testBit 303 = true) (a404 : (v2 prod).testBit 404 = true)
+    (a491 : (v3 prod).testBit 491 = true) :
+    walk prod 101 15 pref (v4 prod) = true := by
+  have R : WindowRowSub (2020-0) prod over := rowSub_of_verified checked
+  have a102 : start.testBit 102 = true := by decide +kernel
+  have m1 : MaskSub (v1 prod) (v1 over) := advance_maskSub_in_window R at_root
+    (by decide) root_ahead a102 (MaskSub.refl _)
+  have m2 : MaskSub (v2 prod) (v2 over) := advance_maskSub_in_window R (win1 prod)
+    (by decide) (ahead1 prod) a303 m1
+  have m3 : MaskSub (v3 prod) (v3 over) := advance_maskSub_in_window R (win2 prod)
+    (by decide) (ahead2 prod) a404 m2
+  have m4 : MaskSub (v4 prod) (v4 over) := advance_maskSub_in_window R (win3 prod)
+    (by decide) (ahead3 prod) a491 m3
+  exact walk_success_in_window R (win4 prod) (by decide) (ahead4 prod) m4 projected_closed
+
+
+private theorem parent_mask_sub (prod : Rows) (checked : verifyRaw prod = true)
+    (a303 : (v1 prod).testBit 303 = true) (a404 : (v2 prod).testBit 404 = true) :
+    MaskSub (v3 prod) (v3 over) := by
+  have R : WindowRowSub (2020-0) prod over := rowSub_of_verified checked
+  have a102 : start.testBit 102 = true := by decide +kernel
+  have m1 : MaskSub (v1 prod) (v1 over) := advance_maskSub_in_window R at_root
+    (by decide) root_ahead a102 (MaskSub.refl _)
+  have m2 : MaskSub (v2 prod) (v2 over) := advance_maskSub_in_window R (win1 prod)
+    (by decide) (ahead1 prod) a303 m1
+  exact advance_maskSub_in_window R (win2 prod) (by decide) (ahead2 prod) a404 m2
+
+def band : Nat := 2^506-2^466
+
+theorem high_projection :
+    v3 over &&& band = (2^491 ||| 2^498 : Nat) := by decide +kernel
+
+private theorem in_band {a : Nat} (lo : 466≤a) (hi : a<506) :
+    band.testBit a = true := by
+  unfold band
+  have ee : 2^466 = (2^466-1)+1 := by decide +kernel
+  rw [ee, Nat.testBit_two_pow_sub_succ (x := 2^466-1) (by decide +kernel),
+    Nat.testBit_two_pow_sub_one]
+  simp [hi, Nat.not_lt_of_le lo]
+
+private theorem choice_lt_and_live {v a : Nat} (selected : (choices 101 5 15 v).testBit a = true) :
+    v.testBit a = true ∧ a < 506 := by
+  change (v &&& (2^(min 506 (choices 101 6 14 v).log2)-1)).testBit a = true at selected
+  rw [Nat.testBit_and, Bool.and_eq_true, Nat.testBit_two_pow_sub_one, decide_eq_true_eq] at selected
+  exact ⟨selected.1, Nat.lt_of_lt_of_le selected.2 (Nat.min_le_left _ _)⟩
+
+/-- The 38 checked parent guards leave only these two *possible* high
+children. This is explicitly not all eligible children of the parent. -/
+theorem only_two_high_choices (prod : Rows) (checked : verifyRaw prod = true)
+    (a303 : (v1 prod).testBit 303 = true) (a404 : (v2 prod).testBit 404 = true)
+    {a : Nat} (lo : 466≤a) (selected : (choices 101 5 15 (v3 prod)).testBit a = true) :
+    a=491 ∨ a=498 := by
+  obtain ⟨ha, hi⟩ := choice_lt_and_live selected
+  have hp := parent_mask_sub prod checked a303 a404 a ha
+  have hb : (v3 over &&& band).testBit a = true := by
+    rw [Nat.testBit_and, Bool.and_eq_true]
+    exact ⟨hp, in_band lo hi⟩
+  rw [high_projection] at hb
+  simp only [Nat.testBit_or, Nat.testBit_two_pow, Bool.or_eq_true, decide_eq_true_eq] at hb
+  exact hb.imp Eq.symm Eq.symm
+
+/-- All actual next choices in the certified high band are closed by
+the new 491 certificate or the previously checked 498 certificate. -/
+theorem high_children_of_verified (prod : Rows)
+    (newChecked : verifyRaw prod = true)
+    (oldChecked : AdaptiveTwentyone.verifyRaw prod = true)
+    (a303 : (v1 prod).testBit 303 = true) (a404 : (v2 prod).testBit 404 = true)
+    {a : Nat} (lo : 466≤a)
+    (selected : (choices 101 5 15 (v3 prod)).testBit a = true) :
+    walk prod 101 15 (a::[404,303,102,101,0])
+      (advance prod a [404,303,102,101,0] (v3 prod)) = true := by
+  have ha := (choice_lt_and_live selected).1
+  rcases only_two_high_choices prod newChecked a303 a404 lo selected with rfl | rfl
+  · exact actual_491_of_verified prod newChecked a303 a404 ha
+  · exact AdaptiveTwentyone.actual_node_of_verified prod oldChecked a303 a404 ha
+
+end StrongRudin.Search.Compact.AdaptiveTwentyoneNeighbors
+
+#print axioms StrongRudin.Search.Compact.AdaptiveTwentyoneNeighbors.projected_compact
+#print axioms StrongRudin.Search.Compact.AdaptiveTwentyoneNeighbors.actual_491_of_verified
+#print axioms StrongRudin.Search.Compact.AdaptiveTwentyoneNeighbors.high_children_of_verified

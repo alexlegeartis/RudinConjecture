@@ -687,3 +687,8 @@ import StrongRudin
 #print axioms StrongRudin.ThreeSignDivisors.full_gaps
 #print axioms StrongRudin.ThirdShortModel.Data.exceeds_third_bound
 #print axioms StrongRudin.ThirdShortModel.Data.uniform_third_exclusion
+#print axioms StrongRudin.ThirdEarlyRecords.exact_early_records
+#print axioms StrongRudin.ThirdEarlyRecords.early_third
+#print axioms StrongRudin.ThirdShortModel.sortBlocks_decreasing
+#print axioms StrongRudin.ThirdShortModel.IntSource.toData
+#print axioms StrongRudin.ThirdShortModel.IntSource.toData_block_count

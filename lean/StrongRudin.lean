@@ -201,3 +201,5 @@ import StrongRudin.ThirdTailSpan
 import StrongRudin.ThreeAgree
 import StrongRudin.ThreeSignDivisors
 import StrongRudin.ThirdShortModel
+import StrongRudin.ThirdEarlyRecords
+import StrongRudin.ThirdShortIntIngress
