@@ -43,3 +43,12 @@ file checks that the genuine 1716 sibling is outside this conclusion.
 After the opt-in replay, run Lean 4.33.1 on this file with the generated
 `CoreSingletonJoin.olean` and the project's compiled Lean library on
 `LEAN_PATH`. This adds no work to default CI.
+
+[`Core840Parent.lean`](Core840Parent.lean) checks the precise list
+condition for the cut. The old slope-90 prefix lacks offset 1797;
+only that next offset completes the core. The full core is itself a
+stride-101 prefix, and no continuation can belong to a primitive short
+record under the same arithmetic hypotheses, regardless of row bits.
+This does not assert that the pure-hit window or its production prefix
+is impossible: offset 1856 gives a genuine square in the step-840
+progression. Compile `Core840Terminal` before `Core840Parent`.

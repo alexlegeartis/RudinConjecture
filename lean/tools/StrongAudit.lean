@@ -769,3 +769,7 @@ import StrongRudin
 #print axioms StrongRudin.ThirdShortModel.ActualRootBlocks.half_gap_of_equal_bits
 #print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.bit_actual_reduced_pair
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.duplication_gcd_le
+
+#print axioms StrongRudin.ThirdShortModel.IntSource.both_block_products_physical
+#print axioms StrongRudin.ThirdShortModel.IntSource.sorted_half_gap_on_original_roots
+#print axioms StrongRudin.Quartet.Pilot01211.RecurrenceCoordinates.anchor_charts
