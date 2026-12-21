@@ -203,3 +203,11 @@ import StrongRudin.ThreeSignDivisors
 import StrongRudin.ThirdShortModel
 import StrongRudin.ThirdEarlyRecords
 import StrongRudin.ThirdShortIntIngress
+import StrongRudin.Source21Trace
+import StrongRudin.Source21Clipping
+import StrongRudin.TameCompatibleBracketCore
+import StrongRudin.Pilot01211OddStep
+import StrongRudin.Pivot24QuotientReductionCore
+import StrongRudin.Pivot24KernelCore
+import StrongRudin.TameEisensteinOrder
+import StrongRudin.ThirdEarlyIngress
