@@ -777,3 +777,8 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.common_dvd_3920400
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.reduced_arch_bounds
 #print axioms StrongRudin.ThirdShortModel.IntSource.guarded_row
+
+#print axioms StrongRudin.Quartet.Pilot01211.DyadicChart.no_repeat_on_positive_dyadic_trace
+#print axioms StrongRudin.Quartet.Pilot01211.DyadicChart.powers_force_aperiodic
+#print axioms StrongRudin.ThirdMaskAudit.current_shape_keeps_nine
+#print axioms StrongRudin.ThirdShortModel.ThirdOnlyRows.sound
