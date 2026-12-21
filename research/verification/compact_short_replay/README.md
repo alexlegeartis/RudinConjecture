@@ -49,3 +49,9 @@ original phase-49 join under the names shared by the aligned archive.
 The script builds only these proof modules and the contained-Short
 adapter in a temporary directory. It does not regenerate arithmetic
 tables, rerun the prime archives, or start the traversal.
+
+To test the optional step-840 integration, set `COMPACT_Q840=1` and
+provide the compiled [step-840 archive](../q840_phase289/README.md)
+in addition to the phase-49 dependencies. This includes the stronger
+core-containment predicate and conditional five-shard composition.
+It does not consume the separate step-24 archive as a generic tag.

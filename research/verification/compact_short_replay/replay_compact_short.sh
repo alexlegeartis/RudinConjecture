@@ -16,8 +16,11 @@ cd "$out"
 cp "$here"/*.lean .
 cp "$here"/../parent3_next_layer/Parent3ContainedShort.lean .
 modules=(TaggedReplay TagPhysics WitnessIngress WitnessCheckSound Parent3ContainedShort Parent3ShortTag AlignedShortTag RootShards Stride101Shards)
-if [[ "${COMPACT_PHASE49:-0}" == 1 ]]; then
+if [[ "${COMPACT_PHASE49:-0}" == 1 || "${COMPACT_Q840:-0}" == 1 ]]; then
   modules+=(Phase49JoinCompat Phase49ApplyCompat Phase49ShortTag PhaseExtendedShards)
+fi
+if [[ "${COMPACT_Q840:-0}" == 1 ]]; then
+  modules+=(Q840ShortTag Q840ExtendedShards)
 fi
 for module in "${modules[@]}"; do
   "$lean" -j1 -DautoImplicit=false -DwarningAsError=true -o "$module.olean" "$module.lean"
