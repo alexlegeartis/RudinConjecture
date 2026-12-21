@@ -174,3 +174,11 @@ import StrongRudin.PilotModBridge
 import StrongRudin.SparseRowReplay
 
 import StrongRudin.Fermat0123Descent
+import StrongRudin.Pilot01211Dilated
+import StrongRudin.Pilot01211MaskSupport
+import StrongRudin.ShardedReplay
+import StrongRudin.Pilot01211CoreSieve
+import StrongRudin.Pilot01211LongGap
+import StrongRudin.QuartetInfinityKernel
+import StrongRudin.Pilot01211SaturationIngress
+import StrongRudin.Pilot01211SecantSaturation

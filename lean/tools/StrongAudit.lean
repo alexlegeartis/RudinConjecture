@@ -646,3 +646,21 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Fermat0123.no_int_ap
 #print axioms StrongRudin.Quartet.Fermat0123.forbid_actual_0123
 #print axioms StrongRudin.Search.Fermat0123.rows_safe
+
+#print axioms StrongRudin.Search.Compact.Sharded.check21_of_101_shard_passes
+#print axioms StrongRudin.Search.Compact.Sharded.Demo.missing_shard_rejected
+#print axioms StrongRudin.Search.Compact.Sharded.Demo.conflicting_shard_rejected
+#print axioms StrongRudin.Quartet.Pilot01211.Dilated.classify_ratio
+#print axioms StrongRudin.Quartet.Pilot01211.Dilated.no_dilated_m3_record
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotExceptionalDivisorCore
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotMaskFromFactorizationCore
+#print axioms StrongRudin.Quartet.Pilot01211.ModBridge.checked_row_bounds_hits
+#print axioms StrongRudin.Quartet.Pilot01211.ModBridge.excludes_odd_pilot_multipliers
+#print axioms StrongRudin.Quartet.Pilot01211.LongGap.classify_third_in_97
+#print axioms StrongRudin.Quartet.Pilot01211.LongGap.wide_at_step40
+#print axioms StrongRudin.Quartet.Pilot01211.LongGap.nine_hit_control
+#print axioms StrongRudin.Quartet.InfinityKernel.polynomial_root_divisibility
+#print axioms StrongRudin.Quartet.InfinityKernel.integral_coord_of_integral_multiple
+#print axioms StrongRudin.Quartet.Pilot01211.SaturationIngress.integral_kummer_slope_zero
+#print axioms StrongRudin.Quartet.Pilot01211.SecantSaturation.tangent_square
+#print axioms StrongRudin.Quartet.Pilot01211.SecantSaturation.zero_slope_of_chord_and_double
