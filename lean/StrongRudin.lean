@@ -160,3 +160,6 @@ import StrongRudin.QuartetProgressionChord
 import StrongRudin.QuartetProgressionHalving
 import StrongRudin.QuartetTangentSquare
 import StrongRudin.RecordAnchorExact
+import StrongRudin.ShapeLift
+import StrongRudin.CompactCoverage
+import StrongRudin.CompactRecordFixture

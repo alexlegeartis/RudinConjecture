@@ -584,3 +584,14 @@ import StrongRudin
 #print axioms StrongRudin.Search.certificate20_101_of_firstOffsetBranches
 #print axioms StrongRudin.Search.certificate8_12_of_firstOffsetBranches
 #print axioms StrongRudin.Search.check_eq_true_iff_firstOffset_live
+#print axioms StrongRudin.Search.key_lift
+#print axioms StrongRudin.Search.shapeBits_testBit
+#print axioms StrongRudin.Search.good_quartet_kept
+#print axioms StrongRudin.Search.Compact.path_of_walk_false
+#print axioms StrongRudin.Search.Compact.noPath_of_pass
+#print axioms StrongRudin.Search.Compact.colorPass_congr
+#print axioms StrongRudin.Search.Compact.walk_of_pass
+#print axioms StrongRudin.Search.Compact.check_of_pass
+#print axioms StrongRudin.Search.Compact.firstOffsetBranch_of_pass
+#print axioms StrongRudin.Search.Compact.RecordFixture.reference_pass
+#print axioms StrongRudin.Search.Compact.RecordFixture.original_node_of_entries
