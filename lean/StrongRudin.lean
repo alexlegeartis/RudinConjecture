@@ -163,3 +163,8 @@ import StrongRudin.RecordAnchorExact
 import StrongRudin.ShapeLift
 import StrongRudin.CompactCoverage
 import StrongRudin.CompactRecordFixture
+import StrongRudin.NegativeLocalPairCore
+import StrongRudin.Pilot01211Core
+import StrongRudin.Pilot01211Finite
+import StrongRudin.RecordPilotRank
+import StrongRudin.RefinementReplay
