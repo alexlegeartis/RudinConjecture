@@ -55,3 +55,12 @@ provide the compiled [step-840 archive](../q840_phase289/README.md)
 in addition to the phase-49 dependencies. This includes the stronger
 core-containment predicate and conditional five-shard composition.
 It does not consume the separate step-24 archive as a generic tag.
+
+With the optional row-89 archive compiled, `COMPACT_ROW89=1` also
+builds `Row89ShortTag` and `Row89ExtendedShards` (and enables the
+phase-49 and step-840 dependencies). Pass the compiled archive
+directory as an additional cache to the replay script. The theorem
+`no_non24_extended_five_shards_with_witness` explicitly requires a
+primitive ambient progression with step different from 24. It joins
+the five supplied Boolean passes; it does not prove them or their row
+arithmetic. The standard step-24 equality case is not excluded.

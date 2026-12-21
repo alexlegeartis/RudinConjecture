@@ -379,3 +379,12 @@ For the 0124 curve, [inverse height descent](Pilot0124InverseHeightDescent.lean)
 [The archived step-24 control](../../research/verification/row89_step24/README.md) uses one exact 15-hit prefix to force its base-to-step ratio, so it excludes the translated prefix in a primitive non-24 progression. A separate rank argument shows that the weak span alone permits the standard benchmark equality phase, and the actual 74-hit model realizes the archived row. No bare-square tag may discard that model.
 
 [The compact replay](../../research/verification/compact_short_replay/README.md) optionally composes the step-840 core with the earlier phase cuts and the five stride-101 shards. The step-24 control remains separate because it needs the additional primitive non-24 premise. [Chord product content](Pilot01211ChordProductContent.lean) establishes integral scale for primitive rational factors. [The paired-height lower bound](Pilot01211ChordPairedHeight.lean) applies once the normalized factors of the fixed-point chord polynomial have been identified; the group-law identification is not proved here.
+
+The optional [first-offset-67 replay](../../research/verification/first67_step840/README.md)
+excludes both named 16-hit parents (historical rows 268–271) using
+their common 15-hit core and the step-840 span bound. It does not
+cover the whole first-offset-67 subtree. The separate
+[row-89 extension](../../research/verification/compact_short_replay/Row89ExtendedShards.lean)
+adds the earlier step-24 cut to the five-shard witness theorem for a
+primitive progression with step different from 24. It still takes all
+five passes and the actual witness as hypotheses.
