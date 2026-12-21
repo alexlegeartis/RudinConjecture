@@ -543,3 +543,13 @@ import StrongRudin
 #print axioms StrongRudin.Numeric.Concrete.pointwise_dyadic_from_ratio_bound
 #print axioms StrongRudin.oddActualKummerIndex
 #print axioms StrongRudin.oddActualKummerIndex_gcd
+#print axioms StrongRudin.FixedPivot.OddLeafRamification.actualFourSquareAdjunction
+#print axioms StrongRudin.FixedPivot.OddLeafRamification.fourthStep_with_globalProvenance
+#print axioms StrongRudin.FixedPivot.OddLeafRamification.baseLawWithProvenance_of_global
+#print axioms StrongRudin.FixedPivot.ActualCompletion.restrictedPlace_raw_nat_factorization
+#print axioms StrongRudin.FixedPivot.FontaineSource.joint_windowEstimates_of_global_base
+#print axioms StrongRudin.FixedPivot.FontaineSource.actual_fixedPivot_estimates
+#print axioms StrongRudin.FixedPivot.FontaineSource.strong_and_super_of_actual_sources
+#check StrongRudin.FixedPivot.FontaineSource.strong_and_super_of_actual_sources
+#print axioms StrongRudin.FixedPivot.OddLeafRamification.actualGlobalBaseLaw
+#print axioms StrongRudin.FixedPivot.OddLeafRamification.actualOddBaseLawWithGlobalProvenance

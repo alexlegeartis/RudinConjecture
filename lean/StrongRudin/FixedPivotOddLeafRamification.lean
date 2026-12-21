@@ -368,6 +368,23 @@ def BaseLaw {n : Fin 5 → ℕ} {x : Fin 5 → ℤ} (D : Lifts F n x) (v : V F) 
     ActualCompletion.inducingEmbedding v (projectiveRatio (initialPairAt D u)) ∈ K.E ∧
     (OddSum.pivotVP n p[v]≤1 → e=OddSum.pivotVP n p[v]+1)
 
+/-- Data establishing where the indexed local field came from may be
+tracked at every actual step. No such data are needed in the payoff
+calculation, but they permit a restricted arithmetic law for global ratios. -/
+def BaseLawWithProvenance {n : Fin 5 → ℕ} {x : Fin 5 → ℤ}
+    (D : Lifts F n x) (v : V F) (P : ∀ (_z : F) e, IndexedField v e → Prop) : Prop :=
+  ∀ u : PivotChoice, ∃ (e : ℕ) (K : IndexedField v e),
+    ActualCompletion.inducingEmbedding v (projectiveRatio (initialPairAt D u)) ∈ K.E ∧
+    (OddSum.pivotVP n p[v]≤1 → e=OddSum.pivotVP n p[v]+1) ∧
+      P (projectiveRatio (initialPairAt D u)) e K
+
+def FourthStepWithProvenance (v : V F) (P : ∀ (_z : F) e, IndexedField v e → Prop) : Prop :=
+  ∀ (e : ℕ) (K : IndexedField v e) (z t : F), P z e K →
+    ActualCompletion.inducingEmbedding v z∈K.E → z≠0 → t^4=z → ∀ k : ℤ,
+    -log ‖ActualCompletion.inducingEmbedding v z‖=(k:ℝ)/(e:ℝ)*log (p[v]:ℝ) →
+      ∃ L : IndexedField v (rawRaisedIndex e k),
+        K.E≤L.E ∧ ActualCompletion.inducingEmbedding v t∈L.E ∧ P (phiRatio t) (rawRaisedIndex e k) L
+
 private theorem image_in_phi {v : V F} (E : IntermediateField ℚ_[p[v]] (CpAt v)) {t : F}
     (h : ActualCompletion.inducingEmbedding v t∈E) :
     ActualCompletion.inducingEmbedding v (phiRatio t)∈E := by
@@ -437,12 +454,13 @@ private theorem single_index_eq (v : V F) (odd : (Q F).prime v≠2)
 
 /-- All actual leaves produce the existing exact TameRatioWitness
 from two genuine single-step extensions and the genuine base only. -/
-theorem tameRatioWitness_of_base_and_fourth {n : Fin 5 → ℕ} {x : Fin 5 → ℤ}
+theorem tameRatioWitness_with_provenance {n : Fin 5 → ℕ} {x : Fin 5 → ℤ}
     (D : Lifts F n x) (v : V F) (odd : (Q F).prime v≠2)
     (M : SignedMinorInput D ((Q F).oddRealOrder v odd) ((Q F).prime v))
     (start : ∀ u : PivotChoice, (initialPairAt D u).1≠0 ∧ (initialPairAt D u).2≠0 ∧
       (initialPairAt D u).1≠(initialPairAt D u).2)
-    (base : BaseLaw D v) (fourth : FourthStepLaw v) :
+    (P : ∀ (_z : F) e, IndexedField v e → Prop)
+    (base : BaseLawWithProvenance D v P) (fourth : FourthStepWithProvenance v P) :
     TameRatioWitness (Q F) D v odd M ActualCompletion.TameInCp := by
   intro u k m i j
   let W := (Q F).oddRealOrder v odd
@@ -463,13 +481,11 @@ theorem tameRatioWitness_of_base_and_fourth {n : Fin 5 → ℕ} {x : Fin 5 → �
     exact (start u).2.2
   have nzs₁ : z₁.1≠0 ∧ z₁.2≠0 ∧ z₁.2-z₁.1≠0 := stepNZ_of_ne_fourth NZ
   have nz₁ : projectiveRatio z₁≠0 := div_ne_zero nzs₁.1 nzs₁.2.1
-  have pow₁ : (embed t₁)^4=embed (projectiveRatio z₀) := (map_pow _ _ _).symm.trans (congrArg embed H₁)
-  have pow₂ : (embed t₂)^4=embed (projectiveRatio z₁) := (map_pow _ _ _).symm.trans (congrArg embed H₂)
-  obtain ⟨e₀,K₀,mem₀,baseSmall⟩ := base u
+  obtain ⟨e₀,K₀,mem₀,baseSmall,prov₀⟩ := base u
   obtain ⟨k₀,val₀⟩ := (K₀.values (-log ‖embed (projectiveRatio z₀)‖)).mp
     ⟨_,mem₀,(map_ne_zero embed).mpr nz₀,rfl⟩
-  obtain ⟨K₁,_,r₁⟩ := fourth e₀ K₀ (embed (projectiveRatio z₀)) (embed t₁) mem₀
-    ((map_ne_zero embed).mpr nz₀) pow₁ k₀ val₀
+  obtain ⟨K₁,_,r₁,prov₁⟩ := fourth e₀ K₀ (projectiveRatio z₀) t₁ prov₀ mem₀
+    nz₀ H₁ k₀ val₀
   have mem₁ : embed (projectiveRatio z₁)∈K₁.E := by
     rw [P₁]
     exact image_in_phi K₁.E r₁
@@ -477,8 +493,9 @@ theorem tameRatioWitness_of_base_and_fourth {n : Fin 5 → ℕ} {x : Fin 5 → �
     ⟨_,mem₁,(map_ne_zero embed).mpr nz₁,rfl⟩
   let e₁ := rawRaisedIndex e₀ k₀
   change IndexedField v e₁ at K₁
-  obtain ⟨K₂,_,r₂⟩ := fourth e₁ K₁ (embed (projectiveRatio z₁)) (embed t₂) mem₁
-    ((map_ne_zero embed).mpr nz₁) pow₂ k₁ val₁
+  have prov : P (projectiveRatio z₁) e₁ K₁ := P₁.symm ▸ prov₁
+  obtain ⟨K₂,_,r₂,_⟩ := fourth e₁ K₁ (projectiveRatio z₁) t₂ prov mem₁
+    nz₁ H₂ k₁ val₁
   have mem₂ : embed (projectiveRatio z₂)∈K₂.E := by
     rw [P₂]
     exact image_in_phi K₂.E r₂
@@ -514,6 +531,26 @@ theorem tameRatioWitness_of_base_and_fourth {n : Fin 5 → ℕ} {x : Fin 5 → �
   refine ⟨out,?_⟩
   rw [out]
   exact final_index_small l w _ i smallBase
+
+theorem tameRatioWitness_of_base_and_fourth {n : Fin 5 → ℕ} {x : Fin 5 → ℤ}
+    (D : Lifts F n x) (v : V F) (odd : (Q F).prime v≠2)
+    (M : SignedMinorInput D ((Q F).oddRealOrder v odd) ((Q F).prime v))
+    (start : ∀ u : PivotChoice, (initialPairAt D u).1≠0 ∧ (initialPairAt D u).2≠0 ∧
+      (initialPairAt D u).1≠(initialPairAt D u).2)
+    (base : BaseLaw D v) (fourth : FourthStepLaw v) :
+    TameRatioWitness (Q F) D v odd M ActualCompletion.TameInCp := by
+  apply tameRatioWitness_with_provenance D v odd M start (fun _ _ _ => True)
+  · intro u
+    obtain ⟨e,K,mem,small⟩ := base u
+    exact ⟨e,K,mem,small,trivial⟩
+  · intro e K z t _ mem nz pow k val
+    let j := ActualCompletion.inducingEmbedding v
+    obtain ⟨L,sub,root⟩ := fourth e K (j z) (j t) mem ((map_ne_zero j).mpr nz)
+      ((map_pow j t 4).symm.trans (congrArg j pow)) k val
+    exact ⟨L,sub,root,trivial⟩
+
+#print axioms tameRatioWitness_with_provenance
+
 
 set_option maxHeartbeats 650000 in
 /-- Literal specialization combining the new branch coverage with
