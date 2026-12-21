@@ -52,3 +52,19 @@ record under the same arithmetic hypotheses, regardless of row bits.
 This does not assert that the pure-hit window or its production prefix
 is impossible: offset 1856 gives a genuine square in the step-840
 progression. Compile `Core840Terminal` before `Core840Parent`.
+
+## Translated and reflected core
+
+[`Core840AffineTag.lean`](Core840AffineTag.lean) recognizes forward
+translates anywhere in the stored list, not just literal offsets.
+In the primitive short-record context such a translate is impossible.
+A genuine slope-90 pure-hit control at step 840 and start 121 shows
+that the translated tag is strictly broader than the old literal tag.
+
+[`Core840Reflection.lean`](Core840Reflection.lean) excludes the reflected
+core under the positive step cap alone, using the same certified
+residue roster. In a strict 21-hit stride-101 list, reflection is also
+excluded by the index bounds, and any rational affine copy within the
+span 2020 has scale one. These are results for this one core, not
+exhaustion of the stride-101 search. Compile `Core840Reflection` before
+`Core840AffineTag` after the same opt-in replay.

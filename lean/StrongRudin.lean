@@ -218,6 +218,7 @@ import StrongRudin.Pilot01211ThreeParity
 import StrongRudin.Pilot01211LocalFiveEleven
 import StrongRudin.Pilot01211Pure31
 import StrongRudin.ThirdProjective
+import StrongRudin.ThirdCertificateGuard
 import StrongRudin.Pilot01211ElevenUnit
 import StrongRudin.Pilot01211Order32Obstruction
 import StrongRudin.ThirdChord
@@ -245,5 +246,7 @@ import StrongRudin.Pilot0146PhysicalFifth
 import StrongRudin.Pilot0124ChordUpper
 import StrongRudin.Pilot0124ChordBits
 import StrongRudin.Pilot01211DuplicateContent
+import StrongRudin.Pilot01211DyadicContent
+import StrongRudin.Pilot01211PositiveHeight
 import StrongRudin.Pilot01211RecurrenceCoordinates
 import StrongRudin.Pilot0236PhysicalFifth

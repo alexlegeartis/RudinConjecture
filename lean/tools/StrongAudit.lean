@@ -773,3 +773,7 @@ import StrongRudin
 #print axioms StrongRudin.ThirdShortModel.IntSource.both_block_products_physical
 #print axioms StrongRudin.ThirdShortModel.IntSource.sorted_half_gap_on_original_roots
 #print axioms StrongRudin.Quartet.Pilot01211.RecurrenceCoordinates.anchor_charts
+
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.common_dvd_3920400
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.reduced_arch_bounds
+#print axioms StrongRudin.ThirdShortModel.IntSource.guarded_row
