@@ -153,6 +153,112 @@ theorem inducingEmbedding_normalized {x : F} (hx : x≠0) :
   ActualPadicChart.normalized_log_eq_of_unit_test (prime v) v rfl _
     (inducingEmbedding_unitTest v) hx
 
+
+/-- The actual finite subfield of Cp obtained from the chosen v-adic
+completion. This is literally the range of the very same embedding used
+by inducingEmbedding, not a second choice of p-adic embedding. -/
+def completionImage : IntermediateField (pQ v) (pC v) :=
+  (completionEmbedding v).fieldRange
+
+theorem completionImage_finite : Module.Finite (pQ v) (completionImage v) :=
+  Module.Finite.of_surjective (completionEmbedding v).equivFieldRange.toLinearMap
+    (completionEmbedding v).equivFieldRange.surjective
+
+theorem inducingEmbedding_mem_completionImage (x : F) :
+    inducingEmbedding v x ∈ completionImage v :=
+  AlgHom.mem_fieldRange.mpr ⟨algebraMap F (localF v) x, rfl⟩
+
+private theorem cp_norm_eq_of_sub_lt (a b : pC v) (small : ‖a-b‖ < ‖b‖) :
+    ‖a‖ = ‖b‖ := by
+  have hp := PadicComplex.isNonarchimedean (prime v)
+  have ha := hp (a-b) b
+  rw [sub_add_cancel,max_eq_right small.le] at ha
+  have hb := hp (-(a-b)) a
+  rw [neg_sub,sub_add_cancel,norm_sub_rev] at hb
+  exact le_antisymm ha (by
+    by_contra! h
+    exact (not_lt_of_ge hb) (max_lt small h))
+
+/-- Exact normalized p-adic log on the whole selected completion, not
+just on the dense number field. The discrete valuation and the Cp norm
+are both locally constant away from zero, so an original-field point
+can realize both local values at once. -/
+theorem completionEmbedding_normalized_log {x : localF v} (hx : x ≠ 0) :
+    log ‖completionEmbedding v x‖ =
+      -(rawExponent (Valued.v : Valuation (localF v) ℤᵐ⁰) x : ℝ) /
+        (NumberFieldWeights.e v : ℝ) * log (prime v : ℝ) := by
+  let j := completionEmbedding v
+  have h1 := Valued.locally_const ((Valuation.ne_zero_iff
+    (Valued.v : Valuation (localF v) ℤᵐ⁰)).2 hx)
+  have jx : j x ≠ 0 := by
+    intro h
+    exact hx (j.injective (h.trans (map_zero j).symm))
+  have hpos : 0 < ‖j x‖ := norm_pos_iff.mpr jx
+  have hj : Continuous j := completionEmbedding_continuous v
+  have h2 : {y : localF v | ‖j y-j x‖ < ‖j x‖} ∈ nhds x :=
+    (isOpen_lt ((hj.sub continuous_const).norm) continuous_const).mem_nhds
+      (by change ‖j x-j x‖ < ‖j x‖; simpa only [sub_self,norm_zero] using hpos)
+  obtain ⟨_,hy,y,rfl⟩ := (mem_closure_iff_nhds.mp
+    (v.maximalIdeal.denseRange_algebraMap F x)) _ (Filter.inter_mem h1 h2)
+  have hV : (Valued.v : Valuation (localF v) ℤᵐ⁰) (algebraMap F (localF v) y) =
+      Valued.v x := hy.1
+  have hF : v.maximalIdeal.valuation F y = Valued.v x := by
+    change (Valued.v : Valuation (localF v) ℤᵐ⁰) (y:localF v) = Valued.v x at hV
+    rwa [HeightOneSpectrum.adicCompletion.valued_coe] at hV
+  have hy0 : y ≠ 0 := by
+    intro hh
+    rw [hh,map_zero] at hF
+    exact ((Valuation.ne_zero_iff
+      (Valued.v : Valuation (localF v) ℤᵐ⁰)).2 hx) hF.symm
+  have hn : ‖inducingEmbedding v y‖ = ‖j x‖ := cp_norm_eq_of_sub_lt v _ _ hy.2
+  change log ‖j x‖ = _
+  rw [← hn,inducingEmbedding_normalized v hy0,NumberFieldWeights.normalized_eq_raw_exponent v hy0]
+  simp only [rawExponent,hF]
+
+/-- The chosen image has exactly the discretely valued logarithmic
+value group with step log p/e, not merely a subgroup of it. -/
+theorem completionImage_valueGroup (r : ℝ) :
+    (∃ x : pC v, x ∈ completionImage v ∧ x ≠ 0 ∧ -log ‖x‖ = r) ↔
+      ∃ k : ℤ, r = (k:ℝ) / (NumberFieldWeights.e v:ℝ) * log (prime v:ℝ) := by
+  constructor
+  · rintro ⟨x,hx,hx0,hr⟩
+    obtain ⟨y,rfl⟩ := AlgHom.mem_fieldRange.mp hx
+    have hy : y ≠ 0 := fun hz => hx0 (by simp [hz])
+    refine ⟨rawExponent (Valued.v : Valuation (localF v) ℤᵐ⁰) y,?_⟩
+    rw [← hr,completionEmbedding_normalized_log v hy]
+    ring
+  · rintro ⟨k,rfl⟩
+    obtain ⟨y,hy⟩ := v.maximalIdeal.valuedAdicCompletion_surjective
+      (K := F) (WithZero.exp (-k))
+    have hy0 : y ≠ 0 := (Valuation.ne_zero_iff _).mp (hy.trans_ne WithZero.exp_ne_zero)
+    refine ⟨completionEmbedding v y,AlgHom.mem_fieldRange.mpr ⟨y,rfl⟩,
+      (map_ne_zero (completionEmbedding v)).mpr hy0,?_⟩
+    rw [completionEmbedding_normalized_log v hy0]
+    simp only [rawExponent,hy,WithZero.log_exp,neg_neg]
+    ring
+
+/-- Local tameness semantics for the actual embedded number, expressed
+without a Fontaine-derivative hypothesis: a finite p-adic field
+containing the number, of ramification index e prime to p. The index
+equals e because its entire normalized value group is specified. -/
+def TameInCp (t : F) (e : ℕ) : Prop :=
+  ¬prime v ∣ e ∧ ∃ E : IntermediateField (pQ v) (pC v),
+    Module.Finite (pQ v) E ∧ inducingEmbedding v t ∈ E ∧
+    ∀ r : ℝ, (∃ x : pC v, x ∈ E ∧ x ≠ 0 ∧ -log ‖x‖ = r) ↔
+      ∃ k : ℤ, r = (k:ℝ) / (e:ℝ) * log (prime v:ℝ)
+
+theorem tameInCp_of_absIndex_not_dvd (t : F)
+    (tame : ¬prime v ∣ NumberFieldWeights.e v) :
+    TameInCp v t (NumberFieldWeights.e v) :=
+  ⟨tame,completionImage v,completionImage_finite v,inducingEmbedding_mem_completionImage v t,
+    completionImage_valueGroup v⟩
+
+theorem tameInCp_of_absIndex_one (he : NumberFieldWeights.e v = 1) (t : F) :
+    TameInCp v t 1 := by
+  rw [← he]
+  exact tameInCp_of_absIndex_not_dvd v t
+    (by rw [he]; exact (GlobalFinitePlaces.rationalPrime_prime v).not_dvd_one)
+
 end FinitePlace
 end ActualCompletion
 end
@@ -160,3 +266,6 @@ end StrongRudin.FixedPivot
 
 #print axioms StrongRudin.FixedPivot.ActualCompletion.padicLocalFinite
 #print axioms StrongRudin.FixedPivot.ActualCompletion.inducingEmbedding_normalized
+
+#print axioms StrongRudin.FixedPivot.ActualCompletion.completionEmbedding_normalized_log
+#print axioms StrongRudin.FixedPivot.ActualCompletion.tameInCp_of_absIndex_one
