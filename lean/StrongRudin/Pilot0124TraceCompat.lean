@@ -66,14 +66,14 @@ theorem trace_congr (p : Int) (n i : Nat) :
     · simpa only [entry,Array.getD_eq_getD_getElem?] using ih i
 
 /-- All five remaining positions are excluded if the actual curve point
-has an odd multiplier 3..79 with the quotient-free signed abscissa. -/
-theorem record_no_fifth_of_exact_trace (m : Fin 39) (i : Fin 5)
+has an odd multiplier 3..107 with the quotient-free signed abscissa. -/
+theorem record_no_fifth_of_exact_trace (m : Fin 53) (i : Fin 5)
     {A q r s b c : Int} (A0 : A≠0)
     (anchor : A=r*r) (hit : A+q*(extra i)=s*s) (bezout : b*A+c*q=1)
-    (slope : let t := entry (trace 0 78) (2*m.val+3)
+    (slope : let t := entry (trace 0 106) (2*m.val+3)
       ; A*(t.1-2*t.2)=(8*t.2)*q) : False :=
   record_no_fifth_if_bounded_mul m i A0 anchor hit bezout slope
-    (fun p _ => trace_congr p 78 (2*m.val+3))
+    (fun p _ => trace_congr p 106 (2*m.val+3))
 
 end StrongRudin.Quartet.Pilot0124.SignedSieve
 
@@ -86,14 +86,14 @@ namespace StrongRudin.Quartet.Pilot0124.SignedSieve
 identity are supplied, nothing is left to calculate in the sieve. -/
 theorem record_no_fifth_of_height_bound (m : Nat) (i : Fin 5)
     {A q r s b c mh : Int}
-    (lo : 3≤m) (odd : m%2=1) (cap : mh≤4600)
+    (lo : 3≤m) (odd : m%2=1) (cap : mh≤8100)
     (law : (m:Int)^2*(3*60-45)≤64*(3*mh+16))
     (A0 : A≠0) (anchor : A=r*r) (hit : A+q*(extra i)=s*s)
     (bezout : b*A+c*q=1)
-    (slope : let t := entry (trace 0 78) m
+    (slope : let t := entry (trace 0 106) m
       ; A*(t.1-2*t.2)=(8*t.2)*q) : False := by
-  have hi := HeightCap.multiplier_le_79 m mh cap odd law
-  let k : Fin 39 := ⟨(m-3)/2, by omega⟩
+  have hi := HeightCap.multiplier_le_107 m mh cap odd law
+  let k : Fin 53 := ⟨(m-3)/2, by omega⟩
   have formula : 2*k.val+3=m := by dsimp [k]; omega
   apply record_no_fifth_of_exact_trace k i A0 anchor hit bezout
   rwa [formula]

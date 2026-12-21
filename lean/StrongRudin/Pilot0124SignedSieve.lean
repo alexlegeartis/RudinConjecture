@@ -39,13 +39,13 @@ theorem homogeneous_square {A q X Z i r s b c : Int}
   rw [qeq,←aw]
   grind
 
-def primes : List Int := [193,197,199,211,223,227,229,257]
+def primes : List Int := [193,197,199,211,223,227,229,257,271]
 
 def squares (p : Nat) : Nat :=
   (List.range p).foldl (fun s k => s ||| 2^((k*k)%p)) 0
 
 def fixture : List (Int × Array Pair × Nat) :=
-  primes.map (fun p => (p,trace p 78,squares p.toNat))
+  primes.map (fun p => (p,trace p 106,squares p.toNat))
 
 def extra (i : Fin 5) : Int :=
   match i.val with
@@ -57,9 +57,9 @@ def passes (m : Nat) (i : Int) (q : Int × Array Pair × Nat) : Bool :=
 
 set_option maxRecDepth 140000
 set_option maxHeartbeats 80000000
-/-- All 195 candidate pairs (odd multiplier 3..79, signed fifth
-offset) have a modular obstruction in one of the eight primes. -/
-theorem all_filtered : ∀ m : Fin 39, ∀ i : Fin 5,
+/-- All 265 candidate pairs (odd multiplier 3..107, signed fifth
+offset) have a modular obstruction in one of the nine primes. -/
+theorem all_filtered : ∀ m : Fin 53, ∀ i : Fin 5,
     fixture.all (passes (2*m.val+3) (extra i)) = false := by decide +kernel
 
 private theorem bits_fold_mem (p : Nat) (l : List Nat) (v n : Nat) (hn : n∈l) :
@@ -123,8 +123,8 @@ private theorem raw_congr {p X Z U V i : Int} (x : X%p=U%p) (z : Z%p=V%p) :
 /-- Direct connection of the finite table to the mathematical
 obstruction; only the actual multiplier-coordinate transport remains
 as a hypothesis. No verification of a C++ table is invoked. -/
-theorem no_extra_of_modcoords (m : Fin 39) (i : Fin 5) {X Z : Int}
-    (coords : ∀ p∈primes, let t := entry (trace p 78) (2*m.val+3)
+theorem no_extra_of_modcoords (m : Fin 53) (i : Fin 5) {X Z : Int}
+    (coords : ∀ p∈primes, let t := entry (trace p 106) (2*m.val+3)
       ; t.1%p=X%p ∧ t.2%p=Z%p)
     (sq : ∃ y : Int, raw X Z (extra i)=y*y) : False := by
   obtain ⟨y,sy⟩ := sq
@@ -146,11 +146,11 @@ theorem no_extra_of_modcoords (m : Fin 39) (i : Fin 5) {X Z : Int}
 
 /-- Glue to the literal signed slope relation using a Bézout witness for
 the anchor and step (equivalently for the absolute step). -/
-theorem record_no_fifth_if_bounded_mul (m : Fin 39) (i : Fin 5)
+theorem record_no_fifth_if_bounded_mul (m : Fin 53) (i : Fin 5)
     {A q X Z r s b c : Int} (A0 : A≠0)
     (anchor : A=r*r) (hit : A+q*(extra i)=s*s)
     (bezout : b*A+c*q=1) (slope : A*(X-2*Z)=(8*Z)*q)
-    (coords : ∀ p∈primes, let t := entry (trace p 78) (2*m.val+3)
+    (coords : ∀ p∈primes, let t := entry (trace p 106) (2*m.val+3)
       ; t.1%p=X%p ∧ t.2%p=Z%p) : False :=
   no_extra_of_modcoords m i coords (homogeneous_square A0 anchor hit bezout slope)
 

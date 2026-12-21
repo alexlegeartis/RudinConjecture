@@ -222,12 +222,13 @@ three positions relative to the quartet. [The local descent data](Pilot0124Local
 check the signed half construction and the modulo-eight square-class
 filter. [The signed modular sieve](Pilot0124SignedSieve.lean) excludes
 all five conservatively retained extra offsets for the odd-multiplier
-range 3 through 79. [The trace and height bridge](Pilot0124TraceCompat.lean)
+range 3 through 107. [The trace and height bridge](Pilot0124TraceCompat.lean)
 checks compatibility of the integer and reduced recurrences and applies
 the sieve under its explicit signed slope and height-law hypotheses.
-Identifying every actual record candidate with a multiplier in that
-range still requires the curve-group, descent, saturation and actual
-height arguments. This does not rule out the quartet itself, which
+The [physical height cap](Pilot0124PhysicalHeight.lean) follows from
+the two adjacent square hits and the ambient step bound $|q|\le2^{4000}$.
+The remaining premises are the odd-multiple identity and the
+geometric height inequality. This does not rule out the quartet itself, which
 occurs in $49+120n$.
 [Odd saturation arithmetic](Pilot0124SaturationArithmetic.lean)
 checks the final square-divisor contradiction for the 0124 model,

@@ -29,9 +29,37 @@ separate attack on the five-position record. For the scale-one quartet `(0,1,2,4
 possible extra offsets in its own coordinates after the four-square
 progression obstruction. The quartet itself occurs in `49+120n`.
 The separately checked signed sieve rules out each extra offset for
-odd multipliers 3 through 79; its application to actual candidates
+odd multipliers 3 through 107; its application to actual candidates
 still takes the group-coordinate and height-law premises.
 
 At this stage neither `Arithmetic 8 12 table` nor
 `RecordBlock.Arithmetic table` has been proved for the sparse table.
 The optional replay is not a closed `SmallCertificate`.
+
+## Independent coverage and Fermat check
+
+After generating `Sparse96.lean` and `keys.csv` as above, run this
+from the same checkout's `lean/` directory:
+
+```sh
+cp "$source" "$tmp/table.raw.xz"
+python3 -B "$proof/audit_roster.py" "$tmp"
+python3 -B "$proof/emit_roster.py" "$tmp/keys.csv" > "$tmp/Sparse96Roster.lean"
+cp "$proof/Sparse96Fermat.lean" "$tmp/"
+export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
+for n in Sparse96 Sparse96Roster Sparse96Fermat; do
+  lake env lean -j1 -s 32768 -M 3500 --root="$tmp" -o "$tmp/$n.olean" "$tmp/$n.lean"
+done
+```
+
+The independent audit checks the original export hash and all
+142,880 ordered addresses. Lean checks that the canonical key roster
+justifies the zero-bit coverage and that dropping either the Fermat
+key or `(1,2,4)` breaks it. The theorem
+`StrongRudin.Search.ShortPlan.table_bit_of_candidate_sources`
+uses the classical four-square descent for `(1,2,3)` in both
+orientations. It still requires mathematical exclusion hypotheses
+for the 4,773 other normalized shapes, at every used scale and
+location and in both orientations. These exclusions must be derived
+under the actual ambient counterexample hypotheses. This is not a
+claim that the quartet alone is impossible.
