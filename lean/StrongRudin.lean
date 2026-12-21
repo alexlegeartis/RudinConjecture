@@ -238,3 +238,5 @@ import StrongRudin.Pilot0124SignedClasses
 import StrongRudin.Pilot0146PhysicalThird
 import StrongRudin.Pilot0124ChordCancellation
 import StrongRudin.Pilot0236PhysicalThird
+import StrongRudin.Pilot0124ChordGcd
+import StrongRudin.Pilot0146PhysicalFifth

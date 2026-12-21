@@ -302,3 +302,16 @@ abscissa, not arbitrary multiples.
 The [sorted-signs alternative](../../research/verification/sorted_signs/README.md)
 provides a conditional route to reducing the large search to slope 90.
 It does not change the theorem or certify search completeness.
+
+For the [0124 pair of chords](Pilot0124ChordGcd.lean), reducing both
+coordinate pairs gives a product of heights at least the input height
+squared divided by 256. This is checked projective arithmetic, not a
+global comparison with the canonical height or an odd-saturation proof.
+The [0146 fifth-abscissa check](Pilot0146PhysicalFifth.lean) excludes an
+extra square in a width-seven interval for the exact fifth abscissa.
+
+The optional [01211 diagnostic](../../research/verification/record_arithmetic/README.md)
+rules out nine hits for the literal next odd index 71; it neither assumes
+nor proves that the actual group orbit exhausts every point. The
+[slope-90 notes](../../research/verification/sorted_signs/README.md)
+also give one true square-window control and its step-840 record obstruction.

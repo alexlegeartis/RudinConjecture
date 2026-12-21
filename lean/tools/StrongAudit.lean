@@ -758,3 +758,6 @@ import StrongRudin
 
 #print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.one_numerator_unit
 #print axioms StrongRudin.Quartet.Pilot0236.actual_abscissa_not_third
+
+#print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.lower_actual_reduced_pair
+#print axioms StrongRudin.Quartet.Pilot0146.Fifth.no_actual_fifth_in_width_seven

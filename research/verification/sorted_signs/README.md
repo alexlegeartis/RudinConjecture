@@ -26,3 +26,15 @@ compiled `Archive90` available on LEAN_PATH. `Slope90Repair.lean` needs
 the existing `StrongRudin.Checker`; `Symmetric71926.lean` is standalone.
 Run `python3 -B counts.py` to reproduce the counts before arithmetic
 cuts and the historical roster statistics. No large search runs here.
+
+`UnifiedWindow.lean` uses one maximizer to obtain both window
+bounds. The small case uses a suffix span bound only if the maximizer
+would leave too few terms; the large case uses spacing alone. The
+adapter from the full `Short` object is not included.
+
+`Q840Record.lean` checks the actual 21-hit progression `961 + 840i`
+with repair 1598 and proves that a step-840 progression in the
+same residue class cannot meet the record span with at least 20 hits.
+This is not an exclusion based on the 21-hit window alone. The modular
+argument forcing step 840 for the fixed 20-position core under the
+step cap is not included in this Lean module.
