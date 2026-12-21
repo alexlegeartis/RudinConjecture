@@ -642,3 +642,7 @@ import StrongRudin
 #print axioms StrongRudin.Search.Compact.walk_success_of_referenced_cuts
 #print axioms StrongRudin.Search.Compact.walk_success_of_verified_cutSnippets
 #print axioms StrongRudin.Search.Compact.windowRowSub_of_referenced_cuts
+
+#print axioms StrongRudin.Quartet.Fermat0123.no_int_ap
+#print axioms StrongRudin.Quartet.Fermat0123.forbid_actual_0123
+#print axioms StrongRudin.Search.Fermat0123.rows_safe

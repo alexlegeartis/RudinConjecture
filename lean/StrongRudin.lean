@@ -172,3 +172,5 @@ import StrongRudin.BoundedShapeCheck
 import StrongRudin.OutsideDifferencesSupport
 import StrongRudin.PilotModBridge
 import StrongRudin.SparseRowReplay
+
+import StrongRudin.Fermat0123Descent
