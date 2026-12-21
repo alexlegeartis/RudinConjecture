@@ -184,3 +184,72 @@ theorem LocalJet.root_derivative_mem_bounded
 
 end
 end StrongRudin.FixedPivot.FontaineSource
+ 
+namespace StrongRudin.FixedPivot.FontaineSource
+open FontaineBridge SpectralPaper Polynomial WithZero
+open scoped NumberField IntermediateField
+noncomputable section
+variable {F : Type*} [Field F] [NumberField F]
+local notation "P[" v "]" => NumberFieldWeights.p v
+local instance affineJetPrime (v : V F) : Fact P[v].Prime := ⟨GlobalFinitePlaces.rationalPrime_prime v⟩
+local instance affineJetNonunit (v : V F) : Fact (¬ IsUnit (P[v] : 𝓞_ℂ_[P[v]])) :=
+  ⟨cpInt_prime_nonunit P[v]⟩
+variable {v : V F} {E : Type*} [Field E] [Algebra ℚ_[P[v]] E]
+
+theorem LocalJet.first_polynomial_error (J : LocalJet v E)
+    {A : Type*} [CommRing A] [Algebra A E]
+    {t : E} {δ d : CpAt v} (ht : ‖J.emb t‖ ≤ 1) (hδ : J.IsFirst t δ)
+    (hc : ∀ a : A, algebraMap A E a ∈ J.boundedIntegers 1 le_rfl)
+    (q : A[X]) (hd : J.IsFirst (aeval t q) d) :
+    ‖d-J.emb (aeval t q.derivative)*δ‖ ≤ 1 :=
+  (taylorGood_of_coeffs J le_rfl ht hδ hc q).2 d hd
+
+theorem LocalJet.first_quadratic_chart_errors (J : LocalJet v E)
+    {t : E} {dt da db : CpAt v} (ht : ‖J.emb t‖ ≤ 1) (hδ : J.IsFirst t dt)
+    (hc : ∀ a : ℤ, algebraMap ℤ E a ∈ J.boundedIntegers 1 le_rfl)
+    (ha : J.IsFirst (2*(t^2+1)) da) (hb : J.IsFirst ((t+1)^2) db) :
+    ‖da-4*J.emb t*dt‖ ≤ 1 ∧ ‖db-2*(J.emb t+1)*dt‖ ≤ 1 := by
+  have p : aeval t (2*(X^2+1):ℤ[X]) = 2*(t^2+1) := by simp [map_ofNat]
+  have q : aeval t ((X+1)^2:ℤ[X]) = (t+1)^2 := by simp
+  have p' : aeval t (derivative (2*(X^2+1):ℤ[X])) = 4*t := by
+    simp [derivative_mul, derivative_pow, map_ofNat]; ring
+  have q' : aeval t (derivative ((X+1)^2:ℤ[X])) = 2*(t+1) := by
+    simp [derivative_pow, map_ofNat]
+  have h₁ := J.first_polynomial_error ht hδ hc (2*(X^2+1):ℤ[X]) (p ▸ ha)
+  have h₂ := J.first_polynomial_error ht hδ hc ((X+1)^2:ℤ[X]) (q ▸ hb)
+  rw [p', map_mul, map_ofNat] at h₁
+  rw [q', map_mul, map_ofNat, map_add, map_one] at h₂
+  exact ⟨h₁,h₂⟩
+
+theorem LocalJet.first_affine_chart_defect (J : LocalJet v E)
+    {t s : E} {dt ds da db : CpAt v} (ht : ‖J.emb t‖ ≤ 1) (hδ : J.IsFirst t dt)
+    (hc : ∀ a : ℤ, algebraMap ℤ E a ∈ J.boundedIntegers 1 le_rfl)
+    (ha : J.IsFirst (2*(t^2+1)) da) (hb : J.IsFirst ((t+1)^2) db)
+    (hs : J.IsFirst s ds) (eqn : (t+1)^2*s = 2*(t^2+1))
+    (hAi : ‖J.emb (2*(t^2+1))‖≤1) (hBi : ‖J.emb ((t+1)^2)‖≤1) :
+    ‖(J.emb t+1)^4*ds-4*((J.emb t)^2-1)*dt‖ ≤ 1 := by
+  obtain ⟨hae,hbe⟩ := J.first_quadratic_chart_errors ht hδ hc ha hb
+  have hprod := J.first_mul_integral_defect hb hs (eqn ▸ ha)
+  have hE := congrArg J.emb eqn
+  simp only [map_mul,map_pow,map_add,map_one,map_ofNat] at hE hprod hAi hBi
+  let T := J.emb t
+  let B := (T+1)^2
+  let A := 2*(T^2+1)
+  change B*J.emb s=A at hE
+  have e : (T+1)^4*ds-4*(T^2-1)*dt =
+      B*(da-4*T*dt)-A*(db-2*(T+1)*dt)-B*(da-B*ds-J.emb s*db) := by
+    dsimp only [B,A] at hE ⊢
+    linear_combination -db*hE
+  have h₁ := normMul (v:=v) hBi hae
+  have h₂ := normMul (v:=v) hAi hbe
+  have h₃ := normMul (v:=v) hBi hprod
+  change ‖(T+1)^4*ds-4*(T^2-1)*dt‖≤1
+  rw [e,sub_eq_add_neg,sub_eq_add_neg]
+  exact normAdd (v:=v) (normAdd (v:=v) h₁ (by simpa only [norm_neg] using h₂))
+    (by simpa only [norm_neg] using h₃)
+
+#print axioms LocalJet.first_affine_chart_defect
+#print axioms LocalJet.first_quadratic_chart_errors
+#print axioms LocalJet.first_polynomial_error
+end
+end StrongRudin.FixedPivot.FontaineSource

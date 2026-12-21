@@ -116,7 +116,7 @@ theorem oddBeal_of_local (B : LocalTameDerivativeSource F) :
       ((actualBaseSlot v).beal_of_tame (actualIntegralLocalLaws v)
         (PublishedTameDerivative.ofLocal B v)).toLemma41At)
 
-private theorem pivotRoot_coprime {q a : ℤ} {n : Fin 5 → ℕ} {x : Fin 5 → ℤ}
+theorem pivotRoot_coprime {q a : ℤ} {n : Fin 5 → ℕ} {x : Fin 5 → ℤ}
     (cp : IsCoprime a q) (hit : ∀ i, (x i)^2=a+q*n i) : IsCoprime (x 4) q := by
   obtain ⟨r,s,H⟩ := cp
   refine ⟨r*x 4,s-r*n 4,?_⟩
