@@ -739,3 +739,9 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot0124.Oriented.curve_and_signed_slope
 #print axioms StrongRudin.Quartet.Pilot0124.Residues.constraints
 #print axioms StrongRudin.Quartet.Pilot0124.SaturationArithmetic.no_positive_square_divisor_profile
+
+#print axioms StrongRudin.Quartet.Pilot0124.DuplicationGcd.duplication_gcd_le
+#print axioms StrongRudin.Quartet.Pilot0126.Oriented.only_five_seven
+#print axioms StrongRudin.Quartet.Pilot0126.Oriented.curve_and_signed_slope
+#print axioms StrongRudin.Quartet.Pilot0126.Residues.constraints
+#print axioms StrongRudin.Quartet.Pilot0126.Oriented.no_fifth_in_third_orbit

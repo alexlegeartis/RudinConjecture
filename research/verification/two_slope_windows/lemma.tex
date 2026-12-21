@@ -1,0 +1,35 @@
+% An alternative to the last 69 extra arithmetic tests, conditional on
+% proving the three tests below for every admissible oriented window.
+\paragraph{A test on overlapping windows.}
+Suppose $22\le K\le248$ and the
+integer hit positions satisfy $0=n_0<\cdots<n_{K-1}\le (3K^2-2K)/8$.
+Write $F_i=101i-n_i$ and $G_i=96i-n_i$, with $n_0=0$.
+Let $\mathcal M$ be the following set of initial segments, omitting zero,
+\[
+\begin{aligned}
+\mathcal M=\{\, &(12,91),(84,166),(49,104),(69,126),(68,130),(20,117),\\
+                &(78,123),(19,86,117),(58,100,131,153,245,279,391,660)\,\}.
+\end{aligned}
+\]
+Use consecutive blocks of 21 hits, measuring offsets from the first hit
+in the chosen direction. Call $w$ marked at $s$ if $(w_{s+i}-w_s)_{1\le i\le h}$ belongs
+to $\mathcal M$ for some $s+h\le20$.
+It suffices to verify the following for windows $w_0=0<w_1<\cdots<w_{20}$
+read in either direction with $w_i\le101i$.
+\begin{enumerate}
+\item $96i-w_i\le600$ for every $i$.
+\item The window is unmarked at zero.
+\item If $w_i<96i$ for all $1\le i\le20$, the window is marked
+at a minimizer of $101s-w_s$ over $1\le s\le19$.
+\end{enumerate}
+Indeed $F_{K-1}\ge1945$ and $G_{K-1}\ge710$ by the span bound.
+Choose $a$ minimizing $F_i$. Then $a+20<K$, since each increment of $F$
+is at most $100$. The forward window at $a$ shows that $G_i\le600$
+for $a\le i\le a+20$. Let $r\ge a$ be the first index with $G_r\ge710$.
+The backward window $w_i=n_r-n_{r-i}$ satisfies $w_i<96i$ for $i>0$.
+Take the marked minimizer $s$ and put $k=r-s$.
+Then $F_k$ is maximal on $[a,r)$, since $F_r-F_k\le101-w_1\le100$
+whereas $F_r-F_t>5(r-t)\ge100$ for $a\le t\le r-20$.
+Hence $G_k\ge G_r-95\ge615$, so $k>a+20$.
+The backward window at $k$ satisfies the same bounds $w'_i\le101i$
+and is marked at zero, a contradiction.

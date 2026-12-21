@@ -245,3 +245,17 @@ and geometric height inequality explicit; it is not a proof of
 checks 644 addresses and keeps a seven-hit control while excluding an
 eight-hit continuation under the checked stride deadlines. It certifies
 neither the arithmetic nor the complete large search.
+
+[The 0126 ingress](Pilot0126RecordIngress.lean) fixes the curve and
+relative sign and proves the congruences for its only two fifth
+offsets. The third-orbit obstruction concerns one multiplier, not all
+points on that curve. [The exact 0124 duplication divisor](Pilot0124DuplicationGcd.lean)
+bounds the common divisor of the two projective duplication coordinates
+by 9216 for a primitive input. It is one component of the height proof,
+not the canonical height estimate.
+
+The [two-slope window test](../../research/verification/two_slope_windows/README.md)
+is an opt-in alternative to the final 21-hit stage. It proves the reduction
+with three explicit local tests and verifies those tests on 288 historical
+lists. It does not supply proof that all real windows pass the tests;
+the original `Certificate 20 101` and its arithmetic remain unchanged.

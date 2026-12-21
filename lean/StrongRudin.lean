@@ -226,5 +226,7 @@ import StrongRudin.Pilot0124PhysicalHeight
 import StrongRudin.Pilot0124TraceCompat
 import StrongRudin.Pilot0124LocalDescent
 import StrongRudin.Pilot0124RecordIngress
+import StrongRudin.Pilot0124DuplicationGcd
+import StrongRudin.Pilot0126RecordIngress
 import StrongRudin.Pilot0124RecordToHeight
 import StrongRudin.Pilot0124SaturationArithmetic

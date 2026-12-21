@@ -126,3 +126,16 @@ lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/Archive300.lean"
 
 The checked transfer is `Sibling300.archived300_checked`; it supplies
 the finite premise for `Sibling300.archived300_no_eight`.
+
+## Recorded frontier under 101, 102
+
+The opt-in frontier replay counts 131 reachable next positions and 128
+outside the checked corridor 297–303. The 296 control is a complete
+ordered list compatible with the projected recorded cuts. It is not
+a square progression or a survivor of the full arithmetic oracle.
+
+```sh
+python3 "$proof/emit_frontier_101_flat.py" "$proof/p296-normalized-projection.json.xz" \
+  "$proof/first-row-101-102.hex" > "$tmp/RecordedFrontier101.lean"
+lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/RecordedFrontier101.lean"
+```
