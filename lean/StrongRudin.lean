@@ -256,3 +256,9 @@ import StrongRudin.Pilot01211Height64
 import StrongRudin.Pilot0124Height64
 import StrongRudin.Pilot01211RecurrenceCoordinates
 import StrongRudin.Pilot0236PhysicalFifth
+import StrongRudin.Pilot0124TorsionReduction
+import StrongRudin.Pilot0124ActualHalf
+import StrongRudin.Pilot0124CoordinateDescent
+import StrongRudin.Pilot0124NotDouble
+import StrongRudin.Pilot0124GoodPrimeArithmetic
+import StrongRudin.MultiplicationHeightIngress

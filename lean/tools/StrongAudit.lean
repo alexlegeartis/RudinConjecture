@@ -788,3 +788,11 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.Height64.odd_caps_of_heightTraces
 #print axioms StrongRudin.Quartet.Pilot0124.Height64.seed_height
 #print axioms StrongRudin.Quartet.Pilot0124.Height64.odd_caps_of_exact_doubling
+#print axioms StrongRudin.Quartet.Pilot0124.TorsionReduction.reduce_eight_classes
+#print axioms StrongRudin.ThirdShortModel.Pilot0124ActualHalf.same_root_half
+#print axioms StrongRudin.Quartet.Pilot0124.TorsionReduction.coordinate_two_descent
+#print axioms StrongRudin.Quartet.Pilot0124.TorsionReduction.MinusTChart.onCurve
+#print axioms StrongRudin.Quartet.Pilot0124.TorsionReduction.generator_not_double_chart
+#print axioms StrongRudin.Quartet.Pilot0124.TorsionReduction.odd_order_impossible
+#print axioms StrongRudin.MultiplicationHeightIngress.content_divides_constant
+#print axioms StrongRudin.MultiplicationHeightIngress.commuting_uniform
