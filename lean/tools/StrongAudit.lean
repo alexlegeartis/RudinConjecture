@@ -495,3 +495,17 @@ import StrongRudin
 #print axioms StrongRudin.FixedPivot.FontaineSource.LocalJet.first_iff_at_same_image
 #print axioms StrongRudin.FixedPivot.FontaineSource.PublishedTameDerivative.ofLocal
 #print axioms StrongRudin.FixedPivot.FontaineSource.radical_odd_of_local_source
+#print axioms StrongRudin.Numeric.Concrete.actual_dyadic_four_norm
+#print axioms StrongRudin.Numeric.Concrete.dyadic_affine_norm_cost
+#print axioms StrongRudin.FixedPivot.FontaineBridge.dyadic_oriented_chart
+#print axioms StrongRudin.FixedPivot.FontaineBridge.dyadic_scale_orient
+#print axioms StrongRudin.FixedPivot.FontaineBridge.dyadic_chart_denominator_log
+#print axioms StrongRudin.Numeric.Concrete.oriented_ratio_first_bound
+#print axioms StrongRudin.Numeric.dyadic_mapped_derivative_norm_lower
+#print axioms StrongRudin.Numeric.Concrete.chosen_ramified_minpoly_derivative_norm_lower
+#print axioms StrongRudin.Numeric.Concrete.dyadic_ramified_derivative_uniform_norm_lower
+#print axioms StrongRudin.Numeric.Concrete.dyadicIntegralFirstBound_ge_four
+#print axioms StrongRudin.Numeric.Concrete.selected_integral_first_bound
+#print axioms StrongRudin.FixedPivot.FontaineBridge.dyadic_shared_derivative_of_affine_norm
+#print axioms StrongRudin.FixedPivot.actual_final_roots_integral
+#print axioms StrongRudin.FixedPivot.actual_norm_le_one_of_integral
