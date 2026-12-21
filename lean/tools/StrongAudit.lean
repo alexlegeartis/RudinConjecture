@@ -664,3 +664,16 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.SaturationIngress.integral_kummer_slope_zero
 #print axioms StrongRudin.Quartet.Pilot01211.SecantSaturation.tangent_square
 #print axioms StrongRudin.Quartet.Pilot01211.SecantSaturation.zero_slope_of_chord_and_double
+
+#print axioms StrongRudin.Quartet.Pilot01211.ScaledSieve.all_small_checks
+#print axioms StrongRudin.Quartet.Pilot01211.ScaledSieve.excludes_scaled_odd_pilot_multipliers
+#print axioms StrongRudin.Quartet.Pilot01211.Effective.primitive_scale
+#print axioms StrongRudin.Quartet.Pilot01211.Finite.pilotThreeLiteralPointOrderOneImpossibleCore
+#print axioms StrongRudin.Quartet.Pilot01211.HeightCap.cap_from_heightLaw_int
+#print axioms StrongRudin.Quartet.Pilot01211.HeightCap.cap4274_from_heightLaw_int
+#print axioms StrongRudin.Quartet.Pilot01211.Nontorsion.actual_dyadic_trace_no_repeat
+#print axioms StrongRudin.Search.Compact.RankedUnion.walk_of_earlyColorPass
+#print axioms StrongRudin.Search.Compact.RankedUnion.Demo.whole_tail_rejects_all_colorings
+#print axioms StrongRudin.Quartet.ThirdSlope.step_bound_of_homogeneous
+#print axioms StrongRudin.TripleRootBound.aligned_three_integer
+#print axioms StrongRudin.TripleRootBound.third_threshold_s9
