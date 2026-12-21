@@ -796,3 +796,6 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot0124.TorsionReduction.odd_order_impossible
 #print axioms StrongRudin.MultiplicationHeightIngress.content_divides_constant
 #print axioms StrongRudin.MultiplicationHeightIngress.commuting_uniform
+#print axioms StrongRudin.Quartet.Pilot0124.InverseHeight.strict_inverse_step
+#print axioms StrongRudin.Quartet.Pilot0124.InverseHeight.rational_terminals
+#print axioms StrongRudin.Quartet.Pilot0124.InverseHeight.falls_to_base

@@ -261,4 +261,7 @@ import StrongRudin.Pilot0124ActualHalf
 import StrongRudin.Pilot0124CoordinateDescent
 import StrongRudin.Pilot0124NotDouble
 import StrongRudin.Pilot0124GoodPrimeArithmetic
+import StrongRudin.Pilot0124InverseHeightDescent
+import StrongRudin.Pilot0124TerminalRoster
+import StrongRudin.Pilot0124TerminalMoves
 import StrongRudin.MultiplicationHeightIngress
