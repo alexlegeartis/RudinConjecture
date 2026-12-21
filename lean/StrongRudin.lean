@@ -72,3 +72,6 @@ import StrongRudin.DyadicUnramifiedResidueMap
 import StrongRudin.DyadicActualUniformizer
 import StrongRudin.DyadicSelectedUniformizer
 import StrongRudin.FixedPivotFontaineIntegralLaws
+import StrongRudin.AdicPrincipalKernel
+import StrongRudin.FixedPivotCpAdic
+import StrongRudin.FixedPivotCpFontaine

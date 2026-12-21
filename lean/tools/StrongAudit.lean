@@ -409,3 +409,17 @@ import StrongRudin
 #print axioms StrongRudin.Numeric.Concrete.selectedUniformizer
 #print axioms StrongRudin.FixedPivot.FontaineSource.AtBaseSlot.beal_of_tame
 #print axioms StrongRudin.FixedPivot.FontaineSource.AtBaseSlot.first_p_one
+#print axioms StrongRudin.principal_kernel_of_adic_division
+#print axioms StrongRudin.FixedPivot.FontaineSource.valuedIntegers_principalAdicComplete
+#print axioms StrongRudin.FixedPivot.FontaineSource.cpInt_adicComplete
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualIntegralPresentation
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualThetaInv_surjective
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualThetaH_surjective
+#print axioms StrongRudin.FixedPivot.FontaineSource.preTilt_untilt_eq_zero
+#print axioms StrongRudin.FixedPivot.FontaineSource.preTilt_dvd_of_sharp_le
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualXi_division_step
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualTheta_kernel
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualThetaInv_kernel
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualIntegralLocalLaws
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualXiInv_regular
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualThetaH_squareZero
