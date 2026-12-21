@@ -168,3 +168,7 @@ import StrongRudin.Pilot01211Core
 import StrongRudin.Pilot01211Finite
 import StrongRudin.RecordPilotRank
 import StrongRudin.RefinementReplay
+import StrongRudin.BoundedShapeCheck
+import StrongRudin.OutsideDifferencesSupport
+import StrongRudin.PilotModBridge
+import StrongRudin.SparseRowReplay
