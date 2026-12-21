@@ -267,4 +267,7 @@ import StrongRudin.Pilot0124TerminalMoves
 import StrongRudin.Pilot0124ChartGroupTransport
 import StrongRudin.Pilot01211SignedArch
 import StrongRudin.Pilot01211SignedReducedHeight
+import StrongRudin.Pilot01211SignedHeight
+import StrongRudin.Pilot01211ChordPrimitiveBound
+import StrongRudin.Pilot01211ChordArchLower
 import StrongRudin.MultiplicationHeightIngress

@@ -15,6 +15,10 @@ export LEAN_PATH="$libs${LEAN_PATH:+:$LEAN_PATH}"
 cd "$out"
 cp "$here"/*.lean .
 cp "$here"/../parent3_next_layer/Parent3ContainedShort.lean .
-for module in TaggedReplay TagPhysics WitnessIngress WitnessCheckSound Parent3ContainedShort Parent3ShortTag AlignedShortTag; do
+modules=(TaggedReplay TagPhysics WitnessIngress WitnessCheckSound Parent3ContainedShort Parent3ShortTag AlignedShortTag RootShards Stride101Shards)
+if [[ "${COMPACT_PHASE49:-0}" == 1 ]]; then
+  modules+=(Phase49JoinCompat Phase49ApplyCompat Phase49ShortTag PhaseExtendedShards)
+fi
+for module in "${modules[@]}"; do
   "$lean" -j1 -DautoImplicit=false -DwarningAsError=true -o "$module.olean" "$module.lean"
 done

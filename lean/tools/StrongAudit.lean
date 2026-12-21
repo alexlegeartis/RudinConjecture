@@ -802,3 +802,6 @@ import StrongRudin
 #print axioms StrongRudin.ThirdShortModel.Pilot0124ActualHalf.physical_odd_from_chart_transport
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.negative_arch_lower
 #print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.negative_reduced_lower
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.nonzero_real_primitive_height
+#print axioms StrongRudin.Quartet.Pilot01211.ChordPrimitiveBound.fixed_chord_content
+#print axioms StrongRudin.Quartet.Pilot01211.ChordPrimitiveBound.chord_raw_lower

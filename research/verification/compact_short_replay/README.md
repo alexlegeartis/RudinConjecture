@@ -17,8 +17,14 @@ search. The standalone modules are not imported by default CI.
   and its quadratic span, and true quartet row tests. A successful
   checker run rules out such a witness. No full successful traversal
   or arithmetic correctness of frozen row bits is asserted.
-- The separately verified [phase-49 cut](../phase49_cluster/README.md)
-  is not yet wired into this checker.
+- The [phase-49 certificate](../phase49_cluster/README.md) extends the
+  checker by recognizing containment of its core (not equality with
+  any archival row). Its helper names are separated from the earlier
+  aligned-archive helpers; the exact row arithmetic is reused.
+- `Stride101Shards` checks the disjoint first-offset ranges 1–20, 21–40,
+  41–60, 61–80, and 81–101. `PhaseExtendedShards` composes five *supplied*
+  successes with the extended soundness theorem; it does not supply
+  those successes or prove the underlying quartet row bits.
 
 ## Replay
 
@@ -33,6 +39,12 @@ Also provide the project's Lean library cache with
 ```sh
 bash replay_compact_short.sh /absolute/path/to/lean /absolute/compiled/library /absolute/compiled/archive-1 ...
 ```
+
+To include the extended checker, add the compiled phase-49 directory
+to the dependency list and set `COMPACT_PHASE49=1`. For this combined
+import, the script builds two tiny namespace-compatibility modules
+derived from the exact phase-49 archive join/apply sources; it does not load the
+original phase-49 join under the names shared by the aligned archive.
 
 The script builds only these proof modules and the contained-Short
 adapter in a temporary directory. It does not regenerate arithmetic
