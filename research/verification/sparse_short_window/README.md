@@ -63,3 +63,16 @@ for the 4,773 other normalized shapes, at every used scale and
 location and in both orientations. These exclusions must be derived
 under the actual ambient counterexample hypotheses. This is not a
 claim that the quartet alone is impossible.
+
+## Four alternative shapes for the five-position record
+
+`FiveStartFour.lean` checks a separate cover using Fermat and four
+primitive keys: `(1,2,5)`, `(1,4,7)`, `(1,5,6)`, `(2,3,5)`.
+Eight explicit occurrence lists without the Fermat key show that
+three normalized keys cannot cover all cases by this method.
+Two of the four keys are not in the current sparse roster, so this
+alternative is not used in the published table or its arithmetic.
+
+```sh
+lake env lean "$proof/FiveStartFour.lean"
+```

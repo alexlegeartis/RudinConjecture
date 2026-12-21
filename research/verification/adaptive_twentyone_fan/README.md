@@ -110,3 +110,19 @@ tmp=$(mktemp -d)
 base64 -w0 "$proof/p300-packed.json.xz" | python3 "$proof/emit_300.py" > "$tmp/Sibling300.lean"
 lake env lean -j1 -s 32768 -M 3200 --root="$tmp" "$tmp/Sibling300.lean"
 ```
+
+The 644-row transfer for 300 can now be replayed against its independent
+frozen archive. It preserves the live seven-hit control
+`[0,101,102,300,305,442,601]`. The result does not certify the
+arithmetic or claim that these are the full production rows.
+
+```sh
+python3 "$proof/emit_archive_300_hex.py" "$proof/p300-archive-rows.hex.json.xz" \
+  "$proof/p300-packed.json.xz" > "$tmp/Archive300.lean"
+export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
+lake env lean -j1 -s 32768 -M 3000 --root="$tmp" -o "$tmp/Sibling300.olean" "$tmp/Sibling300.lean"
+lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/Archive300.lean"
+```
+
+The checked transfer is `Sibling300.archived300_checked`; it supplies
+the finite premise for `Sibling300.archived300_no_eight`.

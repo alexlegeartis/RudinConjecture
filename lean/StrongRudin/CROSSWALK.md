@@ -234,3 +234,14 @@ occurs in $49+120n$.
 checks the final square-divisor contradiction for the 0124 model,
 provided odd division indeed produces integral translated points.
 That arithmetic does not assert the required group/reduction link.
+
+[The checked physical adapter](Pilot0124RecordToHeight.lean) connects
+the same five roots to the height sieve in either orientation.
+`no_0124_key_of_odd_trace_and_height` leaves only the odd trace identity
+and geometric height inequality explicit; it is not a proof of
+`RecordBlock.Arithmetic`.
+
+[The recorded 300 row transfer](../../research/verification/adaptive_twentyone_fan/README.md#neighboring-live-prefix-ending-in-300)
+checks 644 addresses and keeps a seven-hit control while excluding an
+eight-hit continuation under the checked stride deadlines. It certifies
+neither the arithmetic nor the complete large search.
