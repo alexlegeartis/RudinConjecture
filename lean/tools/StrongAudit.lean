@@ -465,3 +465,17 @@ import StrongRudin
 #print axioms StrongRudin.oddActualUniformizerFactor
 #print axioms StrongRudin.oddChooseFiniteCompositum
 #print axioms StrongRudin.oddCompositumSwapGenerator
+#print axioms StrongRudin.adic_integral_synthesis
+#print axioms StrongRudin.Numeric.actual_dyadic_four_digits
+#print axioms StrongRudin.Numeric.dyadic_base_binary_block
+#print axioms StrongRudin.Numeric.actual_dyadic_base_integral_powers
+#print axioms StrongRudin.FixedPivot.FontaineSource.actual_dyadic_base_first_bound
+#print axioms StrongRudin.FixedPivot.OddHandoff.actualWindow_hNat
+#print axioms StrongRudin.FixedPivot.OddHandoff.actualWindow_hChart
+#print axioms StrongRudin.FixedPivot.OddHandoff.genuineSignedMinorInput
+#print axioms StrongRudin.FixedPivot.FontaineSource.PublishedSpectralInputs.canonical
+#print axioms StrongRudin.FixedPivot.FontaineSource.radical_spectral_only
+#print axioms StrongRudin.oddNumberFieldKummerDenom
+#print axioms StrongRudin.oddNumberFieldCompositumIndex
+#print axioms StrongRudin.Numeric.Concrete.bottomToCp_dyadicScalar
+#print axioms StrongRudin.Numeric.Concrete.dyadicBottomJet_int_mem_bounded
