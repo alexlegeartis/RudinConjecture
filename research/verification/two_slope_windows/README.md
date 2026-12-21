@@ -46,3 +46,15 @@ python3 -B audit.py
 An optional path to the pinned historical `Leaves.lean` makes
 `audit.py` compare all archived position lists in their original order.
 No C++ search or GitHub Actions run is needed.
+
+For a window with first gap at least 96, the marked-prefix and
+return-or-shift tests are automatic. If its fourth position is at
+least 258, the shortness test holds through index 9.
+`Corridor101.lean` verifies these facts and checks a recorded
+control in this corridor:
+
+```sh
+export LEAN_PATH="."
+lean -j1 -o WindowTests.olean WindowTests.lean
+lean -j1 Corridor101.lean
+```

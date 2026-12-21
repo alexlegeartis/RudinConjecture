@@ -259,3 +259,17 @@ is an opt-in alternative to the final 21-hit stage. It proves the reduction
 with three explicit local tests and verifies those tests on 288 historical
 lists. It does not supply proof that all real windows pass the tests;
 the original `Certificate 20 101` and its arithmetic remain unchanged.
+
+The [0124 affine support](Pilot0124AffineSupport.lean) gives squared
+and cubed reduced denominators and exact parity away from the
+allowed primes. The [duplication size estimate](Pilot0124DuplicationSize.lean)
+bounds the bit-height error in one doubling by 22 below and 11 above.
+These are not the canonical-height multiplication or saturation
+theorems. The [0135 ingress](Pilot0135RecordIngress.lean) treats both
+orientations and excludes a fifth hit for the exact third multiple,
+but not for all multiples.
+
+The [odd-chord tests](../../research/verification/odd_chord/README.md)
+give height-based multiplier filters on two fixed lists, conditional
+on the explicit curve and determinant inputs. They do not replace
+the main arithmetic field or prove coverage.

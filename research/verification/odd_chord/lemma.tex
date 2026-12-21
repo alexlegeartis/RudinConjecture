@@ -1,0 +1,43 @@
+% Candidate for Section 6. This is independent of the selection of search rows.
+\subsection*{A height adapted to the roots}
+For a multiple $R$ of $T$ write $x(R)=X/Z$ in lowest terms,
+using $(1,0)$ at infinity. Put $H(R)=X+vZ$ and
+$C=4v^2(uv(v-u))^4$. Evaluating the addition polynomial at $-v$ gives
+\[
+ H(R+S)H(R-S)\le H(R)^2H(S)^2,\qquad
+ H(R)^4\le C H(2R).
+\]
+Indeed the primitive factors divide the polynomial and
+$XX'+v(XZ'+X'Z)+uvZZ'\le (X+vZ)(X'+vZ')$.
+On the diagonal $F+vG=(X^2+2vXZ+uvZ^2)^2\ge H(R)^4/v^2$.
+Use $\gcd(F,G)\mid4(uv(v-u))^4$ from the cancellation bound.
+
+For $P=mT$, let $A,B,D$ be the square terms at $0,b,d$ in
+the chosen parametrization, allowing either orientation.
+Then $x(P)=bc D/A$, so $Z\mid A$ and
+\[
+ q\le|X-bcZ|\le H(P)=cdBZ/A\le cd\,x_{\max}^2.
+\]
+Here $q\mid X-bcZ$ by primitivity, $X\ne bcZ$ and $bc\le v$.
+As $x(2T)=(d-b-c)^2/4$, iterating the first inequality in steps
+of two, starting with $H(-T)=H(T)=cd$, gives
+\[
+ q\le cd\,(d+c-b)^{(m^2-1)/2}\qquad(m\ \mathrm{odd}).
+\]
+
+For a sharper test use just $J=H(32T)$.
+With $h_i=H(iS)$, applying the first inequality to
+$iS,S$ and then to $(i-1)S,(i+1)S$ gives
+\[
+ (h_i h_1)^2/C \le h_{i-1}h_{i+1}\le (h_i h_1)^2
+ \quad (i\ge1).
+\]
+The successive ratios therefore give
+$h_1^{m^2}/C^{\binom m2}\le h_m\le h_1^{m^2}$.
+Take $S=32T$ and double $P$ five times. If
+$2^L\le q$ and $cd\,x_{\max}^2\le 2^U$, then
+\[
+ 2^{1024L}\le C^{341}J^{m^2},\qquad
+ J^{m^2}\le C^{\binom m2}2^{1024U}.
+\]
+These tests are shared by all dilations of a shape.

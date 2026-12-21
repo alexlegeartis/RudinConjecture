@@ -745,3 +745,9 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot0126.Oriented.curve_and_signed_slope
 #print axioms StrongRudin.Quartet.Pilot0126.Residues.constraints
 #print axioms StrongRudin.Quartet.Pilot0126.Oriented.no_fifth_in_third_orbit
+
+#print axioms StrongRudin.Quartet.Pilot0124.DuplicationGcd.duplication_bit_error
+#print axioms StrongRudin.Quartet.Pilot0124.AffineSupport.denominator_chart
+#print axioms StrongRudin.Quartet.Pilot0124.AffineSupport.three_even_orders_outside
+#print axioms StrongRudin.Quartet.Pilot0135.Oriented.only_three_fifth
+#print axioms StrongRudin.Quartet.Pilot0135.Oriented.no_fifth_in_third_orbit

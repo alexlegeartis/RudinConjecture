@@ -139,3 +139,14 @@ python3 "$proof/emit_frontier_101_flat.py" "$proof/p296-normalized-projection.js
   "$proof/first-row-101-102.hex" > "$tmp/RecordedFrontier101.lean"
 lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/RecordedFrontier101.lean"
 ```
+
+The projected recorded model also permits a different 296 list that
+first fails the two-slope Short test at index 10. Its deficit is 601.
+The full list satisfies the forward deadlines, so this identifies a
+specific missing cut; it is not an arithmetic or production survivor.
+
+```sh
+python3 "$proof/emit_recorded_short296.py" "$proof/short296-projected-rows.json.xz" \
+  > "$tmp/RecordedShort296.lean"
+lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/RecordedShort296.lean"
+```
