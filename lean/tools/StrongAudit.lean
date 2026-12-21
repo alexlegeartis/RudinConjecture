@@ -349,3 +349,13 @@ import StrongRudin
 #print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_dyadic_conjunct
 #print axioms StrongRudin.FixedPivot.FontaineBridge.shared_window_estimates
 #print axioms StrongRudin.Numeric.dyadicBase_completion_ready
+#print axioms StrongRudin.FixedPivot.ActualCompletion.completed_finrank_eq_ef
+#print axioms StrongRudin.FixedPivot.actual_paperMass_eq
+#print axioms StrongRudin.FixedPivot.NumberFieldWeights.off_augmented_window_unramified
+#print axioms StrongRudin.FixedPivot.SpectralPaper.actualGammaLower
+#print axioms StrongRudin.FixedPivot.SpectralPaper.allMarkSpectralInputs_of_discriminant
+#print axioms StrongRudin.FixedPivot.OddHandoff.signedMinorInput_of_physicalOrders
+#print axioms StrongRudin.uniformizerRadical_ramification
+#print axioms StrongRudin.oddKummerUnitRescale
+#print axioms StrongRudin.Numeric.actualRatioTower_at_chosen_place
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_dyadic_from_coordinate_datum

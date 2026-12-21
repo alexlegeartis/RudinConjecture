@@ -39,3 +39,9 @@ import StrongRudin.FixedPivotOddPairFlip
 import StrongRudin.OddLocalRadicalRamification
 import StrongRudin.DyadicBaseCompletion
 import StrongRudin.DyadicEisensteinDerivative
+import StrongRudin.FixedPivotSpectralReady
+import StrongRudin.FixedPivotOddMinorConstructor
+import StrongRudin.UniformizerRadicalRamification
+import StrongRudin.OddKummerSigned
+import StrongRudin.DyadicActualRatioTower
+import StrongRudin.DyadicIntegralDerivative
