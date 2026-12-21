@@ -79,3 +79,12 @@ import StrongRudin.SquareZeroNumberFieldLift
 import StrongRudin.FixedPivotActualBaseSlot
 import StrongRudin.DyadicUniformizerExponents
 import StrongRudin.FixedPivotPadicScalarLift
+import StrongRudin.FixedPivotLocalJet
+import StrongRudin.LocalJetDefects
+import StrongRudin.FixedPivotLowNatArithmetic
+import StrongRudin.OddFiniteCompositum
+import StrongRudin.DyadicIntegralPowerBasis
+import StrongRudin.DyadicIntegralResiduePowers
+import StrongRudin.DyadicSelectedIntegralPowers
+import StrongRudin.FixedPivotActualSlotRead
+import StrongRudin.DyadicCpEmbedding

@@ -259,6 +259,47 @@ theorem tameInCp_of_absIndex_one (he : NumberFieldWeights.e v = 1) (t : F) :
   exact tameInCp_of_absIndex_not_dvd v t
     (by rw [he]; exact (GlobalFinitePlaces.rationalPrime_prime v).not_dvd_one)
 
+
+/-- The very same p-adic algebra embedding that defines inducingEmbedding.
+Public so that the chosen dyadic subfields can use it without a new
+algebraic-closure choice. -/
+def completionToCp : localF v →ₐ[pQ v] pC v := completionEmbedding v
+
+theorem completionToCp_continuous : Continuous (completionToCp v) :=
+  completionEmbedding_continuous v
+
+theorem completionToCp_algebraMap (x : F) :
+    completionToCp v (algebraMap F (localF v) x) = inducingEmbedding v x := rfl
+
+theorem completionToCp_log {x : localF v} (hx : x ≠ 0) :
+    log ‖completionToCp v x‖ =
+      -(rawExponent (Valued.v : Valuation (localF v) ℤᵐ⁰) x : ℝ) /
+        (NumberFieldWeights.e v : ℝ) * log (prime v : ℝ) :=
+  completionEmbedding_normalized_log v hx
+
+theorem completionToCp_norm_le_one_iff (x : localF v) :
+    ‖completionToCp v x‖ ≤ 1 ↔ (Valued.v : Valuation (localF v) ℤᵐ⁰) x ≤ 1 := by
+  by_cases hx : x = 0
+  · simp [hx]
+  have hpos : 0 < ‖completionToCp v x‖ :=
+    norm_pos_iff.mpr ((map_ne_zero (completionToCp v)).mpr hx)
+  have hlp : 0 < log (prime v : ℝ) := (GlobalFinitePlaces.ofNumberField F).prime_log_pos v
+  have he : 0 < (NumberFieldWeights.e v : ℝ) := by exact_mod_cast NumberFieldWeights.e_pos v
+  have hval : (Valued.v : Valuation (localF v) ℤᵐ⁰) x ≠ 0 :=
+    (Valuation.ne_zero_iff _).mpr hx
+  rw [← Real.log_le_log_iff hpos zero_lt_one,log_one,completionToCp_log v hx]
+  have H : -(rawExponent (Valued.v : Valuation (localF v) ℤᵐ⁰) x:ℝ) /
+      (NumberFieldWeights.e v:ℝ) * log (prime v:ℝ) ≤ 0 ↔
+      -(rawExponent (Valued.v : Valuation (localF v) ℤᵐ⁰) x:ℝ) ≤ 0 := by
+    nth_rw 1 [← zero_mul (log (prime v:ℝ))]
+    rw [mul_le_mul_iff_of_pos_right hlp,div_le_iff₀ he,zero_mul]
+  rw [H,neg_nonpos]
+  have ha : (0:ℤ) ≤ rawExponent (Valued.v : Valuation (localF v) ℤᵐ⁰) x ↔
+      (Valued.v : Valuation (localF v) ℤᵐ⁰) x ≤ 1 := by
+    rw [rawExponent,neg_nonneg]
+    simpa only [WithZero.log_one] using (WithZero.log_le_log hval one_ne_zero)
+  exact_mod_cast ha
+
 end FinitePlace
 end ActualCompletion
 end
@@ -269,3 +310,6 @@ end StrongRudin.FixedPivot
 
 #print axioms StrongRudin.FixedPivot.ActualCompletion.completionEmbedding_normalized_log
 #print axioms StrongRudin.FixedPivot.ActualCompletion.tameInCp_of_absIndex_one
+
+#print axioms StrongRudin.FixedPivot.ActualCompletion.completionToCp_algebraMap
+#print axioms StrongRudin.FixedPivot.ActualCompletion.completionToCp_norm_le_one_iff

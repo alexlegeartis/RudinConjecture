@@ -106,22 +106,24 @@ theorem exists_numberField_lift [CharZero K] {F : Type*} [Field F] [NumberField 
   exact ⟨H,hh⟩
 
 omit onto in
-/-- Any two lifts of the same number-field embedding agree. Thus the
-construction agrees with any source algebraic lift using this quotient. -/
-theorem numberField_lift_unique {F : Type*} [Field F] [NumberField F]
-    (f : F →+* K) (g h : F →+* A) (hg : q.comp g=f) (hh : q.comp h=f) :
+/-- Two lifts that agree on the base field and reduce to the same embedding
+agree on a finite separable extension. -/
+theorem finiteSeparable_lift_unique {L F : Type*} [Field L] [Field F] [Algebra L F]
+    [FiniteDimensional L F] [Algebra.IsSeparable L F]
+    (f : F →+* K) (g h : F →+* A) (hg : q.comp g = f) (hh : q.comp h = f)
+    (compat : g.comp (algebraMap L F) = h.comp (algebraMap L F)) :
     g=h := by
-  obtain ⟨α,hα⟩ := Field.exists_primitive_element ℚ F
-  let P := minpoly ℚ α
-  let qg := g.comp (algebraMap ℚ F)
-  let qh := h.comp (algebraMap ℚ F)
-  have C : qg = qh := Subsingleton.elim _ _
+  obtain ⟨α,hα⟩ := Field.exists_primitive_element L F
+  let P := minpoly L α
+  let qg := g.comp (algebraMap L F)
+  let qh := h.comp (algebraMap L F)
+  have C : qg = qh := compat
   have G0 : P.eval₂ qh (g α)=0 := by
     rw [← C]
-    change P.eval₂ (g.comp (algebraMap ℚ F)) (g α)=0
+    change P.eval₂ (g.comp (algebraMap L F)) (g α)=0
     rw [← hom_eval₂,← aeval_def,minpoly.aeval,map_zero]
   have H0 : P.eval₂ qh (h α)=0 := by
-    change P.eval₂ (h.comp (algebraMap ℚ F)) (h α)=0
+    change P.eval₂ (h.comp (algebraMap L F)) (h α)=0
     rw [← hom_eval₂,← aeval_def,minpoly.aeval,map_zero]
   let ε := g α-h α
   have Hqg : q (g α)=f α := DFunLike.congr_fun hg α
@@ -137,17 +139,17 @@ theorem numberField_lift_unique {F : Type*} [Field F] [NumberField F]
     exact Z.symm
   -- The inverse comes from F, so no surjectivity is needed for uniqueness.
   have E : d = h (aeval α P.derivative) := by
-    change P.derivative.eval₂ (h.comp (algebraMap ℚ F)) (h α) = _
+    change P.derivative.eval₂ (h.comp (algebraMap L F)) (h α) = _
     rw [← hom_eval₂,aeval_def]
   have N : aeval α P.derivative ≠ 0 :=
-    (Algebra.IsSeparable.isSeparable ℚ α).aeval_derivative_ne_zero (minpoly.aeval ℚ α)
+    (Algebra.IsSeparable.isSeparable L α).aeval_derivative_ne_zero (minpoly.aeval L α)
   have U : IsUnit d := by
     rw [E]
     exact (isUnit_iff_ne_zero.mpr N).map h
   have e0 := U.mul_left_cancel (D0.trans (mul_zero d).symm)
   have eqα : g α=h α := sub_eq_zero.mp e0
-  let E0 : AdjoinRoot P ≃ₐ[ℚ] F :=
-    ((IntermediateField.adjoinRootEquivAdjoin ℚ (Algebra.IsSeparable.isIntegral ℚ α)).trans
+  let E0 : AdjoinRoot P ≃ₐ[L] F :=
+    ((IntermediateField.adjoinRootEquivAdjoin L (Algebra.IsSeparable.isIntegral L α)).trans
       (IntermediateField.equivOfEq hα)).trans IntermediateField.topEquiv
   have Er : E0 (AdjoinRoot.root P) = α := by
     simp [E0,P,IntermediateField.adjoinRootEquivAdjoin_apply_root]
@@ -156,16 +158,24 @@ theorem numberField_lift_unique {F : Type*} [Field F] [NumberField F]
   obtain ⟨s,rfl⟩ := E0.surjective z
   induction s using AdjoinRoot.induction_on with
   | ih Q =>
-    have H2 : E0 (AdjoinRoot.mk P Q) = Q.eval₂ (algebraMap ℚ F) α := by
+    have H2 : E0 (AdjoinRoot.mk P Q) = Q.eval₂ (algebraMap L F) α := by
       rw [← AdjoinRoot.aeval_eq, ← aeval_algHom_apply,Er,aeval_def]
     rw [H2,hom_eval₂,hom_eval₂,eqα]
     change Q.eval₂ qg (h α) = Q.eval₂ qh (h α)
     rw [C]
 
+omit onto in
+theorem numberField_lift_unique {F : Type*} [Field F] [NumberField F]
+    (f : F →+* K) (g h : F →+* A) (hg : q.comp g=f) (hh : q.comp h=f) :
+    g=h :=
+  finiteSeparable_lift_unique q @squareZero f g h hg hh
+    (Subsingleton.elim (g.comp (algebraMap ℚ F)) (h.comp (algebraMap ℚ F)))
+
 end
 
 #print axioms StrongRudin.exists_finiteSeparable_lift
 #print axioms StrongRudin.exists_numberField_lift
+#print axioms StrongRudin.finiteSeparable_lift_unique
 #print axioms StrongRudin.numberField_lift_unique
 
 end StrongRudin
