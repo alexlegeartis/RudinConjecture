@@ -147,6 +147,14 @@ At $K=249$ the minor has order 244 with six polynomial columns and 238 odd sign 
 
 In [`Certificate last stride`](Reduction.lean), `last` counts hits after the initial zero. The same rows must satisfy both `Search.check row stride last = true` and `Arithmetic last stride row`. The order of the two integer arguments changes between `Certificate` and `Search.check`.
 
+**Finite certificate ingredients.** [`Search.check_eq_true_iff_firstOffset_live`](FirstOffsetSearch.lean) proves exactly which first offsets must be checked: up to 12 for the small search and 101 for the 21-hit search. These lemmas do not assert that the production branches pass or that the supplied rows are sound. [The fixed-pair coloring lemma](BoundedTraversalPilot.lean) proves that fewer colors than required hits suffices to rule out a continuation, tested on a bounded synthetic branch. A separate bounded test shows that the depth, last hit, and tail bitmap do not determine a branch outcome.
+
+[The record-anchor checker](RecordAnchorExact.lean) counts actual squares over each candidate record span and does not use the 13-hit threshold of `Anchor.check`. [The progression-to-curve construction](QuartetProgression.lean) produces the genuine rational point and signed slope, including reflected or dilated quartets. [The chord and tangent identities](QuartetProgressionHalving.lean) give an explicit affine half for the translate by the distinguished point. Identification with a global group proof, saturation and height coverage still need to be supplied.
+
+For the single quartet $(0,1,2,11)$ at dilation one, [modular witnesses](QuartetPilotMultipliers.lean) verify the exclusions for odd multipliers from 7 to 21 under the curve law and proposed slope. The third multiple yields step 120 and anchor value 49; [the separate record test](QuartetPilotRecord.lean) rules it out in all eight short-record windows, using the same curve and slope premises. The progression has many squares over a longer interval, so the two exclusions must not be conflated. [The odd local-pair lemma](OddLocalPairsFirst.lean) handles the integral-argument case divisible by an odd prime, not the full rational symbol.
+
+
+
 | Range | Required input | Enumeration | Arithmetic |
 |---|---|---|---|
 | $5\le K\le8$ | `SmallCertificate` · span $t_K=7,12,15,22$ | **Table** · `Search.record_pass` checks four initial masks via `RecordBlock.pass`. | **Open** · `RecordBlock.Arithmetic table` |

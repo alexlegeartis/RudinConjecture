@@ -149,3 +149,14 @@ import StrongRudin.FixedPivotOddRestrictedTower
 import StrongRudin.OddActualSquareIndex
 import StrongRudin.FixedPivotOddPhysicalBase
 import StrongRudin.FixedPivotOddActualGlobalBase
+import StrongRudin.BoundedTraversalPilot
+import StrongRudin.FirstOffsetSearch
+import StrongRudin.OddLocalPairsFirst
+import StrongRudin.QuartetPilotMultipliers
+import StrongRudin.QuartetPilotRecord
+import StrongRudin.QuartetPilotSlope
+import StrongRudin.QuartetProgression
+import StrongRudin.QuartetProgressionChord
+import StrongRudin.QuartetProgressionHalving
+import StrongRudin.QuartetTangentSquare
+import StrongRudin.RecordAnchorExact
