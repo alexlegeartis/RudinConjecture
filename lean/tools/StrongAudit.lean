@@ -799,3 +799,5 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot0124.InverseHeight.strict_inverse_step
 #print axioms StrongRudin.Quartet.Pilot0124.InverseHeight.rational_terminals
 #print axioms StrongRudin.Quartet.Pilot0124.InverseHeight.falls_to_base
+#print axioms StrongRudin.ThirdShortModel.Pilot0124ActualHalf.physical_odd_from_chart_transport
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.negative_arch_lower
