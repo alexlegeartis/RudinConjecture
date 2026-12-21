@@ -315,3 +315,21 @@ rules out nine hits for the literal next odd index 71; it neither assumes
 nor proves that the actual group orbit exhausts every point. The
 [slope-90 notes](../../research/verification/sorted_signs/README.md)
 also give one true square-window control and its step-840 record obstruction.
+
+The [0124 complementary height bound](Pilot0124ChordUpper.lean) caps
+the product of reduced chord heights by 196 times the square of the
+input height. The lower and upper bounds concern literal chord pairs,
+not the abstract group operation or canonical height. The [0236 fifth
+abscissa](Pilot0236PhysicalFifth.lean) excludes an extra square anywhere
+in a containing width-96 interval, at every admissible scale.
+
+The optional [01211 saturation frontier](../../research/verification/record_arithmetic/README.md)
+separates signed squareclasses by parity and checks modular obstruction
+data for seven odd primes. The group and completeness steps remain
+explicit. The [slope-86 comparison](../../research/verification/sorted_signs/README.md)
+needs the actual determinant threshold, and does not establish coverage.
+
+The opt-in [fixed-core reconstruction](../../research/verification/core_reconstruction/README.md)
+certifies all 1,054 required modular tests in Lean and excludes that one
+20-position core in its short-record context. It requires all twenty
+square hits; do not use it as a single-quartet arithmetic exclusion.

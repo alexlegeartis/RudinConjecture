@@ -761,3 +761,6 @@ import StrongRudin
 
 #print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.lower_actual_reduced_pair
 #print axioms StrongRudin.Quartet.Pilot0146.Fifth.no_actual_fifth_in_width_seven
+
+#print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.upper_reduced_pair
+#print axioms StrongRudin.Quartet.Pilot0236.Fifth.no_extra_in_width96

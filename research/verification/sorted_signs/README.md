@@ -38,3 +38,19 @@ same residue class cannot meet the record span with at least 20 hits.
 This is not an exclusion based on the 21-hit window alone. The modular
 argument forcing step 840 for the fixed 20-position core under the
 step cap is not included in this Lean module.
+
+`Window86ShortTail.lean` proves the conditional slope-86 window bound.
+For 22 through 208, ordinary spacing suffices; at 209 the only extra
+condition needed is that the final twenty hits span at least 23.
+The module also checks a true slope-86 square window outside the
+record context, so narrowing the window alone does not remove the
+need for the record hypotheses.
+
+`Q840AnchorStage.lean` gives a quadratic-span obstruction for ordered
+square hits when the step is 840 and the anchor is congruent to 121.
+It does not prove that a given window forces that step, or that the
+production Anchor checker invokes this obstruction.
+
+The subsequent [fixed-core reconstruction](../core_reconstruction/README.md)
+checks the full modular certificate and excludes both repairs in the
+short-record context. It does not classify all slope-90 cores.

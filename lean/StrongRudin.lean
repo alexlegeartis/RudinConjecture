@@ -240,3 +240,5 @@ import StrongRudin.Pilot0124ChordCancellation
 import StrongRudin.Pilot0236PhysicalThird
 import StrongRudin.Pilot0124ChordGcd
 import StrongRudin.Pilot0146PhysicalFifth
+import StrongRudin.Pilot0124ChordUpper
+import StrongRudin.Pilot0236PhysicalFifth
