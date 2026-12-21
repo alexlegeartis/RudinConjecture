@@ -764,3 +764,8 @@ import StrongRudin
 
 #print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.upper_reduced_pair
 #print axioms StrongRudin.Quartet.Pilot0236.Fifth.no_extra_in_width96
+
+#print axioms StrongRudin.ThirdShortModel.ActualRootBlocks.signed_block_list_of_actual
+#print axioms StrongRudin.ThirdShortModel.ActualRootBlocks.half_gap_of_equal_bits
+#print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.bit_actual_reduced_pair
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.duplication_gcd_le

@@ -27,3 +27,19 @@ then run `sh replay_core_singletons.sh /absolute/path/to/lean fresh-output-dir`
 with Lean 4.33.1. All 88 independent chunks and the literal roster join
 passed the Lean kernel. The serial run took about seven minutes with
 a 20-second per-process cap; this is not part of default CI.
+
+## Mixed three-child replay
+
+[`Core840Terminal.lean`](Core840Terminal.lean) checks exactly offsets
+1796, 1797 and 1798 under the actual fixed parent ending in 1598.
+Offset 1797 is excluded by the full-core short-record theorem, not by
+changing a quartet row. For 1796 and 1798, the required production row
+zeros are explicit hypotheses. The two normalized keys `(6,17,49)`
+and `(113,135,335)` both returned zero in the stride-101 C++ oracle
+using `research/verification/quartet.hpp` (blob `c6e4c29e`). This
+observation is not independent arithmetic soundness. The same Lean
+file checks that the genuine 1716 sibling is outside this conclusion.
+
+After the opt-in replay, run Lean 4.33.1 on this file with the generated
+`CoreSingletonJoin.olean` and the project's compiled Lean library on
+`LEAN_PATH`. This adds no work to default CI.

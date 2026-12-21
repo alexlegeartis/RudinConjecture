@@ -54,3 +54,10 @@ production Anchor checker invokes this obstruction.
 The subsequent [fixed-core reconstruction](../core_reconstruction/README.md)
 checks the full modular certificate and excludes both repairs in the
 short-record context. It does not classify all slope-90 cores.
+
+[`RationalRecordWindow.lean`](RationalRecordWindow.lean) checks exact
+rational slopes with the weaker suffix bound in `UnifiedWindow.lean`.
+It obtains small and large spans of 82 and 1706 under the respective
+input bounds (9–21 and 22–209 hits). Compile after `UnifiedWindow.lean`.
+This does not check the narrowed search tables or retroactively change
+the supported production thresholds.

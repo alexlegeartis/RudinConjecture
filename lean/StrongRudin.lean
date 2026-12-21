@@ -203,6 +203,7 @@ import StrongRudin.ThreeSignDivisors
 import StrongRudin.ThirdShortModel
 import StrongRudin.ThirdEarlyRecords
 import StrongRudin.ThirdShortIntIngress
+import StrongRudin.ActualRootBlocks
 import StrongRudin.Source21Trace
 import StrongRudin.Source21Clipping
 import StrongRudin.TameCompatibleBracketCore
@@ -241,4 +242,6 @@ import StrongRudin.Pilot0236PhysicalThird
 import StrongRudin.Pilot0124ChordGcd
 import StrongRudin.Pilot0146PhysicalFifth
 import StrongRudin.Pilot0124ChordUpper
+import StrongRudin.Pilot0124ChordBits
+import StrongRudin.Pilot01211DuplicateContent
 import StrongRudin.Pilot0236PhysicalFifth
