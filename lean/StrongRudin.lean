@@ -220,3 +220,9 @@ import StrongRudin.Pilot01211ElevenUnit
 import StrongRudin.Pilot01211Order32Obstruction
 import StrongRudin.ThirdChord
 import StrongRudin.ThirdPhysicalRoots
+import StrongRudin.Pilot0124SignedSieve
+import StrongRudin.Pilot0124HeightCap
+import StrongRudin.Pilot0124TraceCompat
+import StrongRudin.Pilot0124LocalDescent
+import StrongRudin.Pilot0124RecordIngress
+import StrongRudin.Pilot0124SaturationArithmetic

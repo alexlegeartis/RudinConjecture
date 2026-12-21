@@ -206,3 +206,30 @@ python3 checks/verify_anchor.py
 ```
 
 The [full C++ replay](../../research/verification/spectral.md#reproduce) also runs the large window. Its counters are evidence for the computer-assisted calculation. A proof of `Arithmetic` is still required for each table.
+
+### A smaller original-stride record and search table
+
+The [sparse short-window replay](../../research/verification/sparse_short_window/README.md)
+keeps stride 12 and span 96. Lean checks the short-record walks and all
+12 first choices in the nine-position walk on a table using 4,774
+normalized excluded forms. The original $(0,1,2,11)$ shape is left
+allowed in both orientations at every fitting scale. Neither arithmetic
+field of `SmallCertificate` is obtained from these checks alone.
+
+[The 0124 record ingress](Pilot0124RecordIngress.lean) preserves the
+physical roots and orientation and restricts the fifth hit in span 7 to
+three positions relative to the quartet. [The local descent data](Pilot0124LocalDescent.lean)
+check the signed half construction and the modulo-eight square-class
+filter. [The signed modular sieve](Pilot0124SignedSieve.lean) excludes
+all five conservatively retained extra offsets for the odd-multiplier
+range 3 through 79. [The trace and height bridge](Pilot0124TraceCompat.lean)
+checks compatibility of the integer and reduced recurrences and applies
+the sieve under its explicit signed slope and height-law hypotheses.
+Identifying every actual record candidate with a multiplier in that
+range still requires the curve-group, descent, saturation and actual
+height arguments. This does not rule out the quartet itself, which
+occurs in $49+120n$.
+[Odd saturation arithmetic](Pilot0124SaturationArithmetic.lean)
+checks the final square-divisor contradiction for the 0124 model,
+provided odd division indeed produces integral translated points.
+That arithmetic does not assert the required group/reduction link.

@@ -726,3 +726,13 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.ReductionWitness.no_positive_rational_order
 #print axioms StrongRudin.Quartet.ThirdChord.rational_projective
 #print axioms StrongRudin.ThirdShortModel.IntSource.flag_of_rational_identity
+
+#print axioms StrongRudin.Quartet.Pilot0124.SignedSieve.all_filtered
+#print axioms StrongRudin.Quartet.Pilot0124.SignedSieve.record_no_fifth_of_height_bound
+#print axioms StrongRudin.Quartet.Pilot0124.HeightCap.multiplier_le_79
+#print axioms StrongRudin.Quartet.Pilot0124.LocalDescent.locally_allowed
+#print axioms StrongRudin.Quartet.Pilot0124.LocalDescent.signed_quartet_half
+#print axioms StrongRudin.Quartet.Pilot0124.Oriented.only_three_fifth
+#print axioms StrongRudin.Quartet.Pilot0124.Oriented.curve_and_signed_slope
+#print axioms StrongRudin.Quartet.Pilot0124.Residues.constraints
+#print axioms StrongRudin.Quartet.Pilot0124.SaturationArithmetic.no_positive_square_divisor_profile
