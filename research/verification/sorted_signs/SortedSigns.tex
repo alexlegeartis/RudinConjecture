@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=21mm,footskip=11mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\noindent{\small\scshape Strong and super-strong Rudin conjectures\hfill A proposed reduction}\par
+\smallskip\hrule\bigskip
+{\noindent\LARGE\bfseries One determinant for $K\ge220$}\par\medskip
+\noindent
+This replaces the end of Section~4 and the determinant in Section~5 of the preprint.
+It uses the same five-hit estimate, hence the same spectral hypotheses.
+Section~6 then requires a window of 21 hits with $m_i\le90i$ and span at most 1800.
+
+\sect{Setting.}
+Take the primitive minimal counterexample of Section~1, with $K$ positive roots
+$x_i^2=a+qn_i$, $0=n_0<\cdots<n_{K-1}\le t_K\le Y=3K^2/8$,
+$(a,q)=1$, $8\mid q$, $q\ne24$. Put $Q=q/4$ and $s=\omega(Q)$.
+Assume $K\ge220$. If $1\le s\le7$, the coincidence of all signs gives
+$Q/4^s\le(3/8)(220/(220-2^s))^2$ by Section~4.
+But $Q$ is at least $2,10,30,210,2310,30030,510510$, respectively.
+Thus $s\ge8$, and the tail and three-column argument of Section~4 gives $K\le8(s-1)$.
+We also use $x_{K-1}^2\le Y^2 q^{K/(K-1)}$ from the pair estimate.
+
+\sect{Trace.}
+For $p^e\parallel Q$ let $\sigma_p$ be the sign column of Section~4, so that
+$x_i\equiv\sigma_{pi}x_0$ modulo $p^e$ (modulo $2^{e+1}$ at two).
+Set $w_p=\log_2 p^e$, $u_p=\sigma_p/\sqrt K$, $u_0=\mathbf1/\sqrt K$ and
+\[
+ W_2=\log_2q,\quad m=\frac{W_2-1}K,\quad D=\log_2(2Y),\quad
+ w_0=\log_2\frac{2(a/q+Y)}Y,\quad
+ F=\sum_{p\mid Q}w_pu_pu_p^t+w_0u_0u_0^t .
+\]
+The diagonal of $F$ is $\mu=(W_2-2+w_0)/K\ge m$.
+By the pair estimate, $|F_{ij}|\le D/K$ when $i\ne j$. Hence
+\[
+ \|F-\mu I\|_{\rm F}^2\le D^2\le256K/220,\qquad
+ (K\mu)^2\le(s+1)(K\mu^2+D^2).
+\]
+Here $D<2\log_2 K$, $(\log_2 K)^2/K$ decreases, and the second bound
+is Cauchy--Schwarz on the at most $s+1$ nonzero eigenvalues.
+We have $s\ge28$ and $K\mu\ge Km\ge5s$ since the product of the first
+28 primes exceeds $2^{140}$ and all subsequent primes exceed 32.
+For $x=s/K$ it follows that
+\[
+ 1\le\frac{29}{28}\left(x+\frac{256}{5500x}\right).
+\]
+The right side is convex and less than one at $1/8$ and $9/10$.
+Thus $s>9K/10$ and $m>9/2$. The five-hit average of Section~3 gives
+\[
+ 0.0105\,W_2\ln 2\le4.292\ln(337K/220)+2.388
+\]
+since $U/K=3K/(2(K-4))\le337/220$.
+Dividing by $K$ gives a decreasing upper bound on $W_2/K$.
+At 220 and 1200 it is below 17.1 and 4.5, respectively.
+Thus $m<17.1$ and $K<1200$.
+
+\sect{Ordered columns.}
+Take the six independent columns $V_j=(x_i n_i^j)_i$ for $0\le j<6$.
+Next consider $\mathbf1,\sigma_2$, then the odd signs in decreasing order
+of $w_p$. Keep each column that increases rank.
+Let $M$ be the resulting dimension and $B$ the sum of the retained odd
+weights. Assign cost $c_j=0$ to the initial and special columns and
+$c_j=(11-w_p)_+$ to each retained odd sign. At least $M-8$ odd signs
+were retained. Thus
+\[
+ B\ge11(K-8)-C,\qquad C=\sum_{j=1}^{M} c_j +11(K-M).
+\]
+No choice of completing vectors is required.
+\newpage
+\noindent{\small\scshape Ordered signs\hfill The weighted estimate and the window}\par
+\smallskip\hrule\medskip
+\sect{A single weighted sum.}
+Let $e_j$ be the orthonormal family obtained in this order by Gram--Schmidt and $d_j=e_j^tF e_j$.
+Set $a_0=a_2=0$ and $a_p=(11-w_p)_+$ for odd primes.
+Each $u_p$ lies in the span reached by its turn, even if discarded.
+Thus $z_{jp}=w_p|\langle e_j,u_p\rangle|^2$ is supported on $c_j\le a_p$.
+Its row sums are $d_j$ and its column sums are $w_p$, including $p=0$.
+For $f(t)=t+t^2/64$ we obtain
+\[
+ \sum_j d_j f(c_j)=\sum_{j,p}z_{jp}f(c_j)
+          \le\sum_p w_p f(a_p)<4300.
+\]
+Indeed each of the 13 odd primes below 47 costs at most $121\cdot75/256$
+since $w_p a_p\le121/4$. For $p\ge47$ only $e=1$ and $p<2048$ matter.
+Let $i_n=\lfloor\log_2(n^{64})\rfloor$ and $P=\prod_{p\le43}p$ over primes.
+Bounding $64w_p$ between $i_p$ and $i_p+1$, the remaining cost is at most
+\[
+ \frac1{64^4}\sum_{\substack{47\le n<2048\\(n,P)=1}}
+ (i_n+1)(704-i_n)(4800-i_n)
+       =\frac{64156770174}{64^4}<3825.
+\]
+For $0\le c\le11$, completing the square gives
+$\mu^2 c\le\mu d f(c)+22(\mu-d)^2$ since $(64+c)^2\le5632$.
+Now $\sum_jd_j=K\mu$ and $\sum_jd_j^2\le\sum_j\|Fe_j\|^2\le\|F\|_{\rm F}^2$ by Bessel.
+Thus $\sum_j(d_j-\mu)^2+(K-M)\mu^2\le D^2$, giving
+\[
+ C\le4300/\mu+22D^2/\mu^2\le4300/m+22D^2/m^2.
+\]
+
+\sect{The determinant.}
+Keep just the six $V_j$ and the retained odd signs in their original form.
+They are independent, so they have a nonzero minor $\Delta$ of order $r$
+equal to their number.
+For $b=x_0$ put $T(x)=\sum_{j=6}^{11}\binom{11}j(b+x)^j(b-x)^{11-j}$.
+Then $T(x)+T(-x)=(2b)^{11}$. The odd polynomial $T(x)-T(-x)$
+evaluates to an integral combination of the $V_j$ since $x_i^2=a+qn_i$.
+For each retained odd sign, $p^{6e}\mid T(-\sigma_{pi}x_i)$, so
+$T(x_i)-T(-x_i)\equiv(2b)^{11}\sigma_{pi}\pmod{p^{6e}}$.
+As $p\nmid2b$, we get $p^{6e}\mid\Delta$.
+Subtracting one sign column from the others gives $2^{\max(0,r-7)}\mid\Delta$,
+trivially if there are no signs. Using $0<|\Delta|\le K^{r/2}x_{K-1}^6Y^{15}$
+and the root estimate,
+\[
+ 12B-14\le r(\log_2 K-2)+42\log_2 Y+6KW_2/(K-1).
+\]
+We may replace $r$ by $K$ since $\log_2 K\ge2$.
+Write $z=K-220$. We have $K\log_2 K\le1760+12z$ and
+$\log_2 Y\le15+z/64$ by the derivative bounds on $[220,1200]$.
+Also $KW_2/(K-1)\le Km+20$. Substituting the bounds for $B$ and $C$ gives
+\[
+ 4620+20z\le Km+306+\frac{8600}m+
+                    \frac{11264}{m^2}\left(1+\frac z{220}\right).
+\]
+The coefficient of $z$ on the right is below 20 throughout $[4.5,17.1]$.
+At $z=0$ the right side is convex in $m$ and below 4620 at both endpoints.
+This excludes $K\ge220$.
+
+\sect{The window.}
+For $22\le K\le219$, $t_K-(K-1)<89(K-20)$ by convexity at the
+endpoints of each parity, using $8t_K=3K^2-2K$ for even $K$ and
+$8t_K=3K^2-4K+1$ for odd $K$.
+At a maximum of $n_j-90j$, we have $89j\le n_j-j\le t_K-(K-1)$.
+Thus $j+20<K$ and $m_i=n_{j+i}-n_j\le90i$ for $0\le i\le20$.
+Certifying the finite exclusion in this smaller window remains separate.
+\end{document}

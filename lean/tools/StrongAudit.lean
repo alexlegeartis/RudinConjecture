@@ -755,3 +755,6 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot0124.HeightTelescope.tangent_eight_growth
 #print axioms StrongRudin.Quartet.Pilot0124.SignedClasses.rational_factors
 #print axioms StrongRudin.Quartet.Pilot0146.original_quartet_model
+
+#print axioms StrongRudin.Quartet.Pilot0124.ChordCancellation.one_numerator_unit
+#print axioms StrongRudin.Quartet.Pilot0236.actual_abscissa_not_third

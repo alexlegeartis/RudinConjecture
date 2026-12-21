@@ -290,3 +290,15 @@ classification is still external to Lean.
 discharge the symmetry assumption for rows built from canonical keys,
 not their physical arithmetic or coverage. Both final search certificates
 remain unresolved.
+
+The [0124 chord identities](Pilot0124ChordCancellation.lean) control which
+chord numerator contains a given odd-prime divisor of the denominator.
+An actual group-law and global height proof are still required.
+The [0236 third-abscissa test](Pilot0236PhysicalThird.lean) checks both
+orientations and all scales in a normalized nonbenchmark short list.
+It adds the exact step-280 residue certificate and excludes the third
+abscissa, not arbitrary multiples.
+
+The [sorted-signs alternative](../../research/verification/sorted_signs/README.md)
+provides a conditional route to reducing the large search to slope 90.
+It does not change the theorem or certify search completeness.

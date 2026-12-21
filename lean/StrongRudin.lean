@@ -236,3 +236,5 @@ import StrongRudin.Pilot0124SaturationArithmetic
 import StrongRudin.Pilot0124HeightTelescope
 import StrongRudin.Pilot0124SignedClasses
 import StrongRudin.Pilot0146PhysicalThird
+import StrongRudin.Pilot0124ChordCancellation
+import StrongRudin.Pilot0236PhysicalThird
