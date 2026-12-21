@@ -677,3 +677,13 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.ThirdSlope.step_bound_of_homogeneous
 #print axioms StrongRudin.TripleRootBound.aligned_three_integer
 #print axioms StrongRudin.TripleRootBound.third_threshold_s9
+
+#print axioms StrongRudin.SmallStepColumns.two_column_caps
+#print axioms StrongRudin.SmallStepColumns.three_column_cap
+#print axioms StrongRudin.SmallStepPeriods.gap_from_period
+#print axioms StrongRudin.SmallStepPeriods.excludes_small_step
+#print axioms StrongRudin.ThirdTailSpan.span_of_indices
+#print axioms StrongRudin.ThreeAgree.three_aligned
+#print axioms StrongRudin.ThreeSignDivisors.full_gaps
+#print axioms StrongRudin.ThirdShortModel.Data.exceeds_third_bound
+#print axioms StrongRudin.ThirdShortModel.Data.uniform_third_exclusion

@@ -192,3 +192,12 @@ import StrongRudin.Pilot01211Nontorsion
 import StrongRudin.RankedUnionPrune
 import StrongRudin.QuartetThirdSlope
 import StrongRudin.TripleRootBound
+import StrongRudin.SmallStepColumns
+import StrongRudin.SmallStepPeriods
+import StrongRudin.SmallStepResidueBound
+import StrongRudin.SmallStepExclusion
+import StrongRudin.SmallStepThirdIngress
+import StrongRudin.ThirdTailSpan
+import StrongRudin.ThreeAgree
+import StrongRudin.ThreeSignDivisors
+import StrongRudin.ThirdShortModel
