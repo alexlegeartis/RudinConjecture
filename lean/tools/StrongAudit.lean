@@ -807,3 +807,5 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.ChordPrimitiveBound.chord_raw_lower
 #print axioms StrongRudin.Quartet.Pilot01211.ChordPrimitiveBound.integral_scalar_of_primitive_factors
 #print axioms StrongRudin.Quartet.Pilot01211.ChordPrimitiveBound.paired_height_lower
+
+#print axioms StrongRudin.Quartet.Pilot01211.ChordPrimitiveBound.actual_chord_heights

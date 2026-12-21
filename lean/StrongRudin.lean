@@ -272,4 +272,6 @@ import StrongRudin.Pilot01211ChordPrimitiveBound
 import StrongRudin.Pilot01211ChordArchLower
 import StrongRudin.Pilot01211ChordProductContent
 import StrongRudin.Pilot01211ChordPairedHeight
+import StrongRudin.Pilot01211ChordArchUpper
+import StrongRudin.Pilot01211ChordActualHeights
 import StrongRudin.MultiplicationHeightIngress

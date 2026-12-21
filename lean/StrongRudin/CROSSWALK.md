@@ -388,3 +388,16 @@ cover the whole first-offset-67 subtree. The separate
 adds the earlier step-24 cut to the five-shard witness theorem for a
 primitive progression with step different from 24. It still takes all
 five passes and the actual witness as hypotheses.
+
+The [two-sided chord bound](Pilot01211ChordActualHeights.lean) for
+the fixed 01211 curve is proved for actual rational chord
+coordinates at the anchor `(2,22)`. In reduced coordinate heights
+it gives `H(x)^2 ≤ 123904 H(x+)H(x−)` and
+`H(x+)H(x−) ≤ 66248 H(x)^2`. No elliptic-curve orbit or multiplier
+bound follows without additional group-law and height arguments.
+
+The [optional early-mask replay](../../research/verification/first_mask0145/README.md)
+checks divisibility by 6,240,360 in the 01245 mask and the
+physical 0145 reduction. Eliminating that mask at every step still
+uses the rational-point bound for its elliptic curve; it does not
+eliminate the exact-span-seven mask 01247.
