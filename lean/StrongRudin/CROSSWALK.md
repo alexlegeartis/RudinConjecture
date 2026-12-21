@@ -339,3 +339,9 @@ The opt-in [fixed-core reconstruction](../../research/verification/core_reconstr
 certifies all 1,054 required modular tests in Lean and excludes that one
 20-position core in its short-record context. It requires all twenty
 square hits; do not use it as a single-quartet arithmetic exclusion.
+
+### Additional local search checks
+
+The [positive-chart bit height](Pilot01211HeightBits.lean) makes the integer logarithm step explicit for $(0,1,2,11)$. Given the actual positive-chart recurrence, the norm bounds give $4b-24\le b'\le4b+18$; the verified step and explicit 32nd-coordinate seed give a two-sided telescope. This does not prove the elliptic-group identification, odd saturation or the final multiplier cap.
+
+The [terminal 1912 certificate](../../research/verification/terminal_1912/README.md) concerns a different archived parent with first offset 1. Fourteen genuine square indices would force 367 distinct primes to divide the positive step; their product exceeds $2^{4000}$. The opt-in replay certifies this one cut without C++ row bits. Two genuine sibling terminals show why the cut does not close the parent.

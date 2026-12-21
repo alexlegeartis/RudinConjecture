@@ -782,3 +782,5 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot01211.DyadicChart.powers_force_aperiodic
 #print axioms StrongRudin.ThirdMaskAudit.current_shape_keeps_nine
 #print axioms StrongRudin.ThirdShortModel.ThirdOnlyRows.sound
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.bit_step
+#print axioms StrongRudin.Quartet.Pilot01211.DuplicateContent.normalized_seed32
