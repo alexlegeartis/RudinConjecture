@@ -273,3 +273,20 @@ The [odd-chord tests](../../research/verification/odd_chord/README.md)
 give height-based multiplier filters on two fixed lists, conditional
 on the explicit curve and determinant inputs. They do not replace
 the main arithmetic field or prove coverage.
+
+The [0124 signed classes](Pilot0124SignedClasses.lean) cover every rational
+affine point off rational 2-torsion with one of eight sign-class triples.
+The [0124 height telescope](Pilot0124HeightTelescope.lean) proves exact bounds
+for iterated projective doubling; it does not identify that iteration with
+an abstract multiplication law or prove odd saturation.
+The [0146 model](Pilot0146PhysicalThird.lean) excludes the third-multiple
+abscissa in the normalized nonbenchmark window, not the quartet itself.
+
+The [symmetric 0358 cut](../../research/verification/adaptive_twentyone_fan/Symmetric358.md)
+excludes one real shape in the 296 corridor. Its local arithmetic and
+physical-index bridge are checked in Lean, but the rational-point
+classification is still external to Lean.
+[Reflected key rows](../../research/verification/two_slope_windows/ReflectKey.lean)
+discharge the symmetry assumption for rows built from canonical keys,
+not their physical arithmetic or coverage. Both final search certificates
+remain unresolved.

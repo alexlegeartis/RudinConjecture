@@ -751,3 +751,7 @@ import StrongRudin
 #print axioms StrongRudin.Quartet.Pilot0124.AffineSupport.three_even_orders_outside
 #print axioms StrongRudin.Quartet.Pilot0135.Oriented.only_three_fifth
 #print axioms StrongRudin.Quartet.Pilot0135.Oriented.no_fifth_in_third_orbit
+
+#print axioms StrongRudin.Quartet.Pilot0124.HeightTelescope.tangent_eight_growth
+#print axioms StrongRudin.Quartet.Pilot0124.SignedClasses.rational_factors
+#print axioms StrongRudin.Quartet.Pilot0146.original_quartet_model

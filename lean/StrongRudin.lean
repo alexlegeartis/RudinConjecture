@@ -233,3 +233,6 @@ import StrongRudin.Pilot0135RecordIngress
 import StrongRudin.Pilot0126RecordIngress
 import StrongRudin.Pilot0124RecordToHeight
 import StrongRudin.Pilot0124SaturationArithmetic
+import StrongRudin.Pilot0124HeightTelescope
+import StrongRudin.Pilot0124SignedClasses
+import StrongRudin.Pilot0146PhysicalThird

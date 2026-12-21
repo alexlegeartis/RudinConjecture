@@ -58,3 +58,8 @@ export LEAN_PATH="."
 lean -j1 -o WindowTests.olean WindowTests.lean
 lean -j1 Corridor101.lean
 ```
+
+[ReflectKey.lean](ReflectKey.lean) proves that the actual normalizing key
+is invariant under reflection, including midpoint ties. The alternative
+`exclude_from_key_rows` removes the separate `Reflects` input for this
+construction; `Physical` and `Verifier` are still explicit.

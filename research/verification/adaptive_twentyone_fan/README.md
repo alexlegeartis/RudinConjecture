@@ -150,3 +150,9 @@ python3 "$proof/emit_recorded_short296.py" "$proof/short296-projected-rows.json.
   > "$tmp/RecordedShort296.lean"
 lake env lean -j1 -s 32768 -M 3000 --root="$tmp" "$tmp/RecordedShort296.lean"
 ```
+
+The exact [0358 exclusion](Symmetric358.md) removes the physical
+quartet used by the recorded Short counterexample above.
+[Symmetric358.lean](Symmetric358.lean) checks the local residue argument,
+finite point counts, and the ingress conditional on the rational-point
+classification. This does not modify the recorded data or close the corridor.
