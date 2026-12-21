@@ -266,4 +266,5 @@ import StrongRudin.Pilot0124TerminalRoster
 import StrongRudin.Pilot0124TerminalMoves
 import StrongRudin.Pilot0124ChartGroupTransport
 import StrongRudin.Pilot01211SignedArch
+import StrongRudin.Pilot01211SignedReducedHeight
 import StrongRudin.MultiplicationHeightIngress
