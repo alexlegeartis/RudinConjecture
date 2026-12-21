@@ -31,3 +31,26 @@ See `data.py` for the packed rows generator. It keeps unexamined shapes,
 the key (1,2,11), and distances 64–96 allowed. No new C++ execution is
 needed for the Lean command. A count of 6,454 excluded normalized shapes
 is a property of the selected table, not a certificate of their truth.
+
+## Refinement of the frozen short table
+
+The original short export is bundled as `table.raw.xz`. The following
+opt-in check verifies that every allowed ordered bit through 63 from that
+export is also allowed by the stride-9 table. From `lean/`, after building
+the library:
+
+```sh
+proof=../research/verification/tilted_short_window
+tmp=$(mktemp -d)
+cp "$proof/TiltedShortWindow.lean" "$tmp/"
+lake env lean --root="$tmp" -o "$tmp/TiltedShortWindow.olean" "$tmp/TiltedShortWindow.lean"
+xz -dc "$proof/table.raw.xz" > "$tmp/table.raw"
+sed 's/^import StrongRudin.TiltedShortWindow$/import TiltedShortWindow/' "$proof/TiltedSubmask.lean" > "$tmp/Check.lean"
+python3 "$proof/frozen.py" ../checks/small.py "$tmp/table.raw" >> "$tmp/Check.lean"
+LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}" lake env lean -j1 --root="$tmp" "$tmp/Check.lean"
+```
+
+`FrozenNinetySix.exclude` still requires the physical anchor guards and
+the arithmetic callbacks `RecordAccept` and `NineAccept` for the original
+table. The frozen bytes are not a proof of the arithmetic, and this
+replay does not construct `SmallCertificate`.
