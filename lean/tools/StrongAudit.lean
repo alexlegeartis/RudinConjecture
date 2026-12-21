@@ -320,3 +320,18 @@ import StrongRudin
 #print axioms StrongRudin.FixedPivot.OddHandoff.odd_at_common_places
 
 #print axioms StrongRudin.FixedPivot.NumberFieldWindow.commonHeight_eq
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_contact_of_hits
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_rational_stop_of_hits
+#print axioms StrongRudin.FixedPivot.OddHandoff.rowBound_from_beal_bounds
+#print axioms StrongRudin.FixedPivot.OddHandoff.width_orders_of_pair_orders
+#print axioms StrongRudin.oddRadicalRamificationAtPrime
+#print axioms StrongRudin.Numeric.selected_tower_finite_place_ramification_le16
+#print axioms StrongRudin.FixedPivot.OddHandoff.actual_odd_at_places
+#print axioms StrongRudin.FixedPivot.OddHandoff.actualWidth_from_gauged_pairs
+#print axioms StrongRudin.FixedPivot.NumberFieldWeights.mass_eq_relative_ef
+#print axioms StrongRudin.FixedPivot.NumberFieldWeights.normalized_restrict_tower
+#print axioms StrongRudin.SpectralSlice.actual_isolatedLayer_ingress
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_spec_from_isolated_pivots
+#print axioms StrongRudin.FixedPivot.OddHandoff.canonical_odd_conjunct
+#print axioms StrongRudin.FixedPivot.ActualPadicChart.chart_lemma2_4_premises
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_spectral_conjunct
