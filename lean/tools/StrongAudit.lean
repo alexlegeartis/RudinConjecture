@@ -423,3 +423,16 @@ import StrongRudin
 #print axioms StrongRudin.FixedPivot.FontaineSource.actualIntegralLocalLaws
 #print axioms StrongRudin.FixedPivot.FontaineSource.actualXiInv_regular
 #print axioms StrongRudin.FixedPivot.FontaineSource.actualThetaH_squareZero
+#print axioms StrongRudin.exists_numberField_lift
+#print axioms StrongRudin.numberField_lift_unique
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualBaseSlot
+#print axioms StrongRudin.FixedPivot.FontaineSource.actualBaseSlot_lift_unique
+#print axioms StrongRudin.FixedPivot.FontaineSource.ActualSourceInputs.canonical
+#print axioms StrongRudin.Numeric.actualUniformizer_exponents
+#print axioms StrongRudin.Numeric.DyadicActualRatioTower.finiteDimensional
+#print axioms StrongRudin.Numeric.dyadic_uniformizer_normalized_exponent
+#print axioms StrongRudin.Numeric.dyadic_leading_exponent_bound
+#print axioms StrongRudin.FixedPivot.FontaineSource.padicIntAInf_theta
+#print axioms StrongRudin.FixedPivot.FontaineSource.padicScalarLift_theta
+#print axioms StrongRudin.FixedPivot.FontaineSource.exists_padicFieldLift
+#print axioms StrongRudin.exists_finiteSeparable_lift
