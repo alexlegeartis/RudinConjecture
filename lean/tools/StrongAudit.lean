@@ -335,3 +335,17 @@ import StrongRudin
 #print axioms StrongRudin.FixedPivot.OddHandoff.canonical_odd_conjunct
 #print axioms StrongRudin.FixedPivot.ActualPadicChart.chart_lemma2_4_premises
 #print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_spectral_conjunct
+#print axioms StrongRudin.FixedPivot.ActualCompletion.completedMap_continuous
+#print axioms StrongRudin.FixedPivot.ActualCompletion.inducingEmbedding_normalized
+#print axioms StrongRudin.FixedPivot.FontaineBridge.bealFirstCoeff_from_lemma41
+#print axioms StrongRudin.FixedPivot.FontaineBridge.shared_d_matches_spectral
+#print axioms StrongRudin.FixedPivot.FontaineBridge.shared_spectral_premises_at_finalMark
+#print axioms StrongRudin.FixedPivot.GlobalFinitePlaces.oddRealOrder_eq_rawRamification
+#print axioms StrongRudin.FixedPivot.OddHandoff.pair_flip_remainders
+#print axioms StrongRudin.oddLocalRadicalRamification
+#print axioms StrongRudin.Numeric.exists_dyadic_base_completion
+#print axioms StrongRudin.Numeric.dyadic_uniformizer_derivative_from_defect
+#print axioms StrongRudin.FixedPivot.finalMark_integral
+#print axioms StrongRudin.FixedPivot.NumberFieldWindow.actual_dyadic_conjunct
+#print axioms StrongRudin.FixedPivot.FontaineBridge.shared_window_estimates
+#print axioms StrongRudin.Numeric.dyadicBase_completion_ready

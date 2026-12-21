@@ -75,6 +75,14 @@ For the dyadic place, [`selected_tower_finite_place_ramification_le16`](DyadicFi
 
 [`actual_spectral_conjunct`](FixedPivotSpectralAtPlaces.lean) covers both mark degrees and averages over all legal radical choices using one common place list. Its inputs provide the two external spectral inequalities at each actual mark. The [p-adic comparison](FixedPivotPadicCompatibility.lean) checks the normalization of an inducing embedding and how a bound for the actual jet gives the chart premises. It does not construct the inducing embeddings or prove the Fontaine coefficient bound.
 
+The [actual completion map](FixedPivotActualCompletion.lean) and [inducing embedding](FixedPivotInducingEmbedding.lean) now construct the normalized `F → ℂ_p` realization. The [shared coefficient](FixedPivotFontaineSharedJet.lean) identifies the odd and spectral clipped values, including the complementary charts on the ordinary branch. It uses the explicitly stated Beal Lemma 4.1 properties. The relative completion degree identity and the spectral theorem's remaining inputs are separate.
+
+For the odd arithmetic, the [normalization](FixedPivotOddPlaceNormalization.lean) equates the two valuations at the same place, the [sign flip](FixedPivotOddPairFlip.lean) gives exact cancellation of the remainder pairs, and the [local unit root](OddLocalRadicalRamification.lean) has ramification index one even for a fractional radicand. The full signed-minor table and the nonunit ratio extensions are not yet derived.
+
+At two the [actual base completion](DyadicBaseCompletion.lean) has ramification index four, the expected normalized value group and square roots of every element from the embedded `ℚ₂`. The [Eisenstein derivative](DyadicEisensteinDerivative.lean) checks the distinct-valuation bound. [`actual_dyadic_conjunct`](FixedPivotDyadicSum.lean) proves the dyadic sum from bounds on each actual derivative, using integrality of the homogeneous coordinates. Its input still needs the derivative step over the chosen base and tower.
+
+[`shared_window_estimates`](FixedPivotSharedWindow.lean) collects the three inequalities with literally the same `B,G` and coefficient choices at the constructed embeddings. Its arguments display the still-open local arithmetic, dyadic and external spectral inputs instead of taking any of the three aggregate inequalities as a premise.
+
 The three inputs to `strong_and_super_of_fixed_pivot` are unchanged. [`branch_audit()`](../../research/tests/check_spectral.py) tests enumerated cases. The separate [five-pivot interface](WeightedArchimedean.lean) and its $K-5$ window argument remain available for compatibility.
 
 ## §§4–5 · Signs and the determinant
